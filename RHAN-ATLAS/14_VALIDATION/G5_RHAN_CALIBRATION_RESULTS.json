@@ -1,0 +1,9 @@
+{
+  "after_mean_confidence": 0.4937064552627118,
+  "before_mean_confidence": 0.14573910788219044,
+  "guard": "validation-only; refused non-validation partitions",
+  "schema": "rhan-atlas/g5-rhan-calibration/v1",
+  "status": "CALIBRATED",
+  "temperature": 70.2436078289363,
+  "validation_frames": 160
+}

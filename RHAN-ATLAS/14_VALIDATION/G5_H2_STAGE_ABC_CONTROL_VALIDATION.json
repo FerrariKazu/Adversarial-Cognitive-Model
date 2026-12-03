@@ -1,0 +1,201 @@
+{
+ "audit_constants": {
+  "CONFIRM_COS": 0.95,
+  "CONFIRM_INLIERS": 30,
+  "CONFIRM_PHASH": 4,
+  "CONFIRM_RATIO": 0.3,
+  "CROP_FRACTIONS": [
+   0.0,
+   0.05,
+   0.1
+  ],
+  "ORB_NFEATURES": 2000,
+  "REVIEW_COS": [
+   0.9,
+   0.95
+  ],
+  "REVIEW_PHASH": [
+   5,
+   8
+  ]
+ },
+ "conclusions": [
+  "Same-object pairs trigger Stage A review (multi-crop pHash minimum 0) and Stage C confirms (apple 18/64, orange 11/64) with up to 1235 and 367 inliers; inlier ratio up to 1.0 and 0.994.",
+  "Stage B also fires on the same-object pairs (cosine up to 0.9993 / 0.9994; 6/12 cosine-confirm, 8/22 cosine-review).",
+  "All three negative-control groups produce 0 confirmations in every stage; maximum negative inliers 5, maximum negative cosine 0.6476, no negative pHash pair enters the review band.",
+  "Frozen thresholds unchanged; no threshold, architecture or estimator change. H-2a limitation (Stage C uncalibrated) is now closed for the two known same-object pairs."
+ ],
+ "date": "2026-11-29",
+ "frozen_thresholds": {
+  "cosine_confirm_min": 0.95,
+  "cosine_review_max": 0.95,
+  "cosine_review_min": 0.9,
+  "lowe_ratio": 0.75,
+  "orb_nfeatures": 2000,
+  "phash_confirm_max": 4,
+  "phash_review_max": 8,
+  "phash_review_min": 5,
+  "stage_c_inlier_count": 30,
+  "stage_c_inlier_ratio": 0.3
+ },
+ "generated_at_utc": "2026-11-29T18:30:32.160977+00:00",
+ "groups": {
+  "apple_different": {
+   "disposition_summary": {
+    "stage_a_confirm_pairs": 0,
+    "stage_a_review_pairs": 0,
+    "stage_b_confirm_pairs": 0,
+    "stage_b_review_pairs": 0,
+    "stage_c_confirms": 0
+   },
+   "stage_a": {
+    "pairs": 64,
+    "pairs_confirm_phash": 0,
+    "pairs_review_phash": 0,
+    "phash_median": 28,
+    "phash_min": 20
+   },
+   "stage_b": {
+    "cos_max": 0.6475528478622437,
+    "cos_median": 0.5468255281448364,
+    "pairs_confirm_cos": 0,
+    "pairs_review_cos": 0
+   },
+   "stage_c": {
+    "confirmed": 0,
+    "max_inliers": 5,
+    "max_ratio": 0.5556,
+    "pairs": 64
+   }
+  },
+  "apple_same_object": {
+   "disposition_summary": {
+    "stage_a_confirm_pairs": 3,
+    "stage_a_review_pairs": 0,
+    "stage_b_confirm_pairs": 6,
+    "stage_b_review_pairs": 8,
+    "stage_c_confirms": 18
+   },
+   "stage_a": {
+    "pairs": 64,
+    "pairs_confirm_phash": 3,
+    "pairs_review_phash": 0,
+    "phash_median": 26,
+    "phash_min": 0
+   },
+   "stage_b": {
+    "cos_max": 0.9993041753768921,
+    "cos_median": 0.8236691951751709,
+    "pairs_confirm_cos": 6,
+    "pairs_review_cos": 8
+   },
+   "stage_c": {
+    "confirmed": 18,
+    "max_inliers": 1235,
+    "max_ratio": 1.0,
+    "pairs": 64
+   }
+  },
+  "cross_category": {
+   "disposition_summary": {
+    "stage_a_confirm_pairs": 0,
+    "stage_a_review_pairs": 0,
+    "stage_b_confirm_pairs": 0,
+    "stage_b_review_pairs": 0,
+    "stage_c_confirms": 0
+   },
+   "stage_a": {
+    "pairs": 64,
+    "pairs_confirm_phash": 0,
+    "pairs_review_phash": 0,
+    "phash_median": 28,
+    "phash_min": 20
+   },
+   "stage_b": {
+    "cos_max": 0.20353186130523682,
+    "cos_median": 0.11253087967634201,
+    "pairs_confirm_cos": 0,
+    "pairs_review_cos": 0
+   },
+   "stage_c": {
+    "confirmed": 0,
+    "max_inliers": 8,
+    "max_ratio": 0.6667,
+    "pairs": 64
+   }
+  },
+  "orange_different": {
+   "disposition_summary": {
+    "stage_a_confirm_pairs": 0,
+    "stage_a_review_pairs": 0,
+    "stage_b_confirm_pairs": 0,
+    "stage_b_review_pairs": 0,
+    "stage_c_confirms": 0
+   },
+   "stage_a": {
+    "pairs": 64,
+    "pairs_confirm_phash": 0,
+    "pairs_review_phash": 0,
+    "phash_median": 28,
+    "phash_min": 20
+   },
+   "stage_b": {
+    "cos_max": 0.498945415019989,
+    "cos_median": 0.4188126027584076,
+    "pairs_confirm_cos": 0,
+    "pairs_review_cos": 0
+   },
+   "stage_c": {
+    "confirmed": 0,
+    "max_inliers": 0,
+    "max_ratio": 0.0,
+    "pairs": 64
+   }
+  },
+  "orange_same_object": {
+   "disposition_summary": {
+    "stage_a_confirm_pairs": 4,
+    "stage_a_review_pairs": 3,
+    "stage_b_confirm_pairs": 12,
+    "stage_b_review_pairs": 22,
+    "stage_c_confirms": 11
+   },
+   "stage_a": {
+    "pairs": 64,
+    "pairs_confirm_phash": 4,
+    "pairs_review_phash": 3,
+    "phash_median": 26,
+    "phash_min": 0
+   },
+   "stage_b": {
+    "cos_max": 0.9993560314178467,
+    "cos_median": 0.9019783139228821,
+    "pairs_confirm_cos": 12,
+    "pairs_review_cos": 22
+   },
+   "stage_c": {
+    "confirmed": 11,
+    "max_inliers": 367,
+    "max_ratio": 0.9938,
+    "pairs": 64
+   }
+  }
+ },
+ "inputs": {
+  "apple_different": "data/co3d/stage1b_images/apple/{12_108_643,12_107_718}",
+  "apple_same_object": "data/co3d/stage1b_images/apple/{12_108_643,12_104_640}",
+  "cross_category": "apple 12_108_643 vs orange 120_14053_27893",
+  "orange_different": "research/stage1c_acquisition_v1/images/orange/{120_14053_27893,120_14048_27562}",
+  "orange_same_object": "research/stage1c_acquisition_v1/images/orange/{120_14053_27893,120_14058_28338}"
+ },
+ "limitations": [
+  "Development images only (8 frames per sequence); no holdout verdict informed these thresholds.",
+  "Stage C was run on all 64 frame pairs per group; only the same-object pairs are expected to confirm.",
+  "Orange same-object pair images were previously believed absent; they are present under research/stage1c_acquisition_v1/images/orange."
+ ],
+ "purpose": "Control validation of the frozen H-2a thresholds and Stage A/B/C integration on development images only. No holdout verdict informed these measurements; thresholds unchanged.",
+ "root_sha256": "1a700f5bafe18221ac191c52cd98c030bd6b724567de4be7ebd40a66dcc62864",
+ "schema": "rhan-atlas/g5-h2-stage-abc-control-validation/v1",
+ "status": "VALIDATED_ON_DEVELOPMENT_CONTROLS",
+ "thresholds_match_audit": true
+}

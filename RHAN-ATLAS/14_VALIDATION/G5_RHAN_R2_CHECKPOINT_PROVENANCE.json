@@ -1,0 +1,19 @@
+{
+  "schema": "rhan-atlas/g5-rhan-r2-checkpoint-provenance/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-01",
+  "checkpoint_path": "checkpoints/rhan_head_r2.pt",
+  "content_hash": "11df1f6283f3af98405e09c6de4286112a8717a9166bdcd7e7e3c910314111a7",
+  "reload_equal": true,
+  "parameters": 504837,
+  "queries": 64,
+  "training_frames": 788,
+  "epochs": 15,
+  "seed": 20261129,
+  "optimizer": "AdamW",
+  "batch_size": 32,
+  "initialization_fix": "LayerNorm weights=1.0, biases=0.0 (module-aware); Xavier for matrices; zeros for other biases",
+  "original_defective_checkpoint": "b2b55b88573a7656f440bd3a99bf67d0f5e62b18f572a06f93a088eacbd0dfd9",
+  "preserved_originals": true,
+  "no_resume_from_defective": true
+}

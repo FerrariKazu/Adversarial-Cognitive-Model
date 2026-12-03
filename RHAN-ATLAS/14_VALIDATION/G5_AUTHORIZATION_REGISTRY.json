@@ -1,0 +1,85 @@
+{
+  "category_status": {
+    "annotation_acquisition": "granted",
+    "confirmatory_holdout": "granted",
+    "data_use": "not_recorded",
+    "dataset_licensing": "not_recorded",
+    "model_training": "granted",
+    "storage": "not_recorded"
+  },
+  "records": [
+    {
+      "approver": "FerrariKazu",
+      "approver_role": "owner",
+      "category": "confirmatory_holdout",
+      "evidence_reference": "14_VALIDATION/G5_H0_FREEZE_CANDIDATE.md#OWNER-SIGN-OFF-H0-2026-11-29",
+      "expires_at_utc": null,
+      "granted": true,
+      "granted_at_utc": "2026-11-29T04:13:00Z",
+      "notes": "R-04 confirmatory_holdout grant by project owner FerrariKazu with agent-supervised vault custody controls (passphrase off-machine, deny-list .agent/rules/holdout_deny.md, access log G5_HOLDOUT_ACCESS_LOG.md).",
+      "publication_authorized": false,
+      "restrictions": [
+        "sealed_vault",
+        "single_use",
+        "no_model_training",
+        "requires_h7_preregistration_before_opening"
+      ],
+      "scope": [
+        "confirmatory_holdout"
+      ],
+      "subject": "co3d-holdout",
+      "upload_authorized": false
+    },
+    {
+      "approver": "FerrariKazu",
+      "approver_role": "owner",
+      "category": "model_training",
+      "evidence_reference": "14_VALIDATION/G5_H0_FREEZE_CANDIDATE.md#OWNER-SIGN-OFF-H0-2026-11-29",
+      "expires_at_utc": null,
+      "granted": true,
+      "granted_at_utc": "2026-11-29T05:00:00Z",
+      "notes": "OWNER-APPROVED D-10 for RHAN-ATLAS (2026-11-29). Approves training the RHAN detection head and formally selected comparator on the approved development training split, validation-only calibration, new versioned checkpoints with provenance and SHA-256, and preservation of previously frozen checkpoints. Confirmatory holdout must never be used for training, calibration, model selection or tuning. Actual training/calibration wait for H-4 seal confirmation.",
+      "publication_authorized": false,
+      "restrictions": [
+        "development_training_split_only",
+        "confirmatory_holdout_never_used_for_training_calibration_selection_or_tuning",
+        "training_and_calibration_wait_for_h4_seal",
+        "no_holdout_access"
+      ],
+      "scope": [
+        "head_training",
+        "comparator_training",
+        "validation_only_calibration",
+        "versioned_checkpoints",
+        "preserve_frozen_checkpoints"
+      ],
+      "subject": "rhan-detection-head",
+      "upload_authorized": false
+    },
+    {
+      "approver": "FerrariKazu",
+      "approver_role": "owner",
+      "category": "annotation_acquisition",
+      "evidence_reference": "OWNER-DIRECTIVE-R2-2026-12-01",
+      "expires_at_utc": null,
+      "granted": true,
+      "granted_at_utc": "2026-12-01T00:00:00Z",
+      "notes": "Owner-confirmed development-data authorizations (R2 directive). Reconciles stale not_recorded status. Covers CO3D development image/mask acquisition, mask-bbox-v1 box derivation, annotation manifests, and DINOv2 feature extraction for development populations only. Confirmatory holdout never used.",
+      "publication_authorized": false,
+      "restrictions": [
+        "development_only",
+        "no_holdout_access",
+        "no_confirmatory_data"
+      ],
+      "scope": [
+        "annotation_acquisition",
+        "development_supervision",
+        "mask_bbox_v1",
+        "feature_extraction"
+      ],
+      "subject": "co3d-development",
+      "upload_authorized": false
+    }
+  ],
+  "schema": "rhan-authorization-registry/v1"
+}

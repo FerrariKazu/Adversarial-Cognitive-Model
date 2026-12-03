@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/observation_record.schema.json",
+  "title": "ObservationRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_id",
+    "ingestion_id",
+    "schema_version",
+    "payload_sha256",
+    "content_sha256",
+    "acquisition_id",
+    "capture_start_ns",
+    "capture_end_ns",
+    "source",
+    "sensor_id",
+    "session_id",
+    "modality",
+    "camera",
+    "coordinate_frame",
+    "quality",
+    "reliability",
+    "provenance_confidence",
+    "provenance_group",
+    "trusted_provenance",
+    "encoder_version",
+    "relationships",
+    "unknown_fields",
+    "task_context"
+  ],
+  "properties": {
+    "observation_id": {"type": "string", "format": "uuid"},
+    "ingestion_id": {"type": "string", "format": "uuid"},
+    "schema_version": {"const": "1.0"},
+    "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "acquisition_id": {"type": ["string", "null"], "format": "uuid"},
+    "capture_start_ns": {"type": "integer", "minimum": 0},
+    "capture_end_ns": {"type": "integer", "minimum": 0},
+    "source": {"enum": ["camera", "file", "sensor", "user", "synthetic"]},
+    "sensor_id": {"type": ["string", "null"], "minLength": 1},
+    "session_id": {"type": ["string", "null"], "minLength": 1},
+    "modality": {"enum": ["rgb", "depth", "audio", "text", "metadata"]},
+    "camera": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["intrinsics", "extrinsics", "frame"],
+      "properties": {
+        "intrinsics": {"type": ["array", "null"], "items": {"type": "number"}},
+        "extrinsics": {"type": ["array", "null"], "items": {"type": "number"}},
+        "frame": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "coordinate_frame": {"enum": ["image_px", "camera", "world", "unknown"]},
+    "quality": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["blur", "exposure", "resolution", "noise"],
+      "properties": {
+        "blur": {"type": ["number", "null"], "minimum": 0},
+        "exposure": {"type": ["number", "null"]},
+        "resolution": {"type": ["array", "null"], "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
+        "noise": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "reliability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source", "calibration_version"],
+      "properties": {
+        "value": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "source": {"enum": ["measured", "estimated", "certificate", "unknown"]},
+        "calibration_version": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "provenance_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "provenance_group": {"type": ["string", "null"], "minLength": 1},
+    "trusted_provenance": {"type": "boolean"},
+    "encoder_version": {"type": ["string", "null"], "minLength": 1},
+    "relationships": {"type": "array", "items": {"type": "string"}},
+    "unknown_fields": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "task_context": {"type": ["string", "null"], "minLength": 1}
+  }
+}

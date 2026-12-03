@@ -1,0 +1,25 @@
+{
+  "decision_id": "00000000-0000-4000-8000-000000000008",
+  "task": "classify",
+  "choice": "cat",
+  "posterior": {
+    "cat": 2.0,
+    "dog": 0.2
+  },
+  "expected_loss": 0.1,
+  "calibration_version": "cal-1",
+  "belief_version": 0,
+  "conflict_ids": [],
+  "evidence_sufficiency": "SUFFICIENT",
+  "inference_status": "COMPLETE",
+  "dependence_sensitivity": null,
+  "budget": {
+    "computations_used": 0,
+    "requests_used": 0,
+    "exhausted": false
+  },
+  "abstained": false,
+  "abstention_reason": null,
+  "escalation": null,
+  "limitations": []
+}

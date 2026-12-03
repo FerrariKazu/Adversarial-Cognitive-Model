@@ -1,0 +1,45 @@
+{
+  "acceptance": {
+    "access_scope": [
+      "Acquiring and handling the designated candidate and reference images and their required manifests.",
+      "Performing the approved duplicate audit and holdout-sealing procedures.",
+      "Encrypting the sealed holdout archive using the specified AES-256 process and retaining custody of the encrypted archive and passphrase.",
+      "Supporting the separately frozen confirmatory evaluation process when authorized."
+    ],
+    "independent_of_owner": true,
+    "limits": [
+      "Will not disclose the plaintext holdout images or encryption passphrase to the project owner.",
+      "Will not use the holdout for model training, calibration, tuning, or model/comparator selection."
+    ],
+    "signature": "MEKKY",
+    "signed_at_local": "2026-11-29T09:05:00",
+    "signed_at_utc": "2026-11-29T14:05:00Z",
+    "statement": "Youssef Mekky accepts the role of independent custodian for the RHAN-ATLAS G5 holdout process, with responsibility for controlling access to the holdout material and its plaintext, carrying out or supervising authorized H-1 through H-4 custody operations, and protecting the encryption passphrase."
+  },
+  "assignment": {
+    "assigned_at_utc": "2026-11-29T19:27:40.329792+00:00",
+    "assigned_by": "owner FerrariKazu on custodian acceptance (Youssef Mekky, signature MEKKY, 2026-11-29 09:05)",
+    "status": "ASSIGNED"
+  },
+  "correction": {
+    "action": "custodian reset to null; H-1 executed-reservation artifact is not produced while the field is null",
+    "corrects": "G5_HOLDOUT_ACCESS_LOG.md H-1 entry naming FerrariKazu (agent-supervised-vault) as custodian; G5_HOLDOUT_RESERVATION_DRAFT.json custodian field",
+    "reason": "the project owner was recorded as custodian, and agent-supervised-vault is not a person; neither may hold the archive passphrase",
+    "recorded_at_utc": "2026-11-29T06:40:00Z"
+  },
+  "custodian": "Youssef Mekky",
+  "custodian_role": "independent_local_custodian",
+  "custodian_status": "ASSIGNED",
+  "owner": {
+    "name": "FerrariKazu",
+    "role": "project_owner"
+  },
+  "recorded_at_utc": "2026-11-29T19:27:40.327832+00:00",
+  "requirements": [
+    "the custodian is a named person, not a label, agent, or vault",
+    "the custodian is independent of the owner",
+    "the owner may never be recorded as custodian",
+    "the archive passphrase is held only by the custodian, off this machine"
+  ],
+  "schema": "rhan-atlas/g5-custody-identity/v1"
+}

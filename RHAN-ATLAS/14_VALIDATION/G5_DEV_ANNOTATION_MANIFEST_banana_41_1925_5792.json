@@ -1,0 +1,3453 @@
+{
+  "created_at_utc": null,
+  "excluded_sequences": [],
+  "partition_counts": {
+    "train": 202
+  },
+  "partitions": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "record_count": 202,
+  "records": [
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2924086223055295,
+        0.4207477619799895,
+        0.7778819119025304,
+        0.5903106898367562
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000001",
+      "mask_sha256": "08d4dccae6aaab974381113536f242ad7559e527c342d5c9eb3221cea24999da",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2942830365510778,
+        0.42232754081095314,
+        0.7788191190253045,
+        0.5908372827804107
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000002",
+      "mask_sha256": "0eb30d35d23a5865db16d86cb9d4834e74d3157c0d57512d9670e2b1600d0782",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2952202436738519,
+        0.42338072669826227,
+        0.7797563261480788,
+        0.5924170616113744
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000003",
+      "mask_sha256": "60cc1fe9f409742436db19fff0d9bcccaf8ff813b46ac749b3b742f84a57ac92",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2942830365510778,
+        0.4291732490784623,
+        0.7788191190253045,
+        0.5987361769352291
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000004",
+      "mask_sha256": "685e14ae30399ec472d4a00282bd36bdf95c1e7ed605361de4d7fb3fbde49618",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2952202436738519,
+        0.43233280674038965,
+        0.7769447047797563,
+        0.6008425487098473
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000005",
+      "mask_sha256": "17938d7059e0dc043394d00dc734cf892fff18a55eb2339d63f15134b5c84ebd",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.29990627928772257,
+        0.43496577145866244,
+        0.7769447047797563,
+        0.6008425487098473
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000006",
+      "mask_sha256": "201ca73d01ac3018db2ea7da334e29d3c8e9868a897f02978943555fdbf332ef",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3036551077788191,
+        0.43285939968404424,
+        0.7797563261480788,
+        0.5997893628225381
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000007",
+      "mask_sha256": "809cfb7e832f7d939d8c89ca327d16b791dc540f081937bb129e1fdf83551369",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.31958762886597936,
+        0.43022643496577145,
+        0.7872539831302718,
+        0.5955766192733017
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000008",
+      "mask_sha256": "b017bd96554f10c5128e82a688322e5a6075b8bea9940c90bd02bf034f669be6",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3392689784442362,
+        0.4333859926276988,
+        0.7947516401124649,
+        0.5966298051606108
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000009",
+      "mask_sha256": "eb99452e9161bbe8d6f7aae8b47921a627308bf8fcea19fc424e490be55dbc24",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.35332708528584816,
+        0.4365455502896261,
+        0.8022492970946579,
+        0.6040021063717746
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000010",
+      "mask_sha256": "78c1d910f3a6e9502c00878cba7f0d5dbf8681714fda3fd65f5eaae5f4f29d1e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.37488284910965325,
+        0.4465508162190627,
+        0.8144329896907216,
+        0.6140073723012112
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000011",
+      "mask_sha256": "66051675ae785522002e7d919826b5cb13c640f0d72b154758f4d0c2adfd4629",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.40112464854732893,
+        0.45129015271195366,
+        0.8303655107778819,
+        0.6224328593996841
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000012",
+      "mask_sha256": "aab39e856816d75268c59f9de578bb25450d12aafa594b73c4ac3e21a0bab99b",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4208059981255858,
+        0.45392311743022645,
+        0.8425492033739457,
+        0.6261190100052659
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000013",
+      "mask_sha256": "0cc712d801a5de839e9b9d76223fd3918252c8fd4ebbd761c025cf1c7fcbccf3",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.44704779756326146,
+        0.459189046866772,
+        0.8575445173383318,
+        0.6350710900473934
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000014",
+      "mask_sha256": "1662a0468d2a3c14b42c933e50e2c8c2b10ee23d9eb15bf01f561ad33b1c3432",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4592314901593252,
+        0.46076882569773564,
+        0.8612933458294283,
+        0.6382306477093207
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000015",
+      "mask_sha256": "c1fdc0cc1685efb9bb30c6d902e80ad7109e7e28afa97941cee2fd2267a6af80",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4723523898781631,
+        0.459189046866772,
+        0.865979381443299,
+        0.6387572406529752
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000016",
+      "mask_sha256": "b2907a6abd958b07cd5667fae789662dd0bd17b083f467c316955f973ad29eaa",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.48078725398313027,
+        0.4555028962611901,
+        0.865979381443299,
+        0.6355976829910479
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000017",
+      "mask_sha256": "18e2c6bb682c593328af7cece7c9259bf241742b8f13dacd43ef923405976e75",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4835988753514527,
+        0.454449710373881,
+        0.8641049671977507,
+        0.636650868878357
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000018",
+      "mask_sha256": "5ffc8421d3f3bc537c8a490db69e6e7b52ec3ebba96150770bfd859da49bd5c4",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.48922211808809746,
+        0.4528699315429173,
+        0.8603561387066542,
+        0.6361242759347024
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000019",
+      "mask_sha256": "e5253e66500ecd2da605b47efa6d92d4e7f2dfd1f66b0d796504f0b58e036d34",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4967197750702905,
+        0.4528699315429173,
+        0.8584817244611059,
+        0.6382306477093207
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000020",
+      "mask_sha256": "c94053071433a701504411ab486b541ea8c5e400473f3938145a38d630444ad5",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5032802249297095,
+        0.45392311743022645,
+        0.8575445173383318,
+        0.6392838335966298
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000021",
+      "mask_sha256": "3569a231641b3b202d68358fb8d9081f267baeda807fca5c70c70449e4c393da",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5042174320524836,
+        0.4555028962611901,
+        0.8491096532333646,
+        0.6466561348077936
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000022",
+      "mask_sha256": "dff8a5588aab91f00a1c7ad38cda8b66755e825a88e897d046d9f968ee357fba",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4957825679475164,
+        0.4565560821484992,
+        0.8350515463917526,
+        0.6498156924697209
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000023",
+      "mask_sha256": "89b02c1b7f4648e49c739b11a1a52701c0b495242a711f4be31b2cb270bad478",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.492970946579194,
+        0.45813586097946285,
+        0.8219306466729147,
+        0.655608214849921
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000024",
+      "mask_sha256": "6a3b070d467b16e35b8103a414c9989d3b31ad05e87e63c40c472045077996e5",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4901593252108716,
+        0.4628751974723539,
+        0.8088097469540768,
+        0.6677198525539758
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000025",
+      "mask_sha256": "f9675778292adb87d423312e4f47524f9ccef5e572c5ea6e87a36dfe3f8321d5",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4939081537019681,
+        0.46445497630331756,
+        0.8069353327085286,
+        0.6714060031595577
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000026",
+      "mask_sha256": "b98ee0c0fc2174dae042970a230b3539647c112e7b8a5adf0def05bfafa40f15",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5079662605435802,
+        0.4628751974723539,
+        0.8069353327085286,
+        0.6735123749341759
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000027",
+      "mask_sha256": "80353a77480cc439ebea4eb6104b67f37f1ce95e3ae680ffaee0bb5a6b14d3ec",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5098406747891284,
+        0.4565560821484992,
+        0.7985004686035614,
+        0.6703528172722486
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000028",
+      "mask_sha256": "2075a940f6037b094d22eb5fed48312fe45c928d1538d1d3ce4ddd208f56de62",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5079662605435802,
+        0.45023696682464454,
+        0.7900656044985942,
+        0.6640337019483938
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000029",
+      "mask_sha256": "e1097c2999591385ae040037047ecad1a8fd3a4bc4fda2f07d2bc490840f384b",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4985941893158388,
+        0.44075829383886256,
+        0.7713214620431116,
+        0.6513954713006845
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000030",
+      "mask_sha256": "cc9b77a8a8787d27fa3fd0ef6a4855b234f162a6b14fdbb52935d78bae6da990",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4957825679475164,
+        0.4365455502896261,
+        0.753514526710403,
+        0.65086887835703
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000031",
+      "mask_sha256": "1e1a0c7e3461ac6eb970ae382634043ecdddc465e653a81090122f31ded2be85",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5004686035613871,
+        0.43601895734597157,
+        0.7488284910965324,
+        0.6461295418641391
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000032",
+      "mask_sha256": "6b3bbbf93946ffbb2ce5878dd2f57fbce2516e2552dcc9aeffe1b6fb92a2ad73",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5182755388940956,
+        0.4318062137967351,
+        0.7516401124648547,
+        0.6429699842022117
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000033",
+      "mask_sha256": "d259ef655144b13c63656ba9031498abc377926fa655819956aa07cc34c1c748",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5435801312089972,
+        0.42706687730384413,
+        0.7619493908153702,
+        0.636650868878357
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000034",
+      "mask_sha256": "ff5ede68969782829dda64ec1110b7ee2dfea02f8ffad6d8674be8c874c93472",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5595126522961574,
+        0.42232754081095314,
+        0.7694470477975632,
+        0.6298051606108478
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000035",
+      "mask_sha256": "6873ab5506bdee5de7e6adc49f2a3f525ca9eddfb688411db026dd3ddab1d99e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5688847235238987,
+        0.41706161137440756,
+        0.7703842549203374,
+        0.6208530805687204
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000036",
+      "mask_sha256": "63c90978acef66dc3618e576721372c22127b4a7d9a8c90952c7a6f90e0d831c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5660731021555764,
+        0.41390205371248023,
+        0.7694470477975632,
+        0.6187467087941022
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000037",
+      "mask_sha256": "9563a81b23135d16079a226a801942e773c4468015f216b1715a5b136905970c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5613870665417057,
+        0.4112690889942075,
+        0.7694470477975632,
+        0.6171669299631385
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000038",
+      "mask_sha256": "bc1e955ce8421497bf962a26ab3861b4425a0abb11a6a525ea39c0d873a5ed45",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5585754451733833,
+        0.41021590310689837,
+        0.7713214620431116,
+        0.617693522906793
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000039",
+      "mask_sha256": "7d5499ab22db1d7460d9aa8b3fab317e5d41180f077aff18875ce4d9e84093a7",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5585754451733833,
+        0.41179568193786203,
+        0.7760074976569822,
+        0.6182201158504476
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000040",
+      "mask_sha256": "8e62c856a7366748954319035f997590ce73716a71dc91208c014a9e56ef222d",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.555763823805061,
+        0.41179568193786203,
+        0.781630740393627,
+        0.6197998946814113
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000041",
+      "mask_sha256": "f4e3c8e7c7d80c00a711d830f5eb5ed0dd94437e9da24981150a1b4b22d388e9",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5501405810684161,
+        0.41232227488151657,
+        0.7806935332708529,
+        0.6261190100052659
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000042",
+      "mask_sha256": "eb9d4fa1e3ab490e9abc80feb32363bb2aaba3458cb2f237521aca83209717fe",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5445173383317713,
+        0.41758820431806215,
+        0.7788191190253045,
+        0.6324381253291206
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000043",
+      "mask_sha256": "295a219f18d758dee2e9105d17d804c5294c1189da650fdee45691dd0be5d3a6",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5342080599812559,
+        0.42759347024749866,
+        0.7741330834114339,
+        0.6487625065824117
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000044",
+      "mask_sha256": "110f729d3b884ea64fccf1b74bf430bcdd6244d6bba7fc89ca908246872ba4a6",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.521087160262418,
+        0.43865192206424436,
+        0.7685098406747891,
+        0.6629805160610848
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000045",
+      "mask_sha256": "70337127ee7ad615b4ba491252ffe863d9cc0dd9fb55760c23f0221c25a5e668",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5192127460168697,
+        0.44339125855713535,
+        0.7731958762886598,
+        0.6708794102159031
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000046",
+      "mask_sha256": "e87d30aa52be4401eded401ae6db98869ed332a2c64d88b56f86f64b83ac4392",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5182755388940956,
+        0.4460242232754081,
+        0.7835051546391752,
+        0.674565560821485
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000047",
+      "mask_sha256": "49e7c04935b4bb8a79f8b6fa3869a130fe74eadcd08a4d12aa900d869fab399f",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.514526710402999,
+        0.4460242232754081,
+        0.7863167760074976,
+        0.6756187467087941
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000048",
+      "mask_sha256": "f356c47d096f32a662a890a9bcfe4d7c5f353b06497bdaca11fd523f5c3cd63a",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5079662605435802,
+        0.4439178515007899,
+        0.7891283973758201,
+        0.6719325961032122
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000049",
+      "mask_sha256": "8d6b7f6f7f088814775fc5f7d788cc220ad0e79208f319669fdbdd31428f8c94",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5079662605435802,
+        0.43759873617693523,
+        0.8022492970946579,
+        0.6635071090047393
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000050",
+      "mask_sha256": "9eeeeca7eca538b68d9a5034767325c6fb021cdc3d053aa923c9aaee493548be",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5173383317713215,
+        0.43391258557135337,
+        0.8191190253045924,
+        0.6566614007372301
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000051",
+      "mask_sha256": "e69226ed1dc99e43c606cd3aa78f224cf0ddbd10431f856a7f53be680a7785ab",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5342080599812559,
+        0.43022643496577145,
+        0.8491096532333646,
+        0.6466561348077936
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000052",
+      "mask_sha256": "82ff55fbcf1e581aa3768349c2ec8ca96d9cca7004327d2ef489b62ae609a07c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5595126522961574,
+        0.4228541337546077,
+        0.8894095595126523,
+        0.6377040547656662
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000053",
+      "mask_sha256": "1ba47137df858b35e7c141b9937f0dd9560f5e73e297f3255d3d316879692707",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.569821930646673,
+        0.41706161137440756,
+        0.9081537019681349,
+        0.6276987888362296
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000054",
+      "mask_sha256": "f0bbfdc3a894d7ec9fa379af38f7aca124c57636ac7bb74ea76dca0b01cacdbe",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5641986879100281,
+        0.4081095313322802,
+        0.9165885660731021,
+        0.6161137440758294
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000055",
+      "mask_sha256": "1862c80ba2caacfa2af96ced07fc03d92f071402a3449ad7f6bc329e85f60978",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5379568884723523,
+        0.39915745129015273,
+        0.8978444236176195,
+        0.6055818852027383
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000056",
+      "mask_sha256": "7c11a4240196ce23d60f72581a6889c1417b617b3c92808d31bfb16532585b3c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5126522961574508,
+        0.3954713006845708,
+        0.8716026241799437,
+        0.5997893628225381
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000057",
+      "mask_sha256": "3208b483c008595af2d86c5a152d113c86f2359f2ff5b03b232cfb71debd2f5a",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.48078725398313027,
+        0.3896787783043707,
+        0.851921274601687,
+        0.5903106898367562
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000058",
+      "mask_sha256": "82d4c8b261fe420bed1b2c76269b000d6b121bf433814f09dabf161489444e67",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4639175257731959,
+        0.38599262769878884,
+        0.8406747891283973,
+        0.5855713533438652
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000059",
+      "mask_sha256": "ca5c2be074e14a5ab18aa883dcedcbb0b1c408c47feb7f0ac10c05550dda3fca",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.44704779756326146,
+        0.382306477093207,
+        0.8331771321462043,
+        0.5787256450763559
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000060",
+      "mask_sha256": "4539261a41c0033c0d54c06da27a36a4f4390fb1c0ed453625f5f9ee92ed3bd5",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4339268978444236,
+        0.38599262769878884,
+        0.823805060918463,
+        0.5781990521327014
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000061",
+      "mask_sha256": "cb4c450206b7f1bab2e57991e804c7b9bd7f4a5862b0362372acfe668a2a47f2",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4245548266166823,
+        0.39125855713533436,
+        0.8200562324273665,
+        0.5824117956819379
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000062",
+      "mask_sha256": "153c5dc5674d2f38031364c4cee37663e7a239bb505c80d9450ead6d27ba8668",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4104967197750703,
+        0.3949447077409163,
+        0.8134957825679475,
+        0.5829383886255924
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000063",
+      "mask_sha256": "863198616ae5e694c0d9ebddba2145e26428bc159ee00b005122c077c500c2c3",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3983130271790066,
+        0.3954713006845708,
+        0.8125585754451734,
+        0.5797788309636651
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000064",
+      "mask_sha256": "655739c11a7eb2e0cec2c651835f4241106ee8c41bac0abb8bd391a77e081ca6",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.39737582005623245,
+        0.3954713006845708,
+        0.817244611059044,
+        0.5771458662453923
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000065",
+      "mask_sha256": "fa8c2e98d83169b03b96f8b950abaccf0b21ec9a84c14a653cf3b19e985af657",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.40487347703842547,
+        0.3959978936282254,
+        0.8359887535145267,
+        0.5718799368088467
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000066",
+      "mask_sha256": "8545f270b89afb1a8ed089b1c9680d7e8ebd795561b3a9d02dbbc29138c13b8e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.408622305529522,
+        0.3954713006845708,
+        0.8444236176194939,
+        0.5676671932596103
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000067",
+      "mask_sha256": "c44445399f83087f652dfd3a323ea1dabf380cb210f0b71164c266b0eb5c3d5e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.41799437675726336,
+        0.3949447077409163,
+        0.8603561387066542,
+        0.5602948920484465
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000068",
+      "mask_sha256": "c311c7bb8bdd1f8ae0f7bd2b7cf3d367a24c0dea02b418e40d3dd1b81e93e460",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4329896907216495,
+        0.39125855713533436,
+        0.8847235238987816,
+        0.5508162190626645
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000069",
+      "mask_sha256": "43080456c4f69a9168bb49b377806aaa42cb5d92f8ee9b7b43a1153c000b2b3f",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4414245548266167,
+        0.3865192206424434,
+        0.9034676663542643,
+        0.5439705107951553
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000070",
+      "mask_sha256": "c39f65e08b3f56a2fabbca17f0cac43c53ece1f77ab1913a2b5f9cc82185b9aa",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4554826616682287,
+        0.3807266982622433,
+        0.9268978444236177,
+        0.531332280147446
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000071",
+      "mask_sha256": "4fd4dc201623f1840fc9e1a77f6c40de28f93b422d35c255baaa67f3728a9130",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4554826616682287,
+        0.3749341758820432,
+        0.9372071227741331,
+        0.5197472353870458
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000072",
+      "mask_sha256": "1b3ec8f06fd46c8e0ed6a79e87d17d7b63490b6f012c8a96fb86d5b3120f49ad",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.44892221180880976,
+        0.3744075829383886,
+        0.9390815370196813,
+        0.517114270668773
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000073",
+      "mask_sha256": "13fcb283f732c06494afa490ea46c8d8bb6b03932707fb735af82b9e543422ef",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.43580131208997186,
+        0.3712480252764613,
+        0.9372071227741331,
+        0.5123749341758821
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000074",
+      "mask_sha256": "56a0a603fecf30b09cea99f22daba9a292bded4a2f888b54930b534e219407c7",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4189315838800375,
+        0.37072143233280674,
+        0.9250234301780693,
+        0.5055292259083728
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000075",
+      "mask_sha256": "133870cf0ea4dcf8f010a22696e6712abc2e9f8d0bb0f1c5fde201cf1cc69749",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4104967197750703,
+        0.37072143233280674,
+        0.9165885660731021,
+        0.5039494470774092
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000076",
+      "mask_sha256": "54400c8330dd1424e479ac2c2afe66481b8a3312a91aa2cdab315886c632919f",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4029990627928772,
+        0.37335439705107953,
+        0.9119025304592315,
+        0.5013164823591364
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000077",
+      "mask_sha256": "bc2c4b0e026c85421b165d2a212dcffa783ad565e5554556cc4f7666143942e9",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.40112464854732893,
+        0.37546076882569773,
+        0.9100281162136832,
+        0.5013164823591364
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000078",
+      "mask_sha256": "9ecb598c83327b4005a2ee7d3521066477fad3973b9bfad7a0b81a6afc2de956",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4001874414245548,
+        0.3796735123749342,
+        0.9081537019681349,
+        0.5013164823591364
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000079",
+      "mask_sha256": "a395138278523bc41f6812e39b575f77e57b971ab35e2e79cd541cc609aa3b9a",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4076850984067479,
+        0.3854660347551343,
+        0.9137769447047798,
+        0.5044760400210637
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000080",
+      "mask_sha256": "e2f21d50bc8d5149a0838a09cf5686b11634181bdc086037caa5b9de3a4bc9ff",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.408622305529522,
+        0.38915218536071616,
+        0.9194001874414246,
+        0.5071090047393365
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000081",
+      "mask_sha256": "5624f4d95790ed5233492f85916e9938fbc313c087f68ddf48e01aa32ea0892d",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.40112464854732893,
+        0.392838335966298,
+        0.915651358950328,
+        0.5081621906266456
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000082",
+      "mask_sha256": "9e150ebb87a22b302a408283cf58aa595586e1c88e0400bd5e3b461e5de786be",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3889409559512652,
+        0.39652448657187994,
+        0.9034676663542643,
+        0.5081621906266456
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000083",
+      "mask_sha256": "70d9675b3b463b675f6b1f672c22cbb2c2d1b8bee201e28283afd72cee6f5f6e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.37582005623242737,
+        0.39915745129015273,
+        0.8931583880037488,
+        0.5097419694576093
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000084",
+      "mask_sha256": "e1f6e73ff229cd158c3cb7b3a6d321cb43e2c07add9ca50d6afed649b8adcfa9",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.358950328022493,
+        0.40442338072669826,
+        0.8753514526710403,
+        0.5123749341758821
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000085",
+      "mask_sha256": "24ae471009e632590ab3bba1db9429029f42103d916511d052da9cacfa909886",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3542642924086223,
+        0.4081095313322802,
+        0.8734770384254921,
+        0.5123749341758821
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000086",
+      "mask_sha256": "c03605489d1bd993f21a6b984b836d05acf8f0b5ec4a8574574713df007e0b96",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.36363636363636365,
+        0.41021590310689837,
+        0.8828491096532334,
+        0.5113217482885729
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000087",
+      "mask_sha256": "b5dd6ab0ff0d6776544c374436d3c243da173eea03bd3442da7174ecc15776ec",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.37300843486410495,
+        0.41390205371248023,
+        0.8940955951265229,
+        0.5113217482885729
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000088",
+      "mask_sha256": "37bdaa40a956076fffaeb873124da3063f640e796b7823ca230530bcb68d70b9",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.38144329896907214,
+        0.416535018430753,
+        0.8987816307403936,
+        0.5102685624012638
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000089",
+      "mask_sha256": "dbc69357381893855f7f9a472c0c1dad2660b91257b091d32bd9cb38f822cf4b",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3898781630740394,
+        0.4186413902053712,
+        0.9025304592314901,
+        0.5092153765139548
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000090",
+      "mask_sha256": "db1ce428f8125ea9259a1a7f6ce2faeeb257ceda34b79db9345f87a35ca4e026",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3880037488284911,
+        0.41969457609268035,
+        0.8997188378631678,
+        0.5055292259083728
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000091",
+      "mask_sha256": "e2e321c991ad5688db036acc612fe99c692de2682e6abf36b48302109363de2c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.38425492033739456,
+        0.421274354923644,
+        0.8997188378631678,
+        0.5060558188520273
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000092",
+      "mask_sha256": "3fd82c4a40a981c6c2db25e12b885585f80a920d085cb5216e2dcc544a58934d",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.38331771321462044,
+        0.4228541337546077,
+        0.8969072164948454,
+        0.5050026329647183
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000093",
+      "mask_sha256": "84eb325fa0cf0b6cdd0c450e8be63e67fb0419c9ad64070742449d2de8495085",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3889409559512652,
+        0.42548709847288047,
+        0.901593252108716,
+        0.5060558188520273
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000094",
+      "mask_sha256": "3ab237d6c78be0c1e809f796b4ad693a0944d1541cf73d2446c94d5b8a3d0dbf",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.39737582005623245,
+        0.42548709847288047,
+        0.9062792877225867,
+        0.507635597682991
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000095",
+      "mask_sha256": "256c4298e256ea3ab2ecd30feb4b1725355c5fdf10066c8136e89f05b4d2d3c9",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.40393626991565135,
+        0.4218009478672986,
+        0.9100281162136832,
+        0.5081621906266456
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000096",
+      "mask_sha256": "0d872c60b1a53af9c1abf66ff361a6200c1e7d902031c7531813bf5c6c5f3bb6",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.40487347703842547,
+        0.4181147972617167,
+        0.9034676663542643,
+        0.507635597682991
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000097",
+      "mask_sha256": "1340e316a1f36a00d8bbf8af896ef2d54ce4fd59dff344f6516b06943ce0815c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.40674789128397376,
+        0.4144286466561348,
+        0.9006560449859419,
+        0.506582411795682
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000098",
+      "mask_sha256": "c97e57e4e304a181d9cbe88f9efaef2bad5f2b2d4cf5ef2b7c6f67f073ec2a64",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4133083411433927,
+        0.4086361242759347,
+        0.8969072164948454,
+        0.5044760400210637
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000099",
+      "mask_sha256": "82ef8b559f8f5f137f9b97a1579d3c23f1d6084f34f5e1d319e33ce79a8fee18",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.41611996251171507,
+        0.4049499736703528,
+        0.8987816307403936,
+        0.5039494470774092
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000100",
+      "mask_sha256": "1f71b4fc89b17752422363b57443590690e7ed5991e3e5b8c8e651b0facfd7dd",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.42361761949390814,
+        0.39915745129015273,
+        0.8978444236176195,
+        0.5007898894154819
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000101",
+      "mask_sha256": "a40fbd514920ca29679e9f21c35c39669713cf2f1eb89f517242db14ace2d876",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4301780693533271,
+        0.3954713006845708,
+        0.9006560449859419,
+        0.5013164823591364
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000102",
+      "mask_sha256": "78fa725f74eec964d39288d59127b420e73eafcb55315436b3a322d86eaeec26",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4329896907216495,
+        0.39652448657187994,
+        0.8997188378631678,
+        0.5055292259083728
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000103",
+      "mask_sha256": "f0eccdee7cfdc762c04f78ecaf93fbc5d6a59242306530c9118db03bf98a1a08",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4386129334582943,
+        0.39757767245918907,
+        0.8978444236176195,
+        0.5113217482885729
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000104",
+      "mask_sha256": "a07beb215320f3deae101be60a8401cf94eaf24e06fdf3cd9bb432abdb8ecde7",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.44048734770384257,
+        0.3954713006845708,
+        0.8940955951265229,
+        0.5144813059505002
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000105",
+      "mask_sha256": "c2caa4c71f345df05f6842f54c690405495eff7a2a6b7c949dc6b715a8723dac",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4386129334582943,
+        0.39441811479726174,
+        0.887535145267104,
+        0.5165876777251185
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000106",
+      "mask_sha256": "fe31e21673d14fbcc06b1dcf5b25963bcd55149bf4c17cf09710503589b97cf7",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.43673851921274603,
+        0.39125855713533436,
+        0.8781630740393627,
+        0.5176408636124276
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000107",
+      "mask_sha256": "aa59343031f80f720e5a13087cee3d17ef5ab288393143c0aed4270ef7f6e182",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4395501405810684,
+        0.38704581358609796,
+        0.8697282099343955,
+        0.5165876777251185
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000108",
+      "mask_sha256": "4653ca2a33654106887f9e9c4ce53a45eba87dfea41b895252900f004760ae2b",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4414245548266167,
+        0.3844128488678252,
+        0.8650421743205249,
+        0.5155344918378094
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000109",
+      "mask_sha256": "4fec2fb2d4d919ae6aa75eca44e804ccb8e4e760c146d9fdcb12851d8654116b",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.44892221180880976,
+        0.3807266982622433,
+        0.8650421743205249,
+        0.516061084781464
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000110",
+      "mask_sha256": "948a1fc24ef565004f77aa30e04268ab35303d7afacc5a322396e23017a949a3",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4536082474226804,
+        0.3791469194312796,
+        0.8669165885660731,
+        0.517114270668773
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000111",
+      "mask_sha256": "804bea8900e7dda2919f07b4da696289ec37586d28d1cb179162811a5b4228e1",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.46016869728209936,
+        0.37756714060031593,
+        0.8575445173383318,
+        0.5181674565560821
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000112",
+      "mask_sha256": "2451520702a326edef37cd1f6c589480858197c027f2365908140d9ed8fa97a4",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.46016869728209936,
+        0.37651395471300686,
+        0.8462980318650422,
+        0.5213270142180095
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000113",
+      "mask_sha256": "44f5b8054f6fd4215d66542f5b464c7e87e21e1f5e744b722fb7eadf1ee637b8",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4592314901593252,
+        0.37546076882569773,
+        0.8331771321462043,
+        0.5218536071616641
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000114",
+      "mask_sha256": "1882c93c41ab3fad817a508e9d395137f21b73988848fd180dacaadf1917fb40",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.45829428303655106,
+        0.37335439705107953,
+        0.8200562324273665,
+        0.5229067930489731
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000115",
+      "mask_sha256": "a9557b84086b60c4bb00ec8c5f58343747edb24686517c3a58c387dd8f254aa3",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.46016869728209936,
+        0.3723012111637704,
+        0.8134957825679475,
+        0.5244865718799369
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000116",
+      "mask_sha256": "62d13b6d5f5a014b403f85337d18958c656640d4d6304db04846e8a74764ce42",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4611059044048735,
+        0.37072143233280674,
+        0.8059981255857545,
+        0.5250131648235914
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000117",
+      "mask_sha256": "e5415fc2bebbcd62846320e8f0644c27fe138e2d3ceb3e55d23de336eed84480",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4629803186504217,
+        0.3701948393891522,
+        0.7928772258669166,
+        0.5260663507109005
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000118",
+      "mask_sha256": "5ef6af8b0e7bbdcd0bf9cb264dbb1d9ef03556e1fa04ea14d3e465a0f69b1483",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4676663542642924,
+        0.3712480252764613,
+        0.7835051546391752,
+        0.5308056872037915
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000119",
+      "mask_sha256": "0e5e036995d3c442d1dd6485c7335ebf1e1c28e63ac5505a7e687c99413d84aa",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.47141518275538896,
+        0.3712480252764613,
+        0.7741330834114339,
+        0.5339652448657188
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000120",
+      "mask_sha256": "f27793b8ef697686d83a92edf79051c98d52e96462e4e748575154659756ef1e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4817244611059044,
+        0.37335439705107953,
+        0.7760074976569822,
+        0.5387045813586098
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000121",
+      "mask_sha256": "da83ef714387b290df0c5038831b052f50ec31467146f9109e8b8985246706e8",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.48922211808809746,
+        0.37388098999473407,
+        0.7741330834114339,
+        0.540810953133228
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000122",
+      "mask_sha256": "0354ed3a5faa4fb4b9e54698d117584ebd146bf5c3d64a60f291c56c465f72b1",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4948453608247423,
+        0.3749341758820432,
+        0.767572633552015,
+        0.5450236966824644
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000123",
+      "mask_sha256": "f9d439a0ff278c949a1fbfbd0805aa949403e8f42e1e74c0433d87964c58408f",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5014058106841612,
+        0.3749341758820432,
+        0.7619493908153702,
+        0.5487098472880464
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000124",
+      "mask_sha256": "b5fbd0e4ad632b70a70f48b0987ebeb95f79b6a64881f1c75a4d73898120ed00",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5051546391752577,
+        0.37335439705107953,
+        0.7591377694470478,
+        0.5487098472880464
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000125",
+      "mask_sha256": "550dbec7ef6b68927ec8ce10c40ae06a23ef540fc51d53ed4e6f51ce739be944",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5117150890346767,
+        0.37177461822011587,
+        0.7553889409559512,
+        0.5492364402317009
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000126",
+      "mask_sha256": "755f0b76105ead43d60db640c67fe89186b5c5342a51e22802efaf94e82b5057",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5164011246485474,
+        0.36808846761453395,
+        0.7507029053420806,
+        0.5492364402317009
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000127",
+      "mask_sha256": "7185f33e7250a8a91ad70e5457722521bc98186cf49521ffe3b88bb3770d518e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5182755388940956,
+        0.36545550289626116,
+        0.746954076850984,
+        0.5471300684570827
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000128",
+      "mask_sha256": "67f2366d822915622cb214fc289e2f5f7fb8d7914a1983ed4aa2b317659829ef",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5154639175257731,
+        0.36229594523433384,
+        0.7328959700093721,
+        0.545550289626119
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000129",
+      "mask_sha256": "593e553f4953778dc19f719156a755bb9cb1e52e29078d640ef67d811dc47868",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5089034676663543,
+        0.3607161664033702,
+        0.7225866916588566,
+        0.5466034755134281
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000130",
+      "mask_sha256": "5c2db6170beda07dbf9394a67359e0c4b319d4e17b7f563194339ffe5f8ee40e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4835988753514527,
+        0.3607161664033702,
+        0.703842549203374,
+        0.55028962611901
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000131",
+      "mask_sha256": "bd02aa2ffdec1d491e954f7276be624386c98879455f26a218b0de801fdb7d7d",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4629803186504217,
+        0.35755660874144285,
+        0.6935332708528584,
+        0.5513428120063191
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000132",
+      "mask_sha256": "4ecb9cc9265b6c1c1b7794f4c833bd3d8d34bb4fef054c139c4e16a7273843c1",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4536082474226804,
+        0.35755660874144285,
+        0.6925960637300843,
+        0.5529225908372828
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000133",
+      "mask_sha256": "a7cfcf2bb0644fb83fb5a0c76d7b40a5cfc52604a6761b686c608d8b169039eb",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4395501405810684,
+        0.3565034228541338,
+        0.6907216494845361,
+        0.5518694049499737
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000134",
+      "mask_sha256": "e4d4bc37fe4a04d03246270004ce557f5ff220c9d0ba9c9d196f6f94ee358b47",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4311152764761012,
+        0.35281727224855186,
+        0.6954076850984068,
+        0.5497630331753555
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000135",
+      "mask_sha256": "bca25bfce5408b1c774be1dfae2cd2ce47a7726d40d5709f1de2f31059a9af2f",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.42361761949390814,
+        0.35018430753027907,
+        0.703842549203374,
+        0.5460768825697736
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000136",
+      "mask_sha256": "ac14ec47db9f3cce2b72c7bc6ec4b5a8f3062c7245883c7942265b15c7ec53c1",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.40674789128397376,
+        0.34913112164297,
+        0.7047797563261481,
+        0.5423907319641916
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000137",
+      "mask_sha256": "b8c09dbc8d1bdcdd491e3273f6ad9375c13a3ef76fa403a44812ebe49abd0b8e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.38612933458294285,
+        0.3417588204318062,
+        0.6991565135895033,
+        0.5387045813586098
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000138",
+      "mask_sha256": "15a53d43cfc1c0bac7e9abff2519877ca50fdf5f5e09cbca16849f05553d0f68",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3767572633552015,
+        0.3407056345444971,
+        0.6963448922211809,
+        0.5381779884149552
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000139",
+      "mask_sha256": "c3fedc92a894793002a7e9ea9be5f336468a245be71967771596f48032961c04",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.35238987816307404,
+        0.34017904160084256,
+        0.6963448922211809,
+        0.5392311743022643
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000140",
+      "mask_sha256": "08dd6aa17e409e74334ddbdee92eeda1e22156a404097c8045132bb4369fad26",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3430178069353327,
+        0.3407056345444971,
+        0.6982193064667291,
+        0.5392311743022643
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000141",
+      "mask_sha256": "0a5e9232256320026a72f108b285144f7a568d167daaf911975041c7f725ba52",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3336457357075914,
+        0.3417588204318062,
+        0.7010309278350515,
+        0.5392311743022643
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000142",
+      "mask_sha256": "b8e42f1bf2967d218bdf8adb0cf075bf55e2722b70f50756f3fe3a73ed59eeb5",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.32239925023430177,
+        0.3433385992627699,
+        0.7057169634489222,
+        0.5402843601895735
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000143",
+      "mask_sha256": "ce3a206c6be9a85bf65e3193b5e15a7fd7cf635b684e4d28caa4531b215292bc",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.31865042174320524,
+        0.34491837809373355,
+        0.7094657919400188,
+        0.540810953133228
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000144",
+      "mask_sha256": "a7312c4b28845fcd4b426d5780bffe12727c2a552c03e6e0340371f51fdb6d7a",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3158388003748828,
+        0.34965771458662454,
+        0.717900656044986,
+        0.5423907319641916
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000145",
+      "mask_sha256": "2ca6e93d0cf7fb652324bb1f6d56d0a1207d88a56dbcf939c1c7022dfef899bb",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.31208997188378634,
+        0.3549236440231701,
+        0.7272727272727273,
+        0.5476566614007372
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000146",
+      "mask_sha256": "1bb18f77ced36f58070e29003f82c67a1f04df8607212c894b5430a9cdfe11a9",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3055295220243674,
+        0.3570300157977883,
+        0.7282099343955014,
+        0.5487098472880464
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000147",
+      "mask_sha256": "92128a7f5a0882cfdac03a3b3446eda94b81fb3b1bcd3f5e29eaaf7edbe5607a",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.29896907216494845,
+        0.358609794628752,
+        0.7385192127460168,
+        0.5471300684570827
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000148",
+      "mask_sha256": "1b85b3b32fffb92fdaa253d270a23ce792c0ea2ac16836301126af31be9961f5",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.28959700093720714,
+        0.3591363875724065,
+        0.7413308341143393,
+        0.5423907319641916
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000149",
+      "mask_sha256": "d1ea71db15b502a7edf05f76566cf95807f2e05d75bd3b446988c721a58f9eb9",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2830365510777882,
+        0.3591363875724065,
+        0.7488284910965324,
+        0.5444971037388099
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000150",
+      "mask_sha256": "12f2609cda4f081c75cfcd072c481e4651d1e01784e2d83f98871f307cab62cb",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2774133083411434,
+        0.36124275934702477,
+        0.7544517338331771,
+        0.5439705107951553
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000151",
+      "mask_sha256": "96824dc840ce062b755e39cf89ffaacbda07e222f5230cdf24e7ee7518e98af1",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.26991565135895035,
+        0.3617693522906793,
+        0.7544517338331771,
+        0.5429173249078463
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000152",
+      "mask_sha256": "55e98a12cf121ea70ed08c5ca2d7d015d12f12f9dc892f2810265e8be05a361d",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.26804123711340205,
+        0.3607161664033702,
+        0.7703842549203374,
+        0.5371248025276462
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000153",
+      "mask_sha256": "9f189a4b11932aa6e62517b0f2f8d75c0c6b53f4b304ca0cff9e446c01a2efdf",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.27085285848172447,
+        0.35545023696682465,
+        0.7910028116213683,
+        0.5297525013164823
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000154",
+      "mask_sha256": "3b0c93545d59c0bbd31615366bae17e94566df3ff787083373f4a272fe6bfc12",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.27647610121836924,
+        0.3512374934175882,
+        0.8041237113402062,
+        0.5223802001053186
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000155",
+      "mask_sha256": "9a231a094187a950400c8541da6cf9f8eeded7d56601e31e90f740c50f017985",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2755388940955951,
+        0.34913112164297,
+        0.8200562324273665,
+        0.5129015271195366
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000156",
+      "mask_sha256": "f86e5717eef0d63e4055f1ece8d72cedd824e27d162e98b4dc4a29bbb033e773",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2774133083411434,
+        0.34281200631911535,
+        0.837863167760075,
+        0.5050026329647183
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000157",
+      "mask_sha256": "70c5865084b61e17fbf216d22d864bd580b16ef66e80791f63f8ef4eae12909f",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.274601686972821,
+        0.3433385992627699,
+        0.8425492033739457,
+        0.5039494470774092
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000158",
+      "mask_sha256": "dcb77361b5d7b2d1e35a5da34605a8e4d667b1e2bbb95b7a7e86e751fef46dbb",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.274601686972821,
+        0.344391785150079,
+        0.851921274601687,
+        0.49921011058451814
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000159",
+      "mask_sha256": "b66698758a578ee4803c366c0c0892e9dcf4523bbb0fe1a200b03ce627dfabb9",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2802249297094658,
+        0.34281200631911535,
+        0.8734770384254921,
+        0.4955239599789363
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000160",
+      "mask_sha256": "aa2a5bf863efaf6a1f66613af677252bd1f7aa7eadfa77c7558cb30bca79582a",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.29053420805998126,
+        0.3412322274881517,
+        0.8837863167760075,
+        0.4928909952606635
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000161",
+      "mask_sha256": "20eedb0885feb9b0f7ead814ce472321b9a240be8ec2222dbde7566f9f37bbae",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2970946579194002,
+        0.3412322274881517,
+        0.8987816307403936,
+        0.48762506582411796
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000162",
+      "mask_sha256": "18189af9e522dca91a987118f02bf1714237f4f2da0bf616a770dd6d646755d7",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.29990627928772257,
+        0.3433385992627699,
+        0.9044048734770385,
+        0.4860452869931543
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000163",
+      "mask_sha256": "8d3825a0edb75e5ed10fe67ccb8e74f2f0b1ab720bf3780afb0d56ef83d8fcf8",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.29896907216494845,
+        0.34807793575566087,
+        0.9100281162136832,
+        0.48762506582411796
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000164",
+      "mask_sha256": "885d6b44fe7bf28924a1b3f10927d0b8d7daded6c396f3ad3fb0cad891362843",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2970946579194002,
+        0.35071090047393366,
+        0.9137769447047798,
+        0.48762506582411796
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000165",
+      "mask_sha256": "ac56bf3350f1aff2692159239f28d603f08eddb05e9cde7a024022206f8a69dc",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.2970946579194002,
+        0.35176408636124273,
+        0.9194001874414246,
+        0.4881516587677725
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000166",
+      "mask_sha256": "3503a22521a3e4d49f49af19deac3fb6dd7bf4725c14d24f6eb58cc9a2088e20",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.302717900656045,
+        0.35755660874144285,
+        0.9325210871602624,
+        0.48973143759873616
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000167",
+      "mask_sha256": "42ade2143b9883306e1d80f6eafc26b98086b98c197774543ecb627a20e83a04",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3158388003748828,
+        0.36124275934702477,
+        0.9456419868791003,
+        0.4907846234860453
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000168",
+      "mask_sha256": "24b4e8c7175c5f9745fd7be2fcd5c0b1a0800c2b880060d16a68ca5677b5164e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3233364573570759,
+        0.36282253817798843,
+        0.9550140581068416,
+        0.4886782517114271
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000169",
+      "mask_sha256": "bc15cde475bd2cd2d704a049445ec4ad198f76637e4b421b0e847a9919383bb6",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.32989690721649484,
+        0.36861506055818855,
+        0.9587628865979382,
+        0.4892048446550816
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000170",
+      "mask_sha256": "0c3d4c8cdd5adf9951cd04e24d49955773e00c5578315caee7360ede968d98c0",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.338331771321462,
+        0.3712480252764613,
+        0.9662605435801312,
+        0.48762506582411796
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000171",
+      "mask_sha256": "5e01c7c12ef470dd96e86896d8ee320141c18f2f8d6cdc53d28a2f786a3afb2c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3430178069353327,
+        0.3744075829383886,
+        0.9643861293345829,
+        0.4855186940494997
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000172",
+      "mask_sha256": "64a536695073abf91d3de0034a14f42ba93388f949caae2b88c0b9b29420e531",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.35051546391752575,
+        0.3749341758820432,
+        0.9540768509840675,
+        0.48446550816219064
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000173",
+      "mask_sha256": "67bbb57ae5b6f4789d53e12435a8f7a575be57de91775cac62916818ebc8f0b3",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.36176194939081535,
+        0.3744075829383886,
+        0.9512652296157451,
+        0.4855186940494997
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000174",
+      "mask_sha256": "047d7eea34964e6b73d1f96f98ac6967d1253ef24a89865f707972429f98cd64",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3477038425492034,
+        0.37598736176935227,
+        0.9325210871602624,
+        0.4886782517114271
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000175",
+      "mask_sha256": "c9e73fb722a230f6cd8f7e0d4181a642d472c3e49d01d1a7934fea5b0b02e11e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3402061855670103,
+        0.37546076882569773,
+        0.9147141518275539,
+        0.49236440231700895
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000176",
+      "mask_sha256": "6376afbd2cca3e0b58322ac67e55b54d15974b913056a561ae8a2c9327c4177c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.34395501405810686,
+        0.37598736176935227,
+        0.9100281162136832,
+        0.49499736703528174
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000177",
+      "mask_sha256": "b2a348e2623222c9d0b1df1ec128672c2caa7e426c13add722f51b4343e74357",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.36082474226804123,
+        0.37388098999473407,
+        0.9062792877225867,
+        0.4960505529225908
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000178",
+      "mask_sha256": "0d8986fac8ad48f8f67381e4b31be318411959724aa48e304d480dc1b540e8ec",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3570759137769447,
+        0.3749341758820432,
+        0.895032802249297,
+        0.5007898894154819
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000179",
+      "mask_sha256": "04f9463bdebb3d7758e43684450e77ac8d7834148e42b999ddac3d43f2940921",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.35332708528584816,
+        0.37388098999473407,
+        0.8847235238987816,
+        0.5002632964718273
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000180",
+      "mask_sha256": "0b3df813a48f9477bb8cdb5d78d4e0b11d1391a972cc204da08d5b67385a40d6",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3580131208997188,
+        0.3744075829383886,
+        0.880037488284911,
+        0.5050026329647183
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000181",
+      "mask_sha256": "092445b9cc5d78ae0e658486baf750cf0f31f2966c15edbacaecebf1510315c4",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.36457357075913777,
+        0.3744075829383886,
+        0.8791002811621368,
+        0.5050026329647183
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000182",
+      "mask_sha256": "10761e398968665ef5cb5073a384fcbb4f47c98284fae5b137d16aa0255b66d6",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3673851921274602,
+        0.37282780410742494,
+        0.8744142455482662,
+        0.5023696682464455
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000183",
+      "mask_sha256": "a4d9cd604983c7e319029dde30e52a2983422dd19726ded59bb0c001d98727d1",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.37488284910965325,
+        0.3701948393891522,
+        0.8716026241799437,
+        0.5018430753027909
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000184",
+      "mask_sha256": "5e749a80de6df2fdedd3379dc2936b4ea7a2feb0efdde6cb10bc478f2bf2e122",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3823805060918463,
+        0.3696682464454976,
+        0.8734770384254921,
+        0.5023696682464455
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000185",
+      "mask_sha256": "392bb133081bb59956ea4e4ed17abf8c727d5e70b2265450ebe96c8902311f78",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.3936269915651359,
+        0.3696682464454976,
+        0.8734770384254921,
+        0.5034228541337546
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000186",
+      "mask_sha256": "8b3916a3d664dd0abb04b05a7ed16ab2e4a692bb8b3e4b76a987bca98c33627c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.40393626991565135,
+        0.3701948393891522,
+        0.8734770384254921,
+        0.5060558188520273
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000187",
+      "mask_sha256": "980be593965db96d5f332a8a7ce56adcec3d76e68c864e9c05291b526c32d428",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.41424554826616683,
+        0.3691416535018431,
+        0.8734770384254921,
+        0.506582411795682
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000188",
+      "mask_sha256": "47fbbca67af035f76b79659e6f77c80394d71fc07b47b7b1dd806186a0f72916",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.42924086223055297,
+        0.3670352817272249,
+        0.8828491096532334,
+        0.5044760400210637
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000189",
+      "mask_sha256": "3aa82dd5ac76d6c4f97928a1ce443003c76ab43bcb3880b3845d6bdbf59aadd7",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4498594189315839,
+        0.36124275934702477,
+        0.8969072164948454,
+        0.5028962611901
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000190",
+      "mask_sha256": "a3f4aba7976e3219a6a0c8b63d470cce742732dc2dcba8d00bd6a6feca75071f",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.46016869728209936,
+        0.35808320168509744,
+        0.9006560449859419,
+        0.5002632964718273
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000191",
+      "mask_sha256": "3aaaa3eeb95c97482efe00bc393dd9b269154420be03f890bb5e9fa14334782f",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.46672914714151825,
+        0.3549236440231701,
+        0.9044048734770385,
+        0.49973670352817273
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000192",
+      "mask_sha256": "92b0db3c443e08db0e99af9fcae1a9574b6111d368d3a9f3a61915b8ab8daf20",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4742268041237113,
+        0.35334386519220645,
+        0.9090909090909091,
+        0.49973670352817273
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000193",
+      "mask_sha256": "a17947e055ec5676aa692f635612f2a479560975ad43c8e231d62df20c688e3c",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.48078725398313027,
+        0.3512374934175882,
+        0.9128397375820057,
+        0.5002632964718273
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000194",
+      "mask_sha256": "3629f1363a554e12b517919ee5238d5e0422e8db9550fb3bd0d50432acf5fde6",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4854732895970009,
+        0.3486045286993154,
+        0.9175257731958762,
+        0.4986835176408636
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000195",
+      "mask_sha256": "8f2011313d656f2b53fcb825985fafec8467f751436c46b3f9c39f8cbfe616de",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4901593252108716,
+        0.34755134281200634,
+        0.922211808809747,
+        0.4986835176408636
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000196",
+      "mask_sha256": "1e0f2c65cce71ed7bff332db53ec2c47ba4efa5f505b4b6326074477134646f5",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.4967197750702905,
+        0.3459715639810427,
+        0.9268978444236177,
+        0.49815692469720907
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000197",
+      "mask_sha256": "48f7eb6729a190de692db9d94498fc07943262cdc70cb2242feb530e038498eb",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5042174320524836,
+        0.3454449710373881,
+        0.9343955014058107,
+        0.5002632964718273
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000198",
+      "mask_sha256": "abaac452496b2e7fe5a4a9b56f55eba6662c373c4cdc7a6f10b318def3936f48",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5079662605435802,
+        0.3454449710373881,
+        0.9372071227741331,
+        0.5018430753027909
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000199",
+      "mask_sha256": "3577b1dafef49a0f5e4255a936162859482b8cbd0054c653d7afe060fbbcc4bc",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5126522961574508,
+        0.34491837809373355,
+        0.9409559512652296,
+        0.5044760400210637
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000200",
+      "mask_sha256": "beabc595c46268a5d03a1f281b47e64ce2d42f8aaedd5efd735a3138a45582a2",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5164011246485474,
+        0.34491837809373355,
+        0.943767572633552,
+        0.5050026329647183
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000201",
+      "mask_sha256": "148485335835db2d3607519ddac45c9e376f7bc9e06dafcec6a684b6c8384789",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    },
+    {
+      "annotation_sha256": "3c126364df4fa6fb1a201a7d0f7aa94ff62cb0cb5e41ea6d58684eda9e8191e3",
+      "box": [
+        0.5173383317713215,
+        0.344391785150079,
+        0.943767572633552,
+        0.5034228541337546
+      ],
+      "box_provenance": "derived",
+      "category": "banana",
+      "frame_id": "frame000202",
+      "mask_sha256": "ade80139d174343cbc418b24a8240593215d741f95f9f4cd67592d661131504e",
+      "partition": "train",
+      "rule_sha256": "7a350cf3acc148767225d05448582aa675fe07f1c74d9d614271efecc29cdc77",
+      "sequence_id": "41_1925_5792",
+      "source": "co3d-v2-mask"
+    }
+  ],
+  "root_sha256": "8a28eaca3479c48e4d8352bfba1aa6a2357a75e116f5af73cfbc668a75993103",
+  "schema": "rhan-annotation-manifest/v1",
+  "sequence_count": 1,
+  "subject": "g5-development-banana"
+}

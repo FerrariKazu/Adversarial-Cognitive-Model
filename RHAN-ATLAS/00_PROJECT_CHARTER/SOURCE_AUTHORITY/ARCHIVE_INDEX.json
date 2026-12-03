@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.2",
+  "generated": "2026-11-26",
+  "archive_status": "PARTIAL",
+  "u_01_status": "OPEN",
+  "verbatim_originals_present": "PARTIAL",
+  "verification_status": "PARTIAL \u2014 2 OF 4 BYTE-VERIFIED; U-01 OPEN",
+  "supplied_reference": {
+    "filename": "Pasted text(20261125-052330).txt",
+    "description": "Concatenated RHAN Full Vision Architecture v0.4 dossier supplied for the integration request",
+    "expected_size_bytes": 70078,
+    "expected_sha256": "d11c4869449618f414bfcd985717df7c1c1ac0c7e503c005dd0b404903ab54b9",
+    "located": true,
+    "archived_path": "verbatim/RHAN_FULL_VISION_ARCHITECTURE_v0.4_source.txt",
+    "notes": "Supplied v0.4 artifact was located at RHAN-ATLAS/RHAN_FULL_VISION_ARCHITECTURE_v0.4_source.txt, copied byte-for-byte, and verified by cmp and SHA-256.",
+    "archived_sha256": "d11c4869449618f414bfcd985717df7c1c1ac0c7e503c005dd0b404903ab54b9",
+    "archived_size_bytes": 70078
+  },
+  "sources": [
+    {
+      "source_id": "RHAN_FULL_VISION_ARCHITECTURE_V0_4",
+      "expected_filename": "RHAN Full Vision Architecture v0.4",
+      "original_filename": "RHAN_FULL_VISION_ARCHITECTURE_v0.4_source.txt",
+      "status": "ARCHIVED",
+      "authority_role": "Original base architecture",
+      "verbatim_path": "verbatim/RHAN_FULL_VISION_ARCHITECTURE_v0.4_source.txt",
+      "size_bytes": 70078,
+      "sha256": "d11c4869449618f414bfcd985717df7c1c1ac0c7e503c005dd0b404903ab54b9",
+      "expected_size_bytes": 70078,
+      "expected_sha256": "d11c4869449618f414bfcd985717df7c1c1ac0c7e503c005dd0b404903ab54b9",
+      "provenance": "Supplied by the user at RHAN-ATLAS/RHAN_FULL_VISION_ARCHITECTURE_v0.4_source.txt; archived byte-for-byte; SHA-256 matches the supplied reference digest.",
+      "notes": "Byte-identical copy verified with cmp. CRLF line endings preserved."
+    },
+    {
+      "source_id": "AMENDMENT_1_1",
+      "expected_filename": "Amendment 1.1",
+      "original_filename": "RHAN_Architecture_Amendment_1.1_source.txt",
+      "status": "ARCHIVED",
+      "authority_role": "Solver and related architectural refinement",
+      "verbatim_path": "verbatim/AMENDMENT_1_1_SOLVER_REFINEMENT.md",
+      "size_bytes": 42274,
+      "sha256": "9057061642eb2a040a566122d55637f8db91035c083aa1dc5f3618f1b1276b05",
+      "provenance": "Supplied by the user at RHAN-ATLAS/RHAN_Architecture_Amendment_1.1_source.txt; archived byte-for-byte.",
+      "notes": "No prior expected digest was recorded. Actual archive digest is computed from archived bytes; CRLF line endings preserved."
+    },
+    {
+      "source_id": "AMENDMENT_1_2",
+      "expected_filename": "Amendment 1.2",
+      "original_filename": null,
+      "status": "MISSING",
+      "authority_role": "Subsequent refinement of relevant mathematical clauses",
+      "verbatim_path": "verbatim/AMENDMENT_1_2_MATHEMATICAL_REFINEMENT.md",
+      "size_bytes": null,
+      "sha256": null,
+      "provenance": "Role recorded from the integration request and current authority record; original artifact was not located.",
+      "notes": "No original was supplied in this pass; status remains MISSING. No summary or reconstruction was substituted."
+    },
+    {
+      "source_id": "AMENDMENT_1_3",
+      "expected_filename": "Amendment 1.3",
+      "original_filename": null,
+      "status": "MISSING",
+      "authority_role": "Subsequent refinement of relevant runtime clauses",
+      "verbatim_path": "verbatim/AMENDMENT_1_3_RUNTIME_REFINEMENT.md",
+      "size_bytes": null,
+      "sha256": null,
+      "provenance": "Role recorded from the integration request and current authority record; original artifact was not located.",
+      "notes": "No original was supplied in this pass; status remains MISSING. No summary or reconstruction was substituted."
+    }
+  ],
+  "traceability_sources": [
+    {
+      "source_id": "FORGE_STAGE1CD_FINDINGS",
+      "expected_path": "legacy/stage1cd/FINDINGS.md",
+      "status": "MISSING",
+      "copied_to": null,
+      "size_bytes": null,
+      "sha256": null,
+      "provenance": "Separate Forge research line; worktree and original file were not located.",
+      "notes": "No copy was created. See 17_RESEARCH_TRACEABILITY/LEGACY_STAGE1CD_SOURCE_NOTE.md."
+    }
+  ]
+}

@@ -1,0 +1,1080 @@
+{
+  "allocations": [
+    {
+      "coverage": {
+        "ci": [
+          0.9260938761168267,
+          0.9503282974237073
+        ],
+        "value": 0.9393333333333334
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 10,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 316,
+      "name": "metadata_pool",
+      "type_i": {
+        "ci": [
+          0.0428604803510476,
+          0.06011786834285776
+        ],
+        "rate": 0.0508
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9231908637402557,
+          0.9479116000974523
+        ],
+        "value": 0.9366666666666666
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 9,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 315,
+      "name": "bowl_minus_1",
+      "type_i": {
+        "ci": [
+          0.050237517863369954,
+          0.06871628321354688
+        ],
+        "rate": 0.0588
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9239160280781611,
+          0.9485163631852536
+        ],
+        "value": 0.9373333333333334
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 8,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 314,
+      "name": "bowl_minus_2",
+      "type_i": {
+        "ci": [
+          0.05171896454446066,
+          0.07042992700905848
+        ],
+        "rate": 0.0604
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9253675283888986,
+          0.9497247177259288
+        ],
+        "value": 0.9386666666666666
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 27,
+        "banana": 36,
+        "bottle": 27,
+        "bowl": 9,
+        "cake": 34,
+        "cup": 36,
+        "donut": 16,
+        "orange": 36,
+        "sandwich": 27,
+        "vase": 36
+      },
+      "n_total": 284,
+      "name": "audit_10pct_loss",
+      "type_i": {
+        "ci": [
+          0.045804927996468736,
+          0.06356360165064122
+        ],
+        "rate": 0.054
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9246415810276765,
+          0.9491207376614446
+        ],
+        "value": 0.938
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 15,
+        "banana": 24,
+        "bottle": 21,
+        "bowl": 9,
+        "cake": 24,
+        "cup": 22,
+        "donut": 10,
+        "orange": 23,
+        "sandwich": 22,
+        "vase": 24
+      },
+      "n_total": 194,
+      "name": "sensitivity_pool",
+      "type_i": {
+        "ci": [
+          0.05246038108036941,
+          0.07128605571145086
+        ],
+        "rate": 0.0612
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.8930252928929022,
+          0.922220219065136
+        ],
+        "value": 0.9086666666666666
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 3,
+        "cake": 38,
+        "cup": 40,
+        "donut": 4,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 295,
+      "name": "bowl3_donut4",
+      "type_i": {
+        "ci": [
+          0.07676447093940689,
+          0.0989021860972007
+        ],
+        "rate": 0.0872
+      }
+    }
+  ],
+  "alpha": 0.05,
+  "balanced_n_3_to_12": [
+    {
+      "coverage": {
+        "ci": [
+          0.8937379268859743,
+          0.9228375124977705
+        ],
+        "value": 0.9093333333333333
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 3,
+        "banana": 3,
+        "bottle": 3,
+        "bowl": 3,
+        "cake": 3,
+        "cup": 3,
+        "donut": 3,
+        "orange": 3,
+        "sandwich": 3,
+        "vase": 3
+      },
+      "n_total": 30,
+      "name": "balanced_n3",
+      "type_i": {
+        "ci": [
+          0.09453158977696326,
+          0.11867738035972132
+        ],
+        "rate": 0.106
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.8965908342718717,
+          0.9253043148146988
+        ],
+        "value": 0.912
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 4,
+        "banana": 4,
+        "bottle": 4,
+        "bowl": 4,
+        "cake": 4,
+        "cup": 4,
+        "donut": 4,
+        "orange": 4,
+        "sandwich": 4,
+        "vase": 4
+      },
+      "n_total": 40,
+      "name": "balanced_n4",
+      "type_i": {
+        "ci": [
+          0.07225117529732272,
+          0.093830210309478
+        ],
+        "rate": 0.0824
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.914517281024987,
+          0.940626053704244
+        ],
+        "value": 0.9286666666666666
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 5,
+        "banana": 5,
+        "bottle": 5,
+        "bowl": 5,
+        "cake": 5,
+        "cup": 5,
+        "donut": 5,
+        "orange": 5,
+        "sandwich": 5,
+        "vase": 5
+      },
+      "n_total": 50,
+      "name": "balanced_n5",
+      "type_i": {
+        "ci": [
+          0.07074909805396823,
+          0.09213719707623017
+        ],
+        "rate": 0.0808
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.914517281024987,
+          0.940626053704244
+        ],
+        "value": 0.9286666666666666
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 6,
+        "banana": 6,
+        "bottle": 6,
+        "bowl": 6,
+        "cake": 6,
+        "cup": 6,
+        "donut": 6,
+        "orange": 6,
+        "sandwich": 6,
+        "vase": 6
+      },
+      "n_total": 60,
+      "name": "balanced_n6",
+      "type_i": {
+        "ci": [
+          0.06475343794211966,
+          0.08535249528166955
+        ],
+        "rate": 0.0744
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9239160280781611,
+          0.9485163631852536
+        ],
+        "value": 0.9373333333333334
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 7,
+        "banana": 7,
+        "bottle": 7,
+        "bowl": 7,
+        "cake": 7,
+        "cup": 7,
+        "donut": 7,
+        "orange": 7,
+        "sandwich": 7,
+        "vase": 7
+      },
+      "n_total": 70,
+      "name": "balanced_n7",
+      "type_i": {
+        "ci": [
+          0.06625038412839078,
+          0.08705063957200075
+        ],
+        "rate": 0.076
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9130764441845338,
+          0.9394070356932844
+        ],
+        "value": 0.9273333333333333
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 8,
+        "banana": 8,
+        "bottle": 8,
+        "bowl": 8,
+        "cake": 8,
+        "cup": 8,
+        "donut": 8,
+        "orange": 8,
+        "sandwich": 8,
+        "vase": 8
+      },
+      "n_total": 80,
+      "name": "balanced_n8",
+      "type_i": {
+        "ci": [
+          0.059898091836597625,
+          0.07982379733823412
+        ],
+        "rate": 0.0692
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9195706783794176,
+          0.9448821483297584
+        ],
+        "value": 0.9333333333333333
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 9,
+        "banana": 9,
+        "bottle": 9,
+        "bowl": 9,
+        "cake": 9,
+        "cup": 9,
+        "donut": 9,
+        "orange": 9,
+        "sandwich": 9,
+        "vase": 9
+      },
+      "n_total": 90,
+      "name": "balanced_n9",
+      "type_i": {
+        "ci": [
+          0.05246038108036941,
+          0.07128605571145086
+        ],
+        "rate": 0.0612
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9239160280781611,
+          0.9485163631852536
+        ],
+        "value": 0.9373333333333334
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 10,
+        "banana": 10,
+        "bottle": 10,
+        "bowl": 10,
+        "cake": 10,
+        "cup": 10,
+        "donut": 10,
+        "orange": 10,
+        "sandwich": 10,
+        "vase": 10
+      },
+      "n_total": 100,
+      "name": "balanced_n10",
+      "type_i": {
+        "ci": [
+          0.05505883747485272,
+          0.0742790076510216
+        ],
+        "rate": 0.064
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9268206303272428,
+          0.9509314706389973
+        ],
+        "value": 0.94
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 11,
+        "banana": 11,
+        "bottle": 11,
+        "bowl": 11,
+        "cake": 11,
+        "cup": 11,
+        "donut": 11,
+        "orange": 11,
+        "sandwich": 11,
+        "vase": 11
+      },
+      "n_total": 110,
+      "name": "balanced_n11",
+      "type_i": {
+        "ci": [
+          0.054315877551458905,
+          0.07342442233611425
+        ],
+        "rate": 0.0632
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9231908637402557,
+          0.9479116000974523
+        ],
+        "value": 0.9366666666666666
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 12,
+        "banana": 12,
+        "bottle": 12,
+        "bowl": 12,
+        "cake": 12,
+        "cup": 12,
+        "donut": 12,
+        "orange": 12,
+        "sandwich": 12,
+        "vase": 12
+      },
+      "n_total": 120,
+      "name": "balanced_n12",
+      "type_i": {
+        "ci": [
+          0.04764962092600001,
+          0.0657127718168628
+        ],
+        "rate": 0.056
+      }
+    }
+  ],
+  "confirmation_1000_resamples": {
+    "balanced_and_pool": {
+      "balanced_n10": {
+        "coverage": 0.936,
+        "coverage_ci": [
+          0.9225,
+          0.9473
+        ],
+        "type_i": 0.058,
+        "type_i_ci": [
+          0.0502,
+          0.0669
+        ]
+      },
+      "balanced_n3": {
+        "coverage": 0.9,
+        "coverage_ci": [
+          0.8838,
+          0.9142
+        ],
+        "type_i": 0.0923,
+        "type_i_ci": [
+          0.0825,
+          0.1032
+        ]
+      },
+      "balanced_n6": {
+        "coverage": 0.934,
+        "coverage_ci": [
+          0.9203,
+          0.9455
+        ],
+        "type_i": 0.0787,
+        "type_i_ci": [
+          0.0696,
+          0.0888
+        ]
+      },
+      "balanced_n8": {
+        "coverage": 0.9333,
+        "coverage_ci": [
+          0.9196,
+          0.9449
+        ],
+        "type_i": 0.065,
+        "type_i_ci": [
+          0.0567,
+          0.0744
+        ]
+      },
+      "metadata_pool": {
+        "coverage": 0.9467,
+        "coverage_ci": [
+          0.9341,
+          0.9569
+        ],
+        "type_i": 0.0573,
+        "type_i_ci": [
+          0.0496,
+          0.0662
+        ]
+      }
+    },
+    "note": "Frozen S-09 resample count (1,000). The 400-resample rows above are a screening sweep; these confirm the key configurations at the S-09 setting.",
+    "shape_and_variance": {
+      "metadata_heavy_sigma": {
+        "coverage": 0.9373333333333334,
+        "coverage_ci": [
+          0.9239160280781611,
+          0.9485163631852536
+        ],
+        "distribution": {
+          "family": "normal"
+        },
+        "type_i": 0.0596,
+        "type_i_ci": [
+          0.05097800726500311,
+          0.06957333905021489
+        ]
+      },
+      "metadata_skew_m4": {
+        "coverage": 0.94,
+        "coverage_ci": [
+          0.9268206303272428,
+          0.9509314706389973
+        ],
+        "distribution": {
+          "family": "skewnorm",
+          "skew": -4.0
+        },
+        "type_i": 0.066,
+        "type_i_ci": [
+          0.05691807523306891,
+          0.07641363298855827
+        ]
+      },
+      "metadata_t3": {
+        "coverage": 0.9413333333333334,
+        "coverage_ci": [
+          0.9282753834999319,
+          0.9521365723177214
+        ],
+        "distribution": {
+          "df": 3.0,
+          "family": "student_t"
+        },
+        "type_i": 0.066,
+        "type_i_ci": [
+          0.05691807523306891,
+          0.07641363298855827
+        ]
+      },
+      "sensitivity_pool": {
+        "coverage": 0.942,
+        "coverage_ci": [
+          0.9290033955548009,
+          0.9527384876885585
+        ],
+        "distribution": {
+          "family": "normal"
+        },
+        "type_i": 0.0536,
+        "type_i_ci": [
+          0.04543638681290474,
+          0.06313337021505465
+        ]
+      }
+    }
+  },
+  "coverage_datasets": 1500,
+  "distributional_shape": [
+    {
+      "coverage": {
+        "ci": [
+          0.9260938761168267,
+          0.9503282974237073
+        ],
+        "value": 0.9393333333333334
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 10,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 316,
+      "name": "metadata_normal",
+      "type_i": {
+        "ci": [
+          0.04306062753158088,
+          0.0658879972451146
+        ],
+        "rate": 0.05333333333333334
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9239160280781611,
+          0.9485163631852536
+        ],
+        "value": 0.9373333333333334
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 10,
+        "banana": 10,
+        "bottle": 10,
+        "bowl": 10,
+        "cake": 10,
+        "cup": 10,
+        "donut": 10,
+        "orange": 10,
+        "sandwich": 10,
+        "vase": 10
+      },
+      "n_total": 100,
+      "name": "n10_normal",
+      "type_i": {
+        "ci": [
+          0.05390496504223255,
+          0.07898235339717855
+        ],
+        "rate": 0.06533333333333333
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9166809850866336,
+          0.9424521319197167
+        ],
+        "value": 0.9306666666666666
+      },
+      "distribution": {
+        "family": "skewnorm",
+        "skew": -4.0
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 10,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 316,
+      "name": "metadata_skewnorm_-4.0",
+      "type_i": {
+        "ci": [
+          0.04786342768227863,
+          0.07172461650006824
+        ],
+        "rate": 0.058666666666666666
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9311900560871688,
+          0.95454160943331
+        ],
+        "value": 0.944
+      },
+      "distribution": {
+        "family": "skewnorm",
+        "skew": -4.0
+      },
+      "n_per_category": {
+        "apple": 10,
+        "banana": 10,
+        "bottle": 10,
+        "bowl": 10,
+        "cake": 10,
+        "cup": 10,
+        "donut": 10,
+        "orange": 10,
+        "sandwich": 10,
+        "vase": 10
+      },
+      "n_total": 100,
+      "name": "n10_skewnorm_-4.0",
+      "type_i": {
+        "ci": [
+          0.04846576891093947,
+          0.07245220269711383
+        ],
+        "rate": 0.059333333333333335
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9297318402913181,
+          0.953339970377748
+        ],
+        "value": 0.9426666666666667
+      },
+      "distribution": {
+        "family": "skewnorm",
+        "skew": 4.0
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 10,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 316,
+      "name": "metadata_skewnorm_4.0",
+      "type_i": {
+        "ci": [
+          0.0545112274826468,
+          0.07970601838247074
+        ],
+        "rate": 0.066
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9268206303272428,
+          0.9509314706389973
+        ],
+        "value": 0.94
+      },
+      "distribution": {
+        "family": "skewnorm",
+        "skew": 4.0
+      },
+      "n_per_category": {
+        "apple": 10,
+        "banana": 10,
+        "bottle": 10,
+        "bowl": 10,
+        "cake": 10,
+        "cup": 10,
+        "donut": 10,
+        "orange": 10,
+        "sandwich": 10,
+        "vase": 10
+      },
+      "n_total": 100,
+      "name": "n10_skewnorm_4.0",
+      "type_i": {
+        "ci": [
+          0.05027528227407119,
+          0.07463247161110136
+        ],
+        "rate": 0.06133333333333333
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9282753834999319,
+          0.9521365723177214
+        ],
+        "value": 0.9413333333333334
+      },
+      "distribution": {
+        "df": 4.0,
+        "family": "student_t"
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 10,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 316,
+      "name": "metadata_student_t_4.0",
+      "type_i": {
+        "ci": [
+          0.0526935459511578,
+          0.07753391763684048
+        ],
+        "rate": 0.064
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.910917556221347,
+          0.937576141379352
+        ],
+        "value": 0.9253333333333333
+      },
+      "distribution": {
+        "df": 4.0,
+        "family": "student_t"
+      },
+      "n_per_category": {
+        "apple": 10,
+        "banana": 10,
+        "bottle": 10,
+        "bowl": 10,
+        "cake": 10,
+        "cup": 10,
+        "donut": 10,
+        "orange": 10,
+        "sandwich": 10,
+        "vase": 10
+      },
+      "n_total": 100,
+      "name": "n10_student_t_4.0",
+      "type_i": {
+        "ci": [
+          0.05511785167024167,
+          0.0804293216205823
+        ],
+        "rate": 0.06666666666666667
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9253675283888986,
+          0.9497247177259288
+        ],
+        "value": 0.9386666666666666
+      },
+      "distribution": {
+        "df": 3.0,
+        "family": "student_t"
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 10,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 316,
+      "name": "metadata_student_t_3.0",
+      "type_i": {
+        "ci": [
+          0.05208839990254764,
+          0.07680913625974421
+        ],
+        "rate": 0.06333333333333334
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9239160280781611,
+          0.9485163631852536
+        ],
+        "value": 0.9373333333333334
+      },
+      "distribution": {
+        "df": 3.0,
+        "family": "student_t"
+      },
+      "n_per_category": {
+        "apple": 10,
+        "banana": 10,
+        "bottle": 10,
+        "bowl": 10,
+        "cake": 10,
+        "cup": 10,
+        "donut": 10,
+        "orange": 10,
+        "sandwich": 10,
+        "vase": 10
+      },
+      "n_total": 100,
+      "name": "n10_student_t_3.0",
+      "type_i": {
+        "ci": [
+          0.0545112274826468,
+          0.07970601838247074
+        ],
+        "rate": 0.066
+      }
+    }
+  ],
+  "margin": 0.1,
+  "note": "Type-I is measured at delta_true == margin. Coverage is the empirical probability that the one-sided 95% LCB is at or below the true estimand. Increasing outer repetitions narrows the intervals; it does not change the systematic undercoverage of the percentile bound.",
+  "resamples": 400,
+  "schema": "rhan-atlas/g5-statistical-validity/v1",
+  "seed": 20261129,
+  "status": "PLANNING_ONLY_NOT_G5_EVIDENCE",
+  "type_one_datasets": 2500,
+  "variance_models": [
+    {
+      "coverage": {
+        "ci": [
+          0.9260938761168267,
+          0.9503282974237073
+        ],
+        "value": 0.9393333333333334
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 10,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 316,
+      "name": "homoscedastic_0.30",
+      "type_i": {
+        "ci": [
+          0.04306062753158088,
+          0.0658879972451146
+        ],
+        "rate": 0.05333333333333334
+      }
+    },
+    {
+      "coverage": {
+        "ci": [
+          0.9231908637402557,
+          0.9479116000974523
+        ],
+        "value": 0.9366666666666666
+      },
+      "distribution": {
+        "family": "normal"
+      },
+      "n_per_category": {
+        "apple": 30,
+        "banana": 40,
+        "bottle": 30,
+        "bowl": 10,
+        "cake": 38,
+        "cup": 40,
+        "donut": 18,
+        "orange": 40,
+        "sandwich": 30,
+        "vase": 40
+      },
+      "n_total": 316,
+      "name": "small_categories_heavy",
+      "type_i": {
+        "ci": [
+          0.04666002962225208,
+          0.07026815970868193
+        ],
+        "rate": 0.05733333333333333
+      }
+    }
+  ]
+}

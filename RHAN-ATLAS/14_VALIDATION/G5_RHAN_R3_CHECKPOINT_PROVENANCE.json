@@ -1,0 +1,49 @@
+{
+  "schema": "rhan-atlas/g5-rhan-r3-checkpoint-provenance/v1",
+  "status": "FROZEN",
+  "date": "2026-12-01",
+  "candidate": "R3c_iou_soft_objectness",
+  "checkpoint_path": "checkpoints/rhan_head_r3c.pt",
+  "checkpoint_content_hash": "e9fb543084e3f602a8858f093166337d47eb4068199ac0e8f4236026da444f6c",
+  "architecture": {
+    "type": "QueryDetectorHead",
+    "token_dim": 768,
+    "d_model": 128,
+    "layers": 2,
+    "queries": 64,
+    "parameters": 504837
+  },
+  "training_config": {
+    "seed": 20261202,
+    "epochs": 20,
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "clip_grad_norm": 1.0,
+    "scheduler": "CosineAnnealingLR T_max=20",
+    "cost_mode": "r2",
+    "objectness_target": "iou_soft",
+    "train_frames": 631,
+    "excluded_model_selection_sequences": 20
+  },
+  "calibration": {
+    "temperature": 0.45552220545860117,
+    "partition": "calibration",
+    "frames": 80,
+    "nll_before": 0.1428494183664088,
+    "nll_after": 0.059616001500629345,
+    "brier_before": 0.021555279820734564,
+    "brier_after": 0.011135317359570438,
+    "ece_before": 0.10237554100635633,
+    "ece_after": 0.00018699836718269816
+  },
+  "baseline_r2_checkpoint_hash": "11df1f6283f3af98405e09c6de4286112a8717a9166bdcd7e7e3c910314111a7",
+  "frozen_comparators": {
+    "prior_only": "ADR-016 (unchanged)",
+    "dino_prototype": "frozen DINOv2 ViT-B/14 tile-feature prototype (unchanged)"
+  },
+  "model_selection_manifest_hash": "dd6c8e6e5147c457c4d0d8bc90429c5f374662bac596568eb7f93bce44387591",
+  "future_pilot_manifest_hash": "281278fca6f5b3e2e68ae82ac391f2bbcdf016887ab72a9350c2da52c383a0fc"
+}
+}

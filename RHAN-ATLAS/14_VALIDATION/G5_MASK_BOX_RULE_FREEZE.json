@@ -1,0 +1,27 @@
+{
+  "annotation_manifest": {
+    "path": "RHAN-ATLAS/14_VALIDATION/G5_DEV_ANNOTATION_MANIFEST_ALL.json",
+    "records": 702,
+    "root_sha256": "44abac084c1a4f3d3ee168495b326e9536595ed7c5d856cafe9fc640f6a06729"
+  },
+  "date": "2026-11-29",
+  "rule": {
+    "coordinate_convention": "xyxy-halfopen",
+    "frozen": true,
+    "mask_threshold": 0.5,
+    "min_area_px": 1,
+    "name": "mask-bbox-v1"
+  },
+  "rule_sha256": "9eb0087fb9b4887cb3a8439edd6bc4752cec9aae435c1a422c36d752f6a4d8e1",
+  "schema": "rhan-atlas/g5-mask-box-rule-freeze/v1",
+  "scope": "Development supervision only. The rule is frozen for D-10 and any later training; it must not be changed after a confirmatory outcome is known.",
+  "status": "FROZEN",
+  "validation": {
+    "box_mismatches": 0,
+    "boxes_derived": 702,
+    "empty_masks": 0,
+    "frames_checked": 702,
+    "max_abs_delta": 0.0,
+    "path": "RHAN-ATLAS/14_VALIDATION/G5_MASK_PIPELINE_VALIDATION.json"
+  }
+}

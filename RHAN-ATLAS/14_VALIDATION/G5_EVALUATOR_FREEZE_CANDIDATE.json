@@ -1,0 +1,137 @@
+{
+  "audit": {
+    "date": "2026-11-29",
+    "evaluator_manifest": {
+      "entries": 29,
+      "root_sha256": "0657f33b4577294db8aa9be0a5b084f5b6c0f9f39e46501f4b317ed019406689",
+      "sha256sum_check": "verified in-process",
+      "status": "UNFROZEN"
+    },
+    "integrated_g5_audit": {
+      "command": "pytest tests/test_rhan_atlas_g5_*.py tests/test_rhan_atlas_holdout*.py tests/test_rhan_atlas_annotation_pipeline.py tests/test_rhan_atlas_preregistration_v2.py tests/test_rhan_atlas_exposure_reconciliation.py -q",
+      "result": "recorded in G5_MILESTONE report; see final verification"
+    }
+  },
+  "blocking_conditions": [
+    "Owner signature is absent.",
+    "A real custodian is not appointed.",
+    "No H-0-signed artifact exists.",
+    "Evaluator sources may still move; the candidate is UNFROZEN.",
+    "Confirmatory frame manifest is absent by design and must not be invented."
+  ],
+  "comparator": {
+    "implementation_id": "rhan-prior-only-detector/v1",
+    "note": "ADR-016 primary. Patch-energy remains a non-normative proposal.",
+    "output_contract": "exactly 64 candidates per frame, deterministic, image-independent"
+  },
+  "evaluator_status": "UNFROZEN",
+  "schema": "rhan-atlas/g5-evaluator-freeze-candidate/v2",
+  "source_freeze_separation": {
+    "bound_by_source_freeze": {
+      "description": "Evaluator implementation, schema/contracts, conformance tests, build configuration and dependency lock. Freezing this group does not require any confirmatory data or manifest.",
+      "entry_count": 29,
+      "groups": {
+        "build_config": {
+          "count": 1,
+          "entries": [
+            "pyproject.toml"
+          ],
+          "root_sha256": "455a09f16ee22a3b0f70b6a1e73bf9fa0f6db2baf88bf320ac8d72b2132bb606"
+        },
+        "conformance_tests": {
+          "count": 12,
+          "entries": [
+            "tests/test_rhan_atlas_g5_aggregation_reconciliation.py",
+            "tests/test_rhan_atlas_g5_approved_contract.py",
+            "tests/test_rhan_atlas_g5_category_balanced_bootstrap.py",
+            "tests/test_rhan_atlas_g5_contract_remediation.py",
+            "tests/test_rhan_atlas_g5_query_emission.py",
+            "tests/test_rhan_atlas_g5_query_provenance.py",
+            "tests/test_rhan_atlas_g5_tied_matching_oracle.py",
+            "tests/test_rhan_atlas_g5_v2_evaluation.py",
+            "tests/test_rhan_atlas_g5_v2_independent_audit.py",
+            "tests/test_rhan_atlas_g5_v2_semantics_reference.py",
+            "tests/test_rhan_atlas_oracle.py",
+            "tests/test_rhan_atlas_preregistration_v2.py"
+          ],
+          "root_sha256": "7b027910e30b52a472d8da8c7d23603885d219330668c6a6731273beb85ef926"
+        },
+        "dependency_lock": {
+          "count": 1,
+          "entries": [
+            "RHAN-ATLAS/13_AUDIT_AND_REPRODUCIBILITY/G5_EVALUATOR_DEPENDENCY_LOCK.json"
+          ],
+          "root_sha256": "5e86f62807bbc438a74d61464032efe89a7fa3eab7171dd2bc70f1fbd5795b9f"
+        },
+        "evaluator_sources": {
+          "count": 15,
+          "entries": [
+            "rhan_atlas/evaluation/acceptance.py",
+            "rhan_atlas/evaluation/aggregation.py",
+            "rhan_atlas/evaluation/ap_conventions.py",
+            "rhan_atlas/evaluation/bootstrap.py",
+            "rhan_atlas/evaluation/detection.py",
+            "rhan_atlas/evaluation/detection_calibration.py",
+            "rhan_atlas/evaluation/evaluator_manifest.py",
+            "rhan_atlas/evaluation/g5_contract.py",
+            "rhan_atlas/evaluation/power.py",
+            "rhan_atlas/evaluation/preregistration.py",
+            "rhan_atlas/evaluation/result_serialization.py",
+            "rhan_atlas/inference/emission.py",
+            "rhan_atlas/inference/provenance.py",
+            "rhan_atlas/serialization/canonical.py",
+            "rhan_atlas/serialization/checkpoint.py"
+          ],
+          "root_sha256": "427bdacf9716429782372a999a5b271b81099d4348140a8f15818523ce0d2a42"
+        }
+      },
+      "manifest_root_sha256": "0657f33b4577294db8aa9be0a5b084f5b6c0f9f39e46501f4b317ed019406689",
+      "source_root_sha256": "d9512fca58189870538f808ac4725d2196860c1e38b4512351e7a07a6c5aa0c3",
+      "test_files": 12
+    },
+    "confirmatory_frame_manifest": {
+      "blocks_source_freeze": false,
+      "contract": {
+        "class": "FrameManifest",
+        "module": "rhan_atlas/evaluation/g5_contract.py",
+        "status": "IMPLEMENTED AND TESTED"
+      },
+      "reason": "The confirmatory frame population is defined only by the sealed holdout (H-1 reservation, H-3 sealing, H-4 confirmation). No source-freeze artifact may fabricate or pre-empt it; the evaluator consumes it later as a FrameManifest with a content hash.",
+      "required_before": "H-7 preregistration freeze and H-8 opening",
+      "status": "ABSENT_BY_DESIGN"
+    },
+    "development_fixtures": {
+      "annotation_manifest": {
+        "path": "RHAN-ATLAS/14_VALIDATION/G5_DEV_ANNOTATION_MANIFEST_ALL.json",
+        "records": 702,
+        "root_sha256": "44abac084c1a4f3d3ee168495b326e9536595ed7c5d856cafe9fc640f6a06729",
+        "status": "DEVELOPMENT_ONLY"
+      },
+      "description": "Acquired development population used to exercise the evaluator. It is never the confirmatory frame population and must not be cited as such.",
+      "frame_manifest": {
+        "frame_manifest_sha256": "b133fe03951f11912316cf62df41cd614f671a2959476c6d03033f079cc50ea9",
+        "frames": 702,
+        "path": "RHAN-ATLAS/14_VALIDATION/G5_DEV_FRAME_MANIFEST.json",
+        "sequences": 59,
+        "sha256": "a98b4b741b976c2a72d578bd01b0cef1efc6d23768c09d30b0b0a113c7c80e33",
+        "status": "DEVELOPMENT_ONLY"
+      },
+      "mask_rule": {
+        "path": "RHAN-ATLAS/14_VALIDATION/G5_MASK_BOX_RULE_FREEZE.json",
+        "rule_sha256": "9eb0087fb9b4887cb3a8439edd6bc4752cec9aae435c1a422c36d752f6a4d8e1",
+        "status": "FROZEN"
+      },
+      "split_manifest": {
+        "path": "RHAN-ATLAS/14_VALIDATION/G5_DEV_SPLIT_MANIFEST.json",
+        "sha256": "6fc521629f8e2db0b6de7c48dc07259845697bb860ca647cb47e7afcdf68c7e3",
+        "status": "DEVELOPMENT_ONLY"
+      }
+    },
+    "source_freeze_status": "READY_FOR_OWNER_FREEZE_ABSENT_CONFIRMATORY_MANIFEST"
+  },
+  "status": "UNFROZEN_PENDING_OWNER",
+  "verification": {
+    "manifest_verify_ok": true,
+    "note": "Conformance only. No holdout has been opened."
+  }
+}

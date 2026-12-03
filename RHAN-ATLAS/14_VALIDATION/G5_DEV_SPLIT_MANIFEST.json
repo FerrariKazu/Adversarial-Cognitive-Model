@@ -1,0 +1,126 @@
+{
+  "acquired_without_usable_frames": [],
+  "acquisition_complete": true,
+  "calibration_sequences": [
+    "108_12883_25582",
+    "110_13070_25581",
+    "120_14059_28189",
+    "12_100_593",
+    "12_93_387",
+    "151_16769_32200",
+    "171_18631_34230",
+    "180_19476_35467",
+    "201_21589_41128",
+    "20_689_1264",
+    "252_27042_53471",
+    "272_29073_57681",
+    "339_35146_63507",
+    "34_1418_4363",
+    "34_1445_4484",
+    "360_37841_72417",
+    "370_40564_80219",
+    "39_1811_5341",
+    "66_4893_11829",
+    "69_5398_12677"
+  ],
+  "cross_split_content_duplicates": {
+    "count": 0,
+    "details": []
+  },
+  "inventory_root_sha256": null,
+  "per_category": {
+    "apple": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 80
+    },
+    "banana": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 80
+    },
+    "bottle": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 77
+    },
+    "bowl": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 80
+    },
+    "cake": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 80
+    },
+    "cup": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 80
+    },
+    "donut": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 80
+    },
+    "orange": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 79
+    },
+    "sandwich": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 72
+    },
+    "vase": {
+      "calibration": 8,
+      "pilot": 8,
+      "train": 80
+    }
+  },
+  "pilot_sequences": [
+    "110_13048_23163",
+    "110_13062_23683",
+    "120_14048_27562",
+    "120_14061_28979",
+    "14_167_1083",
+    "14_202_1205",
+    "159_17483_33185",
+    "169_18384_34351",
+    "201_21578_40126",
+    "210_22200_45659",
+    "239_25247_52347",
+    "290_30761_58510",
+    "293_31210_58581",
+    "34_1402_4474",
+    "34_1444_4486",
+    "364_39019_75083",
+    "41_1923_5410",
+    "41_1947_5724",
+    "66_4894_11831",
+    "69_5402_12680"
+  ],
+  "quarantine_applied": [
+    "120_14058_28338",
+    "12_104_640"
+  ],
+  "roles": {
+    "calibration": {
+      "frames": 80,
+      "sequences": 20
+    },
+    "pilot": {
+      "frames": 80,
+      "sequences": 20
+    },
+    "train": {
+      "frames": 788,
+      "sequences": 100
+    }
+  },
+  "root_sha256": null,
+  "schema": "rhan-atlas/g5-development-split-manifest/v1",
+  "status": "DEVELOPMENT_ONLY"
+}

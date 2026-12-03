@@ -1,0 +1,716 @@
+{
+  "date": "2026-12-01",
+  "excluded_sequences_count": 239,
+  "manifest_sha256": "281278fca6f5b3e2e68ae82ac391f2bbcdf016887ab72a9350c2da52c383a0fc",
+  "schema": "rhan-atlas/g5-r3-future-pilot-manifest/v1",
+  "selection_rule": "deterministic: unused inventory sequences with >=8 valid candidate frames, sorted by sequence_id, first 10 per category; excludes consumed train/model-sel/calibration/R2-pilot, quarantined",
+  "sequences": [
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_001.zip",
+      "sequence_id": "12_108_643",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_001.zip",
+      "sequence_id": "12_90_489",
+      "valid_candidate_frames": 198
+    },
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_001.zip",
+      "sequence_id": "12_92_460",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_001.zip",
+      "sequence_id": "12_97_334",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_001.zip",
+      "sequence_id": "12_98_620",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_001.zip",
+      "sequence_id": "138_15853_30823",
+      "valid_candidate_frames": 200
+    },
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_001.zip",
+      "sequence_id": "14_203_1170",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_001.zip",
+      "sequence_id": "151_16768_31681",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_001.zip",
+      "sequence_id": "151_16771_32072",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "apple_000.zip",
+      "category": "apple",
+      "image_archive": "apple_002.zip",
+      "sequence_id": "189_20388_37651",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61627_120838",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61629_120846",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61630_120847",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61632_120901",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61633_120912",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61636_120936",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61637_120937",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61638_120938",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61640_120941",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "banana_000.zip",
+      "category": "banana",
+      "image_archive": "banana_001.zip",
+      "sequence_id": "434_61649_121028",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1458_4773",
+      "valid_candidate_frames": 192
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1460_4582",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1461_4579",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1465_4591",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1466_4647",
+      "valid_candidate_frames": 201
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1469_4650",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1478_4682",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1484_4728",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1490_4763",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bottle_000.zip",
+      "category": "bottle",
+      "image_archive": "bottle_001.zip",
+      "sequence_id": "34_1494_4839",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5448_12791",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5452_12798",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5455_12801",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5460_12809",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5464_12863",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5465_12831",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5467_12815",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5469_12820",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5475_12824",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "bowl_000.zip",
+      "category": "bowl",
+      "image_archive": "bowl_001.zip",
+      "sequence_id": "69_5477_12826",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "275_29503_56523",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "275_29509_56312",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "284_29970_57895",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "339_35164_63662",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "350_36755_68577",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "350_36769_68783",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "353_37485_70560",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "366_39259_75842",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "370_40617_80546",
+      "valid_candidate_frames": 200
+    },
+    {
+      "annotation_shard": "cake_000.zip",
+      "category": "cake",
+      "image_archive": "cake_001.zip",
+      "sequence_id": "373_41651_83141",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "20_754_1579",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "20_772_1833",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "20_775_1929",
+      "valid_candidate_frames": 8
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "28_1012_2890",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "28_955_2927",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "28_965_2808",
+      "valid_candidate_frames": 203
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "28_976_2843",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "28_985_2856",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "28_989_2865",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "cup_000.zip",
+      "category": "cup",
+      "image_archive": "cup_001.zip",
+      "sequence_id": "28_990_2866",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "363_38420_73462",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "366_39254_75637",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "366_39256_75719",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "366_39261_75909",
+      "valid_candidate_frames": 200
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "366_39281_75702",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "366_39342_76295",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "366_39345_76299",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "366_39351_76377",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "366_39352_76452",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "donut_000.zip",
+      "category": "donut",
+      "image_archive": "donut_001.zip",
+      "sequence_id": "366_39356_76482",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "120_14053_27893",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "171_18632_34236",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "171_18635_34244",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "171_18648_34270",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "171_18651_34274",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "189_20382_36397",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "189_20400_39002",
+      "valid_candidate_frames": 197
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "198_21273_39864",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "198_21280_40538",
+      "valid_candidate_frames": 10
+    },
+    {
+      "annotation_shard": "orange_000.zip",
+      "category": "orange",
+      "image_archive": "orange_002.zip",
+      "sequence_id": "254_27346_53974",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "254_27367_55531",
+      "valid_candidate_frames": 175
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "341_35472_64968",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "341_35525_65354",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "351_37083_67946",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "353_37261_70526",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "353_37369_70521",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "353_37460_70515",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "360_37837_71529",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "360_37858_72574",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "sandwich_000.zip",
+      "category": "sandwich",
+      "image_archive": "sandwich_001.zip",
+      "sequence_id": "360_37860_72627",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "159_17488_33294",
+      "valid_candidate_frames": 201
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "159_17497_33508",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "159_17498_33532",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "159_17501_33574",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "169_18373_33932",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "169_18375_34237",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "169_18397_34794",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "169_18398_34896",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "187_20186_36711",
+      "valid_candidate_frames": 202
+    },
+    {
+      "annotation_shard": "vase_000.zip",
+      "category": "vase",
+      "image_archive": "vase_001.zip",
+      "sequence_id": "187_20199_37628",
+      "valid_candidate_frames": 202
+    }
+  ],
+  "status": "RESERVED_NOT_ACQUIRED",
+  "target": {
+    "approx_frames": 800,
+    "frames_per_sequence": 8,
+    "per_category": 10,
+    "sequences": 100
+  }
+}

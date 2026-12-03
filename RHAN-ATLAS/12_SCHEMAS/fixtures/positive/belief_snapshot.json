@@ -1,0 +1,321 @@
+{
+  "belief_version": 0,
+  "epoch": 0,
+  "timestamp": {
+    "start_ns": 0,
+    "end_ns": 0
+  },
+  "filter": {
+    "n_particles": 512,
+    "path": "particles.npz",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "weights_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ess": 300.0,
+    "resampled": false,
+    "rejuvenation_acceptance": null
+  },
+  "smoothed": {
+    "lag_start_epoch": 0,
+    "lag_end_epoch": 0,
+    "path": "smoothed.npz",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "unique_ancestors_min": 400,
+    "diversity_status": "OK"
+  },
+  "boundary": {
+    "checkpoint_id": "00000000-0000-4000-8000-000000000020",
+    "epoch": 0,
+    "created_at_ns": 0,
+    "particles": {
+      "path": "particles.npz",
+      "n": 512,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "weights_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "discrete": {
+      "path": "discrete.npz",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "continuous": {
+      "path": "continuous.npz",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "categorical": {
+      "path": "categorical.npz",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "open_groups": {
+      "path": "open_groups.npz",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "ancestry_ids": {
+      "path": "ancestry.npz",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "model_versions": {
+      "encoder": "enc-1",
+      "factor": "fac-1",
+      "transition": "tr-1",
+      "ontology": "ont-1"
+    },
+    "schema_version": "1.0",
+    "parent_checkpoint_id": null,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "lag": {
+    "start_epoch": 0,
+    "end_epoch": 0,
+    "checkpoint_epoch": 0,
+    "dropped_through_epoch": null
+  },
+  "entities": [
+    {
+      "entity_id": "00000000-0000-4000-8000-000000000010",
+      "belief_version": 0,
+      "birth_epoch": 0,
+      "existence_probability": 0.9,
+      "identity_alternatives": [
+        {
+          "entity_id": "00000000-0000-4000-8000-000000000010",
+          "weight": 1.0
+        }
+      ],
+      "category_distribution": {
+        "cat": 0.8,
+        "dog": 0.2
+      },
+      "attributes": {
+        "color": "black"
+      },
+      "spatial_state": {
+        "mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covariance": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "sqrt_covariance": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "visibility": "visible",
+      "temporal_history_ref": null,
+      "provenance_refs": [
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "uncertainty": {
+        "state": 0.1,
+        "model": 0.1,
+        "calibration": 0.0,
+        "dependence": null
+      }
+    }
+  ],
+  "scene_relations": [],
+  "events": [],
+  "conflicts": [],
+  "uncertainty": {
+    "state": 0.1,
+    "model": 0.1,
+    "calibration": 0.0,
+    "dependence": 0.05
+  },
+  "inference_status": {
+    "state": "COMPLETE",
+    "reason": null,
+    "assignment_tail_bound": 0.01,
+    "ess": 300.0,
+    "n_particles": 512,
+    "resampled": false,
+    "mh_performed": false,
+    "rejuvenation_acceptance": null,
+    "unique_discrete_histories": 400,
+    "diversity_status": "OK",
+    "budget": {
+      "assignments_evaluated": 100,
+      "search_nodes_expanded": 10,
+      "computations_used": 0,
+      "requests_used": 0
+    }
+  },
+  "provenance": {
+    "observation_ids": [
+      "00000000-0000-4000-8000-000000000001"
+    ],
+    "factor_ids": [
+      "00000000-0000-4000-8000-000000000004"
+    ],
+    "acquisition_ids": [
+      "00000000-0000-4000-8000-000000000003"
+    ],
+    "checkpoint_id": "00000000-0000-4000-8000-000000000020",
+    "provenance_group": "seq-1",
+    "trusted_provenance": true,
+    "unknown_fields": []
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/state_prediction.schema.json",
+  "title": "StatePrediction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prediction_id",
+    "belief_version",
+    "horizon",
+    "horizon_seconds",
+    "prediction_type",
+    "predicted",
+    "uncertainty",
+    "model_version"
+  ],
+  "properties": {
+    "prediction_id": {"type": "string", "format": "uuid"},
+    "belief_version": {"type": "integer", "minimum": 0},
+    "horizon": {"type": "integer", "minimum": 1},
+    "horizon_seconds": {"type": "number", "minimum": 0},
+    "prediction_type": {"enum": ["state", "observation", "event"]},
+    "predicted": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entity_id", "mean", "covariance"],
+        "properties": {
+          "entity_id": {"type": "string", "format": "uuid"},
+          "mean": {"type": "array", "items": {"type": "number"}, "minItems": 8, "maxItems": 8},
+          "covariance": {
+            "type": "array",
+            "items": {"type": "array", "items": {"type": "number"}, "minItems": 8, "maxItems": 8},
+            "minItems": 8,
+            "maxItems": 8
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "value"],
+      "properties": {
+        "source": {"enum": ["model", "calibration", "dependence", "mixed", "unknown"]},
+        "value": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "model_version": {"type": "string", "minLength": 1},
+    "extrapolation": {"type": "boolean", "default": false}
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/conflict_record.schema.json",
+  "title": "ConflictRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "conflict_id",
+    "proposition",
+    "scope",
+    "factor_ids",
+    "conflict_type",
+    "severity",
+    "retained",
+    "posterior_modes",
+    "resolution",
+    "version"
+  ],
+  "properties": {
+    "conflict_id": {"type": "string", "format": "uuid"},
+    "proposition": {"type": "string", "minLength": 1},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entities", "epoch"],
+      "properties": {
+        "entities": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "epoch": {"type": "integer", "minimum": 0}
+      }
+    },
+    "factor_ids": {"type": "array", "items": {"type": "string"}, "minItems": 2, "uniqueItems": true},
+    "conflict_type": {"enum": ["likelihood_opposition", "assignment_ambiguity", "temporal_reversal"]},
+    "severity": {"type": "number", "minimum": 0, "maximum": 1},
+    "retained": {"const": true},
+    "posterior_modes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["state", "mass"],
+        "properties": {
+          "state": {"type": "string", "minLength": 1},
+          "mass": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "resolution": {"enum": ["unresolved", "context_dependent", "resolved_by_new_evidence"]},
+    "resolution_refs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "version": {"type": "string", "minLength": 1}
+  }
+}

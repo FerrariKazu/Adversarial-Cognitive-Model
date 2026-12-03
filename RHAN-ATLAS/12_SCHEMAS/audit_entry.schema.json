@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/audit_entry.schema.json",
+  "title": "AuditEntry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audit_id",
+    "sequence",
+    "timestamp_ns",
+    "episode_id",
+    "entry_type",
+    "belief_version",
+    "payload",
+    "prev_hash",
+    "hash"
+  ],
+  "properties": {
+    "audit_id": {"type": "string", "format": "uuid"},
+    "sequence": {"type": "integer", "minimum": 0},
+    "timestamp_ns": {"type": "integer", "minimum": 0},
+    "episode_id": {"type": "string", "minLength": 1},
+    "entry_type": {
+      "enum": [
+        "observation",
+        "canonicalization",
+        "duplicate",
+        "encoding",
+        "measurement",
+        "association",
+        "assignment_enumeration",
+        "weight_update",
+        "resample",
+        "rejuvenation",
+        "lag_advance",
+        "checkpoint",
+        "evidence_factor",
+        "dependence",
+        "reliability",
+        "belief_revision",
+        "conflict",
+        "prediction",
+        "acquisition_decision",
+        "computation_decision",
+        "decision",
+        "abstention",
+        "memory_update",
+        "failure"
+      ]
+    },
+    "belief_version": {"type": ["integer", "null"], "minimum": 0},
+    "payload": {"type": "object"},
+    "prev_hash": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

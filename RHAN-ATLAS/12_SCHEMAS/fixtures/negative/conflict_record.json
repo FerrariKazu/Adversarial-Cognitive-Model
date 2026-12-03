@@ -1,0 +1,30 @@
+{
+  "conflict_id": "00000000-0000-4000-8000-000000000006",
+  "proposition": "category",
+  "scope": {
+    "entities": [
+      "00000000-0000-4000-8000-000000000010"
+    ],
+    "epoch": 0
+  },
+  "factor_ids": [
+    "00000000-0000-4000-8000-000000000004",
+    "00000000-0000-4000-8000-000000000005"
+  ],
+  "conflict_type": "likelihood_opposition",
+  "severity": 0.8,
+  "retained": false,
+  "posterior_modes": [
+    {
+      "state": "cat",
+      "mass": 0.6
+    },
+    {
+      "state": "dog",
+      "mass": 0.4
+    }
+  ],
+  "resolution": "unresolved",
+  "resolution_refs": [],
+  "version": "1"
+}

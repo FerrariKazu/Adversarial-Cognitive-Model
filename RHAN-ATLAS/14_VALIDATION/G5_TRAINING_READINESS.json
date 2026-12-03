@@ -1,0 +1,42 @@
+{
+  "calibration": {
+    "fitted": false,
+    "guard_refuses_non_validation": true,
+    "note": "No temperature was fitted; calibration is validation-only and H-4-gated."
+  },
+  "checkpoint": {
+    "content_hash": "c50d9dccc71e41844df964b7a1346a0018c4f2ee0b094c542d1605644f20b28c",
+    "reloaded_hash": "c50d9dccc71e41844df964b7a1346a0018c4f2ee0b094c542d1605644f20b28c",
+    "round_trip_identical": true
+  },
+  "date": "2026-11-29",
+  "gate": {
+    "gate_closed": false,
+    "h0_signed": true,
+    "h4_seal_confirmed": true,
+    "mask_rule_frozen": true,
+    "refusal": null
+  },
+  "head": {
+    "deterministic_forward": true,
+    "loss_components": {
+      "giou": 1.1159385442733765,
+      "l1": 0.2548324465751648,
+      "objectness": 0.12861128151416779,
+      "total": 3.634650707244873
+    },
+    "loss_finite": true,
+    "parameters": 504837,
+    "queries": 64,
+    "shape_ok": true,
+    "token_grid": 8
+  },
+  "population": {
+    "features": 948,
+    "train_frames": 788,
+    "validation_frames": 0
+  },
+  "schema": "rhan-atlas/g5-training-readiness/v1",
+  "scope": "Dry forward pass, L_det evaluation, checkpoint round trip, calibration guard and D-10 gate verification only. No optimizer step, no parameter update, no calibration fit, no training, no holdout access.",
+  "status": "DRY_RUN_READY_NOT_TRAINED"
+}

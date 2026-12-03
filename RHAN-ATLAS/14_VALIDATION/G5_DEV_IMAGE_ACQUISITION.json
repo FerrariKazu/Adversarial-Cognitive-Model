@@ -1,0 +1,5528 @@
+{
+  "bytes": 70280927,
+  "failed": 0,
+  "fetched": 788,
+  "max_frames_per_sequence": 8,
+  "records": [
+    {
+      "category": "apple",
+      "frame_id": "frame000025",
+      "sequence_id": "110_13053_23637",
+      "sha256": "889ea29a9f10349159a68406b2dd97ec62adbc57c2a8d0e8e7e9722a1c400cf6",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000026",
+      "sequence_id": "110_13053_23637",
+      "sha256": "ee104b233f5c844d28e0bbe334d5f499820f6e4c896fb4f7fbabd99966507451",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000027",
+      "sequence_id": "110_13053_23637",
+      "sha256": "ebdfa6a190904d2f2d299009988479a64672a628e25c2f261e2d50f2ba2b54e6",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000028",
+      "sequence_id": "110_13053_23637",
+      "sha256": "d25e02a7ac93151e52e637a57b5dd11eb7ecb9de54662b0f7ce6bd3d94502dd6",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000029",
+      "sequence_id": "110_13053_23637",
+      "sha256": "5cee3e8c1ff601e4cc153ad83cfdec943dc5cd610851c7c791f186d5fb40baa0",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000030",
+      "sequence_id": "110_13053_23637",
+      "sha256": "967105a54c64dc1cf9710a1092f7647b20ce150f7bb47acf65d0229d1c6401df",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000031",
+      "sequence_id": "110_13053_23637",
+      "sha256": "2955f463059f055d927854962ca0dc5b762af555d9633a0a1539f0f546a03245",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000032",
+      "sequence_id": "110_13053_23637",
+      "sha256": "3138747f14fc545dbf8759b0455dad0205ae9338a265014b14c9984f38510212",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000001",
+      "sequence_id": "110_13054_23182",
+      "sha256": "7ea0d6f5648c94cb9906f32e70491cf2e67514e04cf41eb170117ad524ef9341",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000002",
+      "sequence_id": "110_13054_23182",
+      "sha256": "f618added3da720b3b5da32f627c507504f0e2e327a45242a893bf60cd2fdad7",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000003",
+      "sequence_id": "110_13054_23182",
+      "sha256": "8628bac819751903d80e2596d9b5dd838acf95d4b7f28ea99f242b19666bba69",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000004",
+      "sequence_id": "110_13054_23182",
+      "sha256": "cab0f0b803289c18bda03ec8d0e3f349b94d472ab8a1ada7012fc5cdbd8d030c",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000005",
+      "sequence_id": "110_13054_23182",
+      "sha256": "30c9209bb2bb489490811b13818958b27b95a4ea2db0bc15ca3e22f92a9fcd99",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000006",
+      "sequence_id": "110_13054_23182",
+      "sha256": "3b41e623f93e005c7ffea74673583327beca7943f7e47301f9d1858039cb121e",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000007",
+      "sequence_id": "110_13054_23182",
+      "sha256": "aa47febbfd93fe3840d3901078b9265b7e625b6ebe7d86370e5cd3346016f728",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000008",
+      "sequence_id": "110_13054_23182",
+      "sha256": "a422d9ede00cc6eabc6154da69e0f017675dc01e6aa071d5230c914a0fe8af3f",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000001",
+      "sequence_id": "110_13072_25709",
+      "sha256": "14ab4eb61ff5181be7bc1826970c480f22f92d0b1ed4f86d8296d1b2b6f6a780",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000002",
+      "sequence_id": "110_13072_25709",
+      "sha256": "14ab4eb61ff5181be7bc1826970c480f22f92d0b1ed4f86d8296d1b2b6f6a780",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000003",
+      "sequence_id": "110_13072_25709",
+      "sha256": "caa09eb27c507af2459fb0088a7aaf7fed244429402f6f36248be1dfa6cc6c2a",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000004",
+      "sequence_id": "110_13072_25709",
+      "sha256": "2c29a1761dcbee16cb70cced4b686f9a399ac6bd67e9423e8cf10c77b4d69b80",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000005",
+      "sequence_id": "110_13072_25709",
+      "sha256": "e7c3f28e54e2fec3835c6a05ec804c2337b1455e5ea83e0dbb6db60cb755c538",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000006",
+      "sequence_id": "110_13072_25709",
+      "sha256": "51f96a8b33308a223bf088eaa03f3392af039c20fdcc146e273abac38613dd10",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000007",
+      "sequence_id": "110_13072_25709",
+      "sha256": "561a19399f1ba62f8e34cde89300265a494620986ecacc624fe74927cf407bd3",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000008",
+      "sequence_id": "110_13072_25709",
+      "sha256": "57c03cb0a02320a5b9aa3e8cd0f260541dc83509f44c068332114478aec200f3",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000001",
+      "sequence_id": "120_14067_29180",
+      "sha256": "4a23210087ef4eed4f7fbe3e93a60998abf26b3930501a4582cd1d96ed4381bd",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000002",
+      "sequence_id": "120_14067_29180",
+      "sha256": "f8d788a206501cced8ee2a3c06246f6835183b743bc88afbb8fc02f8a0865076",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000003",
+      "sequence_id": "120_14067_29180",
+      "sha256": "9259e66c02abbc35e7fadc6ae2899ca2692e8d2e9ac9361e46f0c3fb130aa14d",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000004",
+      "sequence_id": "120_14067_29180",
+      "sha256": "918779d0fd640fea41a5ad10e02ee3beae5530800222fd938c1e32b5734d29a3",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000005",
+      "sequence_id": "120_14067_29180",
+      "sha256": "31765d64e0f5f78fbe2dcf9c405c02caaf9d52a4f6236b299b00b399515ccdf0",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000006",
+      "sequence_id": "120_14067_29180",
+      "sha256": "6bc242528142c5ee70260495ee81167f8ac664047a454e147f0e9ed0f69126e7",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000007",
+      "sequence_id": "120_14067_29180",
+      "sha256": "48460cb5607869bf7e0924bb0e1dc0bffc9de7bc0f5b48cbb317767ba0f38aeb",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000008",
+      "sequence_id": "120_14067_29180",
+      "sha256": "c8961588ab5a0b8bd3381ca6f492ba5ed078acd6cd8f7a53a7c25b23c1ab529a",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000001",
+      "sequence_id": "12_109_707",
+      "sha256": "8d648c632a84ee25f2e866628cb24ed2fb066f9a912b4b57e0e4507afcad954b",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000002",
+      "sequence_id": "12_109_707",
+      "sha256": "8e3e1c12cc5b1a397f092c966fa2db0faedef54e413e05a01ec3aa132ab56db9",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000003",
+      "sequence_id": "12_109_707",
+      "sha256": "cd5a51d1212e394bb2448921131ad65d3d4d20435b3a0e0d006081e4fbd8c3f6",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000004",
+      "sequence_id": "12_109_707",
+      "sha256": "9076197070de48b1bdc554449d3cbf96dd46299d0c291458f7f8d4fc457676e0",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000005",
+      "sequence_id": "12_109_707",
+      "sha256": "28b7f35a6f9276fe868bf7823ca15125c72402c623f675f74b771f2a8c0af60e",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000011",
+      "sequence_id": "12_109_707",
+      "sha256": "b65e1b2b7810e3608c546a0b8e62774535c6d8e31b7084f98000792c1649d899",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000012",
+      "sequence_id": "12_109_707",
+      "sha256": "41c26624603dae71deca400e6e5efe2646895f14b5b570ad4658d6d1140efe87",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000014",
+      "sequence_id": "12_109_707",
+      "sha256": "48fa7554cd11b50920a95a427f49fe73746e799d972871453180ffffb6f38df1",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000001",
+      "sequence_id": "12_87_404",
+      "sha256": "ab9f3ae9c25e055e2e268e49ff820240d22f351a332981497faf235fe55707da",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000002",
+      "sequence_id": "12_87_404",
+      "sha256": "2a6490be65cc13709154e0aebdc5f052da7d1462c27c916fa9e4ab759f57fa37",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000003",
+      "sequence_id": "12_87_404",
+      "sha256": "a2859323732c3e4d30935c18efa28e1671940c7fb5da8d221bc949cd892365e5",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000004",
+      "sequence_id": "12_87_404",
+      "sha256": "919ddcd5dd7aad7e71a0c58bc717b87bec7b6fe18b32db922d348287ad3cba72",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000005",
+      "sequence_id": "12_87_404",
+      "sha256": "2c94ddf0ba2d11ca606eda3418ea91c990e1dbb5b3089ac5f03fb354c135e110",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000006",
+      "sequence_id": "12_87_404",
+      "sha256": "33b1f26168e087b3f79add641da518ff6a4217bf16c6321183cf88ba61a7f134",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000007",
+      "sequence_id": "12_87_404",
+      "sha256": "4c62d924bd79a3534302c9c903c22e883fbce92e3baffef56a5121d0df15f81f",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000008",
+      "sequence_id": "12_87_404",
+      "sha256": "30ce8319887cbf420cd2d503581496dd6fc66618f0ea8c7d6b90b61f0fa617b3",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000001",
+      "sequence_id": "138_15854_31100",
+      "sha256": "8dfb00465d20e7c61ea1fe6b5cb1d64d549bd3ce2d933c3dc52d38d3f3e4ece3",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000002",
+      "sequence_id": "138_15854_31100",
+      "sha256": "c830028c28f71be6efa57f40dce1727c0a8977162ff8cb4d7e4e818504a8d013",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000003",
+      "sequence_id": "138_15854_31100",
+      "sha256": "5cc515abea1cee9a3431a8bbbaec0ca18ba9600ab308249bee6d5d62c005cc66",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000004",
+      "sequence_id": "138_15854_31100",
+      "sha256": "2f30e108a1aeb71a957f19211af40fb56d55f760c7c282da53f23ad7caca79f2",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000005",
+      "sequence_id": "138_15854_31100",
+      "sha256": "fbcbe1e127a655beac3b13e4a0614e89d83e07fc9c4ecbf8bb56babc893dc50a",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000006",
+      "sequence_id": "138_15854_31100",
+      "sha256": "90a5858bbd65bf2e5f50a1f7d4750daa10ab44572f7cc589e144c97600217fcf",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000007",
+      "sequence_id": "138_15854_31100",
+      "sha256": "0f6cb561ecda5598534974a2542111118b145247324c7c5150a90776926f1f78",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000008",
+      "sequence_id": "138_15854_31100",
+      "sha256": "936a2d11bc95b817e30b0ea89b8e35fb2ba613a3ffbe0a8563f3745bd683905c",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000001",
+      "sequence_id": "151_16770_32143",
+      "sha256": "bbc89671a667a0b15b840b8a329e9f139ee78f6767e4b65f5a9fdd6007734dc6",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000002",
+      "sequence_id": "151_16770_32143",
+      "sha256": "d3f19b62b80bd0061b851be50ffb2ceaff64e71d57e3f2bdfed52b9cc465eb4b",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000003",
+      "sequence_id": "151_16770_32143",
+      "sha256": "051cc23a97bc2507107fc7c16d836154f4aa168fb707e0194c4ce539a01fd530",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000004",
+      "sequence_id": "151_16770_32143",
+      "sha256": "d3c34ed7b3b3f597c524219df4796fece099a2e34572b90f643a059974472538",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000005",
+      "sequence_id": "151_16770_32143",
+      "sha256": "b563134b8d75c7ec8ac63c06c415b683494951b4e1296b8044c1658b00cb5439",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000006",
+      "sequence_id": "151_16770_32143",
+      "sha256": "427717aefc51d23e818421150184775ed4db7985128452c3ec7539b923b1802a",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000007",
+      "sequence_id": "151_16770_32143",
+      "sha256": "fa3d0faf6835d04c7ed65c083ea0109e0979a1150214cdd7c04f1cc8f006c7ad",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000008",
+      "sequence_id": "151_16770_32143",
+      "sha256": "5f279256e49036ab28f5424508e6296ff3c45443153002c5f31b0149472f480f",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000001",
+      "sequence_id": "151_16772_32273",
+      "sha256": "0104023f8549d8d6aad8d2548ec4df77857485b2e7c5277e40c8e3cbfeecdd78",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000002",
+      "sequence_id": "151_16772_32273",
+      "sha256": "2353d4298887f5567c60df92789c49a7ea83be393f816868a7269b5a94026eed",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000003",
+      "sequence_id": "151_16772_32273",
+      "sha256": "0fb146b30b877f07bf9c6be973ea304577fa3d94698147c2a14ad9c5dcef072b",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000004",
+      "sequence_id": "151_16772_32273",
+      "sha256": "b2030267305017bc75b6717f260093a18e80009a3143845e9f68dc1a600480c7",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000005",
+      "sequence_id": "151_16772_32273",
+      "sha256": "692ae78cccaf5a162b2121c7c435395f89d5a2541d8171d9f9a1aa83fea97d84",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000006",
+      "sequence_id": "151_16772_32273",
+      "sha256": "9c131ae1d40abaef2075df067d6c33c381c23f30fa39bc5a67300fcec06eff74",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000007",
+      "sequence_id": "151_16772_32273",
+      "sha256": "2df94fa1eaadbb4a66e9aec048b5be3d61638ada8e281fccdf11c5b054a54b2a",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000008",
+      "sequence_id": "151_16772_32273",
+      "sha256": "b112ec1311f6646360858b7c8750566e957f4f266b12c1e961c837f7b3c7b34f",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000001",
+      "sequence_id": "198_21306_44492",
+      "sha256": "21cd021cde28fc2e8226de5f9526797067d0ffc1569f5f8c246b5c86748b1809",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000002",
+      "sequence_id": "198_21306_44492",
+      "sha256": "7c2a8e6ee8dc37dba79abc006d61258aa038e4842d4b1227ca528c6a23cede75",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000003",
+      "sequence_id": "198_21306_44492",
+      "sha256": "add0b21ce3d7a52d17c8348fd90595ae06139208b8a913e24b7481be53294e44",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000004",
+      "sequence_id": "198_21306_44492",
+      "sha256": "ca69bf3a9c0c56fb5d794d3a5de8fb8512c1e09bf2f9c00ce80fc37f4d3b6e5e",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000005",
+      "sequence_id": "198_21306_44492",
+      "sha256": "9c879c22a3f54050bc72274829f68f73f92319b128787c8005250b7e27e744db",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000006",
+      "sequence_id": "198_21306_44492",
+      "sha256": "c1186262d6c11d4ac5eea7ac723f0001485ae180be62bc96c5e39fbb208f5d70",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000007",
+      "sequence_id": "198_21306_44492",
+      "sha256": "55cf9527b6155761b04a93ec0697d27d94156143a84ac04256be6454af1d5999",
+      "split": "train"
+    },
+    {
+      "category": "apple",
+      "frame_id": "frame000008",
+      "sequence_id": "198_21306_44492",
+      "sha256": "6078334b13f664e57fdfe3d27ddf0db62c2654189742be73df062f4d0747052f",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000001",
+      "sequence_id": "12_103_464",
+      "sha256": "3d2e7def2987a3fddc98af671c3f49b6308b42c1a916ba30e31a5e45b26e093e",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000002",
+      "sequence_id": "12_103_464",
+      "sha256": "297ef5e9feb6662a293a8c02a2ce805224289413eb082a811261720c7aa6d53c",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000003",
+      "sequence_id": "12_103_464",
+      "sha256": "ef2ec5da5000d7a99029266d3984ae28aa78af479fc943d48fa588740389c7e6",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000004",
+      "sequence_id": "12_103_464",
+      "sha256": "940ea7e2a573347f07c67d2bf5234499e128da0b376e2c9285fea122b655b4e6",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000005",
+      "sequence_id": "12_103_464",
+      "sha256": "299fe82ebed82cfc4e52a7cd10d8a231b5aadf432959b8016e7263266f1a744f",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000006",
+      "sequence_id": "12_103_464",
+      "sha256": "124ff307e0513749219d72b9dc14872fbc1881c1c4ba3bd4e19600612dec48e3",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000007",
+      "sequence_id": "12_103_464",
+      "sha256": "b11966969f7a6fe843d275baaeb2944eb25307c217b4c32436094cf99c8d0361",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000008",
+      "sequence_id": "12_103_464",
+      "sha256": "eaac7483ce8b2c3e38aee75f94be05a1ee9ccc184995e5ff225e7cdc6c422018",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000001",
+      "sequence_id": "12_79_237",
+      "sha256": "0c90c72d51355c725dcb29163fb4e5412fab17d0a91fd407470f4f779cd12f02",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000002",
+      "sequence_id": "12_79_237",
+      "sha256": "62be7c5aba7ad75b187ea972c131be2ab133eca56697ecc74e98fe2176431ff8",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000003",
+      "sequence_id": "12_79_237",
+      "sha256": "570cfc5d14db6a55d064c213082f56566dde7d9271099eecb2733a3195c87357",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000004",
+      "sequence_id": "12_79_237",
+      "sha256": "f170beba648746d46dccbbbd28869008178b6ca1ade21c18e68194a2adcb0c63",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000005",
+      "sequence_id": "12_79_237",
+      "sha256": "d63f7bfdc4a7192babac44c4da3c2cfa49a02225d2b5195b39d97f7ca0401992",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000006",
+      "sequence_id": "12_79_237",
+      "sha256": "a6bb883d0598643a9386742d46972dffe46f036e55ea0e59ac87385aba7359f1",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000007",
+      "sequence_id": "12_79_237",
+      "sha256": "36fd446fcfe9bae9ed5519521e7a2c50bf6ee2592c672952d9029ced435e96cb",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000008",
+      "sequence_id": "12_79_237",
+      "sha256": "dcb4ba77bf5b04e0ecc5a51d3f06f0e30542ccfd6f8aee5d181396f5d7750b94",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000001",
+      "sequence_id": "41_1919_5464",
+      "sha256": "ca4c7e82d390f415ffa72e987eb826b68892a0ec2a832f246aadf12667358240",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000002",
+      "sequence_id": "41_1919_5464",
+      "sha256": "e234de9b32befe621acffee6e4114953f4efb494c9e2320e3c165048e348bd1c",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000003",
+      "sequence_id": "41_1919_5464",
+      "sha256": "7248e2a4a8c9b7ead432e193a0f23fff780181583a3c79945b18079f08ba755d",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000004",
+      "sequence_id": "41_1919_5464",
+      "sha256": "32b4b2730297b7b9ccbd314becc408e4e96826f6712b94a0f8a617950500f6f6",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000005",
+      "sequence_id": "41_1919_5464",
+      "sha256": "16275e8f186e294b30f28815d1fcfeeb4c9cc9e821b41f01ed72f4be374f6c61",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000006",
+      "sequence_id": "41_1919_5464",
+      "sha256": "0c35bbc3da745ae911584dc9b268558c979429ec9c72ce81082c1b12f60476c7",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000007",
+      "sequence_id": "41_1919_5464",
+      "sha256": "7ebf32c61da0fd57a10b372d8886c85898392f87f1caffaca02936bb22791afb",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000008",
+      "sequence_id": "41_1919_5464",
+      "sha256": "9bf45f88c122ab15f4225cdc7f206867694e7401e3fac250763327a7fde0222e",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000121",
+      "sequence_id": "41_1927_5471",
+      "sha256": "5e1f9f8880168b573640ed5fbbe1bcec921bbee79d95bc06da0d7101da87055a",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000122",
+      "sequence_id": "41_1927_5471",
+      "sha256": "1dc7ce6ed3c5a361d4bc87d7c8cd11eba21207baacd53c4d8728f975667b9b72",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000123",
+      "sequence_id": "41_1927_5471",
+      "sha256": "e8608faeca73af4536377e554aa3d31be99fe13ad4d9dd442670424686451bf7",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000124",
+      "sequence_id": "41_1927_5471",
+      "sha256": "317e2e6cfe8a3040894f24c37202c33c82b292987a39cb36e9cc745cb07270fa",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000125",
+      "sequence_id": "41_1927_5471",
+      "sha256": "e4bc9e9e8cc28b0f476bbb91f84b1496395ff464a388f36d1a23eb472fe3d972",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000126",
+      "sequence_id": "41_1927_5471",
+      "sha256": "529b6484a77b3ac6b3936bd323ed3950c829fcc3e947120c3498be7e7ea9a37c",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000127",
+      "sequence_id": "41_1927_5471",
+      "sha256": "0f0ffa0b1ac30aea62cce0d14208aa2d7dab7a36cc39eb8f8a5e7dc2370f1e56",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000128",
+      "sequence_id": "41_1927_5471",
+      "sha256": "01c540c083fecaea6284431bdb06922535ac05b29deefa94f17656bf6992f5fa",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000001",
+      "sequence_id": "41_1969_5873",
+      "sha256": "5b97aaef9c6c90f9d142f3b38ae95e8c353d09681eb410909f35e08b1ae5bbce",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000002",
+      "sequence_id": "41_1969_5873",
+      "sha256": "1b9bde003f8821a6370549459f19defd2ca21bed6429d679d6d574c7192c6d75",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000003",
+      "sequence_id": "41_1969_5873",
+      "sha256": "c22107e7770bd96b833bd6b1ae7d91eee27dcb94923191867b20cd85b678d99c",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000004",
+      "sequence_id": "41_1969_5873",
+      "sha256": "34dee6b0f99c2bba310ec1d5efc6a7e4cd3222573ca3ca7f404393d1b63284b7",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000005",
+      "sequence_id": "41_1969_5873",
+      "sha256": "0db9e6120a51ff20ecd23b3bf4b1f404d4392e2080d1aff4b0925ca1bef65006",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000006",
+      "sequence_id": "41_1969_5873",
+      "sha256": "855a6ddc4276b709fdafa4dc1d8d74811a333d955c76ea59a72ff00ebb9e05dd",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000007",
+      "sequence_id": "41_1969_5873",
+      "sha256": "2de17d8c3d17289bab0bffb4563438a21bb07009519f44e914f6216229281da1",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000008",
+      "sequence_id": "41_1969_5873",
+      "sha256": "817d2a7d1953bcb06ee14afadfea074e9197b9c7d270d57ce2fd0249b590e329",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000001",
+      "sequence_id": "41_1974_5995",
+      "sha256": "1c8cd9b681be55dba1e9f4b5a949cd6194375133e5d4c0e4538e522a7c5894b1",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000002",
+      "sequence_id": "41_1974_5995",
+      "sha256": "8a96146a7ad6068cdc9182ebc973e288389d5cdfb1b6b24edbb612ee0d395c46",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000003",
+      "sequence_id": "41_1974_5995",
+      "sha256": "0a45edf6c77eaef5a5b6c861da0559f67cb3a4b70d848e115ef5d85e1d9a3d1a",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000004",
+      "sequence_id": "41_1974_5995",
+      "sha256": "f709f0cec0a78008e86db5c4f8ea8ae2f8409f5a375e988a750b3973a650e88c",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000005",
+      "sequence_id": "41_1974_5995",
+      "sha256": "292eda1e969b4df348a9a8e28e7f834ec3210fa2ee7da7b039457206cad30771",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000006",
+      "sequence_id": "41_1974_5995",
+      "sha256": "5f7421f18d7cf03a2b8446f86b7e005e7180e07de638ad367a0b0c0f4626ffaf",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000007",
+      "sequence_id": "41_1974_5995",
+      "sha256": "0775eae92fda053965ab313e6e6574b3ef6ff4722a686d27c12f51df7f5372c1",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000008",
+      "sequence_id": "41_1974_5995",
+      "sha256": "18145b4553f386fb5e4ee634e1f8f87a5cea75dc837e82fec1ad79ca854f9267",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000001",
+      "sequence_id": "434_61639_120940",
+      "sha256": "8c84ab97ae93d6560f348afd8f7fb0189a6631d41084eb88b8376249aa80cc18",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000004",
+      "sequence_id": "434_61639_120940",
+      "sha256": "45914279b260b97ce750b51a3293eedd4645221793861db7757f3ee91757169f",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000008",
+      "sequence_id": "434_61639_120940",
+      "sha256": "05beb4723c7719457e78193b5dbf1fd5dbf0f907f1da1e2a6c8ca69d67af77a1",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000009",
+      "sequence_id": "434_61639_120940",
+      "sha256": "fc2934238ded3fa242d2d4e11b7f160ba29da8d8c7bad495e4869edfef39d8a5",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000010",
+      "sequence_id": "434_61639_120940",
+      "sha256": "a3ffae9ee9e0360641586aee1d6e61d7166a4ccad5c175c512847c2bf93d91b1",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000011",
+      "sequence_id": "434_61639_120940",
+      "sha256": "ba55246586e11458e62fec48a066dda22f18ec9cee8a24817ffe830e69f95ce7",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000012",
+      "sequence_id": "434_61639_120940",
+      "sha256": "bf888960d0b8a1e205ddcc46c7ed8f9cbabcb397fa9ccb0296e9b78d82242bb6",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000013",
+      "sequence_id": "434_61639_120940",
+      "sha256": "be6d6a52e272735848cbfd42ba68b0c21069ef9d022143c0873194b9cc073754",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000001",
+      "sequence_id": "434_61646_121026",
+      "sha256": "660877bec3ef5ed5bf61038473434c3950fc3cee42bf47eb100e24cc532052f6",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000002",
+      "sequence_id": "434_61646_121026",
+      "sha256": "acaef6b44795ee1bfbd72039b7d18e3dff88ec06e920f0af3dbfbcac9c9b8344",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000003",
+      "sequence_id": "434_61646_121026",
+      "sha256": "58d03edabe19c81337182736b2daf6855310c50fbfe3084fcb24ee88188f606a",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000004",
+      "sequence_id": "434_61646_121026",
+      "sha256": "5fb5c61cf91575cf852386f20277db939ce91a3f8a11921244d6d1949a76295d",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000005",
+      "sequence_id": "434_61646_121026",
+      "sha256": "6987afa370e1c31acfdce1d539e65eccbabdc5d126ad5a6eea6ace68291a1b87",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000006",
+      "sequence_id": "434_61646_121026",
+      "sha256": "bfc288073096c6013bca2db81eebf24c60b497609eaaa3196fba311b2a7d5c31",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000007",
+      "sequence_id": "434_61646_121026",
+      "sha256": "ecb5dff494fc98735674335b5491cd9e0340c01ff38905a9f8b5ffeef9fe6f40",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000008",
+      "sequence_id": "434_61646_121026",
+      "sha256": "142c3482bc1f4ce920d44541a4ecbb46ae5cc7d9c9f97df7c71b9b3e9feb8357",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000001",
+      "sequence_id": "434_61692_121540",
+      "sha256": "19d73f6d196f0abf91ba6927f332d69e52e2448794cd044ade445930e2bbc4a4",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000002",
+      "sequence_id": "434_61692_121540",
+      "sha256": "dea263b7c3819c40e442e84dac126cd4e2e2bdce07349d2064dbe498e6ac4e64",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000003",
+      "sequence_id": "434_61692_121540",
+      "sha256": "384aa4b6f8170e1cefb4c921e3428db83cc893cba54b3a6a066aa87a497e54c3",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000004",
+      "sequence_id": "434_61692_121540",
+      "sha256": "692add1f1e57ab93eef9054037c7f4fccf7c408fb9824cfc7085c7c0cb54eb76",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000005",
+      "sequence_id": "434_61692_121540",
+      "sha256": "182c4cdb9f26c65bf08c3b7255c79798022dac402f60f451d2658b800d5969b0",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000006",
+      "sequence_id": "434_61692_121540",
+      "sha256": "7414c7b3733841498013c11779c80e2f1eecbf5c926d7c20376e9ace3efe0b56",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000007",
+      "sequence_id": "434_61692_121540",
+      "sha256": "e6a9f7f77caa51966fb47eda04ca84771e6b50b2cb18b631355eec49f12f160d",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000008",
+      "sequence_id": "434_61692_121540",
+      "sha256": "84eb4a64c6b9eb2253ca03d22c9684783f1d3007560c9a7af121e3bba9540410",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000001",
+      "sequence_id": "434_61696_121541",
+      "sha256": "4c104da83ef7e8c256a6722c0309a306b9bd382c1b0fcd38ee380a92dda08d09",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000002",
+      "sequence_id": "434_61696_121541",
+      "sha256": "ad5aea09935f0b54e6080ca7821bf7feca77d2d5e65f293c9adea220ecb5dabf",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000003",
+      "sequence_id": "434_61696_121541",
+      "sha256": "32aa56f19004f9ac9845f95152f08e61b12a30a33554187a11aacce997f804c3",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000004",
+      "sequence_id": "434_61696_121541",
+      "sha256": "91b627e8c76eaa5402292b1f14197881e02d901d6f72323b1ab6388df8deab0e",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000005",
+      "sequence_id": "434_61696_121541",
+      "sha256": "b52f980ebe551a8b91f8a756f61eb0719536207d2818698bd6582733fdd944fd",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000006",
+      "sequence_id": "434_61696_121541",
+      "sha256": "2a76dec2f245303de7a97f076572e8749548924faf0c9458b1b830a64693c4bb",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000007",
+      "sequence_id": "434_61696_121541",
+      "sha256": "ba2152bcf7674696f28a708bd61ffdc9fcfb407a131b8a32403586d7deef62fd",
+      "split": "train"
+    },
+    {
+      "category": "banana",
+      "frame_id": "frame000008",
+      "sequence_id": "434_61696_121541",
+      "sha256": "e16413629bf2f46a0be0f0e63d704c8e072620f86a428189adbd8d6b495fbc67",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000001",
+      "sequence_id": "219_23132_48844",
+      "sha256": "fec92abec40d2d8fda6980a50adc5c75a18b01e7466441b2e24e765720737511",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000002",
+      "sequence_id": "219_23132_48844",
+      "sha256": "eab9a4fc075c339b2c4ad715fc0a39594a4a7a506d9a762f6f6a2629e988d633",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000003",
+      "sequence_id": "219_23132_48844",
+      "sha256": "f7ab8bcd843830fb383ed555ef5eb737078b8a9c2e56748017ddd8e7a08b3a36",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000004",
+      "sequence_id": "219_23132_48844",
+      "sha256": "e1636f47b6f9c39193d972419a068d79055106e738b155b39949560cf929647e",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000005",
+      "sequence_id": "219_23132_48844",
+      "sha256": "65ca867328d5b5f3c67a8f4794a3dfce0c0445004761525b32e29e8e6dcdf4cf",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000006",
+      "sequence_id": "219_23132_48844",
+      "sha256": "82280bce6463f0ab4b37dab4ca6a55eb88ef723c8643f069f475ae07bf03287c",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000007",
+      "sequence_id": "219_23132_48844",
+      "sha256": "59f13e534008b59651796c4c0f7e9fae413500052c0b5b5a96eb03c5f591ea5f",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000008",
+      "sequence_id": "219_23132_48844",
+      "sha256": "9d6166266c758b3a07e7cf5326152f3aad57dd8dfe0a26187f68586ce8173ba3",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000001",
+      "sequence_id": "247_26449_51174",
+      "sha256": "0372d56ad29a2c7e6c7a95d91952706d27c1be231038dfef593fd85e4c0aa803",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000002",
+      "sequence_id": "247_26449_51174",
+      "sha256": "e64f65db987fc777f85e88a2c68e2c768d574c2d54f2302eba3edd9edf8eb5bf",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000003",
+      "sequence_id": "247_26449_51174",
+      "sha256": "86b0e1561f7f977636352ed1c8d33df9110b42b4a624764ad9d44090b70b9ed9",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000004",
+      "sequence_id": "247_26449_51174",
+      "sha256": "71531d2687477479c30d28169ba9d7d90f9c53dd32ccf7dfcbf584ca1774988c",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000005",
+      "sequence_id": "247_26449_51174",
+      "sha256": "ed8a21ab87cc1fb72eabfc2025c26183ccfab002c2d1fdc76840937bfeb3160e",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000006",
+      "sequence_id": "247_26449_51174",
+      "sha256": "fbd3a3b956555afd4ddec7b2dc095625750c9d052067e028e93fab686c51565d",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000007",
+      "sequence_id": "247_26449_51174",
+      "sha256": "45aa8d9c569aad97ed141cad9d070dce88b56afad7efe28469ecd0d9c5391354",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000008",
+      "sequence_id": "247_26449_51174",
+      "sha256": "24e6082cd3f89159f7d9bb0d6a2e29e11e43d6c7c80b5d489c2a1dc84280ecaf",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000146",
+      "sequence_id": "253_27246_55459",
+      "sha256": "52ebb3f5663c898ca94b6e097628234f14d5bb002a3e5f153afc6aa7ecb170af",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000147",
+      "sequence_id": "253_27246_55459",
+      "sha256": "52765f3b349f3ca846e71555fd5030f421a2e5049208229a5d300ca982ea38bc",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000148",
+      "sequence_id": "253_27246_55459",
+      "sha256": "1dc13dcf27e7d1a99fd2298891e6ddf16b0fa9bfabd46903d23b0da59d7e0d5e",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000149",
+      "sequence_id": "253_27246_55459",
+      "sha256": "519e885a9da75ce526a7f975cc47c672fc590d6618e7582ab1ba4884c6ceb207",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000150",
+      "sequence_id": "253_27246_55459",
+      "sha256": "ef85100995029d2aae6af429286ca689bae0cf9ba4ab9e777361823df3b6849b",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000151",
+      "sequence_id": "253_27246_55459",
+      "sha256": "84d9c5cf4ccc96ab51efebc5212ee839ad91d53e8e2825fb8106ebb0909a4baa",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000152",
+      "sequence_id": "253_27246_55459",
+      "sha256": "f5061d45e4820696762795941151ba84036d1090afbb03e61645583d94f99b76",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000153",
+      "sequence_id": "253_27246_55459",
+      "sha256": "8d683e3ced6852687d13d059e5e9e10475c7339bf430f3b4c91053826aa3c809",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000001",
+      "sequence_id": "34_1409_4467",
+      "sha256": "43f4bf6a953565536f120338cdb6b0d3358f1a1ff7e3e5602520d06cf665bc6a",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000002",
+      "sequence_id": "34_1409_4467",
+      "sha256": "0b34505074e52f3ae443bd21526b581453cbe45085892f42c94272985bae2857",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000003",
+      "sequence_id": "34_1409_4467",
+      "sha256": "b79bcbf33a9aa7a1ff1d64c31f4c3711540cc381c07288a553d39f5977e9305b",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000004",
+      "sequence_id": "34_1409_4467",
+      "sha256": "6a3fed953baec175ab842d8bd7f195eea9b3fd98f1c6c1128bbb5932425c63d3",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000005",
+      "sequence_id": "34_1409_4467",
+      "sha256": "af2b8ac2f5b579651a2deb69b0a8c6f00bc0d79fd5dd79f8117482e4f97fef73",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000006",
+      "sequence_id": "34_1409_4467",
+      "sha256": "3ddaeeab128322cf609e5b5d8eacc760ab10ad3ff4f524a15c4255a1fea7b796",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000007",
+      "sequence_id": "34_1409_4467",
+      "sha256": "cec28e273ee806ca43af6a57ae81069979a05b665f1df1a566534f7fceb687cf",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000008",
+      "sequence_id": "34_1409_4467",
+      "sha256": "999ecf9d98446a640d5c1eb293faf9832c4c40673d53868a6bb669b5a9972dcb",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000001",
+      "sequence_id": "34_1411_4529",
+      "sha256": "1dd59bb3f4b718f97dc2a8aebe4bd7a36da07fb531f39390701c29bd14d4e6f4",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000002",
+      "sequence_id": "34_1411_4529",
+      "sha256": "b420b45e5c3c133d9074cca3a907bcb1fa57dafa8402bbafd191187893008ce6",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000003",
+      "sequence_id": "34_1411_4529",
+      "sha256": "bc2788cf056dc310a124d515a4fedc2e4c4cd59333d2689bf72d1d386df28ff1",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000004",
+      "sequence_id": "34_1411_4529",
+      "sha256": "3a13c54ff9b262af939477b4a71411a99f3d2056677333b3b48c82883704dd30",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000005",
+      "sequence_id": "34_1411_4529",
+      "sha256": "fe39a09551a7c99666c8a821ad286f15aae2f8f7259cbcdd5f89dd36854b5005",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000006",
+      "sequence_id": "34_1411_4529",
+      "sha256": "667b5272fe7cf6b60fd546c25c0e5f02e9740bd755258cdfe438f06a77c68166",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000007",
+      "sequence_id": "34_1411_4529",
+      "sha256": "6efaf90f02951e8bcbf4cb2d9aa64f7f36804a0819478c0220ed6ab9081ce938",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000008",
+      "sequence_id": "34_1411_4529",
+      "sha256": "ed33e203f60a908adc9bf2fdf2096e82afafc4aee3ee9f54cc917e8efc67668a",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000001",
+      "sequence_id": "34_1412_4313",
+      "sha256": "0e9171251e7fe9494c53f2e78aa1441d7f9da364b167d91746513d74d53ec6f7",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000002",
+      "sequence_id": "34_1412_4313",
+      "sha256": "ae13d43bd5427f4203f533dd3ff2ba65d25c6e2686720da003efdeeb65f45861",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000003",
+      "sequence_id": "34_1412_4313",
+      "sha256": "8bbce90bb7fc8c74fd5f26320d189c044141dd11614bfbfe12d6e04cd53a008d",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000004",
+      "sequence_id": "34_1412_4313",
+      "sha256": "b68290a4a1354c3e4e59f1e346ce8517fa3a2c4f0fd875799c2be57412d41b55",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000005",
+      "sequence_id": "34_1412_4313",
+      "sha256": "b01db4a2224cba001d94ccb6cd2d8f5ef6b6ba73ea3ee8dd8068e493fa418064",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000006",
+      "sequence_id": "34_1412_4313",
+      "sha256": "f6696787977b85588c0860d8cf99c0856cae04b0d68bafefcc14c12ec53b5ff8",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000007",
+      "sequence_id": "34_1412_4313",
+      "sha256": "735eac4de2ef9f63e8ab5e4a6863f6773dc99af6a565fd705d434b5add6feec6",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000008",
+      "sequence_id": "34_1412_4313",
+      "sha256": "df066851071a384bb4ec06a4162cb842625475bf5cf6e4449d91b4dba3f89fff",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000001",
+      "sequence_id": "34_1435_4403",
+      "sha256": "55b68a48924235cd1e0c802728e10401d837c8975996379b049ed6aea97e11c0",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000002",
+      "sequence_id": "34_1435_4403",
+      "sha256": "562ba205b5faf834e81ff25d87d87c0af257d540109f100808e04d288c5e60f7",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000003",
+      "sequence_id": "34_1435_4403",
+      "sha256": "8f6d1b09673c03515076e2b1dbe635dac5a5c5da85b45924a9c433529a59cce8",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000004",
+      "sequence_id": "34_1435_4403",
+      "sha256": "6ae699e3efce2d34812b6000a101022db0173cb4730debb8c89ad15137f98471",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000005",
+      "sequence_id": "34_1435_4403",
+      "sha256": "3e0c40a722c27b675aa09264863cf768a153c257bed8662efe17604c14beda4e",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000006",
+      "sequence_id": "34_1435_4403",
+      "sha256": "8cefa7757e7010ce43ad015b10373894b26fc4c2f9438b0d98b1acbf4e2669ad",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000007",
+      "sequence_id": "34_1435_4403",
+      "sha256": "0ca9a0e8b4ec6070dcbe7e6cebe249cb177cacb823b7dc9c4e4841d39b8ca4d9",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000008",
+      "sequence_id": "34_1435_4403",
+      "sha256": "5372905ad59f7febadf7212cebad40891a1fe2acacf314f8e9f771768fcea02e",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000157",
+      "sequence_id": "34_1439_4477",
+      "sha256": "a0dc64b802ba5d131e43658ee1575adcc2911df75080603b167ac8725e19bc53",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000158",
+      "sequence_id": "34_1439_4477",
+      "sha256": "8fee3518c4685192f0b2107f9949270aa74cd00e98fc10e6746de93972f47e2d",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000159",
+      "sequence_id": "34_1439_4477",
+      "sha256": "9a68720c9aeb6e6bcd8497b88fa6f41a141c70d14d4c6a6669b836c19620f91c",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000163",
+      "sequence_id": "34_1439_4477",
+      "sha256": "a3556f40b3fbf6cd993b77de0654a7280b077ba02a31e530a81f86c4ddbd9e8f",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000164",
+      "sequence_id": "34_1439_4477",
+      "sha256": "eded71ef4f0c806cf14680819d8f8863dfa5cefd087506e1f6c539a161489e00",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000007",
+      "sequence_id": "34_1442_4480",
+      "sha256": "d4a24073d79e08117bb6dbc6da4d7f7bd606b399f14cc8895d1daef3ffc42128",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000008",
+      "sequence_id": "34_1442_4480",
+      "sha256": "53e92b1f331a31860972331884af20dab84718cd9b5420571d2e40133a56dcb9",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000009",
+      "sequence_id": "34_1442_4480",
+      "sha256": "9379466c553f036b01b2cc06c21c2836711b656bf0fff97ee17ee206d1310fb4",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000010",
+      "sequence_id": "34_1442_4480",
+      "sha256": "3bc11004540efa1f93ecd16d6e58a9cef1a2b55c2c83d01322ab7e9278891fe9",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000011",
+      "sequence_id": "34_1442_4480",
+      "sha256": "375c9f925f6d29a2b596cf4d75840e40928d3b60d8d9f946c2dac9f87be7b893",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000012",
+      "sequence_id": "34_1442_4480",
+      "sha256": "24d19037f23e7b730a458d6f3b7b38fba8b0c92f02befb364e26817706de1890",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000013",
+      "sequence_id": "34_1442_4480",
+      "sha256": "0a366cf427e2d3f37577ea866df956164af2b6016e8206e439272f40b235de34",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000014",
+      "sequence_id": "34_1442_4480",
+      "sha256": "6e5f2268f5b29359f2b323dd77c1cf734b9c969e4c419dd81abbc647f05edd65",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000001",
+      "sequence_id": "34_1459_4595",
+      "sha256": "f36b213a63146855d709e562d31193df3bd1925f33b4c2b3c42b07bec4f9091e",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000002",
+      "sequence_id": "34_1459_4595",
+      "sha256": "f36b213a63146855d709e562d31193df3bd1925f33b4c2b3c42b07bec4f9091e",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000003",
+      "sequence_id": "34_1459_4595",
+      "sha256": "f36b213a63146855d709e562d31193df3bd1925f33b4c2b3c42b07bec4f9091e",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000004",
+      "sequence_id": "34_1459_4595",
+      "sha256": "538d84f41ede6e634b84fb2304fe1dda0acef6daab37863490aaf57f0240656c",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000005",
+      "sequence_id": "34_1459_4595",
+      "sha256": "ab2cd7b6492850d514d6f539e4aa704f9cfba84af5ad9789b8a23cd929b5fa5d",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000006",
+      "sequence_id": "34_1459_4595",
+      "sha256": "538d84f41ede6e634b84fb2304fe1dda0acef6daab37863490aaf57f0240656c",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000007",
+      "sequence_id": "34_1459_4595",
+      "sha256": "2f6016adf27707cd2f36c0739401e4014211d4244ca067b589a1d5604400b306",
+      "split": "train"
+    },
+    {
+      "category": "bottle",
+      "frame_id": "frame000008",
+      "sequence_id": "34_1459_4595",
+      "sha256": "2f6016adf27707cd2f36c0739401e4014211d4244ca067b589a1d5604400b306",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "66_4878_11834",
+      "sha256": "843f31aa7aff444ea0d43a9e185089494803915fe8ee9c610992553128699cd8",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "66_4878_11834",
+      "sha256": "1f6b8bc7a5a526dd31d2ec29e845c146e94b3d9578cf5a8809b79f65b278a845",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "66_4878_11834",
+      "sha256": "126e7ba508c4bdd848d076102deecca9247f1342108605e84fda75a09a6478c3",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "66_4878_11834",
+      "sha256": "1ee0545ccb22812df9293c0d2ba93d9962800a0b533d0394f4993e9bc9f75309",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000005",
+      "sequence_id": "66_4878_11834",
+      "sha256": "21d60ee410ea3f70844cf4b9dbd0d8abfb51a422b5fa6ee9dba382d46a70d378",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "66_4878_11834",
+      "sha256": "03ee181c1fc353008cdb644f12f8262c95289fb67c899f20beaf93cb175b17ee",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000007",
+      "sequence_id": "66_4878_11834",
+      "sha256": "92dd78f8d5c780d941af3093eaadc25f9c2488bafef87d47f87e719604b23c0b",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "66_4878_11834",
+      "sha256": "efb063f964856cba7b347af10bf2c2bcf5decabfb58c9446c59a92c0e4fc948e",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "66_4880_11878",
+      "sha256": "d1d1752b47163d46e29c71f15f7eb4203fb5b646061dd39148ea20b5abee3080",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "66_4880_11878",
+      "sha256": "b0aed5270e7b3979e15be0e78e5717303838e4b55e8280f981d759863563fc84",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "66_4880_11878",
+      "sha256": "b76d711ece764a38eff2cc8ce17a495f8be508a32ae348c144beba09e77c624f",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "66_4880_11878",
+      "sha256": "1d15d773706ef02527952b610c43386bd6ad041a065bb0a4a72a6d6fc8437349",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000005",
+      "sequence_id": "66_4880_11878",
+      "sha256": "c84d4c8116cb846f9297b501f47c535d761cf4fa13c95697f8c6d69e4c7245c6",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "66_4880_11878",
+      "sha256": "1020b5b578cb6d68cd488b9550d7fe236abb91b8c30f66b2605634784c264409",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000007",
+      "sequence_id": "66_4880_11878",
+      "sha256": "215c5d7a9407c24305d80e441d167d7c8933269999994b4a4bce727d3e112b60",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "66_4880_11878",
+      "sha256": "5bf282fe781186867cdfd1641a589a6839f8a0251f8aa15546397722cc43c8d8",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "66_4892_11828",
+      "sha256": "fd32277d5dc4d12c20b298f332080f63b270a67f717781d5a38a3e11d60e6f44",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "66_4892_11828",
+      "sha256": "57a88f81f27c93f4273f6f7c8077d9996448e2dcb3d3fd89cf6f0231a5aeb4b0",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "66_4892_11828",
+      "sha256": "5e9627c9b81904efe3726f0b0e466b012503e8d610aacf9e1d106c2f04c2f1ba",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "66_4892_11828",
+      "sha256": "6a49baedfa367f8f9531e345b806af26f7abf5dc88948d709ceb728b4651bffe",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000005",
+      "sequence_id": "66_4892_11828",
+      "sha256": "f5ff87dfa39319d23e996e81e00da4f80e262f5a6a81b88a74392fd2856f2f80",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "66_4892_11828",
+      "sha256": "19b22ecc6c25ac2e8169c40dcd079afac2442cfbf011d36b3ce13b69994e9227",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000007",
+      "sequence_id": "66_4892_11828",
+      "sha256": "ee3011c7ad11d39a9f16f7662e0f74472897abc4222c184b507ddfb4b5e9a0aa",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "66_4892_11828",
+      "sha256": "60ca1e83a0fc0ec01ee812b054028154dcbf2de7ddfeeb7b0885ab466589f537",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "66_4895_11832",
+      "sha256": "b01a582a5e5c18757a9f2357618c89e6b4bb9ea17ed9c6cb475a5a1827f49ba5",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "66_4895_11832",
+      "sha256": "6167957ede917425375542e2b3f306f6ce8b2bbb1cef08ddc0d36620cfdea28a",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "66_4895_11832",
+      "sha256": "88d3e42c3c5682ebc05080de76ce9cf7e0dd85c062c18abfb1d12a03797852c6",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "66_4895_11832",
+      "sha256": "be1b90d10f291320868300683d0f40f270d4aa438d1ed9674ec45c62c2bc1ec7",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000005",
+      "sequence_id": "66_4895_11832",
+      "sha256": "f8c31339d272f02eafa98bc763448d2be2519ee355177794f23bb25633f27eda",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "66_4895_11832",
+      "sha256": "c664ffdd631d1bb3bb4c5bd0c8b75e328a329cdc1aaac2639b7a3bbcdaab6f08",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000007",
+      "sequence_id": "66_4895_11832",
+      "sha256": "9b221e1abe6f8908e82521ca2f12cdddcd39f09fdebf02aa2133c6b6ded18650",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "66_4895_11832",
+      "sha256": "dff6dc1fbacf4ef5a3a205d84b30145cea30828fba531e137bcb70e12acb910e",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "69_5376_12833",
+      "sha256": "41b9f592365ed263bf31e9d85415730ae45c1279441ad2753e1c78ce6767c97e",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "69_5376_12833",
+      "sha256": "1f4dd8670ee6f943c3e2f2b6a2ef11d66db2c690afa951f5e825867f14c6276c",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "69_5376_12833",
+      "sha256": "b030277d486e0b6b8f5e433ef56a860c92be33506d246181810c74b52ee9db11",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "69_5376_12833",
+      "sha256": "d4ae0515a4204144461600019c8decbfdc58ae886a13dedaf376807e940e0e4d",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000005",
+      "sequence_id": "69_5376_12833",
+      "sha256": "de09292953d9af95f069d3afd1fc28bf08bf8775cd4b397bf33b9a059df02837",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "69_5376_12833",
+      "sha256": "a6f6c2878b0c5bab9496efb0cac9c96bbfc3be0ee34ece8810071c396ba8b8c3",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000007",
+      "sequence_id": "69_5376_12833",
+      "sha256": "c8da5a2fae694583a0079953da377bfe35477cd78f4cf6a6bd79b9e7cc5adc5a",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "69_5376_12833",
+      "sha256": "dc10b76621e0a76a35d51f7178c263d7f3873ede9cae2fadd41b24c02e98fb54",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "69_5382_12746",
+      "sha256": "5f330e2c7e4e78f29c34d3fbf1ce343cfa5fae71c5a41e7c39eef07304d0276a",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "69_5382_12746",
+      "sha256": "b8171df7cefab3850d6b6ff22bfa65dfe17204947d676456f2345e6ad6108639",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "69_5382_12746",
+      "sha256": "5640994e15fe3a4fb79da9756b644ef5264755b230dee3ef5db7dc8e0d886ae6",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "69_5382_12746",
+      "sha256": "09e0f685281ade807dd57419f3a4c32f33f016366d51788d85f96b8104c2ff3f",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000005",
+      "sequence_id": "69_5382_12746",
+      "sha256": "c20d8d3a5ebe6a2deda6115ffdb27ab996d9532b1ce62f1d012a58ae986406b4",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "69_5382_12746",
+      "sha256": "7f4a637da7b1824e3b5fa9ef67fa009582f2b3baec761ecf8b3252e385a88ff0",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000007",
+      "sequence_id": "69_5382_12746",
+      "sha256": "6dc07110a24e3ba366add0a013582ebb20decac51fc04aea3c070cf4c8faee1c",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "69_5382_12746",
+      "sha256": "21d0f4a030493d49b38ab50ed3931d9f90f6ce535e1e4134249fafd50f5122de",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "69_5391_12675",
+      "sha256": "80d56bc8aeb90bd3bf909f9595d110027aa696f5c0a61e9471788545d33a0cd1",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "69_5391_12675",
+      "sha256": "f0252a3f18f44fcebe1b1f794a82bdd900d6d3eb2db6f3f8dabb8f09282d024a",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "69_5391_12675",
+      "sha256": "561d1db5c0d4c7d5305e8c0b50a774e8388b36ce553f3e1ed7bfc928b9d19e35",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "69_5391_12675",
+      "sha256": "47ac4a20b0899b80d4b09018fbe85e7c1915ed034a71919cf4aef021b26ccb4d",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000005",
+      "sequence_id": "69_5391_12675",
+      "sha256": "8b405d0aaf031c084f28a2bb00924de741be5220866e64e719d8ba4be1f1559d",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "69_5391_12675",
+      "sha256": "050180df7df06ee185ed456a4a0e44b6df885ac1a6e0c9d3ed74f861456ce172",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000007",
+      "sequence_id": "69_5391_12675",
+      "sha256": "88e244fbe0f84511436beb7b7a246dcb541f8cfbb5c684eedad4da139a4c5050",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "69_5391_12675",
+      "sha256": "dd4b2737153b656055af2e2aae66c777deee2dbf7790179282b72cbb7539d410",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "69_5399_12678",
+      "sha256": "20b4632569d4c8cacc92cc851e4e007ad6bfcccaa579d675d606f2b9935e9b56",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "69_5399_12678",
+      "sha256": "74e86fa73a949a401c4cbbe5d0b16ed22f717b29774bba99a90f5802dc1474de",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "69_5399_12678",
+      "sha256": "33783aaa642ee4b3b90fcc03e5d2b6e88fde5ed9c1402e8481ad22b279e08653",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "69_5399_12678",
+      "sha256": "01d96236292d66e5807e470e43c9e52c9f7716e580657f7d08f8b21036ab32bd",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000005",
+      "sequence_id": "69_5399_12678",
+      "sha256": "3ed2e79f1c3de4305ad813c4bcf1048c16d4be69a2a0570e63a4b0425ce3dd0d",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "69_5399_12678",
+      "sha256": "918e77a16c9c598efe4cd435ab91020f5d43fa58c05ca5b95a77f3cf1d0bb319",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000007",
+      "sequence_id": "69_5399_12678",
+      "sha256": "9e1ceb0d964435e0ca0895bebac875db04cdc3e30a0614ff83540839cfde388d",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "69_5399_12678",
+      "sha256": "fa9dca859e35c52b3fba44345c0e382924e37b94ca7302d20d4a90ba92c31ce7",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "69_5400_12679",
+      "sha256": "d86b1f668bc6faa58f429cdc0170b0719141669f29e43400f59cf35ad76830c2",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "69_5400_12679",
+      "sha256": "12b3c7970b0ad9a71ddb4899a0bf043580a9e186388382c65fac878c587b6f2f",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "69_5400_12679",
+      "sha256": "ad8d7b48c58919f1ed088fd431e488028d33556271eb88ecdb07ed1a173d2f1a",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "69_5400_12679",
+      "sha256": "e1a1ed5401547a2562f06035233aba4f6b606b42b6668b19b6a3717a6824d05a",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000005",
+      "sequence_id": "69_5400_12679",
+      "sha256": "592fd0262a4118f092db6a71fd2031fd4c4cc98e388963244156a382bb2666b8",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "69_5400_12679",
+      "sha256": "bf4dd60d6992f0b12576498f59037d4d038c2db8a771cd45f53af2976709c5df",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000007",
+      "sequence_id": "69_5400_12679",
+      "sha256": "71ce90b231f3148afb5f5b2dce5ce859fd050946d249baba08049e58e337ccf2",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "69_5400_12679",
+      "sha256": "b73a7214b20e3688dcdf7e376cdd924f11db04d03decb6d05cfd7947c2907cc8",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000001",
+      "sequence_id": "69_5422_12723",
+      "sha256": "5d53dbc492a11defa783b46bf984ca6532bf6630ae9603d37f968758dd421548",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000002",
+      "sequence_id": "69_5422_12723",
+      "sha256": "531b52188efcc89fb98176ef16cd7a5bacd920a41b0ee4576a8693f5c75663c4",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000003",
+      "sequence_id": "69_5422_12723",
+      "sha256": "c0f432af81c1aaa2cbb6742132bcf50d78382a0ef016bcff62363d4b577b3640",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000004",
+      "sequence_id": "69_5422_12723",
+      "sha256": "e12b9dd339cc61d9265f360395a30fe4b16839a53181356e4cb3477fd93b5ba5",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000006",
+      "sequence_id": "69_5422_12723",
+      "sha256": "c607c89816231f985c74952b1ffa0c3230061f4d26b34f1450af2d33a7cf902b",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000008",
+      "sequence_id": "69_5422_12723",
+      "sha256": "e47d4407ec21f5ee1efc2c275c9737c9c921bfe5be076496de3e52227b8f0592",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000009",
+      "sequence_id": "69_5422_12723",
+      "sha256": "a26ff2a531e2fe2e502b99a888b13af73beb01de372ab8d95ed4d45ad7f272b4",
+      "split": "train"
+    },
+    {
+      "category": "bowl",
+      "frame_id": "frame000010",
+      "sequence_id": "69_5422_12723",
+      "sha256": "a1e2215a2ef3d6a7166e9d0b1cc17aa6bd6d73918ddb4f1b8c11761024079b43",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000001",
+      "sequence_id": "113_13388_26258",
+      "sha256": "ef4507e6a7c229940f0c58a51d53c2e29f9e28c48300d6f7d937ad20477c2b3e",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "113_13388_26258",
+      "sha256": "9470300e77811c8437e0f4bc8ca298a59d023b13990cd61e5bebe48ff3dd4f78",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "113_13388_26258",
+      "sha256": "5a4fde428064e409cd333283d0435ba167f93566fc1d43fc201e758cae68cb88",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "113_13388_26258",
+      "sha256": "e85adf2cf21036c8ad5bc0e622f378aa70df94face192b3a60e86919161734ee",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "113_13388_26258",
+      "sha256": "cc05e933ef2a7b3400380dc05365327cecce4ff7e891ec8dea063bd2ae11ef5d",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "113_13388_26258",
+      "sha256": "754abfd0ec838b3846c3ebed361e9f39b4eb830a53084a6218759dac8517c7dc",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000007",
+      "sequence_id": "113_13388_26258",
+      "sha256": "98374df154b8f25cb4ebf0866fee31ae2823c8d9214cc27e1ae500058258d58c",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000008",
+      "sequence_id": "113_13388_26258",
+      "sha256": "a8e5dcbe9c44318ee5f6a39991cfea103d9deb84ab8960acd70e9ed49063492b",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000001",
+      "sequence_id": "132_15253_29804",
+      "sha256": "d1c6569e886e16524335e58cbee0e16017076a843088e93b952819d5ecc90d5c",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "132_15253_29804",
+      "sha256": "c57e90592a64acca99f2bb39a176f33defe5b8aaec5b4b0ffd28d927cd66bb43",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "132_15253_29804",
+      "sha256": "3cfe447fcf425a6f894a057a79b843777280b4b75114a193c65c8b00d084d704",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "132_15253_29804",
+      "sha256": "0f8ec62e3b4b9427d2a5ea92978d92611f30c804c86ff0b8e6a413c323c1118b",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "132_15253_29804",
+      "sha256": "c9f3de1915a8b5c18ff55cf26348cb85f03711724ac3fa0003a02ccbf0c7f839",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "132_15253_29804",
+      "sha256": "a14d9d92e2a4294916d0a27e87a5976c191e012888fe0936c8bcbb0f1f8f74ef",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000007",
+      "sequence_id": "132_15253_29804",
+      "sha256": "c38423fcaefd754ec1614b22263ea16d9eb55a2c45ef4a1b575546f46f11a8ba",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000008",
+      "sequence_id": "132_15253_29804",
+      "sha256": "89019728bb00b18e439237fed94a9bd5e83246bd8bcb4999df21b6f93d75c60f",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000001",
+      "sequence_id": "164_17973_32722",
+      "sha256": "ea1266697c15d884528c8bd5891d8e6054fd834c9438e9c87499d22cf1b36d94",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "164_17973_32722",
+      "sha256": "16d398be9b6009ae6109250825aef5a1865c92b1d4173082043167e6eba05cbd",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "164_17973_32722",
+      "sha256": "ce4f34543ef5e8b186738957107d92ab593ce6005f8fe1d426b65d6a2c950788",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "164_17973_32722",
+      "sha256": "ce4f34543ef5e8b186738957107d92ab593ce6005f8fe1d426b65d6a2c950788",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "164_17973_32722",
+      "sha256": "7adad2528e59015960490744366fb71ad52db75dab263e16905601259d8159b7",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "164_17973_32722",
+      "sha256": "9235c17637c0f2e4fad5000adbb7c31ed66d97a9758f42e16d3098507e9acac6",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000007",
+      "sequence_id": "164_17973_32722",
+      "sha256": "9235c17637c0f2e4fad5000adbb7c31ed66d97a9758f42e16d3098507e9acac6",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000008",
+      "sequence_id": "164_17973_32722",
+      "sha256": "37079ca6c92c7d7584ecccc12887a864b559ec53fefcf0f8bc31f1751772e60e",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000001",
+      "sequence_id": "164_17975_32694",
+      "sha256": "1b55cb5db5f01b8b432b79be572ddd8d813c85811d0c1c956bc57f7b658fbe5f",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "164_17975_32694",
+      "sha256": "8957a5a0d24476a147a5024cda5c012497e90b6bc773141e65656282cac53796",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "164_17975_32694",
+      "sha256": "057bb9ed5189b5d21b97b46dfe126e6a2df45827e2037e65998f433119c8cf36",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "164_17975_32694",
+      "sha256": "057bb9ed5189b5d21b97b46dfe126e6a2df45827e2037e65998f433119c8cf36",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "164_17975_32694",
+      "sha256": "215ff056b58cec764167e420db543034b582d186ffe1aa2f249a8cc0bf9379ca",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "164_17975_32694",
+      "sha256": "c04c6a69d3f4a64d5b12ea1d0315d04b7af6e592568fc218e71f1e490bfae4f6",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000007",
+      "sequence_id": "164_17975_32694",
+      "sha256": "c04c6a69d3f4a64d5b12ea1d0315d04b7af6e592568fc218e71f1e490bfae4f6",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000008",
+      "sequence_id": "164_17975_32694",
+      "sha256": "20b477589088179d5d87e72cc3c709458da3a41443fcfdbe2e68bee029359c6d",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000001",
+      "sequence_id": "201_21632_44332",
+      "sha256": "0135d03f772d5c8da968224c365e576c70470258c26a76b55afc856a2192fffa",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "201_21632_44332",
+      "sha256": "1d837d68456ca5f7a43746533b980db57919e768cc1b6a3bbbb30d96775b04d6",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "201_21632_44332",
+      "sha256": "ab55dd2228a5451333ba54d89e0a2bb637af4999368e4401366bc4d6241c385b",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "201_21632_44332",
+      "sha256": "efc7b62f630097b7bd0ed6c917bc3727e877c5db53fc19a7f3015a40338c3b0c",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "201_21632_44332",
+      "sha256": "f307db6f5b069ee10c9dfb95a3d3e9166a84e046064a3f722b1be14eccf8c7d7",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "201_21632_44332",
+      "sha256": "d55b1e313d39ed7b5dc1d98a93466aa1e1180c57e80d1f52a2e6a05ebe1f7ee6",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000007",
+      "sequence_id": "201_21632_44332",
+      "sha256": "744659e1f943e896c089eedbfbac8c3ad71d620213ac3bc2c5800112678a164c",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000008",
+      "sequence_id": "201_21632_44332",
+      "sha256": "e089495d57d0ea25faa5e222a8bddc8ff9536c19ba53d0eefb32ad6ed76d841b",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000001",
+      "sequence_id": "201_21633_44333",
+      "sha256": "b09ca03261ac0b476b79a793260a793bc376d7147a20983d916354871d57193c",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "201_21633_44333",
+      "sha256": "f26700f6ea4465c47f7e20021b71230d45ae23fdb8b2fb33a1b2f51092ea00e9",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "201_21633_44333",
+      "sha256": "8dda5507629b57def3caba03b1fa67f2fd8d6d300af29bcb772867c83d543f11",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "201_21633_44333",
+      "sha256": "a47870efe4867c2e4a21c54368f5a7be8620309c39982b93cda75dc72b6d2732",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "201_21633_44333",
+      "sha256": "66f01136205b51b61e7e89c441c026a329f1cc4c1b9dcf62d83b0b5d3c621ce0",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "201_21633_44333",
+      "sha256": "95ca53aa966ffe0a9fb57ce65d654c470fcdf52705e36539d034c891eec5bd35",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000007",
+      "sequence_id": "201_21633_44333",
+      "sha256": "b8cb08b3da32b4c504bce65e45b1f40c9110ae717859534146da0b0e99747f7c",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000008",
+      "sequence_id": "201_21633_44333",
+      "sha256": "9715c03811a69cca095839adb3d69fda2911e740e7a59595829f2f5e99a59468",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000001",
+      "sequence_id": "213_22543_46310",
+      "sha256": "4d81a00990e530b4bae8554f4baf98af9d5f7ac40559014868af76085d9707ce",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "213_22543_46310",
+      "sha256": "8647f8e033d05ecbc7c28ac3fdf5d880b3fc3b1acb2babf9422057c7898f3ae6",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "213_22543_46310",
+      "sha256": "f6c6c35c3f80ed086980facd96d1e0e77e58d27badb10e68d3b75fcd19b0eabb",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "213_22543_46310",
+      "sha256": "4094897824bab049bcf472b6315ebfc707ed59322adb63e943cb68ce8a999a4d",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "213_22543_46310",
+      "sha256": "f475dbb196d59c42c2d377a322a9ed897d8d88d3fdc075201f619cb356ac5c9d",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "213_22543_46310",
+      "sha256": "2edcb61f3675eb4549c1cc2993a8bb0e75061e0be8301b8c4de7b67466430b03",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000009",
+      "sequence_id": "213_22543_46310",
+      "sha256": "6a13d57f9d701b357e43fff7b26cc7e58984adba6b37a3e0b76434247de75084",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000010",
+      "sequence_id": "213_22543_46310",
+      "sha256": "19f1f5c999c15d64f9ed46ee144291245894483f7ad74d41260c2782180e5403",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000001",
+      "sequence_id": "257_27810_54679",
+      "sha256": "526a90774b6cc75f4337f82f63d9644f252a040ecf58e365123cd0e78909a09b",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "257_27810_54679",
+      "sha256": "0c6a48764b71940944f28a31b92984c010650b2268e20724050ba7445f4ca2ae",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "257_27810_54679",
+      "sha256": "8ffd6fbf47765bcba9e8b152fc34bbc210f6b02be9e8fdf6f1e5257eb69c14a4",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "257_27810_54679",
+      "sha256": "5f580c3fe1d211fc4169d44895735d90b3b90e2e96b2e4b45c95e20b7a3153a5",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "257_27810_54679",
+      "sha256": "8e32130095fe1690b68959121a241bdae083aa7823946cc587628b0ef6d98fc8",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "257_27810_54679",
+      "sha256": "1a975efbbacb2addc4598a4ff03b7f8f53f0e54e1ca1f08c610067a530124f69",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000007",
+      "sequence_id": "257_27810_54679",
+      "sha256": "e94f539c700e53d1595b0327e5472bafec5ea804b8b42dbce28ab76149ccddb1",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000008",
+      "sequence_id": "257_27810_54679",
+      "sha256": "b999b6a1e71accf500f02717003f584ed2c055bda74959c5a4e768d6587ff5a8",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "341_35524_65315",
+      "sha256": "bbd2957621303a4170b2fe03729119e81084971b6c76aa7861ba080dc6651d84",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "341_35524_65315",
+      "sha256": "19dc08fe81504d35497ac900d669fc40aa35d6fadeb0c6ac99cb9c66b06c64da",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "341_35524_65315",
+      "sha256": "b2fac34f2a15284164824a474220b3ef15ea5a4b00f432e2909ad938689da33b",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "341_35524_65315",
+      "sha256": "799d51d25cfa1abc7b04148de373e1b9d8c15131b33ee82ab1af6ebc7aecaf52",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "341_35524_65315",
+      "sha256": "97e490857749c4d6f77a1f45d5cf585f41f6a447f843226bb3bd674767ffc493",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000007",
+      "sequence_id": "341_35524_65315",
+      "sha256": "93bf2e884d99fe1b59c66605c0881454bf27db6e85981632b9cd241071308de7",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000008",
+      "sequence_id": "341_35524_65315",
+      "sha256": "fa5af72d59f8a5f4ea8a48e64d807372df0b2c307621594ec99913e323716b91",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000009",
+      "sequence_id": "341_35524_65315",
+      "sha256": "fcfa4d5616753f178c8e088b04d6b9c758f94a45ecfd6afd9f52ac336db2c6d6",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000001",
+      "sequence_id": "350_36828_69031",
+      "sha256": "acf921fa58e0f90b827392be7572f1342a9bd3f6925487e78faa5aa186b90132",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000002",
+      "sequence_id": "350_36828_69031",
+      "sha256": "d57c5a1b3f77f6cefc9a801f6d43fed2f0f4660cbcf54bf45bfa387ac501a4f0",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000003",
+      "sequence_id": "350_36828_69031",
+      "sha256": "335a2f801a39262207afe2ce76238439f866df65c094d2ccc6834076cf30ab41",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000004",
+      "sequence_id": "350_36828_69031",
+      "sha256": "a49fb3da4f808e8252865e5e564153689e6da4f3d243b657ff3cca8e467539fb",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000005",
+      "sequence_id": "350_36828_69031",
+      "sha256": "5a5f539aee03c3f4c2ab4144587ed0f96167edda63a64340f85f607d36d1e927",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000006",
+      "sequence_id": "350_36828_69031",
+      "sha256": "fc6a67b0af40f87b9c045cc3ec9aa9651436d46e80c48434ef0c54ab5c221a38",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000007",
+      "sequence_id": "350_36828_69031",
+      "sha256": "6b75822d2ab0f33a409a06509ac4c4c39a071d77b904cc1c5f32d723b8867f52",
+      "split": "train"
+    },
+    {
+      "category": "cake",
+      "frame_id": "frame000008",
+      "sequence_id": "350_36828_69031",
+      "sha256": "eee160fced74de95a058e5980c0128a4bef438a737b83b16d018c35cace8f296",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000001",
+      "sequence_id": "14_158_900",
+      "sha256": "e852f6b371427c8c499735a6e6e2394cd9decda097f86e21de3ae97b909c2d4a",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000002",
+      "sequence_id": "14_158_900",
+      "sha256": "9002ab64086919f3662a75d64f5c8c09298673f5a088d4231a152e7e9d68b581",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000003",
+      "sequence_id": "14_158_900",
+      "sha256": "0671ddfdb7aedcc703dafb831b042c190a8a4b117c0c1c68fcd75448b6f301ef",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000004",
+      "sequence_id": "14_158_900",
+      "sha256": "1f481a8e570fd4153714ac99879935d3de48213171e5e113badc80cc0c0b2209",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000005",
+      "sequence_id": "14_158_900",
+      "sha256": "a2fbc2c26da43a22857e6e8bd0775e320d169327c436ea18cab34493c73ec794",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000006",
+      "sequence_id": "14_158_900",
+      "sha256": "0e06e294be66c2b182d8419ebcaa71a22f7fcfed8c4e91bc5a87772f29901721",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000007",
+      "sequence_id": "14_158_900",
+      "sha256": "c02d3c7c2a227fccaaedc92e1134029038f66ed6dfe0b51bb3b7a31e075aa886",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000008",
+      "sequence_id": "14_158_900",
+      "sha256": "8337e24496cc09211e6a6668f0237efe7f65b738115611d7d0c1a19fb7dcf9d5",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000001",
+      "sequence_id": "14_164_1113",
+      "sha256": "50fab1c8acc4dec1c0b4d721e0d6208e0c8b535b7feeab64591226187dd41fbe",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000002",
+      "sequence_id": "14_164_1113",
+      "sha256": "23db10eb92d3d1d7bd463bdef80cf15248c8338a60cc4de6dccc9e48fd874265",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000003",
+      "sequence_id": "14_164_1113",
+      "sha256": "c066d4e3b36ee4975637cb8284a84de09363f6d7c81acc18b990fa9bc8a7950b",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000004",
+      "sequence_id": "14_164_1113",
+      "sha256": "ea49c0da9871e6e4a6da6a44b181e2c1c29e8aeb043c3b3d8f8e5f16e4da9528",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000005",
+      "sequence_id": "14_164_1113",
+      "sha256": "393a3abf73fd27038271974f279f2d459388a2bcea16b5f3b17b3386ef9cfcb1",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000006",
+      "sequence_id": "14_164_1113",
+      "sha256": "09389fa54d052b539f0ffe2785ba8241a8cb8daab813ffeccb19cc611b5570d2",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000007",
+      "sequence_id": "14_164_1113",
+      "sha256": "c238cda75e9626ce2d0f4c02042b0503ba12002eb67aa76bf0de6eb1f226b9f7",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000008",
+      "sequence_id": "14_164_1113",
+      "sha256": "feb9d0b460fca70ba03a0ed8c69e177961bc86c9de7116b2ad89b83baee7d780",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000001",
+      "sequence_id": "14_169_943",
+      "sha256": "3eea1c05e4fa0b2fff483e680c0c79f574d863aa8881fb66f061e88209daf398",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000002",
+      "sequence_id": "14_169_943",
+      "sha256": "37b8216b8c20142de0ccccb5fd0728b7ff88c41ee2ac8cf73fe3471d9e63b7c0",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000003",
+      "sequence_id": "14_169_943",
+      "sha256": "4abf05ab0eff9db66675d12922ace1b92b00e75b836b114390df6e54b17822ae",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000004",
+      "sequence_id": "14_169_943",
+      "sha256": "90e5df7b93e54ab519347d47ef9609d90967b09c04bdb5b500002fbc784b4f4c",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000005",
+      "sequence_id": "14_169_943",
+      "sha256": "a0f602f99f380674f34602672c34dcf9229d285f45d5243d0bc2d700b2ab6177",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000006",
+      "sequence_id": "14_169_943",
+      "sha256": "5cc86736b4ffd9ac6057075b5a38109c50b6cbc14a20b867bea84e7c5e87a8b7",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000007",
+      "sequence_id": "14_169_943",
+      "sha256": "7e905ec6bcedbea37e8d0f22fb4d91c0572a5d9ec9cfada73dd6939cc0af2c6e",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000008",
+      "sequence_id": "14_169_943",
+      "sha256": "0d45d211ff92903c9ebbc4648b619710def3e37f9bf5291e460433c6cfedb851",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000001",
+      "sequence_id": "14_171_1141",
+      "sha256": "8b9f676d98d28aed2f11c6be7db45515dfe6d3f1636d3d86465fe01b20321094",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000002",
+      "sequence_id": "14_171_1141",
+      "sha256": "f5acdef53ca8d3b918d52b1d5eb0e717d8d6187424de464be6e88ebe820038df",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000003",
+      "sequence_id": "14_171_1141",
+      "sha256": "19ff502dc03823d2d0cd2096846f91cde3d34567897156d960d45d61a50f0c9c",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000004",
+      "sequence_id": "14_171_1141",
+      "sha256": "dd77c5b427b2195b74741c2ab4db0fff4321a160a43e06f4b6a99fd2d30dafb8",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000005",
+      "sequence_id": "14_171_1141",
+      "sha256": "1094016fd760b03d189af6031a25736e3bae1679dbce3b0b49b4291afab5cf97",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000006",
+      "sequence_id": "14_171_1141",
+      "sha256": "5224c4806efcfa21aeb303f342bb3baffb3db7f0cdc8f363f6a14539c16e1c11",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000007",
+      "sequence_id": "14_171_1141",
+      "sha256": "6e1f2f95ba735db6ae287dcbd8007e8d9b15fc7282d4fc3227c29f6a7528f950",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000008",
+      "sequence_id": "14_171_1141",
+      "sha256": "9fa32077a024be2cf353e6515b96e64e07682cf2d66f7c537d1396f42ca5c158",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000076",
+      "sequence_id": "14_182_1006",
+      "sha256": "fc70ac7b93c3c43b3c97617336f6bfc898250ac20dddb9d6ee2300ff6507d759",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000077",
+      "sequence_id": "14_182_1006",
+      "sha256": "d51b64da5f7601d8785e8ea40aa15ad99a8e97db1a6ecad84aebba894c9996bc",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000078",
+      "sequence_id": "14_182_1006",
+      "sha256": "3214fb03626e0d9172d8f0471d37c25aa9d2c78c1dfc7e5cc0ceb05ac793f890",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000079",
+      "sequence_id": "14_182_1006",
+      "sha256": "c1f31e9bbb92ace40f6860ee3c39d304cb5b25ef06223dee2132c3fb247e8b81",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000080",
+      "sequence_id": "14_182_1006",
+      "sha256": "b771a1964782d0180d7f687ede13856f205c5acdde5bf7023700bbbd9f2e5f9b",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000081",
+      "sequence_id": "14_182_1006",
+      "sha256": "bcb6a91bf20ed031ffd6854ca5015728beab5bad9c1ff48044c8cde15836c963",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000082",
+      "sequence_id": "14_182_1006",
+      "sha256": "da14689e1c000aaf0fe2c26c33b0ab52f8d522b3d509310cd41b10295d9326b7",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000083",
+      "sequence_id": "14_182_1006",
+      "sha256": "f59c93de99d57c26b8647e4922b46c0185612fcd1c5951c8932121696cc3132a",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000001",
+      "sequence_id": "20_699_1398",
+      "sha256": "5077108cea9155cc8c0a2f1416ea62aac5615046c092c769d1a29b76a8a9a9a7",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000002",
+      "sequence_id": "20_699_1398",
+      "sha256": "06837a96d6fa26ed72cb953f3fcce4a79d5a715090cd73483303d666dec8b596",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000003",
+      "sequence_id": "20_699_1398",
+      "sha256": "23fdc11bd5a9d4f8faff27a6f5bc653b9eafe761a747c490d0f790f049a37f9b",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000004",
+      "sequence_id": "20_699_1398",
+      "sha256": "33869a9123dacff3ebf06d280e90d16115edf0cc0609318ee0311bd5d67414b7",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000005",
+      "sequence_id": "20_699_1398",
+      "sha256": "44c1ae27bc6b2714c2e0968cf41fcff0bf19805510856ecee33178b8cc2c76a2",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000006",
+      "sequence_id": "20_699_1398",
+      "sha256": "68b6fa2fe99e92f6895fa70474089d49f0e371763900e82c0a18fb7d8aa8c086",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000007",
+      "sequence_id": "20_699_1398",
+      "sha256": "65bce8a8bd85cd1e26750b00cfc6804c8bd389fe130c4d6ae5cd990b8ee4df8f",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000008",
+      "sequence_id": "20_699_1398",
+      "sha256": "7834a87aa65d69df0f1268db8a71b784ecdf3119533ac618f8be6d79961799a7",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000001",
+      "sequence_id": "20_700_1535",
+      "sha256": "599475741bb8f62a77ac17d0d9f8ad3685071c75f0d7cb98dea248d5b3a6359c",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000002",
+      "sequence_id": "20_700_1535",
+      "sha256": "ada021e4abfc0f500beea95fb8fe2f23f7146091b16bad2957082aa4e7172996",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000003",
+      "sequence_id": "20_700_1535",
+      "sha256": "db9d2b0df3c11c2e8dc670a333372774df36a3532310f49757a7be454611d53a",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000004",
+      "sequence_id": "20_700_1535",
+      "sha256": "efd625fc9bc4b8186cf62707320ac9aee22cf6412c5725305767dc91be37bb12",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000005",
+      "sequence_id": "20_700_1535",
+      "sha256": "073bc05980016e6e3185d83b76e46909d4adac9367781a21541863593b74197f",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000006",
+      "sequence_id": "20_700_1535",
+      "sha256": "ac6ccca79bc1c9c1ee7681a7745903c7dd07389d4a09308aaf2e76f2ddb5bf30",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000007",
+      "sequence_id": "20_700_1535",
+      "sha256": "38b5a414600f0e3377f8d079425f45bed3d627136ed9ec4d8f6cffcb41f3b303",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000008",
+      "sequence_id": "20_700_1535",
+      "sha256": "cc1665f32615a5172332498378ba5eb7984e97290190b7bcc91c1f1cc73846dc",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000001",
+      "sequence_id": "20_782_1955",
+      "sha256": "cb7a4052a29519c494c333d4651ee002e9720bd05be6515d725e04a3565efc6e",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000002",
+      "sequence_id": "20_782_1955",
+      "sha256": "fd805f7754ff9afd2effef5614bd68ebbf2d27675f42cf1974ccca599da60cbc",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000003",
+      "sequence_id": "20_782_1955",
+      "sha256": "3611cb8f5d087e4afdd722f40fcf80960a54f515ec34994e78ee55e1e374dee3",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000004",
+      "sequence_id": "20_782_1955",
+      "sha256": "abb9a787580c6068e3c136253f7c23bec0bbe625fb760977bb046b5b0580a7dd",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000005",
+      "sequence_id": "20_782_1955",
+      "sha256": "de502941bd19dcae03ee60c7681379d060542095477ae03aa15c368c121ef921",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000006",
+      "sequence_id": "20_782_1955",
+      "sha256": "8e61ae5bb929a8fa1d231da9a481616e923bdfbb83f115ea9f4b2cb3aae03a35",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000007",
+      "sequence_id": "20_782_1955",
+      "sha256": "57ff852aee0284cde5dec1f4c85dbe35fa6aabc723792632fefaa703ddbdb235",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000008",
+      "sequence_id": "20_782_1955",
+      "sha256": "78d7e3b03e35f7730a306f16a5d3ac96e6abf592eec6465046c813b87f89cfde",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000001",
+      "sequence_id": "28_1008_2886",
+      "sha256": "e8758740eddda6d87f67b8f52576c1cafa686360ca515fa43a09a93b059831a2",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000002",
+      "sequence_id": "28_1008_2886",
+      "sha256": "d8ddbcfda8f27f6629da91875b6f77a604419bc7259259fcaecc2dabca25f965",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000003",
+      "sequence_id": "28_1008_2886",
+      "sha256": "46b8f4277d01fbd9aa795efc680632552f6bbc6c8623bd7151670c06ed445ab3",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000004",
+      "sequence_id": "28_1008_2886",
+      "sha256": "dc45ef248759d29a25ba00532bc72cc952b4288105b354f7560b61b574c10a7c",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000005",
+      "sequence_id": "28_1008_2886",
+      "sha256": "19ab08f8d4b67da8f4a370c713efcbc1010f3b521809f4fc66b9ee0b1f274d2a",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000006",
+      "sequence_id": "28_1008_2886",
+      "sha256": "8c270030c2d38775bd3fcc1b7cad157f75b85e85003ddd924c1fbce1fe57f5c6",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000007",
+      "sequence_id": "28_1008_2886",
+      "sha256": "7b9704a429b5b769762b5be513c85aa15a5f00a2f9d32cdfd388444f86f2a464",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000008",
+      "sequence_id": "28_1008_2886",
+      "sha256": "36cd700c9f20b25a91105cf6668e4e01306f11de12e505a9603f3fd6eaf628c7",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000001",
+      "sequence_id": "28_961_2790",
+      "sha256": "4385252cd65ecd4cbe4fd4591476fc0d87a2cc5051f95e34aa472fc2963472dc",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000002",
+      "sequence_id": "28_961_2790",
+      "sha256": "61e0c398804f73eb2ae830a15dd95472c12081207d74b4fde01fc19d555706db",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000003",
+      "sequence_id": "28_961_2790",
+      "sha256": "d53bfe23fb16ba4319ea7ed0e6df0ca2e889a5f85f633a000e6a0c52bb3f5e36",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000004",
+      "sequence_id": "28_961_2790",
+      "sha256": "728fdd0baf08647eb1ffb8af01da6dcede90647e13a03c313924a31aa59f2388",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000005",
+      "sequence_id": "28_961_2790",
+      "sha256": "bb68ba362b9c435b07de3bf96d212221f6b861edd9b57ef528fadf9f6ee29f17",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000006",
+      "sequence_id": "28_961_2790",
+      "sha256": "d67ba95c32b69158a81903f9407a56b537736da61fdf67b5411bbd05110082e9",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000007",
+      "sequence_id": "28_961_2790",
+      "sha256": "b81f11ef3edd6d600819e24cabb955ccf2669458a95bccbf9d36fdfd689f0299",
+      "split": "train"
+    },
+    {
+      "category": "cup",
+      "frame_id": "frame000008",
+      "sequence_id": "28_961_2790",
+      "sha256": "721529e97f8f40e11dbe3988e55ec75ee06647b690e86001a380b72251824eff",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000049",
+      "sequence_id": "110_13050_22740",
+      "sha256": "b19aefe3b54f344e88f69bda60afdcaada6befc2babc9f9ef36245e09afa1b63",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000050",
+      "sequence_id": "110_13050_22740",
+      "sha256": "bfda2536529dc06d8821397f5ed861a6f854320d2a55338f3bdde20932ef3e66",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000051",
+      "sequence_id": "110_13050_22740",
+      "sha256": "add312335047c438dac357849fc1967f2101793d531dc5472327c3c7552f649c",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000052",
+      "sequence_id": "110_13050_22740",
+      "sha256": "a6364714e259e763b27d93cb1120da62101dbc1be391058f128e0fdf08f2c080",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000053",
+      "sequence_id": "110_13050_22740",
+      "sha256": "8ee0d1514928cb96357613cc4c09d04965f7ff882c2501dab063ab3138d668d4",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000054",
+      "sequence_id": "110_13050_22740",
+      "sha256": "888c3c9dea9d02b6016afa59914a0766b31eac978751048d2e305ac2bd8eedd9",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000055",
+      "sequence_id": "110_13050_22740",
+      "sha256": "9ec098d54c4bace6d9739417b3f74295f79d037dab63f375afabdd190a4a75a3",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000056",
+      "sequence_id": "110_13050_22740",
+      "sha256": "8f9285bc6a7c16ed30d4a5e756a8097fd48e2bdbc732eab716f52b2cb2a4de9a",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000001",
+      "sequence_id": "129_14950_29917",
+      "sha256": "6b7da788d5f0e440e7c5fce0b5fa7d1444003781ddafd80a27194111b36465b3",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000002",
+      "sequence_id": "129_14950_29917",
+      "sha256": "f0b1de3ce88842d5cbffb715398f9b0543922b6f5cff069bd1fadf9990b8f71e",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000003",
+      "sequence_id": "129_14950_29917",
+      "sha256": "dda52eaf0c5432b0935575a35333631a74728a2de92309ec17627f854631b948",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000004",
+      "sequence_id": "129_14950_29917",
+      "sha256": "8a95518896d57a4f87029f7d46475b08b145102ba0546838ebb01575e3f13beb",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000005",
+      "sequence_id": "129_14950_29917",
+      "sha256": "565d9feb3c4423ff845c37b483962fe244fc1464d976cc8f98dce3e6763a1d52",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000006",
+      "sequence_id": "129_14950_29917",
+      "sha256": "0faffd1326adaacc795e3e9a51d6ab233f0f2fd4988353082462eca2fc51a6c1",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000007",
+      "sequence_id": "129_14950_29917",
+      "sha256": "b7f04fb278fc5dccc270a8a1852d6642a7aedba550d48c6bd72ae2b214e343c7",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000008",
+      "sequence_id": "129_14950_29917",
+      "sha256": "66b8bbb152f3b71a78519107ccd94183a70f9c4770f08fe3d4e148565d0be8b1",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000001",
+      "sequence_id": "189_20376_35616",
+      "sha256": "939d6cc210558584c982c4f7abb156b804668373b9674557e52fb57d4925a27c",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000002",
+      "sequence_id": "189_20376_35616",
+      "sha256": "c227a60f655d215449641b8e12189d62b970ba5b4e8f9043d4163ea24af0ce83",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000003",
+      "sequence_id": "189_20376_35616",
+      "sha256": "f0954589dce370e8cb0bc5abfa2b85052a236eaf04e6d5443160e86ac3775f1f",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000004",
+      "sequence_id": "189_20376_35616",
+      "sha256": "ee67131cb7927c39095b9cb4894a4da754add3946d410fd2c7854a4bb978e630",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000005",
+      "sequence_id": "189_20376_35616",
+      "sha256": "4ecc2013811a83454478a54a57c954515d784ee1bb0132ed1185dc2e7ed7aad3",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000006",
+      "sequence_id": "189_20376_35616",
+      "sha256": "291f39676d972b7c46eb1392332d02110745011db7a74136bf64e19944d0102d",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000007",
+      "sequence_id": "189_20376_35616",
+      "sha256": "60fd871bf0f643d04876181290bf441e1097c8d80154d7ac51185f4699e37d24",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000008",
+      "sequence_id": "189_20376_35616",
+      "sha256": "e6a3f6b8f44a3316099d8d0758c4100028ff726e8b6375886465e1cd2e56ee9a",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000001",
+      "sequence_id": "198_21296_42378",
+      "sha256": "eb99f4d96b53780014c4d09e17ab04b2ce43ae6af762d5ad46557191ba51cfc5",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000002",
+      "sequence_id": "198_21296_42378",
+      "sha256": "8e6be94e31ea7bf546a6408edca193b971e9746f35399f281f951030cc81b6cb",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000003",
+      "sequence_id": "198_21296_42378",
+      "sha256": "288fdf3b54f7fbf428665af78d053fbbdfebed5cf9cf5191fb62cf1ad284b4d1",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000004",
+      "sequence_id": "198_21296_42378",
+      "sha256": "d9f62ba50cb98a929d04134602d102dfbd1cd073615eb677c787e88d2d89b9ff",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000005",
+      "sequence_id": "198_21296_42378",
+      "sha256": "f2cd9af7fad1d51ed023e60d899b0beb1525fd75452fe05764566305154fa59a",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000006",
+      "sequence_id": "198_21296_42378",
+      "sha256": "54784535599146350da250e19743412d0be054adbef1d0c7b9946def225c0276",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000007",
+      "sequence_id": "198_21296_42378",
+      "sha256": "cd8878ff026aa46337a03010d8b7c093798863c0d8a3ca7764edbb16a10f2e32",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000008",
+      "sequence_id": "198_21296_42378",
+      "sha256": "21999764d18dcb6929ad1e7baba364c45e48af5cbe93a6388fcfb27f932002be",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000001",
+      "sequence_id": "220_23189_47106",
+      "sha256": "3c3605e6f90ac04b21cec459d37ef4d9d968892beed7d333210175278610fc51",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000002",
+      "sequence_id": "220_23189_47106",
+      "sha256": "2e0cd6cd7a92b34b4050cbb030f67256615bc10273d4fcc3595ee8ec97a0c461",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000003",
+      "sequence_id": "220_23189_47106",
+      "sha256": "679ac7432e27f288058acd53be14f3892129a9815ada5f40f6898ca7f6e8f605",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000004",
+      "sequence_id": "220_23189_47106",
+      "sha256": "9ff43ce238e135e16519d45fc8c38094084b2ffb417fab53991cb56c534c615a",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000005",
+      "sequence_id": "220_23189_47106",
+      "sha256": "dce0e5af579bbc2a66e20544faa3893288784403e30bd1f8e4dc94715e65fb4b",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000006",
+      "sequence_id": "220_23189_47106",
+      "sha256": "fb253321a3f1e6bac491eddce87f6987a0afbb10c088e56d627d53649b74f121",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000007",
+      "sequence_id": "220_23189_47106",
+      "sha256": "8ffcb27baa914d65d9c2e41786c7f753f8f0618b9e822c46a6cc0e27e553baee",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000008",
+      "sequence_id": "220_23189_47106",
+      "sha256": "487b841af9daa70369e3af02740313b539ab0af99797ac9454afaa12389f0bee",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000001",
+      "sequence_id": "220_23195_48760",
+      "sha256": "b196b7a950082a57edf5ba011c279a387a922b126c0bd3e3def707639bb3a29e",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000002",
+      "sequence_id": "220_23195_48760",
+      "sha256": "9f30bac9f2564eadee95b53270cc48eb64074e26c9616c07796d13a0fe5df037",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000003",
+      "sequence_id": "220_23195_48760",
+      "sha256": "0a77ceb37c1076653471afba8b5994d37fe9f4c0668628a63a84564b1642b608",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000004",
+      "sequence_id": "220_23195_48760",
+      "sha256": "e26f12a1b6579d9e5b9d10e018d8a3d644c57109a131e5174755e34244f93e23",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000005",
+      "sequence_id": "220_23195_48760",
+      "sha256": "04ad79f161703c52daef91351f89446fa085dc76cd4cf14119aad07e2ff6deca",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000006",
+      "sequence_id": "220_23195_48760",
+      "sha256": "3448fa523491137ea8b49cce02a7c1a2777f187ce20dd0078273727add192036",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000007",
+      "sequence_id": "220_23195_48760",
+      "sha256": "3b1f6cb0c69fbc42b455adb23412b55e489bf6aaa0e255008f15d9273c382ff5",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000008",
+      "sequence_id": "220_23195_48760",
+      "sha256": "d2d5b544dcb8a154e0a5f39504732cfd97e84729ee8e971e8e4c620817b788f7",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000001",
+      "sequence_id": "239_25242_50951",
+      "sha256": "b4abb283c255c309bcfe57f0dbab3a14e7746d013203312e7758b8217e7a3b70",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000002",
+      "sequence_id": "239_25242_50951",
+      "sha256": "685ff3cb482ed4d5ddd4702e4d6c9ada8be78c47c7ed947e6229177893ee8f95",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000003",
+      "sequence_id": "239_25242_50951",
+      "sha256": "5f3c3fd74da6b55dedaba08653382209b93ad5c6a67cd4a14736b94bf50867d1",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000004",
+      "sequence_id": "239_25242_50951",
+      "sha256": "7834f0f2c07902ee17f1c58acd5e503e0be48bb407f2a3eb20575b65e1077f8d",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000005",
+      "sequence_id": "239_25242_50951",
+      "sha256": "e64220a4ce03a05513842a3f177694ed22d0e985115a8a63d5f73c5870667013",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000006",
+      "sequence_id": "239_25242_50951",
+      "sha256": "8b2252d9d15546c33616ef861ad2a14fad7a1762728badd9120844a9bead8718",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000007",
+      "sequence_id": "239_25242_50951",
+      "sha256": "263fc9955da3bb33ca52a9ff937b6424e6e4e19458711acf229778876877f112",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000008",
+      "sequence_id": "239_25242_50951",
+      "sha256": "0268b962b4a99db4313b5100e1f0902bf42593673c4fb21b0ac6347ec6ebb2ec",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000001",
+      "sequence_id": "290_30775_58779",
+      "sha256": "23c767e50e950cd732b66e10929fdb7ae67a4e100de678628443696a10f2f774",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000002",
+      "sequence_id": "290_30775_58779",
+      "sha256": "b580b51404bf648f421ca419117c4088fd5c47837ed93188bf75d07054f4d664",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000003",
+      "sequence_id": "290_30775_58779",
+      "sha256": "c0a16222bdb6a3911a71a5fd00197c6437bba22d28800e59fa41d9f3ffaaf2e3",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000004",
+      "sequence_id": "290_30775_58779",
+      "sha256": "90c868f1ccfafb353a42792fce887ef804396b8caa84dabd4a615a26890d777b",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000005",
+      "sequence_id": "290_30775_58779",
+      "sha256": "923fa84f0c2c5c25b4aca0f6262a0ef15c6286e8408b09b0d58f3c795ccb09a6",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000006",
+      "sequence_id": "290_30775_58779",
+      "sha256": "f7dacfbd1878857ff2ce7a2cfa03511401d7573965af560fcecdd13b7231ef83",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000007",
+      "sequence_id": "290_30775_58779",
+      "sha256": "b390dedbf9f301813c16cb4a5458b262a45c3c07d41fdea27cde5579e6694c3a",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000008",
+      "sequence_id": "290_30775_58779",
+      "sha256": "8737141f7401b21c9f284e78115f86b03e369266ddf8783f7053776c0b281443",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000001",
+      "sequence_id": "350_36741_68634",
+      "sha256": "2b64c8b194df878fd51d3e77719a646bf29204451724a8803febed92037ebc30",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000002",
+      "sequence_id": "350_36741_68634",
+      "sha256": "5005b31642367e07bf71f9b078b6795dfe7883b45cc21d8d7e36196956f03c96",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000003",
+      "sequence_id": "350_36741_68634",
+      "sha256": "bdf0198c6f61eea0f165bf9d741e33feef0db7f8d2166a9a4ba31b74bce278dd",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000004",
+      "sequence_id": "350_36741_68634",
+      "sha256": "5aba76a9ba8e1670ae6548d78a3ffc22a046feb271a4e0be4166f83d6660ae33",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000005",
+      "sequence_id": "350_36741_68634",
+      "sha256": "71364818c76bffe3b4596cea0ea69b83424d41194c963fbedcf44300e9b35537",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000006",
+      "sequence_id": "350_36741_68634",
+      "sha256": "de3b9a66ce36d59db32615dd10201cf294bd37e6a7e7009cb883142a89b3c6bf",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000007",
+      "sequence_id": "350_36741_68634",
+      "sha256": "3f7ed6d0938ebd03d999ed631c7efe542d8b00da4f278e9a028a2b55058198d5",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000008",
+      "sequence_id": "350_36741_68634",
+      "sha256": "14ad249828fb7c002ed046ae9f530800f348a4b58e15a1d986584c6fb88c4a9d",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000001",
+      "sequence_id": "366_39353_76420",
+      "sha256": "cacb37b6ce2b09864a488b87fab39f617fa2df3b3bcab23918a012c2f22b4b95",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000002",
+      "sequence_id": "366_39353_76420",
+      "sha256": "70c7889962180de460bb25f6e9309f5155481894c5f02cbef30a5d0216e1d96d",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000003",
+      "sequence_id": "366_39353_76420",
+      "sha256": "5192594c537ccb2062b3d2caca3b80e13c7d5e770b4841020249d573569faad1",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000004",
+      "sequence_id": "366_39353_76420",
+      "sha256": "0daec6fd29678ba8250fd94c8ed268d2356d95f13ce2861b56b51f24a79e4723",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000005",
+      "sequence_id": "366_39353_76420",
+      "sha256": "a694a3cb0ddb61971fd165278e9be9b06320e1c37ec5e241a374dcc0ceef4be7",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000006",
+      "sequence_id": "366_39353_76420",
+      "sha256": "d9f445c67f17d31a72f3f0f47f1cad72ae1575608de5c89259e4e59b121e5634",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000007",
+      "sequence_id": "366_39353_76420",
+      "sha256": "df49c51f596d8a5fe7a954406aa278436604f2b7af40cc598616965982fff790",
+      "split": "train"
+    },
+    {
+      "category": "donut",
+      "frame_id": "frame000008",
+      "sequence_id": "366_39353_76420",
+      "sha256": "c42f5f77d31daff8c969526610c9c67a0abd33754b1642e21be08d1a02ceb2dd",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000001",
+      "sequence_id": "110_13066_24812",
+      "sha256": "f91b2893da75c954537ee46995082b98af0e1fe107d268ca70f975dcf40002d2",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000002",
+      "sequence_id": "110_13066_24812",
+      "sha256": "318967a17bb086193a93656e5cbc98c4df60aec7f792d30899b3b36fe25130d3",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000003",
+      "sequence_id": "110_13066_24812",
+      "sha256": "0f13c9361809088131096c3b85cf91bb71925ed1ff6190ef3e12a2111fac3645",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000004",
+      "sequence_id": "110_13066_24812",
+      "sha256": "240df18cec37680a645e342b2b2c9366f7e99ea572ff70123cdef962a4b5445e",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000005",
+      "sequence_id": "110_13066_24812",
+      "sha256": "deb1a376b8dcdc946d362221a0e490dc734a46b288c9dc51b5b35a157c075fa5",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000006",
+      "sequence_id": "110_13066_24812",
+      "sha256": "08da8a0794411ce7f1837be9617860b539eff2c71a0c11f2cfc52200641f83ea",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000007",
+      "sequence_id": "110_13066_24812",
+      "sha256": "63bc151950af46307971334a39e56b0adf7243d3ccc431afea10a787dbe3c577",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000008",
+      "sequence_id": "110_13066_24812",
+      "sha256": "66253fc077e4cd0d6b87914e2badb037db393456ff551a1b17260e436c723d7b",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000001",
+      "sequence_id": "110_13069_25642",
+      "sha256": "c38990ef02de1091911f06101e194c6704673caccd66b6254aeefc105877e96e",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000004",
+      "sequence_id": "110_13069_25642",
+      "sha256": "366a435f63996b715a51b19bad1790ee94a8a0edb5b26f3e998d969eb8d64583",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000005",
+      "sequence_id": "110_13069_25642",
+      "sha256": "3bb52c460d4ee380fb98a2e0cca1ce98a5bdd46c1c9e46175bd5f4583fcb4c65",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000006",
+      "sequence_id": "110_13069_25642",
+      "sha256": "ad7da3c963a7a115e080b93d0eb7841bc03bd1259e2170b3d09558ca81137a2d",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000007",
+      "sequence_id": "110_13069_25642",
+      "sha256": "817c6abfa02b135360fbc575211f9ca409cf335323a0bff7799b618aae6e26dc",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000008",
+      "sequence_id": "110_13069_25642",
+      "sha256": "db0f761d89563b3484a2d8c84f81a6b1df6263a2b85af590505b66eebe559d06",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000009",
+      "sequence_id": "110_13069_25642",
+      "sha256": "9ca4941aaf41de8a655f63af8664433a43393d959da7729def37c301a6305fa8",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000010",
+      "sequence_id": "110_13069_25642",
+      "sha256": "2841f788b6734cce2ed9933d9d79ce207589f4e35ab4f7160cafc88b05b95480",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000001",
+      "sequence_id": "120_14050_27574",
+      "sha256": "667e15f90fe564a309bae255b00d9a34b12001a88b2796fe13fe3cf124ef89a5",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000002",
+      "sequence_id": "120_14050_27574",
+      "sha256": "19794ffdf865f8e575aa19b278bc2d039d21d1c9cdd08e6577b05dad7c9cb5bf",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000003",
+      "sequence_id": "120_14050_27574",
+      "sha256": "179545b4e204d9e4c621d63019dfe74cb07ac60b7b61f0f7b071e00805412caf",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000004",
+      "sequence_id": "120_14050_27574",
+      "sha256": "6946cdbd84ea68184672d538ff87f391eaacfef0f0e1190b7da0bd80108f8604",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000005",
+      "sequence_id": "120_14050_27574",
+      "sha256": "9be99d5fae4f9c7c2bed06369eb0631063404216bdeb60bdd47553f8cf462dae",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000006",
+      "sequence_id": "120_14050_27574",
+      "sha256": "c50e8db05fbd9e28af4ceee9772e5d71e609f0acd49b38631b7b7e25f17f9e2c",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000007",
+      "sequence_id": "120_14050_27574",
+      "sha256": "891b05c975d0b71a38fd23f36b27fd9afbf48f994af0373f41f4fc3c5072529f",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000008",
+      "sequence_id": "120_14050_27574",
+      "sha256": "96c5022d48327dd35db25e2326674c25838e1f8ee682e43020e3ace304be055a",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000001",
+      "sequence_id": "120_14057_28179",
+      "sha256": "4d4c6f6c9cf1d7f1495e87eaa290e5de6cea2f696baf2ca262f4cdbd9fc4056a",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000002",
+      "sequence_id": "120_14057_28179",
+      "sha256": "7e9471a3a3778a98d0320167d18143d283dc0060cd1a54eb9065f02dddd15ed3",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000003",
+      "sequence_id": "120_14057_28179",
+      "sha256": "59778ede412683c843a84fee4b0d4a37e2c92fc32b304d690c5891b1e2fadbdc",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000004",
+      "sequence_id": "120_14057_28179",
+      "sha256": "8f89d92e812b322081cc69c91b51d4936514d83b31fb8b279024ac53a86c8303",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000005",
+      "sequence_id": "120_14057_28179",
+      "sha256": "fce961af1f2e87e92baf146e547d4a61f4dd57f1bf6d1c3bb3936e23811a27ff",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000006",
+      "sequence_id": "120_14057_28179",
+      "sha256": "ef0167aaa1495dbe187fd8b5ffba296ceafa780a3aa721f6b2cb9e18de5de3cb",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000007",
+      "sequence_id": "120_14057_28179",
+      "sha256": "dd88086533534636ef6591552e6282c86bc7e891126bda78f8cf8e1bfe234e13",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000008",
+      "sequence_id": "120_14057_28179",
+      "sha256": "c794e43fba15bd3562b633e9f2c6eda2df65b54e12cd78d2e07dbc4cc4a37f48",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000001",
+      "sequence_id": "129_14954_30336",
+      "sha256": "33815b1d48d4c06a0a1662227300ef5ecedd55054e62fc1e895bec1b04f65873",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000002",
+      "sequence_id": "129_14954_30336",
+      "sha256": "1a81190fefcac7ebab279de322b26973b471e4ce91711049705f8b81d84b757c",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000003",
+      "sequence_id": "129_14954_30336",
+      "sha256": "0a3bc7136851e57a7257e215e81739928cb12d90aa9fb4c93379712a4259f368",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000004",
+      "sequence_id": "129_14954_30336",
+      "sha256": "ae7bc410325acd45360ba1c4f59713034df635a6487761881495758881eca690",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000005",
+      "sequence_id": "129_14954_30336",
+      "sha256": "abc7bb4180115d52a2245e69bf921647f39abd7f4784ceff5912ceb474372ef1",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000006",
+      "sequence_id": "129_14954_30336",
+      "sha256": "0adce24fe13190b089798c3d569201df6e6d0c353e6e9b3ce01945668b56dab2",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000007",
+      "sequence_id": "129_14954_30336",
+      "sha256": "752b8dd11aaca760e9e5ddb1b714bd23f1063d6be3032a516fd9aa1675d735e0",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000008",
+      "sequence_id": "129_14954_30336",
+      "sha256": "974e8ba3a68d223e90afb22a1aaa6ed270f3c1fc5c8116de6b2ebf4f980e5c11",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000001",
+      "sequence_id": "12_106_602",
+      "sha256": "e9dabb50d2ac04d63107cc88f8bc06602fba4268680e4b273eee2c12a17e8413",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000002",
+      "sequence_id": "12_106_602",
+      "sha256": "585e67b7b939307427a8127007fcad557f342a5553cc2d0dcdf61239e53b5d76",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000003",
+      "sequence_id": "12_106_602",
+      "sha256": "78136142d1b71f3123980d5aca8adbe81b87651f99558ddac731530bfec1e836",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000004",
+      "sequence_id": "12_106_602",
+      "sha256": "07cb74e53c032db585cbe13c1f8a67b2c9405b54ec21c1a5243e462c59eaaeb2",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000005",
+      "sequence_id": "12_106_602",
+      "sha256": "c021ef240e75773407d494675ed7d299e0ef067217cb6a6dc17dd4f5f09f9b76",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000006",
+      "sequence_id": "12_106_602",
+      "sha256": "041b0a8945c8bb8205a4fb392a338f2c2bbb39b3f87a66bd783446e240a8e520",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000007",
+      "sequence_id": "12_106_602",
+      "sha256": "bee15d559e06132a6f660c7bdc5ee319486b63b242a75c06f87b64fee6513a0a",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000008",
+      "sequence_id": "12_106_602",
+      "sha256": "654d14c3d62c37dacc4e766c2410f74900e92380d9f72f574b242ea7c1399b57",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000001",
+      "sequence_id": "171_18581_34012",
+      "sha256": "ad62e172a00057aaa280a110b06916caac5b1908121939a58ae45ecd4f232d44",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000002",
+      "sequence_id": "171_18581_34012",
+      "sha256": "ad62e172a00057aaa280a110b06916caac5b1908121939a58ae45ecd4f232d44",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000003",
+      "sequence_id": "171_18581_34012",
+      "sha256": "35eaa1c7aa20bc19a9b3c38bec9fa61c5696edf126d8ce6eeb3482e2f4ef9855",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000004",
+      "sequence_id": "171_18581_34012",
+      "sha256": "b6984cad916cebcd4a5057ca05f680d711cfa8fa3f127f27c48052b409f45060",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000005",
+      "sequence_id": "171_18581_34012",
+      "sha256": "25bc74f64bea963f5532cad5ae1c435998031414ba477355a7f15cb6650aa534",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000006",
+      "sequence_id": "171_18581_34012",
+      "sha256": "87fd43e98f42d6547e5e1601d13e0e52b4c658b7f47c3321c11ce4b13655564c",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000007",
+      "sequence_id": "171_18581_34012",
+      "sha256": "4a2c7dfac27030f9c712b22c84407250968f4183e16509a5522223e78a208088",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000008",
+      "sequence_id": "171_18581_34012",
+      "sha256": "95570d0ae45998fbd0b310ee3ef073e38a3de82c335bf2040a068e8cd553aa6a",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000001",
+      "sequence_id": "171_18666_34366",
+      "sha256": "e51e2053efd6ed7d5bde4182195c2f7124595050726f53d86c0e0606f67e62c6",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000002",
+      "sequence_id": "171_18666_34366",
+      "sha256": "e51e2053efd6ed7d5bde4182195c2f7124595050726f53d86c0e0606f67e62c6",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000003",
+      "sequence_id": "171_18666_34366",
+      "sha256": "e51e2053efd6ed7d5bde4182195c2f7124595050726f53d86c0e0606f67e62c6",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000004",
+      "sequence_id": "171_18666_34366",
+      "sha256": "488f5b3773fd042fbf037a4f0c68ba4da55c23f910b7499012e5b2b3fe494f61",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000005",
+      "sequence_id": "171_18666_34366",
+      "sha256": "43271296102cd143ed7f204e33454314fa33ca02991bc680cae5cfc9a9a2904b",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000006",
+      "sequence_id": "171_18666_34366",
+      "sha256": "a694a08a599dc424d9164ee94e83f82847593872bf281d50b175cfa18951314d",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000007",
+      "sequence_id": "171_18666_34366",
+      "sha256": "a694a08a599dc424d9164ee94e83f82847593872bf281d50b175cfa18951314d",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000001",
+      "sequence_id": "189_20377_35618",
+      "sha256": "2df1b909b957dc77ebe14890ed64dfd1039072dc0b329e79bc1f60657eac0b40",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000002",
+      "sequence_id": "189_20377_35618",
+      "sha256": "c350d8f797b489e3fe80db0a245db20f285573fb3f1120162d3cd041bf9d63ff",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000003",
+      "sequence_id": "189_20377_35618",
+      "sha256": "da98beecf93f885b6d369ded20676c0ca12d51b4fa3bedf574178c4d23938a24",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000004",
+      "sequence_id": "189_20377_35618",
+      "sha256": "fd41f8681b6d41a1d1d26360258f63cd16ae8e6bd51c3cd1e6d1bc8193cfcdaa",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000005",
+      "sequence_id": "189_20377_35618",
+      "sha256": "695f81678b7306f9b2a7ee2185fdc7898cb2e19ab42f5e178186bab07f1e474a",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000006",
+      "sequence_id": "189_20377_35618",
+      "sha256": "858624819b43313bb3b9282edeafc37da9874a9c31364a8a88a9936d0720fc0f",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000007",
+      "sequence_id": "189_20377_35618",
+      "sha256": "d911bbda2ed5715a6c2b77b2418535d6c9d0cdea7db063257937e140f0c4cfe1",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000008",
+      "sequence_id": "189_20377_35618",
+      "sha256": "94846a10e222edfbbc52d2b0efbbb43526c6d61c2ee06fc98076d770cb0625fb",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000054",
+      "sequence_id": "189_20398_38586",
+      "sha256": "8060f2e01d752c74655f128844f3758a3037cff9c6aa4727c2da5b69aa2a27d7",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000055",
+      "sequence_id": "189_20398_38586",
+      "sha256": "7e5b2422ea330ff5d3180e3452ec5a4f285ab8996d2e1014418ff981b8519713",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000056",
+      "sequence_id": "189_20398_38586",
+      "sha256": "b637c111db6e7b3912f622b44a39f36833990079a15743fed346b658f73cd4f7",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000057",
+      "sequence_id": "189_20398_38586",
+      "sha256": "82fe6bdca10dcd6c4b425ca5baaa29a359d2f81eb28c10f106778e049ba61c7c",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000058",
+      "sequence_id": "189_20398_38586",
+      "sha256": "98a7ca1d5b39496d91d03d3167ecb7947dee19e92433c010cf15f8b515781f00",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000059",
+      "sequence_id": "189_20398_38586",
+      "sha256": "4bac49c1a304fafa7a266eb4fd9ae14d7e2d7e744c92c17ef3d883c2a2888525",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000060",
+      "sequence_id": "189_20398_38586",
+      "sha256": "8ed914fb8b7c440ff61863010a40ba6975d4afeec7249917554922ba3acb97b9",
+      "split": "train"
+    },
+    {
+      "category": "orange",
+      "frame_id": "frame000061",
+      "sequence_id": "189_20398_38586",
+      "sha256": "31fc4dc1f96b129dc34775299482866463abb73d9755acf35beed1010453d0b7",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000001",
+      "sequence_id": "171_18580_33862",
+      "sha256": "de04f1062bee666aac8413db0c50e612a4e3816ec08627a2916560dba247e0af",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000002",
+      "sequence_id": "171_18580_33862",
+      "sha256": "de04f1062bee666aac8413db0c50e612a4e3816ec08627a2916560dba247e0af",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000003",
+      "sequence_id": "171_18580_33862",
+      "sha256": "de04f1062bee666aac8413db0c50e612a4e3816ec08627a2916560dba247e0af",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000004",
+      "sequence_id": "171_18580_33862",
+      "sha256": "a260a0e452faa069dfc9ac814226cfb5b20f9188060521938d140b68f55cfc86",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000005",
+      "sequence_id": "171_18580_33862",
+      "sha256": "6d38bc0ff038102f0ce967ffc7960f60988c855c4ae54e4e4dd0056c1b0adc1f",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000006",
+      "sequence_id": "171_18580_33862",
+      "sha256": "6b7d85f87ae9921f7fc311727fe90ff930b0cda597b9dbb853cb323ee0779a41",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000007",
+      "sequence_id": "171_18580_33862",
+      "sha256": "d05a65e87b53cbbdede50b93f7cbde4871c2d0f903d3cb33e7f428049b04394a",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000008",
+      "sequence_id": "171_18580_33862",
+      "sha256": "f0ceeb3ecb80b60cb89948aea3c1f13a3ba0a50af3233640ad2ec5d7d7cea79b",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000001",
+      "sequence_id": "189_20381_35632",
+      "sha256": "ef2640e025a9fc17e7d13f2b605fcf21347af2f7f5303d2c1938826ef3ffedb8",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000002",
+      "sequence_id": "189_20381_35632",
+      "sha256": "c19265886e328f2c34d71574521024a56fd31b74749ee24d1f33bce0623b046a",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000003",
+      "sequence_id": "189_20381_35632",
+      "sha256": "435182bfa41a21e2b69287a129d147173e9faa6e1db21788de69a142737a1d72",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000004",
+      "sequence_id": "189_20381_35632",
+      "sha256": "9560467fc7b67e71a529a59c8291671535d3e216acff96f9e105bd3e5992ced4",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000005",
+      "sequence_id": "189_20381_35632",
+      "sha256": "5c79b8a659047588382e22b1b8df76cc24cd66db62b6ebb5a3afec4d52151501",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000006",
+      "sequence_id": "189_20381_35632",
+      "sha256": "93c51f46b71d27739de09cb3823a7ff86116abdd80efaef80f22c80564186400",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000007",
+      "sequence_id": "189_20381_35632",
+      "sha256": "e4f4eb0981476a7b5a747445779fef8c000ba47cd10166c6c730e0e2cd6aa677",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000008",
+      "sequence_id": "189_20381_35632",
+      "sha256": "4f7213a7063c5e251eb72547ed8ec12dc1b83707f27ee116eed1531a11e52fb0",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000001",
+      "sequence_id": "189_20384_36754",
+      "sha256": "76922bbb4a85a0726a8974126fec31f0986caec5494209ff80fa5ffc41880d8c",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000002",
+      "sequence_id": "189_20384_36754",
+      "sha256": "9611c328485a10caa7f80b4b08c0e9798ceda7da8a1bd14539d63981c86d81ca",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000003",
+      "sequence_id": "189_20384_36754",
+      "sha256": "15d3623cb6a1df85031e6b539a1129fcb5614dbe55311688aca7df311d7bc10a",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000004",
+      "sequence_id": "189_20384_36754",
+      "sha256": "e1ed3170edb6c6507259200c56fa98210ad4b6861744a63ebcfc7e16d2cdbb32",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000005",
+      "sequence_id": "189_20384_36754",
+      "sha256": "2bb8f749895a8f6193ccc87904f5ad63df013c86b307ebad76553d6cec0e768e",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000006",
+      "sequence_id": "189_20384_36754",
+      "sha256": "d507c601672feee9b12030120830c0b3723b4107bdad176a3878f42bdf742ec2",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000007",
+      "sequence_id": "189_20384_36754",
+      "sha256": "5e5deb1f4d119b2d8497e630b1fc77c9b6f462fbd05d56f97587a683fd3a2cc1",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000008",
+      "sequence_id": "189_20384_36754",
+      "sha256": "893012626fc51b89c895b1d190582c2265ff52672f7e75f655acf410adffc9ee",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000001",
+      "sequence_id": "198_21276_40259",
+      "sha256": "12a5c6dce796e7b8d8d1814a79aec08a0ac5eab20101fe725d3f4fd53acaf34a",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000002",
+      "sequence_id": "198_21276_40259",
+      "sha256": "c694771bb6c525a4185edf57bff6c846dd0360335c337b3638f1b02c3844d4f9",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000003",
+      "sequence_id": "198_21276_40259",
+      "sha256": "ac96352896960ae7446613f68e85c5b3ea4d9007fee5a127581c6d0f4dbdb618",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000004",
+      "sequence_id": "198_21276_40259",
+      "sha256": "88ce8f8ccf466f068c886690f23cb56c60fec6a87405369575e9c92d453ae496",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000005",
+      "sequence_id": "198_21276_40259",
+      "sha256": "bcd1db7a4698d1f56f3326ce1eeb98a16cad470cecf115cc612b7174bac7f2ff",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000006",
+      "sequence_id": "198_21276_40259",
+      "sha256": "56ca3400027fdaeba669bbe659b6e4e11d2c73a39ba9c1c57c8b8258c76a4437",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000007",
+      "sequence_id": "198_21276_40259",
+      "sha256": "90fc976e5d80df915c051facf8fc7650c094c6246bc072f3d5f4d797f2999492",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000008",
+      "sequence_id": "198_21276_40259",
+      "sha256": "8ad11c21e640c444f4adf3b7a23b61c84f53d7e0c684c9a516af01f6de5cbd04",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000001",
+      "sequence_id": "198_21285_41285",
+      "sha256": "f735ecf6c679fc855c4bef15af02083e8fc2c025f2a7d9d422ac4c751da458c5",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000002",
+      "sequence_id": "198_21285_41285",
+      "sha256": "1c126eddf8b790c2397a06a291c47f7018e7ddd964d20acd2c49d02964d7cca6",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000003",
+      "sequence_id": "198_21285_41285",
+      "sha256": "45e5afd9ec32e75621ac631f8881042f00d9a13cd3264d067e9041345ff0243e",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000004",
+      "sequence_id": "198_21285_41285",
+      "sha256": "11081b3b9b530dee16f268d249187d64ce88275bebe241f41185e3869ea2a9f7",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000005",
+      "sequence_id": "198_21285_41285",
+      "sha256": "739749780741478298f1ba38faf7b0f27f3d2ab65785f66111f591963dea4517",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000006",
+      "sequence_id": "198_21285_41285",
+      "sha256": "b4cbaed0afe7183386fed7844036a96100f1703f04e5da88a5eac6faf00b294a",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000007",
+      "sequence_id": "198_21285_41285",
+      "sha256": "909e8cf68385a836b804490d46a4320bade8b2e74466251a5f8d1151c73999dc",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000008",
+      "sequence_id": "198_21285_41285",
+      "sha256": "6f6d6a33de8a6ccf690be843995da95e595ca258c4525044f8bcdba030d00e09",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000001",
+      "sequence_id": "198_21297_42498",
+      "sha256": "db4269747aae1dbec7ee596d06309371fbe5bce0a10606fcb7d82ac65e76faca",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000002",
+      "sequence_id": "198_21297_42498",
+      "sha256": "1b92a7bcbb70ce96981254e6e96f183fa834b4d5136b6f4b18a6ec36ac42b364",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000003",
+      "sequence_id": "198_21297_42498",
+      "sha256": "647bce9ade99d0d608673f350569a7b664c4e21bd0047635b5b5477d40b64f1d",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000004",
+      "sequence_id": "198_21297_42498",
+      "sha256": "da1d2971ffff5d7d5f99d2eac84b2be09c92ce45287b4495243fe4cfadae156f",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000005",
+      "sequence_id": "198_21297_42498",
+      "sha256": "857138a88587fd1ae3ef3144ae146a3de2a1c1a9efb2afb43cda9857742e5c52",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000006",
+      "sequence_id": "198_21297_42498",
+      "sha256": "159186823fd941c2263b682a449e0ede28e0fa7139d662ff0be401476131f323",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000007",
+      "sequence_id": "198_21297_42498",
+      "sha256": "5805600a9a7a8cac48e5fa6a3676e16facbf714cff35b504123bce3ce9b09d1c",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000008",
+      "sequence_id": "198_21297_42498",
+      "sha256": "f0a398d9ecb979f78e5e2c77175a79df16a58683fca27b475d192ae9b2a41804",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000001",
+      "sequence_id": "198_21300_42574",
+      "sha256": "53662122368074faa309073fb33d028ede86a19a20b97b0336d13605960b1394",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000002",
+      "sequence_id": "198_21300_42574",
+      "sha256": "e26c9fe6b7e651aa243b371575d78d31896ac3a490a9a20f8e9bae4d1f789da2",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000003",
+      "sequence_id": "198_21300_42574",
+      "sha256": "ccb38506a36e5c5d64f9353ee4b9e9966caf14648a7ce1b6876d60e07382c597",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000004",
+      "sequence_id": "198_21300_42574",
+      "sha256": "4982420f16879709c21e22f133e06caab595a1b8ac556a3179d6436a648f4d16",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000005",
+      "sequence_id": "198_21300_42574",
+      "sha256": "18a91f037e7db701fa430777001fcaf70fb2603312cec89ecd13620c718c0e8b",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000006",
+      "sequence_id": "198_21300_42574",
+      "sha256": "334c92182b8e9fb9d77148c72379dcbba0e54814e21c78084bb7536fca369fb8",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000007",
+      "sequence_id": "198_21300_42574",
+      "sha256": "0992bca4422c7c7ef5d254d12fcaaf94b24596efb082ccceffa30ee0d13a72cb",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000008",
+      "sequence_id": "198_21300_42574",
+      "sha256": "63a5eed62b7db02082d07e707bf9b20ede84be21b6ba87d5ad2833faf39128a2",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000001",
+      "sequence_id": "346_36118_66582",
+      "sha256": "b20b9d7982c9be75b3506300128ef2ccd00c817d5cbf21255d77834eb142ff46",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000002",
+      "sequence_id": "346_36118_66582",
+      "sha256": "65f910e7b8ccd19ee95e68926f4cbf9fdd1e0d09764a67755d2ab4391f1a8344",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000003",
+      "sequence_id": "346_36118_66582",
+      "sha256": "fd853ba4e80b3c35483359ed7bcbbbdd0e8eaee9dde9857575810055455e2537",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000004",
+      "sequence_id": "346_36118_66582",
+      "sha256": "fcca160438e6f249acd43c83a88a539c6012c4094be3b0a682356beeda00e816",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000005",
+      "sequence_id": "346_36118_66582",
+      "sha256": "f647cbffb95e9a995d9e6d80b12e7014003fbc4f39c9a7d2beb3337bec794985",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000006",
+      "sequence_id": "346_36118_66582",
+      "sha256": "604b1b9fd6a91fe29922856f6b54e23200fc52d3d5dc415a22def872e66c67b3",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000007",
+      "sequence_id": "346_36118_66582",
+      "sha256": "ccb98d6f6d51e9d78219ebefa0a503daf859db48b78ae12fd09d0782f7837b7c",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000008",
+      "sequence_id": "346_36118_66582",
+      "sha256": "64cd0ae370342d509546a11f0bb62c84b2f9b27e0335c70218371a4b2419529e",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000001",
+      "sequence_id": "360_37831_72258",
+      "sha256": "a041978e00ee42be84b14c097c44293616b526640f303bfe1a866f84f4812335",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000002",
+      "sequence_id": "360_37831_72258",
+      "sha256": "6be8bcd24a4658763059f8f396a2d3cccb8e373c945a619eb977af39d1eee457",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000003",
+      "sequence_id": "360_37831_72258",
+      "sha256": "84fca001a3e89a4ae911fb5787731aa100bc7663d7de43f583961dbb5b38db89",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000004",
+      "sequence_id": "360_37831_72258",
+      "sha256": "b574b035f3a8c5ab8ead1bcff8624b6f5538863017ca65aa32b3aac3436e29a4",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000005",
+      "sequence_id": "360_37831_72258",
+      "sha256": "ed78bbc87749d209bc57cebf7a83bf98e82b5eaa0608f75797410786d83458c9",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000006",
+      "sequence_id": "360_37831_72258",
+      "sha256": "64f7e549ad9806dd724d7e177532c2a54a35381ff5e9c6f0c48a127e70dd5f48",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000007",
+      "sequence_id": "360_37831_72258",
+      "sha256": "06318f8645c191229c23ff8372852694c12ff5522b34893d2f7fccbb7398a849",
+      "split": "train"
+    },
+    {
+      "category": "sandwich",
+      "frame_id": "frame000008",
+      "sequence_id": "360_37831_72258",
+      "sha256": "4bcec804d8495e0926f895b714a93eac7e37115997910d2bfb1e4ca038bd30d2",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "101_11767_21644",
+      "sha256": "f170591069076ef90adb43646827f79d81e8a1c61ee0e97d771d6523304eaf3d",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "101_11767_21644",
+      "sha256": "cad5b55b1dbe282e3c1c7c482a8cbace2aa20c42208c328baa0596caa85de32e",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "101_11767_21644",
+      "sha256": "56f1b99a04edbdb178c0b50bcb98fad55fb47e218938d327bcb9a09d7ecb8b88",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "101_11767_21644",
+      "sha256": "b1def6317d18b50b4120595e57afc6e3399cd12977b6b3f5b044f0af8c7d6781",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "101_11767_21644",
+      "sha256": "2a03eeddc5c8ea0ae5fd77f17e46f87abecdcb811d651cedc6182b7eab45c1f1",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "101_11767_21644",
+      "sha256": "100cc0bea446476c2e8001c2d7ece6d675c8c446d3213bfba77a6c7d50203568",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "101_11767_21644",
+      "sha256": "6040a2c3e6976682d52d79a4a56dd1aa507e7e20c3203b7d5933040dae17a500",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "101_11767_21644",
+      "sha256": "1ec2c5ba47d70da23f46eed883e0fabcf5a84e7a57335e934b8f12a5431b572e",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "101_11770_22027",
+      "sha256": "3536ead943b8f5c90def0af7afeec9b82790b74db877c00a868f1ae8504f1f71",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "101_11770_22027",
+      "sha256": "7783869fa767f01f47bb6511823ddda57d3e3fea2c910a3c24fba9635f3cbe9f",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "101_11770_22027",
+      "sha256": "c58817afa50012a6e38cf6ba12bcde851ae2c637f46e2e531a84e58331cffc13",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "101_11770_22027",
+      "sha256": "f5d094eeb1b8651c3495b933df219662ed6f72614b7e484e39336014d7907058",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "101_11770_22027",
+      "sha256": "a005209b52477c45799ee69ffcaa7dc949c7a9ed126661941a8ad7d7197d1c21",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "101_11770_22027",
+      "sha256": "968757c0a8c09bb96a3c3b7425b9705e1502008a8ad104dee134898cfe6a1244",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "101_11770_22027",
+      "sha256": "57ea18531d545f240395740f33cd982052303a9da590c3c248d47a3a7fdf309a",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "101_11770_22027",
+      "sha256": "0fe92d03f727815e035a465f133091730c981351b9681406728a485b3c95d1b8",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "108_12867_22800",
+      "sha256": "2ef8de978b64781f6e11af6865075cca202c1ae9a16524da393045257f1eed7d",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "108_12867_22800",
+      "sha256": "ed6abae3b48fea3e1bd983b37115cebeae78fb7f5b46860fc931560ad72b6118",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "108_12867_22800",
+      "sha256": "72bbf6b3ec3d5eca009f6bd5fad5db1a40265dddb4fd45711de469db8b40af06",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "108_12867_22800",
+      "sha256": "47f3fdebf1fa004841a6473d66ca2745f0ef92ce36f68b5c989d49ea06e29639",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "108_12867_22800",
+      "sha256": "4d26bf59ad97939432d682f828f75ded59b01028de6fe23b160bd9627eabd20a",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "108_12867_22800",
+      "sha256": "3e8f97a4642298efc3070352e14653076879207e5065b376df90372ee37a7903",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "108_12867_22800",
+      "sha256": "d21339d098bdb95d156af2e66510471bfae515eea976be93863f64c327963e82",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "108_12867_22800",
+      "sha256": "9b052f471e9fcf3e9530f4e39ab5dcb2c379d9f853d3b91537cca1874da999a5",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "108_12888_25679",
+      "sha256": "4d3497de71aa497a1df0ff950d98e95efc47907f9a9ef823e98060c5af6e12d3",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "108_12888_25679",
+      "sha256": "bce1bf94f1cec2ae223e3f923f37ed076c04cf72124d45cbc784daa72b34dd9f",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "108_12888_25679",
+      "sha256": "7a92daf88bd5767675cfb6cd72db991292a9dfa0cd3b0e1afe5a052988dccd69",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "108_12888_25679",
+      "sha256": "f474374807a4710a3fb51a2d036881cadd0f7984bc23d623251472ac77db3185",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "108_12888_25679",
+      "sha256": "426c29e41e2b459e7225fa0408c14872ee2cafae94bc3fea8a03b8cf2d3c9595",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "108_12888_25679",
+      "sha256": "3f5a24249b13cdb4f35d2de5ecd05440b520f8c988293602bc8e45360b16aa64",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "108_12888_25679",
+      "sha256": "96c38f1f05f5a15f338ab2c17e4fc097a93caef308685d5d45b5d533dac73b03",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "108_12888_25679",
+      "sha256": "cec7acbcb2c2b6c8e979bc7b710153f00f0128013e7564c9a45ce701f4603806",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "108_12892_26679",
+      "sha256": "e33395c8b306c9f9a8956e477383fe96cbd49bd884bb116f6f580d5330c4daa0",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "108_12892_26679",
+      "sha256": "13dc03db6b9bda03219d977863dcc14db5667b4cb5f9d3b4a070413184006611",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "108_12892_26679",
+      "sha256": "50eb7bc0d420ff1f8bb42fb6b6cfcac05a29c631c451e9c4225f200423449771",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "108_12892_26679",
+      "sha256": "b2a5135a70b6cfe7983110116340664cc277945183b4dd2d11b15d50ebb7055d",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "108_12892_26679",
+      "sha256": "f07d7b6b81e5e196ee000ef349ea6805be8f4fdeef2fe47de0634d38b960072c",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "108_12892_26679",
+      "sha256": "a7eeacabec134f59775979e62f1b8ade93ce939470a94b78a13be48c96ea1b75",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "108_12892_26679",
+      "sha256": "edaaca25872bdf95b89eebba786a7ee0d1dc8b01c4c83f85699a2b8ab0ee09c1",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "108_12892_26679",
+      "sha256": "c1379c9e1ca93099a1d5773caa648a7ed2f33177f8bead1390c2e7c064ef101e",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "118_13863_29037",
+      "sha256": "80422238b42e53008a530ea6ed1b9255e7b7cdf977deee1c269800afd6cc5b11",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "118_13863_29037",
+      "sha256": "00ca91174df5a24309c01abd030edc8bd19d75c5f1153fb1ca47933f9d3f21db",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "118_13863_29037",
+      "sha256": "4bbbe59490cd96f17d4db783d06a7dfa9bcf6ecb7c8d78634c95aea0687ff018",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "118_13863_29037",
+      "sha256": "6b045f0a8c6a4aa99df5868ec94db73b18fb91ecae4b75a7e92616cb8a4d05f6",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "118_13863_29037",
+      "sha256": "69721e071f4f8657649569d28b48d766ba83dedca762ae4b6fb5294eed2d730e",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "118_13863_29037",
+      "sha256": "42319de7d1411464cf73ea2b6c719b47ac82ca0308dee9c6aa695809760fa04f",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "118_13863_29037",
+      "sha256": "383d9b4dcfbdb918790d89e5385466ba8f8c7c4850e324b6c8d5d39f8b67a3ac",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "118_13863_29037",
+      "sha256": "b505e27882ddd5d97600a15a0a33a9c34ebc0600b67770c4d6026243df2769be",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "149_16568_31914",
+      "sha256": "90d7723de943ea5972d1ece8c4aeee9d7418ba14cfaa3b909512693ededb2cdb",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "149_16568_31914",
+      "sha256": "dc77b289e1cc448b87f334849cada8987a1289f17e6e6a560bb44e44a7ed9c6a",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "149_16568_31914",
+      "sha256": "bb7304738c5f1dd2261ed9090949706a880ca7443714adcda53660bd045b1efa",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "149_16568_31914",
+      "sha256": "c565b46a76128fc4bb8075add624085c18ee6c325c25cb1c95196160d20674e6",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "149_16568_31914",
+      "sha256": "887978315db3380bd256461708a41f4d13213f0151db02a96bb3e26fc9d16998",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "149_16568_31914",
+      "sha256": "050a5ad0ad8512ead0f73597443871e7bc76c1100cf4fe6577b334488df9bc93",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "149_16568_31914",
+      "sha256": "7927544ec45e6deb876c607add399adba6d04066ac7582bedb274695d0317002",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "149_16568_31914",
+      "sha256": "f6567e27314abcae0db53db9a4a7fb4cc364d6fd1dc28e8a4f73c3e24cb06af9",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "149_16580_31753",
+      "sha256": "173a0bd1d74e7e81b82b56b9a6ae1ef1f26261a28966f35c451fb70cb294b068",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "149_16580_31753",
+      "sha256": "604c47b2c9929bf35e13dac597976b1fa073e589cca78e30224ab167c83dcd94",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "149_16580_31753",
+      "sha256": "e05160139035a404e2d21b00d6de47012517a12c143deed7b383db2b7ae6b9f5",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "149_16580_31753",
+      "sha256": "6bde749c0463b1b5faf57df3c9819eac8477d9cf9b54ab2f2b5cd9eb75efd23a",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "149_16580_31753",
+      "sha256": "5c1c43119530bd3a73d2f06610ed8c44a42328ac89cfe69ecc599132747e7afc",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "149_16580_31753",
+      "sha256": "ff07b77e076a078206f1ee8e8d3e701db0823fb678a219bd8f1aa7b241361521",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "149_16580_31753",
+      "sha256": "fe5afd1e73ef95ec2a987c7cf6777545ea52d8227b49c05240e1548a8e623229",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "149_16580_31753",
+      "sha256": "63fe558a3a8c3f0abeefbf9c1a1be68e1b20102217bac1590c64e21282333ef8",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "169_18383_34308",
+      "sha256": "7deed5a41e53bb1cc58e8d5a065fdf44440f245d66139ec242728068e3742009",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "169_18383_34308",
+      "sha256": "3abc3167f0cb3101ccc70f15dbff442a0f3ed5d40e610d8e8444d80ff1e1fe46",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "169_18383_34308",
+      "sha256": "5032d746fc360faf59c1ba4bfe9f04e09be6b18f035593f1b9f37b5816112b86",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "169_18383_34308",
+      "sha256": "05bd6e81302bc0826521cb495e7afbf98ccc22ff10a3c71248e5b0c741411949",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "169_18383_34308",
+      "sha256": "e5398b94aaf3c9b02c56ab9696d453564e0b651323bc439094407dbc2b002069",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "169_18383_34308",
+      "sha256": "e5398b94aaf3c9b02c56ab9696d453564e0b651323bc439094407dbc2b002069",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "169_18383_34308",
+      "sha256": "5707bd9982f339c2ce7a52a479865173b43b0d1db96c43aeaa32fe2802a3ca42",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "169_18383_34308",
+      "sha256": "62119a8bbfbe1c1cbe64bb14092ab9a127231de98412412da051c58bb86658ed",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000001",
+      "sequence_id": "187_20188_36731",
+      "sha256": "1b3de38c1762d7633a9421ef7bee7bfe26f74582623dcfabad20be432b9ea5b7",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000002",
+      "sequence_id": "187_20188_36731",
+      "sha256": "4683eb35a91ed6b7d851e63a4701eae591247af0705a16806f134b9ae2b609f7",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000003",
+      "sequence_id": "187_20188_36731",
+      "sha256": "d348fdca60eddbee8ad665d4495a2e15ec9f9840a2ff0b6380edabb96f123236",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000004",
+      "sequence_id": "187_20188_36731",
+      "sha256": "5c9a46afddae4417cda546dac83b0a3c5e4b6848eb34708e2af8cd54516f7737",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000005",
+      "sequence_id": "187_20188_36731",
+      "sha256": "0cee0df0384acfc66e477828fd0d851014c34af72245835ea1d72b5670084ae3",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000006",
+      "sequence_id": "187_20188_36731",
+      "sha256": "1329606790d3182051fdf4ab86ceb137aa814e7788b6edefd84649ba5147ec65",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000007",
+      "sequence_id": "187_20188_36731",
+      "sha256": "8ecf477495f69222b86cbb22fed20f96bba15c236fa651a4679fdc63c7cf76ed",
+      "split": "train"
+    },
+    {
+      "category": "vase",
+      "frame_id": "frame000008",
+      "sequence_id": "187_20188_36731",
+      "sha256": "adf29795c6454578ece9446e1352fb920f9f54d9a9f32473a93977fb3e25b9c9",
+      "split": "train"
+    }
+  ],
+  "requested": 788,
+  "schema": "rhan-atlas/g5-development-image-acquisition/v1",
+  "source_manifest": "RHAN-ATLAS/14_VALIDATION/G5_DEV_ACQUISITION_MANIFEST.json",
+  "status": "DEVELOPMENT_ONLY"
+}

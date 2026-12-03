@@ -1,0 +1,155 @@
+{
+  "basis": "compressed sizes of real CO3D masks/*.png members in cached archive central directories; frame counts from the metadata inventory",
+  "per_category": {
+    "apple": {
+      "cached_archives": [
+        "apple_001.zip",
+        "apple_002.zip",
+        "apple_004.zip",
+        "apple_005.zip"
+      ],
+      "development_mask_frames": 16185,
+      "development_sequences": 108,
+      "estimated_mask_bytes": 183117090,
+      "mean_mask_bytes": 13321,
+      "measured_members": 115466,
+      "median_mask_bytes": 11314,
+      "p95_mask_bytes": 34590
+    },
+    "banana": {
+      "cached_archives": [
+        "banana_001.zip",
+        "banana_002.zip"
+      ],
+      "development_mask_frames": 17854,
+      "development_sequences": 100,
+      "estimated_mask_bytes": 110319866,
+      "mean_mask_bytes": 13012,
+      "measured_members": 85424,
+      "median_mask_bytes": 6179,
+      "p95_mask_bytes": 40761
+    },
+    "bottle": {
+      "cached_archives": [
+        "bottle_001.zip",
+        "bottle_002.zip",
+        "bottle_003.zip"
+      ],
+      "development_mask_frames": 17186,
+      "development_sequences": 110,
+      "estimated_mask_bytes": 117947518,
+      "mean_mask_bytes": 14318,
+      "measured_members": 104468,
+      "median_mask_bytes": 6863,
+      "p95_mask_bytes": 46305
+    },
+    "bowl": {
+      "cached_archives": [
+        "bowl_001.zip",
+        "bowl_002.zip"
+      ],
+      "development_mask_frames": 18022,
+      "development_sequences": 100,
+      "estimated_mask_bytes": 116548274,
+      "mean_mask_bytes": 8403,
+      "measured_members": 137377,
+      "median_mask_bytes": 6467,
+      "p95_mask_bytes": 22546
+    },
+    "cake": {
+      "cached_archives": [
+        "cake_001.zip",
+        "cake_002.zip",
+        "cake_003.zip"
+      ],
+      "development_mask_frames": 17770,
+      "development_sequences": 100,
+      "estimated_mask_bytes": 330290990,
+      "mean_mask_bytes": 25573,
+      "measured_members": 85654,
+      "median_mask_bytes": 18587,
+      "p95_mask_bytes": 77582
+    },
+    "cup": {
+      "cached_archives": [
+        "cup_001.zip",
+        "cup_002.zip"
+      ],
+      "development_mask_frames": 17605,
+      "development_sequences": 100,
+      "estimated_mask_bytes": 222967325,
+      "mean_mask_bytes": 15898,
+      "measured_members": 55586,
+      "median_mask_bytes": 12665,
+      "p95_mask_bytes": 41390
+    },
+    "donut": {
+      "cached_archives": [
+        "donut_001.zip",
+        "donut_002.zip"
+      ],
+      "development_mask_frames": 17578,
+      "development_sequences": 100,
+      "estimated_mask_bytes": 249379086,
+      "mean_mask_bytes": 17342,
+      "measured_members": 48081,
+      "median_mask_bytes": 14187,
+      "p95_mask_bytes": 43720
+    },
+    "orange": {
+      "cached_archives": [
+        "orange_001.zip",
+        "orange_002.zip",
+        "orange_003.zip",
+        "orange_004.zip"
+      ],
+      "development_mask_frames": 16186,
+      "development_sequences": 99,
+      "estimated_mask_bytes": 133566872,
+      "mean_mask_bytes": 11028,
+      "measured_members": 118068,
+      "median_mask_bytes": 8252,
+      "p95_mask_bytes": 28427
+    },
+    "sandwich": {
+      "cached_archives": [
+        "sandwich_001.zip",
+        "sandwich_002.zip",
+        "sandwich_003.zip"
+      ],
+      "development_mask_frames": 17296,
+      "development_sequences": 100,
+      "estimated_mask_bytes": 367142192,
+      "mean_mask_bytes": 25619,
+      "measured_members": 68447,
+      "median_mask_bytes": 21227,
+      "p95_mask_bytes": 64773
+    },
+    "vase": {
+      "cached_archives": [
+        "vase_001.zip",
+        "vase_002.zip",
+        "vase_005.zip",
+        "vase_006.zip",
+        "vase_007.zip"
+      ],
+      "development_mask_frames": 18012,
+      "development_sequences": 100,
+      "estimated_mask_bytes": 432936432,
+      "mean_mask_bytes": 29631,
+      "measured_members": 114877,
+      "median_mask_bytes": 24036,
+      "p95_mask_bytes": 77656
+    }
+  },
+  "schema": "rhan-atlas/g5-development-storage-estimate/v1",
+  "status": "MEASURED_BASIS_ESTIMATE_NOT_A_TRANSFER_RECEIPT",
+  "totals": {
+    "annotation_metadata_bytes_observed": 1315934450,
+    "budget_note": "2x the measured median estimate, covering PNG variance and retries",
+    "estimated_mask_bytes": 2264215645,
+    "estimated_mask_gib": 2.109,
+    "observed_metadata_note": "from storage_and_feature_estimate.json; metadata shards already largely cached",
+    "recommended_budget_gib": 6.0
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/evidence_factor.schema.json",
+  "title": "EvidenceFactor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "factor_id",
+    "group_id",
+    "schema_version",
+    "proposition",
+    "scope",
+    "state_vocabulary",
+    "log_likelihoods",
+    "calibration_version",
+    "quality",
+    "reliability",
+    "informativeness",
+    "source_observation",
+    "acquisition_id",
+    "dependence_class",
+    "neutral",
+    "certificate",
+    "producer_version"
+  ],
+  "properties": {
+    "factor_id": {"type": "string", "format": "uuid"},
+    "group_id": {"type": "string", "minLength": 1},
+    "schema_version": {"const": "1.0"},
+    "proposition": {
+      "enum": [
+        "entity_present",
+        "category",
+        "color_family",
+        "visibility",
+        "image_geometry",
+        "image_motion",
+        "same_entity",
+        "spatial_relation"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entities", "epoch"],
+      "properties": {
+        "entities": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "epoch": {"type": "integer", "minimum": 0}
+      }
+    },
+    "state_vocabulary": {"type": "array", "items": {"type": "string"}, "minItems": 2, "uniqueItems": true},
+    "log_likelihoods": {"type": "array", "items": {"type": "number"}, "minItems": 2},
+    "calibration_version": {"type": ["string", "null"], "minLength": 1},
+    "quality": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["score", "source"],
+      "properties": {
+        "score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "source": {"enum": ["measured", "estimated", "unknown"]}
+      }
+    },
+    "reliability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "informativeness": {"type": ["number", "null"]},
+    "source_observation": {"type": "string", "format": "uuid"},
+    "acquisition_id": {"type": ["string", "null"], "format": "uuid"},
+    "dependence_class": {
+      "enum": [
+        "independent",
+        "exact_duplicate",
+        "same_acquisition",
+        "same_session",
+        "same_source",
+        "shared_latent",
+        "near_duplicate",
+        "unknown"
+      ]
+    },
+    "neutral": {"type": "boolean"},
+    "certificate": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["certificate_id", "method", "issuer", "issued_at", "payload_sha256", "valid_until", "scope_factor_ids"],
+      "properties": {
+        "certificate_id": {"type": "string", "format": "uuid"},
+        "method": {"type": "string", "minLength": 1},
+        "issuer": {"type": "string", "minLength": 1},
+        "issued_at": {"type": "string", "format": "date-time"},
+        "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "valid_until": {"type": ["string", "null"], "format": "date-time"},
+        "scope_factor_ids": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true}
+      }
+    },
+    "producer_version": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"neutral": {"const": true}}, "required": ["neutral"]},
+      "then": {"properties": {"certificate": {"type": "object"}}}
+    }
+  ]
+}

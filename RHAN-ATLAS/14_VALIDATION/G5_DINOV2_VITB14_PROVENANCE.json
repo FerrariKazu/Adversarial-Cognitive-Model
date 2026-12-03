@@ -1,0 +1,33 @@
+{
+  "schema": "rhan-atlas/g5-backbone-provenance/v1",
+  "status": "VERIFIED_LOCAL_ARTIFACT",
+  "model": "DINOv2 ViT-B/14 (pretrained, no registers)",
+  "local_path": "checkpoints/dinov2_vitb14_pretrain.pth",
+  "source_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+  "source_project": "https://github.com/facebookresearch/dinov2",
+  "source_release": "DINOv2 ViT-B/14 distilled, published 2023-04-13 (HTTP Last-Modified from source)",
+  "license": "Apache License 2.0",
+  "license_evidence": "https://github.com/facebookresearch/dinov2/blob/main/LICENSE and MODEL_CARD.md (`License: Apache License 2.0`)",
+  "size_bytes": 346378731,
+  "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+  "integrity": {
+    "loaded_with": "torch.load(weights_only=True, map_location='cpu')",
+    "parameter_tensors": 175,
+    "embedding_dim": 768,
+    "transformer_blocks": 12,
+    "patch_size": 14,
+    "cls_token_shape": [1, 1, 768],
+    "pos_embed_shape": [1, 1370, 768],
+    "patch_embed_weight_shape": [768, 3, 14, 14],
+    "identity_conclusion": "768-dim, 12-block, patch-14 encoder = ViT-B/14; not the ViT-S stub (384-dim)"
+  },
+  "stub_rejection": {
+    "path": "checkpoints/dinov2_vits14_pretrain.zip:Zone.Identifier",
+    "reason": "ViT-S/14 is 384-dim and is not an acceptable substitute for the declared ViT-B/14 backbone"
+  },
+  "usage_constraints": [
+    "Frozen encoder only; no DINOv2 training on CO3D.",
+    "Development feature extraction permitted; no holdout access.",
+    "Weights are not itself a trained RHAN detection head."
+  ]
+}

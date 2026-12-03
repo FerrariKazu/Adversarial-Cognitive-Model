@@ -1,0 +1,50 @@
+{
+  "schema": "rhan-g5-evaluator-dependency-lock/v1",
+  "status": "MEASURED_LOCAL_ENVIRONMENT_NOT_A_FROZEN_CI_IMAGE",
+  "python": {
+    "implementation": "CPython",
+    "version": "3.10.12",
+    "requires_python": ">=3.10 (pyproject.toml)"
+  },
+  "packages": {
+    "attrs": "26.1.0",
+    "jsonschema": "4.23.0",
+    "jsonschema-specifications": "2025.9.1",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "Pillow": "12.2.0",
+    "pytest": "9.0.2",
+    "referencing": "0.37.0",
+    "rpds-py": "0.30.0",
+    "scipy": "1.15.3",
+    "torch": "2.9.1"
+  },
+  "coverage": {
+    "evaluator_import_closure": [
+      "numpy",
+      "jsonschema",
+      "jsonschema-specifications",
+      "referencing",
+      "rpds-py",
+      "attrs"
+    ],
+    "emission_path": [
+      "torch",
+      "numpy"
+    ],
+    "test_runner": [
+      "pytest"
+    ],
+    "not_required_by_the_evaluator": [
+      "pandas",
+      "scipy",
+      "Pillow"
+    ]
+  },
+  "notes": [
+    "Versions were measured with importlib.metadata in the interpreter used to verify F-10/F-11 (/tmp/rhan_f11_venv, CPython 3.10.12 with --system-site-packages).",
+    "jsonschema==4.23.0 is the version declared in pyproject.toml; it shadows the system jsonschema 3.2.0 that lacks Draft202012Validator.",
+    "This is a pinned description of a local verification environment, not a reproducible container image. A frozen preregistration may only cite it together with a container digest or an equivalent reproducible build record.",
+    "No package was upgraded, downgraded or installed for this lock; it records what the conformance suite actually ran against."
+  ]
+}

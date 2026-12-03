@@ -1,0 +1,169 @@
+{
+  "d10_scope": {
+    "expansion_population": "Development training split only",
+    "holdout_touch": "none",
+    "in_force": true,
+    "rule": "No holdout data may be used for training, calibration, model selection or tuning."
+  },
+  "date_prepared": "2026-12-01",
+  "note": "Records are prepared for signature. They are NOT granted and do not authorize acquisition. The authorization registry (G5_AUTHORIZATION_REGISTRY.json) is not modified by this file. Transcription into the registry occurs only after signature, with approver identity, role, date and instrument.",
+  "prepared_by": "agent (on owner instruction)",
+  "records": [
+    {
+      "approver": null,
+      "approver_role": null,
+      "approving_person_or_institution": "Project owner (FerrariKazu) for institutional data-use permission; professor permission covers the institutional-authorization aspect per R-04 reclassification",
+      "category": "data_use",
+      "evidence_reference": "14_VALIDATION/G5_DEV_DATA_EXPANSION_AUTHORIZATION_PACKAGE.md#R-01",
+      "evidence_required": [
+        "Signed R-01 instrument",
+        "Scope attestation (non-commercial academic research; dev training split only; no holdout use; no redistribution)",
+        "Reference to professor permission (institutional aspect)"
+      ],
+      "existing_permission_coverage": "Institutional authorization aspect covered by professor permission (per R-04 reclassification, 2026-11-29). Custody/integrity controls remain prerequisites. Data-use category itself NOT yet recorded (not_recorded).",
+      "granted": false,
+      "granted_at_utc": null,
+      "request_id": "R-01",
+      "required_signature": "Owner signature on R-01 instrument with approver identity, role, date, scope; transcription into G5_AUTHORIZATION_REGISTRY.json",
+      "restrictions": [
+        "non_commercial_academic_research",
+        "development_training_split_only",
+        "no_holdout_use",
+        "no_redistribution",
+        "sequence_disjoint_split_required"
+      ],
+      "scope": [
+        "CO3D v2 development data use for G5-v2 under non-commercial academic research purpose",
+        "Expansion training population only; no holdout use",
+        "Sequence-disjoint split preserved"
+      ],
+      "signature_block": {
+        "approver": null,
+        "approver_role": null,
+        "granted_at_utc": null,
+        "instrument_ref": null,
+        "signature_present": false
+      },
+      "status": "prepared_pending_signature",
+      "subject": "co3d-v2-development-expansion"
+    },
+    {
+      "approver": null,
+      "approver_role": null,
+      "approving_person_or_institution": "Project owner (FerrariKazu) for annotation/mask acquisition; annotator identity recorded per frame",
+      "category": "annotation_acquisition",
+      "evidence_reference": "14_VALIDATION/G5_DEV_DATA_EXPANSION_AUTHORIZATION_PACKAGE.md#R-02",
+      "evidence_required": [
+        "Signed R-02 instrument",
+        "Annotator/source, date, method recorded per frame (provenance)",
+        "Mask-to-box derivation recorded as derived supervision"
+      ],
+      "existing_permission_coverage": "None recorded. annotation_acquisition category is not_recorded in G5_AUTHORIZATION_REGISTRY.json.",
+      "granted": false,
+      "granted_at_utc": null,
+      "request_id": "R-02",
+      "required_signature": "Owner signature on R-02 instrument; transcription into registry",
+      "restrictions": [
+        "development_subset_only",
+        "mask_to_box_derived_recorded",
+        "provenance_per_frame",
+        "no_holdout_annotation"
+      ],
+      "scope": [
+        "Annotation and mask acquisition for the frozen development subset",
+        "Mask-to-box derivation recorded as derived supervision",
+        "Provenance recorded per frame"
+      ],
+      "signature_block": {
+        "approver": null,
+        "approver_role": null,
+        "granted_at_utc": null,
+        "instrument_ref": null,
+        "signature_present": false
+      },
+      "status": "prepared_pending_signature",
+      "subject": "mask-and-box-supervision-expansion"
+    },
+    {
+      "approver": null,
+      "approver_role": null,
+      "approving_person_or_institution": "Project owner (FerrariKazu) for storage location and budget",
+      "category": "storage",
+      "evidence_reference": "14_VALIDATION/G5_DEV_DATA_EXPANSION_AUTHORIZATION_PACKAGE.md#storage",
+      "evidence_required": [
+        "Signed storage instrument",
+        "Approved storage location attestation",
+        "Budget cap attestation (6.0 GiB)",
+        "Retention policy (versioned manifest + hash; originals preserved)"
+      ],
+      "existing_permission_coverage": "None recorded. storage category is not_recorded. Budget estimate 6 GiB (R-STORAGE) already proposed; not approved.",
+      "granted": false,
+      "granted_at_utc": null,
+      "request_id": "R-STORAGE",
+      "required_signature": "Owner signature on storage authorization; transcription into registry",
+      "restrictions": [
+        "approved_storage_only",
+        "budget_cap_6.0_GiB",
+        "no_redistribution"
+      ],
+      "scope": [
+        "Local storage of expanded mask set under approved budget",
+        "Recommended budget 6.0 GiB (current estimate ~2.1 GiB for masks)"
+      ],
+      "signature_block": {
+        "approver": null,
+        "approver_role": null,
+        "granted_at_utc": null,
+        "instrument_ref": null,
+        "signature_present": false
+      },
+      "status": "prepared_pending_signature",
+      "subject": "expanded-mask-storage"
+    },
+    {
+      "approver": null,
+      "approver_role": null,
+      "approving_person_or_institution": "Project owner (FerrariKazu) + license holder (Meta AI CO3D v2 non-commercial research license)",
+      "category": "dataset_licensing",
+      "evidence_reference": "14_VALIDATION/G5_DEV_DATA_EXPANSION_AUTHORIZATION_PACKAGE.md#licensing",
+      "evidence_required": [
+        "Signed licensing instrument",
+        "License identifier recorded",
+        "Permitted-use attestation (non-commercial research)",
+        "Redistribution prohibition attestation"
+      ],
+      "existing_permission_coverage": "CO3D v2 is released under non-commercial research license; terms to be confirmed and recorded. dataset_licensing category is not_recorded.",
+      "granted": false,
+      "granted_at_utc": null,
+      "request_id": "R-LICENSING",
+      "required_signature": "Owner signature confirming license terms recorded; transcription into registry",
+      "restrictions": [
+        "non_commercial_research",
+        "no_redistribution",
+        "license_identifier_recorded"
+      ],
+      "scope": [
+        "Confirm non-commercial research license terms for the expanded subset",
+        "Record license identifier and permitted use"
+      ],
+      "signature_block": {
+        "approver": null,
+        "approver_role": null,
+        "granted_at_utc": null,
+        "instrument_ref": null,
+        "signature_present": false
+      },
+      "status": "prepared_pending_signature",
+      "subject": "co3d-v2-license-confirmation"
+    }
+  ],
+  "schema": "rhan-atlas/g5-dev-data-expansion-authorization-records/v1",
+  "signature_readiness": {
+    "gating": "Acquisition is BLOCKED until all four records are signed and transcribed into G5_AUTHORIZATION_REGISTRY.json",
+    "records_granted": 0,
+    "records_prepared": 4,
+    "registry_transcription": "PENDING (occurs only after signature with approver identity, role, date, instrument)",
+    "status": "NOT_SIGNED"
+  },
+  "status": "PREPARED_PENDING_SIGNATURE"
+}

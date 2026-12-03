@@ -1,0 +1,93 @@
+{
+  "checkpoint": {
+    "content_hash": "b2b55b88573a7656f440bd3a99bf67d0f5e62b18f572a06f93a088eacbd0dfd9",
+    "path": "checkpoints/rhan_head_trained.pt",
+    "reload_equal": true
+  },
+  "dataset": {
+    "batch_size": 32,
+    "device": "cuda",
+    "epochs": 15,
+    "targets": 788,
+    "train_frames": 788
+  },
+  "date": "2026-12-01",
+  "gate": {
+    "h0_signed": true,
+    "h4_seal_confirmed": true,
+    "mask_rule_frozen": true
+  },
+  "head": {
+    "parameters": 504837,
+    "queries": 64
+  },
+  "schema": "rhan-atlas/g5-rhan-training-results/v1",
+  "scope": "Actual training on expanded development train split; no holdout access.",
+  "status": "TRAINED",
+  "training": {
+    "final_loss": 1.967220344543457,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 2.208014364242554
+      },
+      {
+        "epoch": 2,
+        "loss": 2.049782004356384
+      },
+      {
+        "epoch": 3,
+        "loss": 2.0052965450286866
+      },
+      {
+        "epoch": 4,
+        "loss": 1.9890663385391236
+      },
+      {
+        "epoch": 5,
+        "loss": 1.9777545976638793
+      },
+      {
+        "epoch": 6,
+        "loss": 1.9726023530960084
+      },
+      {
+        "epoch": 7,
+        "loss": 1.9767759370803832
+      },
+      {
+        "epoch": 8,
+        "loss": 1.9711659336090088
+      },
+      {
+        "epoch": 9,
+        "loss": 1.9677666759490966
+      },
+      {
+        "epoch": 10,
+        "loss": 1.9727552223205567
+      },
+      {
+        "epoch": 11,
+        "loss": 1.9674266290664673
+      },
+      {
+        "epoch": 12,
+        "loss": 1.9717836475372315
+      },
+      {
+        "epoch": 13,
+        "loss": 1.970585083961487
+      },
+      {
+        "epoch": 14,
+        "loss": 1.9717646408081055
+      },
+      {
+        "epoch": 15,
+        "loss": 1.967220344543457
+      }
+    ],
+    "seconds": 58.73
+  }
+}

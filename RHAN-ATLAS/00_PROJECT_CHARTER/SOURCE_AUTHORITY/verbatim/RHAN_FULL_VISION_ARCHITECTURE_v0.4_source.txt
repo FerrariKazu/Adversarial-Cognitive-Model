@@ -1,0 +1,1208 @@
+# RHAN_FULL_VISION_ARCHITECTURE
+
+## Dossier status and packaging
+
+This dossier specifies **one committed target architecture**: an object-centric, multimodal, probabilistic belief system with an auditable evidence ledger and a predictive world model. It is an architecture and build specification—not a claim that the capabilities described here have already been implemented or demonstrated.
+
+The headings below map to the requested dossier files. Because this interface does not create a filesystem, the content is delivered as one document rather than as attached files. A valid `MANIFEST.sha256` must be generated from the materialized files; supplying fabricated hashes would be misleading.
+
+---
+
+# `00_EXECUTIVE_ARCHITECTURE_OVERVIEW.md`
+
+RHAN is a **reliable adaptive perception system** that maintains an evolving belief about entities, properties, relationships, and events in a partially observed world. It does not treat an encoder’s confidence as ground truth or treat a set of image embeddings as a collection of independent witnesses. It stores observations and their provenance, constructs explicit evidence factors, models known or plausible dependencies, updates a structured posterior over the world state, predicts future states, and chooses whether to act, request more information, spend more computation, or abstain.
+
+The central architectural decision is:
+
+> **Neural modules propose perceptual measurements and calibrated likelihoods. A structured probabilistic belief engine integrates those measurements with provenance, dependence, temporal dynamics, and explicit uncertainty.**
+
+RHAN is not an LLM with a vision front end, a feature-aggregation classifier, or a stack of loosely connected neural modules. Attention may help an encoder process inputs, but it is not an evidence weight, a reliability estimate, or a causal explanation.
+
+### Committed architecture decisions
+
+1. **Object-centric world state:** entities, attributes, geometry, relations, events, and identity hypotheses are represented explicitly.
+2. **Immutable observation and evidence ledger:** input records and derived factors retain provenance and version history.
+3. **Factor-based evidence integration:** evidence contributes calibrated likelihood factors, not unqualified “confidence” values.
+4. **Explicit dependence representation:** known dependence is represented with shared latent variables or joint factors; unresolved dependence remains uncertain.
+5. **Hybrid inference:** categorical hypotheses and associations are represented probabilistically; continuous geometry and motion use distributions; neural networks provide learned observation and transition models.
+6. **No learned recurrent evidence accumulator as the universal core:** temporal recurrence is used for world dynamics where appropriate, not as a substitute for evidence semantics.
+7. **Order-invariant static evidence:** a complete unordered evidence set is integrated as a product of joint factors; temporal order is retained where it has meaning.
+8. **Decision-driven adaptation:** active sensing and extra computation are selected by expected reduction in decision risk, adjusted for cost and safety.
+9. **Recorded computational provenance:** explanations are generated from the actual factor, posterior, and decision records.
+10. **Capability claims are tiered:** architectural specification is not evidence of implementation, functional verification, generalization, or deployment.
+
+---
+
+# `01_RHAN_VISION_AND_SYSTEM_CONTRACT.md`
+
+## 1.1 System contract
+
+For observation streams \(O_{1:t}\), available metadata \(M_{1:t}\), and actions \(a_{1:t-1}\), RHAN maintains an approximate posterior over world states:
+
+\[
+B_t \;\equiv\; p_\theta(S_{0:t},R,Z,A \mid O_{1:t},M_{1:t},a_{1:t-1}),
+\]
+
+where:
+
+- \(S_t\) is the structured world state.
+- \(R\) is a set of evidence and acquisition relationships.
+- \(Z\) contains shared latent causes, source effects, and other dependence variables.
+- \(A\) contains uncertain data-association and entity-identity hypotheses.
+
+RHAN may return a task answer, a prediction, a request for information, an action proposal, or an abstention. Every answer must indicate whether its basis is **observed, inferred, predicted, counterfactual, or unresolved**.
+
+## 1.2 Non-negotiable semantics
+
+- A missing field is **unknown**, not inferred with certainty.
+- An observation’s clarity, source reliability, and informativeness are distinct properties.
+- A model’s class posterior is not automatically a likelihood factor.
+- Two observations are not independent merely because their embeddings differ.
+- A shared source is evidence of possible dependence, not proof of a specific dependence structure.
+- Visual similarity is diagnostic evidence; it does not by itself establish identity, duplication, or dependence.
+- The absence of a detection is evidence only when visibility, coverage, and the detector’s probability of detection support that interpretation.
+- A contradiction is retained as a conflict record and represented in the posterior; it is not automatically averaged away.
+- More computation may refine an estimate but does not create a new independent observation.
+- Historical research results and current architectural requirements are kept separate.
+
+## 1.3 Structural guarantees versus learned capabilities
+
+| Property | Architectural rule or learned capability |
+|---|---|
+| Exact canonical duplicate is not counted twice | Structural, under the defined duplicate identity contract |
+| Verified proposition-specific untrusted evidence has neutral likelihood | Structural, only when the trust certificate meets its preconditions |
+| Static factor integration is commutative | Mathematical property of the factorization; numerical approximation is tested separately |
+| Entity identity across views | Learned/probabilistic, with explicit alternatives |
+| Reliability of a source in a new domain | Learned or estimated; not guaranteed |
+| Shared-source dependence | Explicitly modeled when supported; otherwise uncertainty is retained |
+| Calibration | Empirical property requiring validation; not guaranteed by architecture |
+| Complementarity | Learned and evaluated on joint outcomes; not inferred from attention |
+| Predictive accuracy | Learned and evaluated at specified horizons; not guaranteed |
+| Causal effects | Supported only under explicit, validated structural assumptions |
+| Safe action | Enforced by decision constraints and a deployment safety layer; not guaranteed by prediction quality |
+
+---
+
+# `02_COMPLETE_SYSTEM_ARCHITECTURE.md`
+
+## 2.1 System diagram
+
+```mermaid
+flowchart LR
+    S[RGB, depth, audio, text, sensors] --> A[Sensor adapters and clock model]
+    A --> V[(Immutable observation vault)]
+    A --> E[Modality-specific encoders]
+    E --> P[Perceptual measurement proposals]
+    P --> X[Entity association and scene construction]
+
+    V --> PR[Provenance and acquisition metadata]
+    PR --> REL[Evidence relationship and dependence model]
+    X --> FC[Evidence-factor compiler]
+    REL --> FC
+
+    FC --> LED[(Evidence factor ledger)]
+    LED --> BI[Structured probabilistic belief engine]
+    WM[World transition and observation model] <--> BI
+    BI <--> MEM[(Episodic, semantic, world and reliability memory)]
+
+    BI --> DEC[Decision and risk evaluation]
+    BI --> VOI[Active perception and value of information]
+    BI --> COMP[Adaptive computation scheduler]
+    WM --> VOI
+    VOI --> ACT[User request, camera/sensor action, environment action]
+    COMP --> E
+    COMP --> X
+    COMP --> BI
+    DEC --> OUT[Answer, prediction, action, abstention, escalation]
+
+    V -. provenance events .-> AUD[(Append-only audit log)]
+    REL -. relationship events .-> AUD
+    FC -. factor events .-> AUD
+    BI -. posterior versions .-> AUD
+    WM -. predictions and innovations .-> AUD
+    DEC -. decision rationale .-> AUD
+```
+
+## 2.2 Responsibilities and flow
+
+1. **Sensor adapters** validate payloads, retain modality and source identity, normalize time and units, and record clock uncertainty.
+2. **Encoders** produce typed measurements, local object proposals, and candidate likelihood parameters. They do not make final world decisions.
+3. **Entity association** maintains distributions over assignments to persistent entities, including alternatives when identity is ambiguous.
+4. **Relationship processing** combines explicit acquisition metadata, validated relationship estimators, and uncertainty about unresolved dependence.
+5. **Evidence-factor compilation** turns measurements into proposition-scoped likelihood factors with explicit provenance and dependence scope.
+6. **The belief engine** integrates factors with prior beliefs and temporal transition models, retaining multiple hypotheses and conflict.
+7. **The world model** predicts changes in the same scene-state representation used by perception and belief revision.
+8. **Memory** supplies versioned prior knowledge and episodic context. Retrieved evidence is not re-added as if it were a new independent observation.
+9. **Decision and active-perception components** compare actions, requests, computation, and abstention under task-specific costs.
+10. **The audit log** records the computational path, not merely a natural-language explanation of it.
+
+## 2.3 Inference mechanism
+
+The committed inference mechanism is a **structured factor graph with hybrid approximate inference**:
+
+- Discrete variables: entity existence, class hypotheses, associations, attributes, events, and relation labels.
+- Continuous variables: pose, position, velocity, depth, and other geometric states.
+- Joint evidence factors: groups of observations with shared or uncertain causes.
+- Temporal factors: transition and event models.
+- Hard factors: valid geometry, certified duplicate canonicalization, and certified neutral likelihood gates.
+
+For categorical identity and association ambiguity, RHAN maintains a bounded set of weighted hypotheses. Continuous state conditional on each hypothesis is represented using Gaussian or mixture distributions. Factor-graph inference marginalizes the hypotheses where feasible and uses deterministic, logged approximations when exact marginalization is intractable.
+
+The core evidence mechanism is not a GRU, DeepSets network, or graph-message-passing network. These may be used as baselines or as encoder components where justified, but they do not define evidence semantics.
+
+---
+
+# `03_MULTIMODAL_PERCEPTION.md`
+
+## 3.1 Input contract
+
+RHAN accepts observations from:
+
+- RGB images, image sequences, and video.
+- Multiple cameras and moving cameras.
+- Depth sensors, stereo, lidar, and spatial measurements.
+- Audio streams and event detectors.
+- Text observations, user reports, and structured external records.
+- Additional modalities through a typed adapter interface.
+
+Each modality has a modality-specific encoder. Encoded features enter a shared **typed measurement interface**, not an undifferentiated concatenated vector.
+
+## 3.2 Initial visual configuration
+
+The initial visual system is an RGB multi-view/video configuration:
+
+- A pretrained ViT-B/14-class encoder with multi-scale feature extraction.
+- Detection, mask, and object-query heads producing object-localized measurements.
+- A scene-level token for context, not as a substitute for entity evidence.
+- A 256-dimensional object representation and typed property heads.
+- Camera pose and timestamp inputs where available.
+- Optional depth branch, initially treated as a separate modality and evidence source.
+- Training and inference at a configurable resolution, with higher-resolution crops available to the adaptive-computation scheduler.
+
+The encoder may output a 768-dimensional backbone feature; downstream contracts use typed features and probability distributions rather than requiring all encoders to share a single embedding width.
+
+## 3.3 Modality interface
+
+Each encoder produces:
+
+- Typed feature tokens.
+- Candidate detections or measurements.
+- Distributional estimates and their parameterization.
+- Modality-specific quality indicators.
+- Known sensor metadata.
+- Calibration/version identifiers.
+- A link to the original observation.
+
+Cross-modal alignment occurs through shared entity, time, geometry, and proposition variables. For example, an audio event and a visual object may both provide evidence about an event hypothesis, but they remain separately sourced factors until their alignment and dependence are modeled.
+
+## 3.4 Time, missing data, and contradiction
+
+- Timestamps include uncertainty; clock offsets may be latent variables.
+- Synchronization uses time intervals or probabilistic alignment when clocks are not exact.
+- Missing modality is represented as missing, not as a negative observation.
+- Cross-modal absence is evidence only when the modality was operating, the relevant region or interval was observable, and the detection model supports a meaningful non-detection likelihood.
+- Contradictory modalities create separate factors and a conflict record. They are not fused by averaging embeddings.
+- Modality-specific uncertainty is retained through the factor interface.
+
+---
+
+# `04_OBJECT_CENTRIC_WORLD_REPRESENTATION.md`
+
+## 4.1 State of an entity
+
+Each persistent entity hypothesis \(e\) has a state:
+
+\[
+X_{e,t} =
+(r_{e,t}, c_e, a_e, z_{e,t}, v_{e,t}, p_{e,t}, \nu_{e,t}),
+\]
+
+where:
+
+- \(r\): existence probability.
+- \(c\): categorical class distribution.
+- \(a\): attribute distributions.
+- \(z\): geometric state, including pose and position.
+- \(v\): velocity or motion state.
+- \(p\): visibility and occlusion state.
+- \(\nu\): identity, provenance, and state uncertainty.
+
+A scene state also includes relations between entities and event hypotheses. Relations have typed labels and, where applicable, geometric constraints.
+
+## 4.2 Local detections and entity association
+
+A detector produces **local object measurements**, not persistent identities. Association returns a posterior over assignments:
+
+\[
+p(A_i=e \mid \text{appearance, geometry, time, camera, history}).
+\]
+
+The association module uses:
+
+- Geometric consistency and camera pose.
+- Temporal continuity and motion predictions.
+- Appearance similarity as one probabilistic cue, not proof of identity.
+- Occlusion and visibility likelihoods.
+- Competing assignments and birth hypotheses.
+
+The committed tracker is a **multi-hypothesis association manager** with a bounded hypothesis budget. It does not force an early single assignment when multiple identities remain plausible. New entities are created through a calibrated birth model; existing entities can be re-identified, split, merged, or left unresolved through versioned hypotheses.
+
+## 4.3 Scene relations and partial observation
+
+Scene-graph relations include spatial, interaction, containment, and event relations. Each relation is a distribution or set of alternatives, not merely an edge label.
+
+Occlusion changes the observation likelihood and expected visibility. Failure to detect an occluded or out-of-view object is not evidence of non-existence. A missing detection can only update existence when the visibility model and detector sensitivity make non-detection informative.
+
+---
+
+# `05_OBSERVATION_AND_PROVENANCE_MODEL.md`
+
+## 5.1 Canonical observation record
+
+Every incoming observation is represented by a canonical record containing:
+
+| Field | Semantics |
+|---|---|
+| `observation_id` | Unique immutable record identifier |
+| `payload_hash` | Hash of original payload |
+| `canonical_content_hash` | Hash after a versioned, deterministic decode/canonicalization procedure |
+| `capture_event_id` | Stable acquisition-event identifier, if available |
+| `timestamp_interval` | Time estimate and uncertainty |
+| `source_id` | Originating source, if known |
+| `sensor_id` | Physical/logical sensor, if known |
+| `session_id` | Capture session, if known |
+| `modality` | RGB, depth, audio, text, measurement, etc. |
+| `camera_parameters` | Intrinsics, extrinsics, pose, and uncertainty, when available |
+| `spatial_metadata` | Coordinate frame, units, location, and uncertainty |
+| `visual_or_modality_representation` | Versioned encoder outputs linked to the payload |
+| `quality_estimates` | Blur, exposure, occlusion, signal-to-noise, and related estimates |
+| `known_reliability_metadata` | Certified or documented reliability, with scope |
+| `provenance_confidence` | Distribution or status for source and acquisition claims |
+| `relationship_links` | Typed, confidence-bearing links to other observations |
+| `unknown_fields` | Explicit list of unavailable values |
+
+Unknown fields are null/unknown with an accompanying status; they are not silently filled by model inference.
+
+## 5.2 Duplicate identity policy
+
+A **canonical duplicate** is the same semantic acquisition record being replayed or copied. It is deterministically canonicalized when a stable capture-event identity or other validated acquisition identity supports that conclusion and the canonical payload matches.
+
+Equal pixel content from two distinct acquisition events is not automatically the same observation. It is recorded as a possible repeat or near duplicate and is handled by the relationship model. This distinction preserves the ability to represent independent captures while preventing retransmitted copies from being counted twice.
+
+## 5.3 Distinct relationship concepts
+
+These relationships are not interchangeable:
+
+- **Exact identity:** same observation record or verified retransmission.
+- **Visual similarity:** similar content; diagnostic only.
+- **Acquisition relationship:** same capture event, session, sensor, or physical acquisition path.
+- **Shared physical source:** observations generated by a known common object, sensor, or source.
+- **Statistical dependence:** observation errors or information remain dependent after conditioning on the target.
+- **Information overlap:** shared information about a proposition.
+- **Complementarity:** joint observations improve inference in a way not obtained from either alone.
+- **Contradiction:** evidence favors incompatible states or hypotheses.
+
+Each inferred relationship has a posterior or status, its supporting fields, and a validation scope. Unresolved relationships remain unresolved.
+
+---
+
+# `06_EVIDENCE_INTELLIGENCE_ARCHITECTURE.md`
+
+## 6.1 Evidence packet and factor
+
+An evidence packet is a typed, proposition-scoped object:
+
+\[
+E_i = (\text{id},\text{observation},\text{source},\text{scope},
+       y_i,\text{quality},\text{reliability},\text{provenance},\text{uncertainty}).
+\]
+
+Its scope identifies the entity hypothesis, property, event, region, and time interval it can inform. A factor may cover multiple properties when those measurements share a source or error.
+
+The evidence compiler produces a factor such as:
+
+\[
+\phi_g(x_{\operatorname{scope}(g)})
+  = p_\theta(E_g \mid x_{\operatorname{scope}(g)},M_g),
+\]
+
+or an equivalent calibrated likelihood-ratio representation. \(E_g\) is a **joint group** where observations are dependent. The encoder’s class posterior is not directly inserted as a likelihood unless it has been converted and calibrated for the relevant prior and domain.
+
+## 6.2 Evidence accounting
+
+For categorical proposition \(H\), a factor may expose likelihoods for each state. For binary \(H\), its log Bayes factor is:
+
+\[
+\ell_g =
+\log \frac{p(E_g\mid H=1,M_g)}
+               {p(E_g\mid H=0,M_g)}.
+\]
+
+Positive and negative values represent support and opposition relative to the specified alternatives. For multi-state hypotheses, RHAN records the vector of log likelihoods and the comparison basis. It does not invent a universal scalar support score.
+
+Each factor records:
+
+- The observation IDs and encoder versions that produced it.
+- Its proposition scope.
+- Its likelihood or calibrated factor parameters.
+- The dependence group it belongs to.
+- Its reliability and quality inputs.
+- Which beliefs and decisions it affected.
+
+## 6.3 Capability semantics
+
+- **Redundancy:** estimated from validated acquisition/dependence information and joint likelihood behavior; never inferred solely from embedding similarity.
+- **Complementarity:** measured by conditional or joint decision gain, not an attention weight.
+- **Reliability:** modeled separately from signal clarity and information value.
+- **Misleading evidence:** handled through calibrated source models, dependence, explicit trust scope, and retained conflicts—not a generic “outlier suppression” weight.
+- **Evidence integration:** combines factors and the current prior through the joint posterior.
+- **Traceability:** every posterior change maps to factors, priors, transitions, or inference approximations.
+
+---
+
+# `07_EVIDENCE_RELATIONSHIP_MODEL.md`
+
+## 7.1 Relationship representation
+
+Evidence relationships form a **typed hypergraph**. Hyperedges are necessary because one shared source, scene condition, or processing pipeline may affect more than a pair of observations.
+
+A relation record contains:
+
+\[
+R_g=(\text{type},\text{members},p(R_g),\text{basis},
+     \text{scope},\text{validation status}).
+\]
+
+## 7.2 Deterministic, metadata, learned, and unresolved relations
+
+| Relationship | Treatment |
+|---|---|
+| Verified retransmission/exact duplicate | Deterministic canonicalization |
+| Explicit sensor/session identity | Metadata fact with its own certainty |
+| Same object across views | Probabilistic association hypothesis |
+| Shared source or acquisition pathway | Metadata prior plus validated dependence model |
+| Statistical dependence | Joint likelihood or shared latent variables when supported |
+| Near duplicate | Learned or geometric estimate; never a deterministic duplicate rule by similarity alone |
+| Complementarity | Learned/evaluated from joint targets and decision gain |
+| Unknown relation | Retained as unknown; not replaced with independence |
+
+A source identity is a clue to dependence, not a complete dependence model.
+
+## 7.3 Dependence and unknown relationships
+
+For a source group \(g\), one suitable joint model is:
+
+\[
+p(E_g\mid H,M_g)
+ =
+ \int p(U_g\mid M_g)
+       \prod_{i\in g}p(E_i\mid H,U_g,Q_i,M_i)\,dU_g,
+\]
+
+where \(U_g\) captures a shared nuisance cause or source effect. Where a product conditional on a validated latent is inadequate, the group receives a directly trained joint likelihood factor.
+
+If dependence is not identifiable, RHAN does not silently multiply independent likelihoods. It maintains plausible relation models—for example, independent versus shared-source—and propagates a posterior range or sensitivity analysis. If the selected action changes across plausible dependence models, RHAN reports that decision as fragile and can abstain or request more evidence.
+
+## 7.4 No double counting
+
+When relation inference uses features derived from the same observations used to form evidence factors, it is modeled jointly or uses a documented, non-overlapping information source. The relation posterior is not multiplied into the target posterior as an additional independent observation.
+
+---
+
+# `08_BELIEF_STATE_AND_REVISION.md`
+
+## 8.1 Belief state
+
+The belief state is an active probabilistic representation:
+
+\[
+B_t =
+\left(
+p(X_{0:t},R,Z,A\mid O_{1:t},M_{1:t},a_{1:t-1}),
+\mathcal{L}_t,
+\mathcal{C}_t,
+\mathcal{U}_t,
+\mathcal{Q}_t,
+v_t
+\right),
+\]
+
+where:
+
+- \(X\): entity, attribute, relation, event, and scene hypotheses.
+- \(\mathcal{L}_t\): evidence ledger.
+- \(\mathcal{C}_t\): conflict records.
+- \(\mathcal{U}_t\): uncertainty and calibration summaries.
+- \(\mathcal{Q}_t\): unresolved questions.
+- \(v_t\): versioned belief history and inference status.
+
+It contains distributions, alternatives, and source-linked factors—not just a category probability vector or a post-processing dictionary.
+
+## 8.2 Update rule
+
+For temporally ordered observations:
+
+\[
+\begin{aligned}
+p(S_t\mid E_{1:t},a_{1:t-1})
+\propto
+p(E_t\mid S_t,M_t)
+\int p_\theta(S_t\mid S_{t-1},a_{t-1})
+      p(S_{t-1}\mid E_{1:t-1},a_{1:t-2})\,dS_{t-1}.
+\end{aligned}
+\]
+
+Here \(p(E_t\mid S_t,M_t)\) is the product of **joint group factors**, not a naïve product over observations assumed independent.
+
+For an unordered static evidence set:
+
+\[
+p(S\mid\{E_g\},M)
+\propto p(S)\prod_g \phi_g(S_{\operatorname{scope}(g)},M_g).
+\]
+
+This factorization is invariant to factor ordering. Temporal observations remain ordered where the transition model gives order semantic meaning.
+
+## 8.3 Revision behavior
+
+A new observation may strengthen, weaken, preserve, revise, or split a belief. A neutral factor leaves the posterior unchanged. A conflict can increase uncertainty or create multiple posterior modes. Revisions can affect recent historical states through fixed-lag smoothing; the old and new belief versions remain auditable.
+
+Approximate inference uses canonical factor ordering and documented convergence criteria. General bitwise order invariance is **not** assumed for learned or approximate inference and must be tested within declared numerical tolerances.
+
+---
+
+# `09_UNCERTAINTY_AND_RELIABILITY.md`
+
+RHAN tracks distinct uncertainty sources:
+
+- **Aleatoric:** irreducible observation variability conditional on the modeled state.
+- **Epistemic:** uncertainty in learned model parameters or model choice.
+- **State:** uncertainty over current entity and scene variables.
+- **Association:** uncertainty over which observations refer to which entities.
+- **Dependence:** uncertainty over relation structure or shared causes.
+- **Predictive:** uncertainty in future states and events.
+- **Calibration/domain:** known limitations in the domain or calibration evidence.
+
+These quantities are not assumed to be additive. For a suitable random variable \(Y\), the system may use the law of total variance:
+
+\[
+\operatorname{Var}(Y\mid D)
+ =
+ \mathbb{E}_{M}\!\left[\operatorname{Var}(Y\mid D,M)\right]
+ +
+ \operatorname{Var}_{M}\!\left(\mathbb{E}[Y\mid D,M]\right).
+\]
+
+**Quality**, **reliability**, and **informativeness** are separate:
+
+- Quality describes measurement conditions, such as blur, occlusion, or signal-to-noise.
+- Reliability describes the relationship between a measurement and its true target under stated conditions.
+- Informativeness describes how much the measurement distinguishes candidate hypotheses.
+
+A clear observation can be uninformative; a degraded observation can still be informative. Reliability models are conditioned on source, modality, quality, domain, and proposition scope where supported. Calibration is measured on held-out data; it is never promised by architecture alone.
+
+---
+
+# `10_CONTRADICTION_AND_CONFLICT_RESOLUTION.md`
+
+RHAN retains both the individual factor records and the posterior produced from them. For a binary proposition, supporting and opposing group factors have positive and negative log Bayes factors respectively. For multi-state propositions, the complete likelihood vector and its alternatives are retained.
+
+A conflict record is created when validated evidence factors strongly favor incompatible states, the posterior predictive fit is poor, or the conclusion is materially sensitive to a dependence assumption. The record includes:
+
+- The competing hypotheses.
+- The supporting and opposing factors and their sources.
+- The uncertainty in their dependence and reliability.
+- Whether the conflict is resolved, unresolved, or outside calibration scope.
+- The posterior effect and downstream decision effect.
+
+The posterior is not replaced with a “conflict average.” It may remain broad or multimodal. A high posterior for one hypothesis can coexist with a high conflict flag if strong opposing factors remain. Conversely, disagreement between weak or dependent reports is not automatically treated as decisive conflict.
+
+---
+
+# `11_PREDICTIVE_WORLD_MODEL.md`
+
+## 11.1 State and transition
+
+The world model predicts changes to the same object-centric state used by perception:
+
+\[
+p_\theta(S_{t+1}\mid S_t,a_t,\mathcal{C}_t),
+\]
+
+where \(a_t\) is an action or control input and \(\mathcal{C}_t\) is relevant context.
+
+The model is hybrid:
+
+- Known geometry and coordinate transforms use explicit, testable equations.
+- Motion and event dynamics use learned transition distributions.
+- Learned residuals may augment known physical transitions but are separately represented.
+- Uncertain transitions produce distributions or modes, not single point predictions.
+
+## 11.2 Observation model
+
+\[
+p_\theta(O_t\mid S_t,V_t,Q_t,C_t),
+\]
+
+where \(V_t\) represents visibility, \(Q_t\) sensor quality, and \(C_t\) capture conditions. The observation model includes detection probability, occlusion, sensor coverage, and modality-specific observation behavior.
+
+The model predicts state changes and expected observations, but a prediction is never recorded as an observation.
+
+## 11.3 Prediction and revision
+
+The world model supports configurable multi-step prediction horizons. It propagates uncertainty through sampled or mixture rollouts. A later observation is compared to the predicted observation distribution; the resulting innovation becomes a new evidence factor and can trigger state revision, event detection, or an updated transition hypothesis.
+
+The model is not a disconnected next-frame generator. Its prediction must be evaluable against entity states, relations, and events.
+
+---
+
+# `12_ACTIVE_PERCEPTION_AND_VALUE_OF_INFORMATION.md`
+
+Candidate acquisitions include:
+
+- Ask a user for another image, viewpoint, description, or measurement.
+- Move a camera to a candidate pose.
+- Select another camera or sensor.
+- Inspect a higher-resolution crop.
+- Observe for a longer interval.
+- Query an available source or controlled simulator.
+
+For candidate action \(a\), let \(R(B)\) be the minimum expected task loss under current belief \(B\). RHAN uses:
+
+\[
+\operatorname{VOI}(a)
+ =
+ R(B)
+ -
+ \mathbb{E}_{o\sim p(o\mid B,a)}[R(B^{a,o})]
+ -
+ \lambda_c C(a)
+ -
+ \lambda_r \operatorname{Risk}(a),
+\]
+
+subject to safety and resource constraints. A secondary entropy or uncertainty-reduction term may be used when it improves the task model, but it does not replace decision value.
+
+RHAN requests an observation when its expected value exceeds cost and risk thresholds. If it lacks a validated model of the sensor action or outcome distribution, it does not invent one: it can request a user-specified observation or abstain from automated movement.
+
+The output includes the proposed information target, its expected decision value, cost, risk, and assumptions.
+
+---
+
+# `13_ADAPTIVE_COMPUTATION.md`
+
+The computation scheduler chooses among optional operations such as:
+
+- Higher-resolution crops.
+- Additional object-association hypotheses.
+- More factor-graph iterations.
+- A more expensive geometric check.
+- Additional model ensemble members.
+- Longer prediction rollouts.
+- More detailed relation inference.
+
+For a computation \(c\), it estimates expected decision-risk reduction per cost, subject to latency and resource budgets:
+
+\[
+\operatorname{Priority}(c)
+ =
+ \frac{\mathbb{E}[R(B)-R(B\mid\text{result of }c)]}
+      {C(c)+\epsilon}.
+\]
+
+It can stop early when the decision is stable across plausible posteriors and additional computation is not expected to change the decision enough to justify its cost. High-consequence decisions receive stricter stopping criteria.
+
+A computation result refines the representation of already acquired evidence. It is not counted as an independent observation and must not artificially increase evidence quantity.
+
+---
+
+# `14_CAUSAL_AND_COUNTERFACTUAL_REASONING.md`
+
+Causal reasoning uses an explicit structural causal model (SCM) where the graph and structural assumptions are stated and versioned. Observed correlations and attention maps do not establish causal edges.
+
+A causal query is written as an intervention:
+
+\[
+p(Y\mid \operatorname{do}(X=x), E),
+\]
+
+and differs from \(p(Y\mid X=x,E)\). Counterfactual queries use abduction–action–prediction:
+
+1. Infer plausible latent exogenous state from actual observations.
+2. Apply the specified intervention to the causal mechanism.
+3. Predict the resulting state distribution under the same inferred exogenous conditions.
+
+If the causal structure, confounding assumptions, or intervention model is not supported, RHAN returns a range, sensitivity result, or “not identified,” rather than a point counterfactual. Each query records its assumptions, evidence, and affected mechanisms.
+
+---
+
+# `15_MEMORY_AND_CONTINUAL_LEARNING.md`
+
+| Memory | Content and policy |
+|---|---|
+| Episodic | Observation references, timestamps, conditions, factors, actions, and outcomes; retention is governed by task, consent, and policy |
+| Semantic | Versioned probabilistic knowledge about categories, properties, and relations, with source references and confidence scope |
+| World-state | Current and recent entity tracks, relations, events, and predicted states |
+| Procedural | Validated strategies for sensing, computation, association, and task execution |
+| Uncertainty/provenance | Source histories, calibration scope, dependence records, and unresolved conflicts |
+
+Memory retrieval supplies priors or context with traceable provenance. It does not reintroduce an old observation as a new independent witness.
+
+Consolidation requires defined evidence thresholds and source-dependence checks. Incorrect facts can be weakened, invalidated, or superseded; the original record remains available for audit. Source reliability is updated only from appropriate outcome evidence, not from the model’s own unverified predictions. Continual learning uses versioning, replay or equivalent retention methods, regression tests, domain-specific calibration checks, and rollback.
+
+---
+
+# `16_DECISION_AND_ACTION_SYSTEM.md`
+
+The decision system minimizes expected task loss subject to risk constraints:
+
+\[
+d^* =
+\arg\min_{d\in\mathcal{D}}
+\mathbb{E}_{S\sim B}[L(d,S)]
+\quad\text{subject to safety, coverage, and policy constraints.}
+\]
+
+It supports classification, object identification, grounded scene questions, prediction, information requests, abstention, human escalation, and controlled actions.
+
+Decision output separates:
+
+- Posterior belief.
+- Empirical calibration status.
+- Evidence sufficiency.
+- Conflict and dependence sensitivity.
+- Expected task risk.
+- Action or abstention threshold.
+
+A high model posterior alone does not authorize an action. Risk thresholds are task-configurable. Question answering must cite recorded observations or state that an answer is inferred or predicted. A language-generation interface may render the result, but it is not the source of the underlying belief or its evidence.
+
+---
+
+# `17_COMPLETE_TRAINING_ARCHITECTURE.md`
+
+## 17.1 Curriculum and artifact interfaces
+
+| Stage | Training purpose | Required output artifact |
+|---|---|---|
+| 0. Data contracts | Normalize provenance, time, units, splits, and label provenance | Versioned dataset manifests and data cards |
+| 1. Visual representation | Self-supervised and supervised visual features | Frozen/versioned encoder checkpoint |
+| 2. Object and geometry | Detection, masks, pose, motion, and track association | Measurement and association checkpoints |
+| 3. Relationship models | Duplicate candidates, source lineage, dependence and relation hypotheses | Calibrated relationship-model checkpoint |
+| 4. Evidence likelihoods | Predictive distributions conditioned on hypotheses and sensor context | Calibrated factor producers |
+| 5. Belief learning | State posterior, evidence trajectories, conflict, revision | Belief-engine configuration and tested inference artifact |
+| 6. World model | State transition, observation likelihood, event and uncertainty predictions | Transition and observation-model checkpoints |
+| 7. Decision and active sensing | Decision risk, information request, safe action, computation policy | Policy checkpoint and policy evaluation package |
+| 8. Joint tuning | Fine-tune shared representations against compatible objectives | Versioned integrated checkpoint |
+| 9. Calibration and validation | Domain calibration, stress tests, acceptance tests | Release model card and validation report |
+| 10. Continual update | Controlled updates with replay, rollback, and monitoring | Versioned incremental release |
+
+Stages share the observation identity, entity, and evidence interfaces. Specialized losses remain attached to their responsible heads and factors. Joint tuning is allowed only after the preceding artifacts satisfy their interface and validation gates.
+
+## 17.2 Data and supervision boundaries
+
+Training records label provenance explicitly:
+
+- **Direct labels:** object category, pose, property, or event labels where collected.
+- **Weak supervision:** captions, metadata, source records, or noisy labels with explicit uncertainty.
+- **Self-supervision:** temporal consistency, view correspondence, reconstruction, and predictive objectives.
+- **Geometric constraints:** camera poses, depth, reprojection, and coordinate consistency where available.
+- **Synthetic supervision:** controlled duplicates, corruption, known dependencies, and exact reference posteriors in a stated generator.
+- **Human annotation:** identity, relation, contradiction, or reliability labels with disagreement retained.
+- **Probabilistic latent estimation:** associations or source effects inferred when direct labels are absent, with uncertainty reported.
+
+CO3D-based data can support multi-view visual work where its actual annotations and terms permit. It does **not** supply all real-world labels needed for reliability, dependence, evidence truth, or calibration. Those labels must not be assumed to exist.
+
+## 17.3 Training safeguards
+
+- Synthetic evidence labels test defined mathematical properties; they do not establish transfer to ordinary images.
+- Reference posterior supervision is used only where the reference is well-defined and provenance is available.
+- Model-confusing observations are not treated as objectively unreliable just because a reference model fails on them.
+- Augmented copies used in representation learning are not automatically independent evidence.
+- Evaluation splits remain locked. Historical artifacts and exposed tests are not modified or used for new confirmatory claims.
+- Continual learning cannot silently alter released behavior; it requires versioned evaluation and rollback.
+
+---
+
+# `18_MATHEMATICAL_OBJECTIVE_SPECIFICATION.md`
+
+## 18.1 Joint model and inference target
+
+For evidence groups \(g\), temporal states \(S_t\), association hypotheses \(A\), relationship variables \(R\), and shared causes \(Z\), the target factorization is:
+
+\[
+p_\theta(S_{0:T},A,R,Z,E\mid M,a)
+ =
+ p(S_0)
+ \prod_{t=1}^{T}p_\theta(S_t\mid S_{t-1},a_{t-1})
+ \prod_g
+ p_\theta(E_g,R_g,Z_g\mid
+          S_{\operatorname{scope}(g)},A,M_g).
+\]
+
+The joint group factor prevents an unjustified independence assumption. Relationship estimation and evidence likelihood are jointly represented when they use overlapping content.
+
+## 18.2 Learning objectives and responsibility
+
+The total objective is a phase-dependent weighted sum:
+
+\[
+\mathcal{L}_\theta =
+\lambda_{\rm obs}\mathcal{L}_{\rm obs}
++\lambda_{\rm assoc}\mathcal{L}_{\rm assoc}
++\lambda_{\rm rel}\mathcal{L}_{\rm rel}
++\lambda_{\rm bel}\mathcal{L}_{\rm bel}
++\lambda_{\rm dyn}\mathcal{L}_{\rm dyn}
++\lambda_{\rm act}\mathcal{L}_{\rm act}
++\lambda_{\rm comp}\mathcal{L}_{\rm comp}.
+\]
+
+Weights are enabled only where the target is supported by the dataset and the module is ready to train.
+
+### Observation and task likelihood
+
+\[
+\mathcal{L}_{\rm obs}
+=
+-\sum_n \log p_\theta(y_n\mid O_n,M_n),
+\]
+
+using proper scoring rules for labeled detection, attributes, events, or task outcomes. This supervises perception; it does not establish evidence dependence.
+
+### Association
+
+\[
+\mathcal{L}_{\rm assoc}
+=
+-\sum_i \log p_\theta(A_i=A_i^*\mid \text{geometry, time, appearance, metadata}),
+\]
+
+where ground-truth identity is used only when available. Geometric and temporal consistency provide weak or self-supervised signals when identity labels are absent.
+
+### Relationship and dependence
+
+\[
+\mathcal{L}_{\rm rel}
+=
+-\sum_g \log p_\theta(R_g^*\mid \text{valid relation evidence}),
+\]
+
+with targets from stable event IDs, sensor metadata, controlled acquisitions, or human labels. Visual similarity alone is not a relationship label.
+
+### Joint evidence and belief state
+
+For a valid reference posterior \(q^*\):
+
+\[
+\mathcal{L}_{\rm bel}
+=
+\sum_{n}w_n\,
+D_{\mathrm{KL}}\!\left(q^*_n(S)\,\|\,p_\theta(S\mid E_n,M_n)\right).
+\]
+
+If only a state label is valid, use a proper score such as negative log score or Brier score. Exact reference posteriors may be used in controlled synthetic generators; ordinary images do not provide them by default.
+
+### Redundancy, complementarity, reliability, and conflict
+
+- **Exact duplicate invariance** is structural canonicalization, not a learned loss.
+- **Certified untrusted gating** is a structural neutral-factor rule, not a learned threshold.
+- **Near-duplicate and dependence behavior** is learned from valid relation targets and joint likelihood outcomes.
+- **Complementarity** is learned through joint predictive likelihood and evaluated against single-source alternatives; it is not enforced by attention.
+- **Reliability** is learned from outcome-conditioned calibration labels or controlled data, with quality and source context.
+- **Contradiction preservation** follows from retaining factors and posterior alternatives. It is tested through proper scoring and conflict-preservation evaluations, not a generic conflict penalty.
+
+### Dynamics and prediction
+
+\[
+\mathcal{L}_{\rm dyn}
+=
+-\sum_t \log p_\theta(S_{t+1}^*\mid S_t,a_t)
+-\sum_t \log p_\theta(O_t\mid S_t,V_t,Q_t).
+\]
+
+Use distributional scores such as negative log likelihood or suitable continuous-state scores. Self-supervised future prediction is used where state labels are absent, with its limitations stated.
+
+### Active acquisition and compute
+
+\[
+\mathcal{L}_{\rm act}
+=
+\mathbb{E}\left[
+  L(d,S)+\lambda_c C(a)+\lambda_r \operatorname{Risk}(a)
+\right],
+\]
+
+estimated from validated simulation, controlled task outcomes, or appropriate logged-policy methods. Policies trained from observational logs require action-propensity and support checks; unsupported actions are not treated as evaluable.
+
+### Gradient responsibilities
+
+- Encoders receive gradients from valid observation, association, factor-likelihood, and compatible downstream objectives.
+- Relationship models receive gradients from relationship targets, not task correctness alone.
+- Belief inference parameters receive gradients through likelihood and proper posterior scoring.
+- Transition models receive dynamics and prediction gradients.
+- Decision policies receive expected task-cost gradients or validated policy objectives.
+- Structural duplicate and certified trust rules are outside learned gradients.
+- Calibration is evaluated and, when appropriate, post-calibrated on held-out data; calibration does not replace likelihood training.
+
+---
+
+# `19_RUNTIME_INFERENCE_LIFECYCLE.md`
+
+## 19.1 Mandatory processing
+
+1. **Validate input:** schema, payload integrity, modality, units, time, and access policy.
+2. **Register observation:** assign immutable ID, hashes, source fields, time uncertainty, and unknown-field status.
+3. **Canonicalize verified duplicate:** link a retransmission to the original factor without adding another factor.
+4. **Encode:** run required modality encoder and produce versioned typed measurements.
+5. **Propose and associate entities:** maintain assignment and birth alternatives.
+6. **Estimate relationships:** incorporate metadata and validated relation models; preserve unknown relationships.
+7. **Compile evidence factors:** attach scope, quality, reliability inputs, provenance, and dependence group.
+8. **Update belief:** integrate the joint factors, temporal prior, and world-state constraints.
+9. **Record conflict and uncertainty:** update relevant uncertainty dimensions and unresolved questions.
+10. **Update world model:** compare predictions with observations and revise state hypotheses.
+11. **Predict:** produce task-relevant future distributions when requested or required.
+12. **Evaluate decisions:** compare answer, action, request, abstention, and escalation under loss and risk constraints.
+13. **Schedule further observation or computation:** only when expected value justifies cost and risk.
+14. **Update memory and audit:** version state, source references, decisions, and actual computational ancestry.
+15. **Emit output:** answer or action with observation/inference/prediction status and limitations.
+
+## 19.2 Adaptive and asynchronous operations
+
+Expensive crops, ensemble evaluation, long-horizon rollouts, or additional association hypotheses may run asynchronously. Outputs are tied to the belief version they refine. If a new observation arrives first, stale computations are either discarded or explicitly reconciled against the newer version.
+
+---
+
+# `20_SYSTEM_INTERFACES_AND_DATA_SCHEMAS.md`
+
+The following are conceptual typed contracts, not implementation code. All probabilistic fields include the distribution type, parameterization, calibration scope, and model version.
+
+## 20.1 Core records
+
+```text
+ObservationEnvelope
+  observation_id: ID
+  payload_ref: URI or secure handle
+  payload_hash: Hash
+  canonical_content_hash: Hash | Unknown
+  capture_event_id: ID | Unknown
+  modality: Enum
+  timestamp: Interval + uncertainty
+  source_id, sensor_id, session_id: ID | Unknown
+  camera_or_spatial_metadata: Typed value | Unknown
+  quality_metadata: Typed distributions
+  reliability_metadata: Certified value | Unknown
+  provenance_status: Known | Partial | Unknown
+```
+
+```text
+PerceptionPacket
+  observation_id: ID
+  encoder_version: ID
+  modality: Enum
+  detections_or_measurements: List[TypedMeasurement]
+  scene_measurement: TypedMeasurement
+  likelihood_parameters: Distributional parameters
+  quality_estimates: Map[Property, Distribution]
+  uncertainty: Typed uncertainty record
+```
+
+```text
+EntityAssociationUpdate
+  observation_id: ID
+  local_measurement_id: ID
+  candidate_entities: List[(entity_id, probability)]
+  birth_probability: Probability
+  geometry_and_appearance_basis: Recorded references
+  unresolved_alternatives: List[Hypothesis]
+```
+
+```text
+EvidenceFactor
+  factor_id: ID
+  observation_ids: List[ID]
+  entity_hypothesis_ids: List[ID]
+  proposition_scope: Typed proposition and time interval
+  group_id: ID
+  likelihood_representation: Categorical | Continuous | Joint
+  quality_and_reliability_inputs: Typed records
+  provenance_and_relation_refs: List[ID]
+  calibration_scope: Domain record
+  model_version: ID
+```
+
+```text
+BeliefSnapshot
+  belief_version: ID
+  state_posterior: Structured distribution
+  factor_ids: List[ID]
+  historical_links: List[ID]
+  uncertainty_decomposition: Typed record
+  conflict_records: List[ID]
+  unresolved_questions: List[Question]
+  approximation_status: Converged | Bounded | Incomplete
+```
+
+```text
+WorldPrediction
+  belief_version: ID
+  horizon: Time interval
+  predicted_state_distribution: Structured distribution
+  predicted_events: List[Distribution]
+  assumed_actions_and_conditions: List[ID]
+  uncertainty: Typed record
+  model_version: ID
+```
+
+```text
+ActionProposal
+  action_type: Answer | Request | Sense | Compute | Act | Abstain | Escalate
+  target: Typed target
+  expected_decision_risk: Distribution or bound
+  expected_value_of_information: Value
+  cost_and_risk: Typed estimates
+  safety_constraints: List[Constraint]
+  evidence_and_belief_refs: List[ID]
+```
+
+## 20.2 Module contracts
+
+- **Encoders** accept validated observation envelopes and return perception packets.
+- **Observation manager** stores canonical records and duplicate links; it does not infer semantic reliability.
+- **Entity manager** accepts measurements, scene history, and geometry; returns assignment distributions and entity updates.
+- **Relationship processor** accepts provenance and candidate relationships; returns posterior relation records, not target beliefs.
+- **Evidence compiler** accepts measurements, association hypotheses, and relation records; returns calibrated joint factors.
+- **Belief engine** accepts priors, factors, transitions, and constraints; returns a versioned structured posterior and inference status.
+- **World model** accepts world-state distributions and actions; returns predicted state and observation distributions.
+- **Active-perception module** accepts belief, world model, candidate actions, costs, and risks; returns ranked acquisition proposals.
+- **Decision module** accepts belief, task loss, thresholds, and safety constraints; returns decision, abstention, or escalation.
+- **Memory subsystem** accepts versioned records and authorized updates; returns priors with provenance and expiration status.
+
+---
+
+# `21_AUDITABILITY_AND_PROVENANCE.md`
+
+RHAN maintains an append-only, versioned audit trail linking:
+
+- Original observations and payload hashes.
+- Canonical duplicate decisions and their deterministic basis.
+- Metadata-derived versus model-inferred relationships.
+- Encoder outputs and model versions.
+- Association alternatives and their scores.
+- Evidence factors, scopes, likelihood parameters, and group IDs.
+- Belief versions before and after updates.
+- Factors and priors responsible for a revision.
+- Uncertainty and conflict records.
+- Predictions and later innovations.
+- Value-of-information or computation proposals and their cost assumptions.
+- Final decisions, thresholds, and safety checks.
+
+A natural-language explanation is valid only if it references these records. It must distinguish direct computation provenance from a user-facing summary. Explanations may not claim that attention weights are causal, that an unrecorded factor supported a belief, or that an unobserved state was directly seen.
+
+Where tamper evidence is required, the audit store may use an append-only hash chain and signed release metadata. This is an operational integrity mechanism, not a proof that model inferences are correct.
+
+---
+
+# `22_IMPLEMENTATION_MILESTONES.md`
+
+All milestones are implementation stages of this target architecture. Their acceptance criteria are engineering gates, not permission to access restricted datasets or run restricted experiments.
+
+## Milestone A — Reliable visual foundation
+
+- **Components:** RGB encoder, input validation, observation vault, canonical hashing, source/time metadata, detection and local measurement heads, initial entity manager.
+- **Dependencies:** dataset manifests, permitted data, coordinate and timestamp conventions.
+- **Interfaces:** `ObservationEnvelope`, `PerceptionPacket`, `EntityAssociationUpdate`.
+- **Mathematical behavior:** calibrated local measurement distributions; probabilistic association; no persistent identity claim from appearance alone.
+- **Data/training:** permitted CO3D-based visual work and other approved annotated or self-supervised sources; actual available labels only.
+- **Artifacts:** encoder, detector, geometry model, tracking checkpoint, schema validator.
+- **Integration:** online RGB sequence from payload to auditable local measurements and entity hypotheses.
+- **Acceptance:** duplicate-record handling passes structural tests; detection and association meet the declared initial-domain targets in §24; unknown provenance remains unknown.
+- **Limitations:** no general evidence-reliability or cross-domain claim.
+
+## Milestone B — Evidence intelligence core
+
+- **Components:** evidence-factor compiler, provenance graph, duplicate canonicalizer, relationship processor, joint dependence factors, quality and reliability heads.
+- **Dependencies:** A; controlled relationship labels and factor targets.
+- **Interfaces:** `EvidenceFactor`, relation posterior, factor ledger.
+- **Mathematical behavior:** group likelihoods, neutral factors only for certified untrusted evidence, unresolved dependence represented explicitly.
+- **Data/training:** stable event IDs, controlled repeats, metadata, labeled reliability outcomes, and synthetic controlled cases with clear scope.
+- **Artifacts:** relationship models, likelihood heads, calibration records, factor-ledger schema.
+- **Integration:** factor records can be traced back to observations and source metadata.
+- **Acceptance:** exact canonical duplicate and certified neutral-gate tests pass; dependence and complementarity tests pass against suitable baselines.
+- **Limitations:** generalization is restricted to validated acquisition regimes.
+
+## Milestone C — Belief-state intelligence
+
+- **Components:** structured factor-graph inference, posterior versioning, conflict records, uncertainty outputs, fixed-lag revision.
+- **Dependencies:** B’s calibrated factor interfaces.
+- **Interfaces:** factors in; `BeliefSnapshot` out.
+- **Mathematical behavior:** joint posterior over entities and propositions; non-monotonic revision; set-based factor product for unordered evidence.
+- **Data/training:** valid state labels, controlled reference posteriors where available, and sequential evidence trajectories.
+- **Artifacts:** inference engine, posterior evaluator, conflict and uncertainty reports.
+- **Integration:** task decisions consume belief snapshots rather than encoder logits.
+- **Acceptance:** posterior quality and revision criteria in §24; neutral factors do not change beliefs; order tests remain within declared tolerances.
+- **Limitations:** approximate inference and model calibration remain domain-scoped.
+
+## Milestone D — Object-centric world modeling
+
+- **Components:** persistent tracks, scene relations, visibility model, transition and observation models, event representation, fixed-lag smoother.
+- **Dependencies:** A and C.
+- **Interfaces:** entity state, action, prediction, observed innovation.
+- **Mathematical behavior:** \(p(S_{t+1}\mid S_t,a_t)\), \(p(O_t\mid S_t,V_t,Q_t)\), and posterior revision following surprises.
+- **Data/training:** permitted video, geometry, track, motion, event, and action data; no unobserved labels presumed.
+- **Artifacts:** transition model, observation model, temporal calibration report.
+- **Integration:** predictions use the same entity identities and state schema as perception.
+- **Acceptance:** entity persistence, predictive calibration, and revision criteria in §24.
+- **Limitations:** causal interpretation is not implied by predictive performance.
+
+## Milestone E — Adaptive perception
+
+- **Components:** value-of-information evaluator, candidate viewpoint generator, user request policy, computation scheduler, risk constraints.
+- **Dependencies:** C and D; action cost and outcome models.
+- **Interfaces:** belief, candidate action, cost/risk, `ActionProposal`.
+- **Mathematical behavior:** expected decision-risk reduction minus cost and risk; computation cannot be treated as new evidence.
+- **Data/training:** approved simulations, controlled action logs, or valid logged-policy data.
+- **Artifacts:** acquisition and computation policies with evaluation reports.
+- **Integration:** recommendations are traceable to missing information and task risk.
+- **Acceptance:** active and compute policies improve decision utility under the criteria in §24 without violating safety constraints.
+- **Limitations:** no autonomous action when action outcome or safety model is unsupported.
+
+## Milestone F — Multimodal integration
+
+- **Components:** modality adapters and encoders, clock model, cross-modal entity alignment, modality-specific likelihoods and joint factors.
+- **Dependencies:** B–D interfaces and modality-specific calibration data.
+- **Interfaces:** typed modality packets and shared evidence factors.
+- **Mathematical behavior:** modality evidence remains separate until alignment and dependence are represented.
+- **Data/training:** permitted synchronized sensor datasets or carefully scoped controlled acquisitions.
+- **Artifacts:** per-modality encoder/factor models and cross-modal validation report.
+- **Integration:** missing, asynchronous, and contradictory modalities remain explicitly represented.
+- **Acceptance:** cross-modal and missing-modality criteria in §24.
+- **Limitations:** alignment and reliability remain dependent on sensor configuration and synchronization quality.
+
+## Milestone G — Unified RHAN
+
+- **Components:** complete runtime graph, all memory classes, decision system, audit infrastructure, deployment controls, continual-learning release process.
+- **Dependencies:** A–F.
+- **Interfaces:** the contracts in §20.
+- **Mathematical behavior:** one posterior-backed world state used by prediction, decision, active sensing, and revision.
+- **Data/training:** only approved training and validation data; locked evaluation sets remain untouched.
+- **Artifacts:** versioned integrated release, data/model cards, audit tests, acceptance report, rollback package.
+- **Integration:** streaming and asynchronous execution with version-consistent updates.
+- **Acceptance:** all mandatory criteria in §24; operational monitoring and rollback validated.
+- **Limitations:** claims remain restricted to the documented tasks, domains, sensors, and tested conditions.
+
+---
+
+# `23_RESOURCE_AND_DEPLOYMENT_ARCHITECTURE.md`
+
+| Configuration | Practical target | Intended use |
+|---|---|---|
+| Minimum demonstration | 1 × 16–24 GB GPU, 8–16 CPU cores, 32–64 GB RAM, local NVMe; ViT-B-class encoder; bounded tracks and short horizon | Single RGB stream, object hypotheses, evidence ledger, structured belief, limited prediction |
+| Full research configuration | 2–8 × 40–80 GB GPUs, 32–128 CPU cores, 256–512 GB RAM, fast shared storage | Multi-view training, joint likelihoods, relation and belief learning, larger validation runs |
+| Long-term scale | 8–32+ accelerators, distributed object storage, dedicated inference services, sensor gateways, audit/monitoring infrastructure | Many modalities, long-running streams, broad model ensembles, large episodic memory |
+
+These are planning targets, not measured requirements. Inference can be modular: encoders may run on GPU while the belief graph, audit service, and decision logic run on CPU. High-resolution inspection and ensemble inference are invoked selectively.
+
+Storage is partitioned into:
+
+- Immutable or policy-governed raw observation storage.
+- Versioned feature and measurement storage.
+- Factor and belief ledgers.
+- Episodic and semantic memory stores.
+- Model artifacts, calibration data, and audit records.
+
+Deployment may be local, cloud-based, or hybrid. Sensitive raw observations should remain local where policy requires; a cloud service may receive only authorized derived measurements. Model, calibration, and data versions must travel with every result.
+
+---
+
+# `24_VALIDATION_AND_ACCEPTANCE_CRITERIA.md`
+
+The values below are **release targets for declared evaluation domains**, not achieved RHAN results. They must be fixed before evaluation on approved, locked splits. Task-specific risk may require stricter targets.
+
+| Capability | Proposed acceptance gate | Verification |
+|---|---|---|
+| Visual localization | AP50 ≥ 0.70 on an appropriately annotated initial domain, or a preregistered baseline-relative gate if the label set differs | Locked held-out sequences; report category and condition breakdowns |
+| Entity association | IDF1 ≥ 0.80 and no material identity-collapse failure under defined occlusion/re-entry tests | Identity-labeled sequence evaluation |
+| Multiview geometry | Median reprojection error ≤ 2% of image diagonal where calibrated geometry labels exist | Held-out camera/view sequences |
+| Exact canonical duplicate | Same canonical factor ledger and bitwise-identical deterministic state for duplicate replay; no additional evidence mass | Property tests across payload and event-ID cases |
+| Certified untrusted evidence | Proposition posterior unchanged within numerical tolerance \(10^{-7}\) when the certified neutral factor is inserted or removed | Scope- and certificate-specific property tests |
+| Dependence handling | At least 5% relative NLL improvement over naïve independence on a preregistered dependent split, with ≤1% NLL degradation on the independent split | Controlled acquisitions or approved labeled groups |
+| Complementary evidence | Joint evidence improves held-out proper score over the best single modality with a confidence interval excluding zero on the declared task | Paired modality ablation on held-out cases |
+| Reliability/calibration | ECE ≤ 0.05 and Brier score better than a prior-only reference on the declared calibration domain | Reliability diagrams, Brier/NLL, subgroup reporting |
+| Conflict preservation | Strong validated opposing factors produce a conflict record; no forced single-mode collapse when the posterior is materially ambiguous | Controlled contradictory-evidence tests |
+| Known reference posterior | Mean KL to valid reference ≤ 0.05 nats on the specified controlled benchmark, or a stricter preregistered alternative | Exact-reference evaluation; not extrapolated to ordinary images |
+| Belief revision | Correctly strengthens, weakens, preserves, and revises belief on held-out trajectory cases; neutral evidence is invariant | Sequential controlled test suite |
+| Prediction | Better proper score than persistence at declared horizons and calibrated predictive coverage on held-out sequences | Distributional forecast evaluation |
+| Active perception | At least 10% reduction in task Bayes risk at matched acquisition cost versus passive policy, with no safety constraint violation | Approved simulator or controlled acquisition test |
+| Adaptive computation | Same decision-risk target with lower mean compute or better risk at matched compute than fixed-budget inference | Cost–risk Pareto evaluation |
+| Generalization | Reported results on held-out sequences, identities, categories, domains, and modalities where labels support the claim | Disjoint split design and uncertainty intervals |
+
+### Verification discipline
+
+- Deterministic rules are verified with property tests.
+- Learned capabilities are evaluated with held-out data, calibration analysis, uncertainty intervals, and relevant baselines.
+- A threshold is not met merely because a point estimate passes; uncertainty and subgroup failures are reported.
+- Synthetic results establish only behavior under the named generator.
+- No confirmatory claim may use exposed test sets or restricted artifacts.
+- The M2 pilot is not confirmatory. The Stage 1D condition remains conditional pending its preregistration amendment.
+
+---
+
+# `25_TRACEABILITY_TO_EXISTING_RESEARCH.md`
+
+| Historical finding | Architectural consequence |
+|---|---|
+| Stage 1C RHAN: 89.33%; mean-feature LR: 91.00%; difference −1.67 pp; 95% CI [−4.33, +0.67] pp | Stage 1C remains negative and unchanged. A more elaborate evidence mechanism is not assumed to improve task accuracy. |
+| V1/V2 relation processing, recurrence, graphs, and conventional aggregation did not reliably improve evidence reasoning | No recurrence or message passing is selected as the evidence semantics. Complexity requires a defined factor meaning and supervised evaluation. |
+| V3 direct belief-state supervision improved reference-posterior prediction, especially with limited evidence, but did not reproduce important inference properties | Belief-state supervision is included, alongside structural and probabilistic constraints; it is not treated as sufficient. |
+| V3 duplicate sensitivity, untrusted-report effects, weak dependence modeling, unreliable complementarity, and lack of calibration | Exact duplicate and certified-neutral rules are structural; dependence and complementarity require valid data; calibration is independently evaluated. |
+| V3.1 exact-duplicate invariance and verified-untrusted insertion/removal invariance were mechanically achieved under validated assumptions | Retain those semantics with explicit preconditions; do not generalize the guarantee beyond its scope. |
+| V3.1 provenance grouping improved reference-posterior prediction; transfer to ordinary visual provenance is unestablished | Provenance grouping is used only when the real acquisition metadata or validated relationship evidence supports it. |
+| V3.1 \(K=2\) mixture did not justify complexity | No such mixture is part of the committed core. |
+| Recurrent-state model showed promise but is not established as universal | Temporal recurrence may be used in dynamic modeling when validated; it is not the universal evidence aggregator. |
+| DeepSets remains a strong baseline | Retain it as a baseline; do not make it the target architecture merely because it is simple. |
+| Stage 1D contains five clean same-target views, an exact duplicate, a near duplicate, and a reference-model-confusing observation; 500 sequences and 4,000 original images | Preserve the construction and conditional status. Keep natural and perturbed reference-confusing observations distinct; do not use reference-model error as objective reliability truth. |
+| M2 is not fully approved; pilot is not confirmatory | No confirmatory claim is authorized from the pilot. |
+| CO3D provides a visual research foundation but lacks some required evidence, provenance, reliability, and belief labels | Use only the available annotations and permitted splits; identify missing labels and obtain suitable authorized supervision before making those claims. |
+
+---
+
+# `26_ASSUMPTIONS_AND_LIMITATIONS.md`
+
+1. Sensors provide timestamps, identities, or calibration metadata only where explicitly available.
+2. Source identity does not uniquely specify statistical dependence.
+3. Real-world reliability and dependence may be unidentifiable without repeated, controlled, or outcome-labeled observations.
+4. Exact reference posteriors are generally unavailable for ordinary visual data.
+5. Approximate factor-graph inference may be sensitive to truncation, calibration error, and model misspecification.
+6. Identity across visually similar objects remains uncertain without adequate temporal, geometric, or external evidence.
+7. A predictive world model can be accurate without being causally correct.
+8. Active policies require valid acquisition-cost, outcome, and safety models.
+9. Calibration is domain-specific and can degrade under distribution shift.
+10. Memory can preserve erroneous beliefs if update thresholds and provenance are inadequate; versioning, revision, and rollback are required.
+11. No architectural statement authorizes access to restricted test sets, modification of historical artifacts, or execution of an unapproved experiment.
+12. The implementation must expose unsupported propositions and out-of-scope conditions rather than filling them with confident guesses.
+
+---
+
+# `27_FINAL_ARCHITECTURE_DECISIONS.md`
+
+The target RHAN is a **multimodal, object-centric, factor-based belief and world-model system** with an immutable observation ledger, an explicit evidence relationship hypergraph, a calibrated joint-likelihood interface, structured probabilistic inference, active information acquisition, adaptive computation, and traceable decision-making.
+
+The following are final decisions:
+
+1. **The belief state is the central system state**, not a classifier output or a reporting dictionary.
+2. **Evidence enters through typed joint factors** linked to observations, propositions, sources, and dependence groups.
+3. **Exact duplicates are canonicalized deterministically only under a verified acquisition-identity contract.**
+4. **Verified-untrusted gating sets a proposition-specific factor to neutral only when its trust certificate establishes that precondition.**
+5. **Unknown dependence is not assumed to be independence.** It is represented as uncertainty or sensitivity.
+6. **Identity remains a distribution when unresolved.**
+7. **Static evidence integration is set-based; temporal world evolution is ordered.**
+8. **Contradictions remain inspectable and can produce multimodal beliefs, abstention, or an information request.**
+9. **Prediction, observation, inference, and counterfactual are distinct record types.**
+10. **Active perception and computation allocation optimize expected decision value under cost and safety constraints.**
+11. **Learning combines perception, relation, evidence, belief, dynamics, and decision objectives only where valid targets exist.**
+12. **Current research results retain their historical status.** No capability described here is presented as experimentally demonstrated until it passes the applicable validation gates.
+
+---
+
+# `MANIFEST.sha256`
+
+A correct manifest is a release artifact generated **after** the dossier has been split into its final files and their exact UTF-8 bytes are fixed. Hashes cannot be supplied honestly for files that have not been materialized; this dossier therefore does not invent manifest entries.

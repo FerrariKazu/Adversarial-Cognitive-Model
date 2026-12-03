@@ -1,0 +1,35 @@
+{
+  "box_distribution": {
+    "aspect_ratio_mean": 1.115755105536516,
+    "cx_mean": 0.4752558469772339,
+    "cx_std": 0.0,
+    "cy_mean": 0.40031710267066956,
+    "cy_std": 0.0,
+    "h_mean": 0.3925175070762634,
+    "h_std": 0.0,
+    "w_mean": 0.4379534125328064,
+    "w_std": 0.0
+  },
+  "degenerate_queries": 0,
+  "degenerate_rate": 0.0,
+  "fraction_queries_iou_ge_0.5": 0.15,
+  "frames_evaluated": 200,
+  "mean_best_iou": 0.35681045984849336,
+  "mean_top1_iou": 0.35681045984849336,
+  "median_best_iou": 0.36339181661605835,
+  "oob_queries": 0,
+  "oob_rate": 0.0,
+  "positive_rate_iou50": 0.15,
+  "queries_total": 12800,
+  "recall_at_iou50_top1": 0.15,
+  "recall_at_iou50_topk": {
+    "top1": 0.15,
+    "top10": 0.15,
+    "top20": 0.15,
+    "top5": 0.15,
+    "top64": 0.15
+  },
+  "score_iou_spearman": null,
+  "score_mean": 0.1457391083240509,
+  "score_std": 0.0
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "rhan-atlas/g5-h2-amendment/v1",
+  "amendment_id": "G5-H2-AMENDMENT-01",
+  "status": "SIGNED",
+  "scope": "G5 holdout near-duplicate audit, Stages A and B only.",
+  "predicate": {
+    "name": "single-valued frame",
+    "definition": "A frame is single-valued when, after the audit's canonical RGB decoding, every pixel has exactly the same RGB value.",
+    "exactness": "exact test; no approximate similarity, entropy, or texture threshold is introduced",
+    "test": "number of unique RGB pixel values equals one"
+  },
+  "obligations": {
+    "retention": "Single-valued frames remain part of the acquired dataset, frame inventory, coverage counts, and content-hash records.",
+    "classification": "They are recorded and counted as non-evidential.",
+    "stage_a": "They must not be used as comparison inputs for Stage A pHash matching.",
+    "stage_b": "They must not be used as comparison inputs for Stage B DINOv2 similarity matching.",
+    "unchanged": [
+      "all existing numerical thresholds",
+      "matching rules",
+      "Stage C geometric verification rules",
+      "transitive closure rules",
+      "candidate reservations",
+      "category requirements",
+      "downstream evaluation data"
+    ]
+  },
+  "reporting": {
+    "required": [
+      "non-evidential frame counts by side, category, and sequence",
+      "number of evidence-bearing frames for each candidate sequence"
+    ],
+    "unassessable_rule": "Any candidate sequence with zero evidence-bearing frames must be classified as unassessable and must block H-3 pending an explicit owner decision."
+  },
+  "artifact_rules": {
+    "original_artifact_preserved": true,
+    "original_root_preserved": true,
+    "new_artifact": "independently verifiable, referencing the original audit root and this signed amendment"
+  },
+  "owner": {
+    "name": "FerrariKazu",
+    "role": "Project Owner",
+    "approval": "Kazu",
+    "signature": "Kazu",
+    "date": "2026-11-30"
+  },
+  "custodian": {
+    "name": "Youssef Mekky",
+    "role": "Independent custodian",
+    "acceptance": "Mekky",
+    "signature": "Mekky",
+    "date": "2026-11-30"
+  },
+  "approvals_recorded": {
+    "owner": true,
+    "independent_custodian": true
+  },
+  "text": "Amendment ID: G5-H2-AMENDMENT-01. Scope: G5 holdout near-duplicate audit, Stages A and B only. A frame is classified as single-valued when, after the audit's canonical RGB decoding, every pixel has exactly the same RGB value. This is an exact test; no approximate similarity, entropy, or texture threshold is introduced. Single-valued frames remain part of the acquired dataset, frame inventory, coverage counts, and content-hash records. They must be recorded and counted as non-evidential, but must not be used as comparison inputs for Stage A pHash or Stage B DINOv2 similarity matching. All existing numerical thresholds, matching rules, Stage C geometric verification rules, transitive closure rules, candidate reservations, category requirements, and downstream evaluation data remain unchanged. The amended audit must report non-evidential frame counts by side, category, and sequence, alongside the number of evidence-bearing frames for each candidate sequence. Any candidate sequence with zero evidence-bearing frames must be classified as unassessable and must block H-3 pending an explicit owner decision. The original H-2 artifact and its root must be preserved unchanged. The amended execution must produce a new, independently verifiable artifact referencing the original audit root and this signed amendment. Owner: FerrariKazu. Owner approval/signature: Kazu. Date/time: 11/30/2026. Independent custodian: Youssef Mekky. Custodian acceptance/signature: Mekky. Date/time: 11/30/2026."
+}

@@ -1,0 +1,52 @@
+{
+  "observation_id": "00000000-0000-4000-8000-000000000001",
+  "ingestion_id": "00000000-0000-4000-8000-000000000002",
+  "schema_version": "1.0",
+  "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "acquisition_id": "00000000-0000-4000-8000-000000000003",
+  "capture_start_ns": 0,
+  "capture_end_ns": 0,
+  "source": "camera",
+  "sensor_id": "sensor-1",
+  "session_id": "session-1",
+  "modality": "rgb",
+  "camera": {
+    "intrinsics": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "extrinsics": null,
+    "frame": "camera"
+  },
+  "coordinate_frame": "image_px",
+  "quality": {
+    "blur": 0.1,
+    "exposure": 0.0,
+    "resolution": [
+      640,
+      480
+    ],
+    "noise": 0.01
+  },
+  "reliability": {
+    "value": 0.9,
+    "source": "estimated",
+    "calibration_version": "cal-1"
+  },
+  "provenance_confidence": 0.9,
+  "provenance_group": "seq-1",
+  "trusted_provenance": true,
+  "encoder_version": "enc-1",
+  "relationships": [],
+  "unknown_fields": [],
+  "task_context": "task-1",
+  "fabricated_provenance": "seq-1"
+}

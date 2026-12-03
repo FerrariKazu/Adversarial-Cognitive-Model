@@ -1,0 +1,55 @@
+{
+  "schema": "rhan-atlas/g5-r3c-comparator-freeze/v1",
+  "status": "FROZEN",
+  "date": "2026-12-01",
+  "candidate": "R3c_iou_soft_objectness",
+  "rhan": {
+    "checkpoint_path": "checkpoints/rhan_head_r3c.pt",
+    "checkpoint_content_hash": "e9fb543084e3f602a8858f093166337d47eb4068199ac0e8f4236026da444f6c",
+    "checkpoint_file_sha256": "2d352fe84b86d62700a70bed38051b66fc20b38960212db7e22521c6a1073ca9",
+    "architecture": "QueryDetectorHead (768->128, 2 layers, 64 queries)",
+    "training_config": "cost_mode=r2, objectness_target=iou_soft, 20 epochs, seed 20261202, 631 frames",
+    "calibration_temperature": 0.45552220545860117
+  },
+  "comparator_A_prior_only": {
+    "name": "rhan-prior-only-detector/v1",
+    "implementation": "rhan_atlas/evaluation/prior_only.py",
+    "implementation_content_hash": "e078b2da92d13c18d4052dff3d4131104d1e91a68857eed869dacbf32522b5d3",
+    "implementation_sha256_reported": "594efbd266f4d6e4877de9cd69f67d797d17efba79ebd015a8343beaa4c2a0ec",
+    "status": "frozen by construction (deterministic)"
+  },
+  "comparator_B_dinov2_prototype": {
+    "backbone": "DINOv2 ViT-B/14",
+    "backbone_checkpoint": "checkpoints/dinov2_vitb14_pretrain.pth",
+    "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "feature_extraction": "resize-518-bicubic-center-crop-imagenet-normalize-v1, layer 12, tile_pool 8x8->64 (GRID=8)",
+    "prototype_construction": "per-category mean unit tile vector inside train-partition GT boxes (mask-bbox-v1), normalized",
+    "prototype_source_population": "R3 training only (79 sequences; model-selection 20 sequences excluded)",
+    "prototype_source_sequences_count": 79,
+    "prototype_frame_counts": {"apple": 62, "banana": 64, "bottle": 64, "bowl": 64, "cake": 64, "cup": 64, "donut": 64, "orange": 58, "sandwich": 56, "vase": 64},
+    "prototype_artifact": "checkpoints/dinov2_prototypes_r3c.npy",
+    "prototype_artifact_sha256": "c9fa32d8d3c924ff2d0dbb12aae0aa44bc51bcb4ce289b4e727fe71276c6aa25",
+    "proposal_generation": "12x12 grid x 3 scales (0.25,0.40,0.60), greedy NMS IoU 0.50 to 64",
+    "score_normalization": "min-max to [0.05,1.0] per frame",
+    "no_pilot_annotations_used": true,
+    "no_model_selection_annotations_used": true
+  },
+  "calibration": {
+    "temperature": 0.45552220545860117,
+    "fit_partition": "calibration (dev, 80 frames)",
+    "not_refit_on_pilot": true
+  },
+  "evaluator": "existing frozen evaluator + S-02 category-balanced paired bootstrap (seed 20261129, 1000 resamples, alpha 0.05)",
+  "leakage_audit": {
+    "r3_train_vs_model_selection_overlap": 0,
+    "r3_train_vs_calibration_overlap": 0,
+    "r3_train_vs_original_pilot_overlap": 0,
+    "r3_train_vs_r2_pilot_overlap": 0,
+    "r3_train_vs_future_pilot_overlap": 0,
+    "r3_train_vs_holdout_overlap": 0,
+    "model_selection_vs_future_pilot_overlap": 0,
+    "model_selection_vs_holdout_overlap": 0,
+    "future_pilot_vs_holdout_overlap": 0
+  },
+  "boundaries": "No retraining, fine-tuning, recalibration, threshold or architecture changes. Pilot not used for tuning."
+}
