@@ -96,4 +96,3 @@ ann_manifest = {
 }
 OUT_ANN.write_text(json.dumps(ann_manifest, indent=2, sort_keys=True) + "\n")
 print("ACQUISITION DONE: sequences=", len(all_seq_results), "frames=", len(all_records), "failures=", len(failures))
-PY
