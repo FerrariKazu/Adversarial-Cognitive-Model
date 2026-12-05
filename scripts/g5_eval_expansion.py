@@ -56,12 +56,32 @@ BASE = REPO_ROOT / "RHAN-ATLAS" / "14_VALIDATION"
 def _env(key, default):
     return os.environ.get(key, default)
 
-PILOT_FEAT = Path(_env("PILOT_FEAT", str(BASE / "G5_DEV_PILOT_EXPANSION_FEATURES_MANIFEST.json")))
-PILOT_ANN = Path(_env("PILOT_ANN", str(BASE / "G5_DEV_PILOT_EXPANSION_ANNOTATION_MANIFEST.json")))
-PILOT_MANIFEST = Path(_env("PILOT_MANIFEST", str(BASE / "G5_DEV_PILOT_EXPANSION_MANIFEST.json")))
-DEV_FEAT = Path(_env("DEV_FEAT", str(BASE / "G5_DEV_FEATURES_MANIFEST.json")))
-DEV_ANN = Path(_env("DEV_ANN", str(BASE / "G5_DEV_ANNOTATION_MANIFEST_ALL.json")))
-MODELSEL = Path(_env("MODELSEL", str(BASE / "G5_R3_MODEL_SELECTION_MANIFEST.json")))
+def _resolve_manifest(env_key, candidates):
+    """Resolve a manifest path: env override first, then first existing candidate."""
+    if os.environ.get(env_key):
+        return Path(os.environ[env_key])
+    for name in candidates:
+        p = BASE / name
+        if p.is_file():
+            return p
+    return BASE / candidates[0]
+
+PILOT_FEAT = _resolve_manifest("PILOT_FEAT", [
+    "G5_R3C_PILOT_FEATURES_MANIFEST.json",
+    "G5_DEV_PILOT_EXPANSION_FEATURES_MANIFEST.json",
+])
+PILOT_ANN = _resolve_manifest("PILOT_ANN", [
+    "G5_R3C_PILOT_ANNOTATION_MANIFEST.json",
+    "G5_DEV_PILOT_EXPANSION_ANNOTATION_MANIFEST.json",
+])
+PILOT_MANIFEST = _resolve_manifest("PILOT_MANIFEST", [
+    "G5_R3C_PILOT_ACQUISITION.json",
+    "G5_RHAN_R3_FUTURE_PILOT_MANIFEST.json",
+    "G5_DEV_PILOT_EXPANSION_MANIFEST.json",
+])
+DEV_FEAT = _resolve_manifest("DEV_FEAT", ["G5_DEV_FEATURES_MANIFEST.json"])
+DEV_ANN = _resolve_manifest("DEV_ANN", ["G5_DEV_ANNOTATION_MANIFEST_ALL.json"])
+MODELSEL = _resolve_manifest("MODELSEL", ["G5_R3_MODEL_SELECTION_MANIFEST.json"])
 CKPT = Path(_env("CKPT", str(REPO_ROOT / "checkpoints" / "rhan_head_r3c.pt")))
 T = float(_env("T", "0.4385987576976335"))
 OUT = Path(_env("OUT", str(BASE / "G5_DEV_PILOT_EXPANSION_EVAL.json")))
@@ -133,7 +153,11 @@ def _make_frame_manifest(sequence_id, frame_id, category):
 def main():
     pilot_feat_records = json.loads(PILOT_FEAT.read_text())["records"]
     pilot_ann_records = json.loads(PILOT_ANN.read_text())["records"]
-    pilot_manifest = json.loads(PILOT_MANIFEST.read_text())
+    # pilot_manifest is optional (unused except for logging); tolerate absence.
+    try:
+        pilot_manifest = json.loads(PILOT_MANIFEST.read_text())
+    except FileNotFoundError:
+        pilot_manifest = None
 
     feat_by_key = {(r["category"], r["sequence_id"], r["frame_id"]): r for r in pilot_feat_records}
     ann_by_key = {(r["category"], r["sequence_id"], r["frame_id"]): r for r in pilot_ann_records}

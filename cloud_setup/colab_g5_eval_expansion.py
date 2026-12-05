@@ -80,12 +80,30 @@ print("  ckpt symlink:   ", ckpt_link, "->", ckpt_link.resolve() if ckpt_link.is
 print("  manifests:      ", len(list((DRIVE / "manifests").glob("*.json"))))
 
 # ---------------------------------------------------------------- cell 4 --
-os.environ.setdefault("PILOT_FEAT", str(val_dir / "G5_DEV_PILOT_EXPANSION_FEATURES_MANIFEST.json"))
-os.environ.setdefault("PILOT_ANN", str(val_dir / "G5_DEV_PILOT_EXPANSION_ANNOTATION_MANIFEST.json"))
-os.environ.setdefault("PILOT_MANIFEST", str(val_dir / "G5_DEV_PILOT_EXPANSION_MANIFEST.json"))
-os.environ.setdefault("DEV_FEAT", str(val_dir / "G5_DEV_FEATURES_MANIFEST.json"))
-os.environ.setdefault("DEV_ANN", str(val_dir / "G5_DEV_ANNOTATION_MANIFEST_ALL.json"))
-os.environ.setdefault("MODELSEL", str(val_dir / "G5_R3_MODEL_SELECTION_MANIFEST.json"))
+def _find(vd, *candidates):
+    for c in candidates:
+        p = vd / c
+        if p.is_file():
+            return str(p)
+    # fallback: glob by suffix
+    for c in candidates:
+        for p in vd.glob("*" + c.split("G5_")[-1] if "G5_" in c else c):
+            return str(p)
+    return str(vd / candidates[0])
+
+os.environ.setdefault("PILOT_FEAT", _find(val_dir,
+    "G5_R3C_PILOT_FEATURES_MANIFEST.json",
+    "G5_DEV_PILOT_EXPANSION_FEATURES_MANIFEST.json"))
+os.environ.setdefault("PILOT_ANN", _find(val_dir,
+    "G5_R3C_PILOT_ANNOTATION_MANIFEST.json",
+    "G5_DEV_PILOT_EXPANSION_ANNOTATION_MANIFEST.json"))
+os.environ.setdefault("PILOT_MANIFEST", _find(val_dir,
+    "G5_R3C_PILOT_ACQUISITION.json",
+    "G5_RHAN_R3_FUTURE_PILOT_MANIFEST.json",
+    "G5_DEV_PILOT_EXPANSION_MANIFEST.json"))
+os.environ.setdefault("DEV_FEAT", _find(val_dir, "G5_DEV_FEATURES_MANIFEST.json"))
+os.environ.setdefault("DEV_ANN", _find(val_dir, "G5_DEV_ANNOTATION_MANIFEST_ALL.json"))
+os.environ.setdefault("MODELSEL", _find(val_dir, "G5_R3_MODEL_SELECTION_MANIFEST.json"))
 os.environ.setdefault("CKPT", str(ckpt_link))
 os.environ.setdefault("T", "0.4385987576976335")
 os.environ.setdefault("OUT", str(out_dir / "G5_DEV_PILOT_EXPANSION_EVAL.json"))
