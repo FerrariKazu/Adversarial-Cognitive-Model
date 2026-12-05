@@ -21,6 +21,19 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
+# Fail fast with an actionable message if the checkout is stale/partial (e.g. the
+# default `main` branch, which does not contain rhan_atlas at all).
+try:
+    import rhan_atlas.data  # noqa: F401
+except Exception as _e:
+    raise SystemExit(
+        "rhan_atlas.data is not importable from this checkout.\n"
+        "This script must run from the `rhan-exp` branch, which contains the "
+        "rhan_atlas package. Re-clone with:\n"
+        "  git clone -b rhan-exp https://github.com/FerrariKazu/Adversarial-Cognitive-Model.git /content/repo\n"
+        f"Original error: {_e!r}"
+    )
+
 from rhan_atlas.evaluation.bootstrap import category_balanced_paired_bootstrap
 from rhan_atlas.evaluation.ap_conventions import ap_all_point
 from rhan_atlas.evaluation.detection import (
