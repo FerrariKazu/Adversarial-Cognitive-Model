@@ -1,0 +1,27 @@
+{
+  "schema": "rhan-atlas/g5-conventions-approval-record/v1",
+  "status": "SIGNED",
+  "status_note": "Signed 2026-12-05 under owner Decision 1 (conventions APPROVED). Mirrors G5_H6_AMENDMENT_01.json signing convention.",
+  "created_at_utc": "2026-12-05T00:00:00+00:00",
+  "signed_at_utc": "2026-12-05T20:30:00+00:00",
+  "subject": "G5 statistical conventions approval (S-09 numerical conventions + bootstrap gating)",
+  "conventions_approved": [
+    "PRNG convention: pcg64",
+    "Draw order: per_category_sequential_integers",
+    "Quantile convention: linear",
+    "Resample count: 10000",
+    "Resample seed: 20261205",
+    "Gating LCB: bootstrap-only (stratified-t bound secondary, non-gating)",
+    "Artifact hash convention: field-excluded (sha256 of JSON with artifact_sha256 excluded; sorted keys, compact separators)"
+  ],
+  "conventions_approval_record_target_field": "RHAN-ATLAS/14_VALIDATION/G5_PREREGISTRATION_DRAFT.json -> conventions_approval_record",
+  "amendment_record_reference": "G5_H6_AMENDMENT_01.json (bootstrap DEFAULT_RESAMPLES 1000->10000, signed 2026-12-05)",
+  "signature_block": {
+    "approver": "Youssef Mekky",
+    "role": "Owner / Custodian",
+    "utc_date": "2026-12-05",
+    "decision": "Approve G5 statistical conventions (PRNG pcg64, draw order per_category_sequential_integers, quantile linear, 10000 resamples, seed 20261205, bootstrap-only gating LCB with stratified-t secondary, field-excluded artifact hash).",
+    "signature_reference": "Mekky provided"
+  },
+  "record_canonical_sha256": "635a9a520d407aa7675483bc3e0daa195b1b336d2ba6b52acdaf93795d4da469"
+}
