@@ -91,19 +91,44 @@ def _find(vd, *candidates):
             return str(p)
     return str(vd / candidates[0])
 
-os.environ.setdefault("PILOT_FEAT", _find(val_dir,
+# Clear any stale env vars from a previous run in the same kernel.
+for _k in ("PILOT_FEAT", "PILOT_ANN", "PILOT_MANIFEST", "DEV_FEAT", "DEV_ANN", "MODELSEL"):
+    os.environ.pop(_k, None)
+
+def _find(vd, *candidates, glob_hint=None):
+    # 1. exact candidate names
+    for c in candidates:
+        p = vd / c
+        if p.is_file():
+            return str(p)
+    # 2. any file matching a hint substring
+    if glob_hint:
+        for p in sorted(vd.glob("*.json")):
+            if glob_hint.lower() in p.name.lower():
+                return str(p)
+    # 3. last resort: first candidate name (will error clearly)
+    return str(vd / candidates[0])
+
+os.environ["PILOT_FEAT"] = _find(val_dir,
     "G5_R3C_PILOT_FEATURES_MANIFEST.json",
-    "G5_DEV_PILOT_EXPANSION_FEATURES_MANIFEST.json"))
-os.environ.setdefault("PILOT_ANN", _find(val_dir,
+    "G5_DEV_PILOT_EXPANSION_FEATURES_MANIFEST.json",
+    glob_hint="FEATURES_MANIFEST")
+os.environ["PILOT_ANN"] = _find(val_dir,
     "G5_R3C_PILOT_ANNOTATION_MANIFEST.json",
-    "G5_DEV_PILOT_EXPANSION_ANNOTATION_MANIFEST.json"))
-os.environ.setdefault("PILOT_MANIFEST", _find(val_dir,
+    "G5_DEV_PILOT_EXPANSION_ANNOTATION_MANIFEST.json",
+    glob_hint="ANNOTATION_MANIFEST")
+os.environ["PILOT_MANIFEST"] = _find(val_dir,
     "G5_R3C_PILOT_ACQUISITION.json",
     "G5_RHAN_R3_FUTURE_PILOT_MANIFEST.json",
-    "G5_DEV_PILOT_EXPANSION_MANIFEST.json"))
-os.environ.setdefault("DEV_FEAT", _find(val_dir, "G5_DEV_FEATURES_MANIFEST.json"))
-os.environ.setdefault("DEV_ANN", _find(val_dir, "G5_DEV_ANNOTATION_MANIFEST_ALL.json"))
-os.environ.setdefault("MODELSEL", _find(val_dir, "G5_R3_MODEL_SELECTION_MANIFEST.json"))
+    "G5_DEV_PILOT_EXPANSION_MANIFEST.json",
+    glob_hint="ACQUISITION")
+os.environ["DEV_FEAT"] = _find(val_dir, "G5_DEV_FEATURES_MANIFEST.json", glob_hint="DEV_FEATURES")
+os.environ["DEV_ANN"] = _find(val_dir, "G5_DEV_ANNOTATION_MANIFEST_ALL.json", glob_hint="ANNOTATION_MANIFEST_ALL")
+os.environ["MODELSEL"] = _find(val_dir, "G5_R3_MODEL_SELECTION_MANIFEST.json", glob_hint="MODEL_SELECTION")
+
+# Print resolved paths so mismatches are visible.
+for _k in ("PILOT_FEAT", "PILOT_ANN", "PILOT_MANIFEST", "DEV_FEAT", "DEV_ANN", "MODELSEL"):
+    print(f"  {_k}: {os.environ[_k]}")
 os.environ.setdefault("CKPT", str(ckpt_link))
 os.environ.setdefault("T", "0.4385987576976335")
 os.environ.setdefault("OUT", str(out_dir / "G5_DEV_PILOT_EXPANSION_EVAL.json"))

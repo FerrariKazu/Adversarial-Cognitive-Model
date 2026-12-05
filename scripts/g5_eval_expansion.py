@@ -57,12 +57,17 @@ def _env(key, default):
     return os.environ.get(key, default)
 
 def _resolve_manifest(env_key, candidates):
-    """Resolve a manifest path: env override first, then first existing candidate."""
-    if os.environ.get(env_key):
-        return Path(os.environ[env_key])
+    """Resolve a manifest path: env override only if file exists, else first existing candidate."""
+    ev = os.environ.get(env_key)
+    if ev and Path(ev).is_file():
+        return Path(ev)
     for name in candidates:
         p = BASE / name
         if p.is_file():
+            return p
+    # glob fallback by suffix of first candidate
+    for p in sorted(BASE.glob("*.json")):
+        if candidates and candidates[0].split("_")[-1].lower() in p.name.lower():
             return p
     return BASE / candidates[0]
 
