@@ -3,6 +3,7 @@ __pycache__
 *.pth
 *.npy
 data/
+!rhan_atlas/data/
 cognitive_vision_lab/cache/
 # Large scratch data (regenerated/downloaded, never committed)
 scratch/synthetic_stl10_115k_tradeslabels.pt
