@@ -99,7 +99,14 @@ class TimmDinoV2Adapter(EncoderAdapter):
             sd = load_file(str(path))
         else:
             sd = torch.load(path, map_location="cpu", weights_only=True)
-        sd = {k: v for k, v in sd.items() if not k.startswith("head.")}
+        sd = {k: v for k, v in sd.items() if not k.startswith("head.") and k != "mask_token"}
+        if "pos_embed" in sd and hasattr(self.model, "pos_embed") and sd["pos_embed"].shape != self.model.pos_embed.shape:
+            from timm.layers import resample_abs_pos_embed
+            sd["pos_embed"] = resample_abs_pos_embed(
+                sd["pos_embed"],
+                new_size=self.model.patch_embed.grid_size,
+                num_prefix_tokens=getattr(self.model, "num_prefix_tokens", 1),
+            )
         missing, unexpected = self.model.load_state_dict(sd, strict=False)
         bad = [k for k in missing if not k.startswith("head")]
         if bad or unexpected:
