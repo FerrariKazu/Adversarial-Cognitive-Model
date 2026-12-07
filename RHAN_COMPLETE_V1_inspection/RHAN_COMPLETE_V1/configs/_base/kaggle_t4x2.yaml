@@ -1,0 +1,35 @@
+# Shared settings for a Kaggle session with 2 x Tesla T4 (15 GB each) and a 5 h wall-clock limit.
+#
+# WHAT YOU MUST SUPPLY (nothing here is a claim about your datasets or weights):
+#   data.data_root                a CO3D v2 directory YOU attached as a Kaggle input (this code never downloads datasets)
+#   data.encoder_weights_file     the DINOv2 ViT-B/14 weights file YOU attached
+#   data.encoder_weights_sha256   `sha256sum` of that file.  Without it the encoder is NOT pinned (blocker B-005) and `preflight` says so.
+# Before a first upload of anything derived from the data, review the dataset licence (docs/LICENSE_AND_DATA_RIGHTS.md): derived artifacts are withheld
+# from export until you declare the review.
+name: rhan-kaggle
+seed: 17
+max_session_seconds: 18000          # 5 h.  The runner stops cleanly at max_session_seconds - session_safety_s, checkpoints, and exits 75; `resume` continues.
+session_safety_s: 1200              # reserved for the last checkpoint, the manifest and the export
+data:
+  kind: co3d                        # co3d | png | feature_store (a feature cache from an earlier session: needs cache_root + class_names)
+  scope: development                # real data + the pinned frozen encoder.  TEST is opened only by `evaluate --partition test` (vault, frozen spec, ONE look)
+  data_root: /kaggle/input/REPLACE-WITH-YOUR-CO3D-DATASET
+  cache_root: /kaggle/working/feature_cache
+  categories: []                    # [] = every category found, or a list such as [apple, banana]
+  per_sequence: 12                  # frames sampled per sequence
+  max_sequences_per_category: 0     # 0 = all
+  encoder: dinov2-b14
+  encoder_dim: 768
+  encoder_image_size: 224           # 224 / 14 = 16 x 16 patch tokens
+  encoder_weights_file: /kaggle/input/REPLACE-WITH-YOUR-DINOV2-DATASET/model.safetensors
+  encoder_weights_sha256: ""        # PIN THIS (B-005)
+  grid: 4                           # patch tokens are pooled to a 4 x 4 grid for object-level features
+  extract_batch: 64
+  shard_rows: 2048                  # rows per feature shard: the unit of resumable extraction
+  num_gpus: 2                       # extraction in 2 shard-parallel processes, one per T4 (set 1 for a single GPU)
+  device: auto
+  split_salt: rhan-v1
+  frac_train: 0.60
+  frac_dev: 0.15
+  frac_calib: 0.10
+  frac_test: 0.15

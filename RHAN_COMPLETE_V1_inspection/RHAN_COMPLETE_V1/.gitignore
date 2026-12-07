@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.rhan_notebooks/
+*.egg-info/
+build/
+dist/
+.venv/
+# run directories, caches and checkpoints are outputs, never source
+runs/
+rhan_runs/
+rhan_state/
+feature_cache/

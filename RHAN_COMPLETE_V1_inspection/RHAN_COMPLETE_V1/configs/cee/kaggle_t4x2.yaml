@@ -1,0 +1,6 @@
+# S9, W7 part: simulated closed-space SCMs only (B-011).  Every outcome is provenance SIMULATED; none enters an evidence ledger.
+include: [../_base/kaggle_t4x2.yaml]
+stages:
+  S9:
+    cee_runs: 20                    # runs per truth (identification, out-of-space)
+    cee_calibration_runs: 200       # runs per family for the simulation-based calibration check

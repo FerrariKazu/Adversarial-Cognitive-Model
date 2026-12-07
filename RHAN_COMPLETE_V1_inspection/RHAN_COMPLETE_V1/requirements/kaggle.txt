@@ -1,0 +1,8 @@
+# Extra packages for a Kaggle session (2 x Tesla T4).  torch, numpy, scipy, pillow and pyyaml ship with the Kaggle image: pip will leave them alone
+# because the bounds in base.txt are already satisfied - never force-reinstall torch (it would replace the CUDA build matched to the image).
+-r base.txt
+timm>=1.0
+safetensors>=0.4
+huggingface_hub>=0.23
+psutil>=5.9
+nbformat>=5

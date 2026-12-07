@@ -1,0 +1,7 @@
+# S7: active perception, planners under equal conditions.  Smoke fixture.
+include: [../_base/smoke_cpu.yaml]
+stages:
+  S7:
+    n_episodes: 24
+    budget: 5.0
+    n_boot: 300

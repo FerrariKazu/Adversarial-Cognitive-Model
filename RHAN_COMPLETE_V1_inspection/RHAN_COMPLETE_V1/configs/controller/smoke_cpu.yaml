@@ -1,0 +1,7 @@
+# S8: reasoning controller.  Smoke fixture: the deterministic rule-based controller.
+include: [../_base/smoke_cpu.yaml]
+stages:
+  S8:
+    model: rule_based
+    n_episodes: 16
+    n_boot: 300

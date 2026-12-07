@@ -1,0 +1,7 @@
+# Runtime requirements of the rhan package (numpy / scipy / torch core).  Lower bounds are what the code is written against;
+# requirements/tested.txt records the exact versions of the last full test run.
+numpy>=1.24
+scipy>=1.10
+pyyaml>=6
+pillow>=9
+torch>=2.1

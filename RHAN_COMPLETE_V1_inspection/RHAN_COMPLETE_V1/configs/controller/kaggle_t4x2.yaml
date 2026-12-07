@@ -1,0 +1,15 @@
+# S8: the controller PROPOSES; the engine verdict governs stopping; a deterministic fallback always exists.
+include: [../_base/kaggle_t4x2.yaml]
+stages:
+  S8:
+    model: rule_based               # rule_based | scripted | local_lm
+    n_episodes: 100
+    budget: 6.0
+    margin_nll: 0.05                # non-inferiority margin: a documented default, NOT preregistered
+    margin_acc: 0.05
+    n_boot: 1000
+    # A local open-weights model (B-010: never exercised against real weights here) needs BOTH of these, with a pinned revision:
+    #   model: local_lm
+    #   local_model_path: /kaggle/input/REPLACE-WITH-YOUR-LLM-DATASET
+    #   local_model_revision: REPLACE-WITH-A-PINNED-REVISION
+    # No hosted/proprietary model API is used anywhere in this code base.

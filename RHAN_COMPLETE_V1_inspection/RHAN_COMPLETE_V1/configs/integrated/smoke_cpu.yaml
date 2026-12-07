@@ -1,0 +1,18 @@
+# The complete pipeline S0-S9 on the smoke fixture (CPU, minutes).  Mechanics only: no scientific weight.
+include:
+  - ../perception/smoke_cpu.yaml
+  - ../object_representation/smoke_cpu.yaml
+  - ../reliability/smoke_cpu.yaml
+  - ../evidence_integration/smoke_cpu.yaml
+  - ../world_model/smoke_cpu.yaml
+  - ../active_perception/smoke_cpu.yaml
+  - ../controller/smoke_cpu.yaml
+  - ../cee/smoke_cpu.yaml
+name: rhan-smoke-integrated
+stages:
+  S9:
+    system_sequences: 16            # integrated evaluation: DEV-eval sequences, one episode each
+    max_views: 6                    # at most this many views per episode, the free initial view included
+    budget: 5.0
+    repro_sequences: 6              # episodes re-run from a freshly loaded system: bit-for-bit reproducibility check
+    n_boot: 300

@@ -1,0 +1,22 @@
+# S1: semantic head on cached DINOv2 features (768-d).
+include: [../_base/kaggle_t4x2.yaml]
+stages:
+  S1:
+    feature: cls                    # cls | pmean | cls_pmean
+    head_kind: linear
+    hidden: 256                     # used by head_kind: mlp
+    dropout: 0.1
+    label_smoothing: 0.0
+    n_boot: 1000                    # sequence-cluster bootstrap draws for every CI this stage reports
+    train:
+      max_steps: 3000
+      batch_size: 256
+      lr: 0.001
+      weight_decay: 0.01
+      warmup_steps: 100
+      eval_every_steps: 100
+      checkpoint_every_steps: 100
+      log_every_steps: 50
+      amp: false
+      ddp: "off"                    # a linear head on 768-d features is too small for 2 processes to pay for themselves;
+                                    # check on the target machine with: python -m rhan.training.benchmark --workload semantic_head

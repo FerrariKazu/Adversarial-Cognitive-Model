@@ -1,0 +1,50 @@
+# S5: passive latent world model on object features (real data).  S6: action-conditioned model on the SIMULATOR (no action-labelled real data: B-006).
+include: [../_base/kaggle_t4x2.yaml]
+stages:
+  S5:
+    feature_from: S2                # S2 object features | S0 global CLS
+    history: 4
+    max_ahead: 3
+    d_model: 256
+    d_latent: 64
+    n_members: 3
+    vis_weight: 1.0
+    train_drop_prob: 0.2            # missing-frame augmentation of TRAIN windows
+    eval_drop_prob: 0.4             # missing-frame stress windows, reported separately
+    gru_baseline: true
+    n_boot: 1000
+    train:
+      max_steps: 6000
+      batch_size: 128               # per process: with 2 processes the global batch is 256
+      lr: 0.0005
+      weight_decay: 0.01
+      warmup_steps: 200
+      eval_every_steps: 200
+      checkpoint_every_steps: 200
+      log_every_steps: 50
+      amp: true                     # fp16 + loss scaling on T4; `preflight` runs a short AMP step on the GPU first
+      ddp: spawn                    # the controller starts ddp_procs workers; a 1-GPU machine: --set stages.S5.train.ddp='"off"'
+      ddp_procs: 2
+  S6:
+    n_episodes: 1500
+    length: 10
+    world_seed: 1
+    n_classes: 6
+    feat_dim: 64
+    history: 3
+    d_model: 128
+    d_latent: 32
+    max_ahead: 3
+    noise_sigma: 1.0
+    n_confounded_episodes: 300      # negative control: a state-dependent policy must FAIL the intervention audit
+    n_boot: 1000
+    train:
+      max_steps: 4000
+      batch_size: 128
+      lr: 0.0005
+      warmup_steps: 150
+      eval_every_steps: 200
+      checkpoint_every_steps: 200
+      amp: true
+      ddp: spawn
+      ddp_procs: 2

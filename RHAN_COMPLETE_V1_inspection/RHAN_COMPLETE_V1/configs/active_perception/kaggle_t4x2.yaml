@@ -1,0 +1,13 @@
+# S7: every planner gets the same budget, the same replayed sequences and the same belief engine.
+include: [../_base/kaggle_t4x2.yaml]
+stages:
+  S7:
+    feature_from: S2                # S2 (object features + object head) | S1 (global features + global head)
+    n_episodes: 200                 # DEV sequences replayed offline
+    budget: 6.0                     # acquisition cost cap for the additional views (base 1.0 + 0.5 x pose distance per view)
+    n_samples: 24
+    sim_episodes: 200               # simulator episodes (the simulator is where acquisition has a ground-truth effect)
+    sim_budget: 10.0
+    n_selection_episodes: 50        # DEV-fit episodes used to pick the best MODEL-FREE baseline (never the evaluation episodes)
+    policies: [random, fixed_sweep, max_uncertainty, forecast_conf, greedy_ig, world_model]
+    n_boot: 1000

@@ -1,0 +1,6 @@
+# S9, W7 part: causal experimental engine on simulated closed-space SCMs.  Smoke fixture.
+include: [../_base/smoke_cpu.yaml]
+stages:
+  S9:
+    cee_runs: 8
+    cee_calibration_runs: 60

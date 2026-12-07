@@ -1,0 +1,16 @@
+# Shared smoke fixture: the synthetic multi-view generator on a CPU.  Every code path runs in seconds; NOTHING here carries scientific weight.
+# Scope 'smoke' is written into every manifest and gate report, and a smoke run can never produce evidence (counts_as_evidence = false).
+name: rhan-smoke
+seed: 5
+max_session_seconds: null
+session_safety_s: 1200
+data:
+  kind: synthetic
+  scope: smoke
+  n_classes: 4
+  seqs_per_class: 60
+  frames: 8
+  dim: 16
+  side: 6
+  synthetic_class_sep: 1.2          # lower = harder: enough errors to exercise the selective-risk and error-predictor paths
+  synthetic_noise: 1.0

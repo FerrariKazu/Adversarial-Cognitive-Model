@@ -1,0 +1,37 @@
+# S2: mask head -> object features -> object head (optional contrastive multi-view object encoder).
+include: [../_base/kaggle_t4x2.yaml]
+stages:
+  S2:
+    use_mask_supervision: true      # CO3D provides foreground masks: they supervise the mask head and are never used as input features
+    mask_hidden: 128
+    train_encoder: false            # the contrastive multi-view object encoder is an experimental option: switch it on deliberately
+    encoder_dim: 128
+    head_kind: linear
+    n_boot: 1000
+    mask_train:
+      max_steps: 2000
+      batch_size: 256
+      lr: 0.002
+      warmup_steps: 100
+      eval_every_steps: 100
+      checkpoint_every_steps: 100
+      amp: false
+      ddp: "off"
+    head_train:
+      max_steps: 3000
+      batch_size: 256
+      lr: 0.001
+      warmup_steps: 100
+      eval_every_steps: 100
+      checkpoint_every_steps: 100
+      amp: false
+      ddp: "off"
+    encoder_train:
+      max_steps: 3000
+      batch_size: 128
+      lr: 0.0005
+      warmup_steps: 150
+      eval_every_steps: 150
+      checkpoint_every_steps: 150
+      amp: false
+      ddp: "off"

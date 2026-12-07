@@ -1,0 +1,7 @@
+# S1: semantic head on cached features.  Smoke fixture.
+include: [../_base/smoke_cpu.yaml]
+stages:
+  S1:
+    feature: cls                    # cls | pmean | cls_pmean
+    head_kind: linear
+    n_boot: 300

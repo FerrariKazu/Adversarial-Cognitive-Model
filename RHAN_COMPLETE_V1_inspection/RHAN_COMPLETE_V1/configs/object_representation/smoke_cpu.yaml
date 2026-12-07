@@ -1,0 +1,8 @@
+# S2: object-centric representation.  Smoke fixture.
+include: [../_base/smoke_cpu.yaml]
+stages:
+  S2:
+    use_mask_supervision: true      # GT masks are TARGETS for the mask head, never features (checked by the leakage tests and the S2 oracle-refusal control)
+    train_encoder: false
+    head_kind: linear
+    n_boot: 300

@@ -1,0 +1,15 @@
+# The exact versions the test suite was last run with (Python 3.13.18, Linux, CPU only, no CUDA device).  Not a promise that other versions fail: the bounds that the code is
+# written against are in base.txt / pyproject.toml.  torch is listed with its CUDA tag as installed here; on Kaggle use the image's own torch (never force-reinstall it).
+numpy==2.5.3
+scipy==1.18.1
+torch==2.15.0
+PyYAML==6.0.3
+pillow==12.3.0
+timm==1.0.31
+safetensors==0.8.0
+huggingface_hub==2.4.0
+psutil==7.2.2
+nbformat==5.11.1
+pytest==9.1.1
+pyflakes==4.1.0
+# Not installed when the suite was last run (their tests skip or are not run): transformers, accelerate (controller `local_lm`, B-010), nbclient, ipykernel (real-kernel notebook execution)

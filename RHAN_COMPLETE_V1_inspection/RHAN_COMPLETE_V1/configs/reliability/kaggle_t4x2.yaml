@@ -1,0 +1,27 @@
+# S3: calibration certificate, ensemble, error predictor, shift check.
+include: [../_base/kaggle_t4x2.yaml]
+stages:
+  S3:
+    logits_from: S2                 # S1 (global head) | S2 (object head)
+    calibrator: temperature         # primary calibrator (pre-specified); the other one is reported as a diagnostic only
+    max_ece: 0.05                   # documented DEVELOPMENT default for the certificate; its derivation says UNDERIVED until you freeze a spec
+    cert_min_samples: 200           # evidence floors below which no certificate is issued
+    cert_min_clusters: 20
+    ece_bins: 15
+    ensemble_members: 5
+    ep_l2: 0.01
+    target_coverage: 0.8
+    target_risk: 0.2
+    delta: 0.1
+    shift_quantile: 0.95
+    shift_sigma: 2.0                # SIMULATED additive feature noise (per-dimension TRAIN std units): a check of the shift detector, not a real shift
+    n_boot: 1000
+    ensemble_train:
+      max_steps: 1500
+      batch_size: 256
+      lr: 0.001
+      warmup_steps: 50
+      eval_every_steps: 100
+      checkpoint_every_steps: 100
+      amp: false
+      ddp: "off"

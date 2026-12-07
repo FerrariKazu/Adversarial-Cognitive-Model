@@ -1,0 +1,5 @@
+# OPTIONAL: a local open-weights causal language model for the reasoning controller (stage S8, `model: local_lm`).
+# Blocker B-010: this path has never been exercised against real weights.  The controller proposes only; a deterministic fallback always exists.
+-r base.txt
+transformers>=4.40
+accelerate>=0.30

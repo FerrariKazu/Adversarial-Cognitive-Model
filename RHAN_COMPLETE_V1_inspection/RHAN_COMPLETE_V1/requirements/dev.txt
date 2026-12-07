@@ -1,0 +1,7 @@
+# Development: tests, notebook generation / execution, lint.
+-r base.txt
+pytest>=7
+pyflakes>=3
+nbformat>=5
+nbclient>=0.9
+ipykernel>=6

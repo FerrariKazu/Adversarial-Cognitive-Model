@@ -1,0 +1,13 @@
+# S5 passive world model, S6 action-conditioned world model (simulator).  Smoke fixture.
+include: [../_base/smoke_cpu.yaml]
+stages:
+  S5:
+    feature_from: S2
+    history: 3
+    max_ahead: 2
+    n_members: 2                    # an ensemble, so the epistemic-disagreement path (pred_epi) is exercised too
+    n_boot: 300
+  S6:
+    n_episodes: 240
+    length: 8
+    n_boot: 300

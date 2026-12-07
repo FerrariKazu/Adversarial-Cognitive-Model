@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rhan"
+version = "1.0.0"
+description = "RHAN COMPLETE v1: modular visual-intelligence research system"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6", "pillow>=9", "torch>=2.1"]
+
+[project.optional-dependencies]
+encoders = ["timm>=1.0", "safetensors", "huggingface_hub>=0.23"]
+storage = ["huggingface_hub>=0.23"]
+kaggle = ["timm>=1.0", "safetensors>=0.4", "huggingface_hub>=0.23", "psutil>=5.9", "nbformat>=5"]
+dev = ["pytest>=7", "pyflakes>=3", "nbformat>=5", "nbclient>=0.9", "ipykernel>=6"]
+vlm = ["transformers>=4.40"]
+llm = ["transformers>=4.40", "accelerate>=0.30"]
+
+[project.scripts]
+rhan = "rhan.orchestration.cli:main"
+rhan-benchmark = "rhan.training.benchmark:main"
+
+[tool.setuptools.packages.find]
+# The top-level kaggle/ directory holds runnable entry points only and is deliberately NOT a package: a package named `kaggle` would shadow the real
+# `kaggle` API client that Kaggle images install.  The implementation lives in rhan.kaggle.
+include = ["rhan*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-q"
+markers = ["slow: slower tests", "gpu: requires CUDA"]

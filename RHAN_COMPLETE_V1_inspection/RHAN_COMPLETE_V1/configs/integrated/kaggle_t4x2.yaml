@@ -1,0 +1,18 @@
+# The complete pipeline S0-S9 on Kaggle (2 x T4, 5 h sessions): `train` stops cleanly at the session limit (exit 75); `resume` continues.
+include:
+  - ../perception/kaggle_t4x2.yaml
+  - ../object_representation/kaggle_t4x2.yaml
+  - ../reliability/kaggle_t4x2.yaml
+  - ../evidence_integration/kaggle_t4x2.yaml
+  - ../world_model/kaggle_t4x2.yaml
+  - ../active_perception/kaggle_t4x2.yaml
+  - ../controller/kaggle_t4x2.yaml
+  - ../cee/kaggle_t4x2.yaml
+name: rhan-kaggle-integrated
+stages:
+  S9:
+    system_sequences: 100           # integrated evaluation: DEV-eval sequences, one episode each (`evaluate --sequences N` runs a larger one without retraining)
+    max_views: 8
+    budget: 6.0
+    repro_sequences: 10
+    n_boot: 1000

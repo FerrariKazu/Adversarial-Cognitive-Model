@@ -1,0 +1,10 @@
+# S3: per-observation evidence and reliability.  Smoke fixture: small certificate floors so the smoke split can reach them.
+include: [../_base/smoke_cpu.yaml]
+stages:
+  S3:
+    logits_from: S2
+    calibrator: temperature
+    ensemble_members: 2
+    cert_min_samples: 20            # smoke only: the default floors (200 samples / 20 sequences) are the ones to keep for real data
+    cert_min_clusters: 3
+    n_boot: 300

@@ -1,0 +1,8 @@
+# S4: evidence integration and the belief decision protocol.  Smoke fixture.
+include: [../_base/smoke_cpu.yaml]
+stages:
+  S4:
+    logits_from: S2
+    max_prefix: 6
+    n_eff_min: 1.0
+    n_boot: 300

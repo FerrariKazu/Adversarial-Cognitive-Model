@@ -1,0 +1,18 @@
+# S4: set-mode evidence pooling (long-only information weights), belief engine decisions, ablations.
+include: [../_base/kaggle_t4x2.yaml]
+stages:
+  S4:
+    logits_from: S2
+    max_prefix: 8                   # views per evaluation stream (<= per_sequence)
+    stream_order: spread            # spread | consecutive
+    target_risk: 0.3
+    delta: 0.2
+    dep_boot: 100                   # bootstrap draws for the learned view-dependence model
+    dep_l2: 0.01
+    monotone_dependence: true       # structural prior: more similar views are never LESS dependent
+    inject_frac: 0.34               # contradiction test: share of a stream replaced by foreign-class observations
+    include_ablations: true         # independent / unconstrained-GLS / unit-gain arms, reported next to the primary rule
+    n_boot: 1000
+    demo_sequences: 3
+    n_property_checks: 6
+    n_eff_min: 1.5                  # documented design default (NOT derived): an acceptance needs this many effectively independent views
