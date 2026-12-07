@@ -60,8 +60,11 @@ class CO3DAdapter:
 
     def frames(self, category: str) -> List[CO3DFrame]:
         ann = _load_jgz(self.root / category / "frame_annotations.jgz")
+        present_seqs = {p.name for p in (self.root / category).iterdir() if p.is_dir()}
         out = []
         for a in ann:
+            if a["sequence_name"] not in present_seqs:
+                continue
             vp = a.get("viewpoint") or {}
             cam, ok = None, True
             try:
