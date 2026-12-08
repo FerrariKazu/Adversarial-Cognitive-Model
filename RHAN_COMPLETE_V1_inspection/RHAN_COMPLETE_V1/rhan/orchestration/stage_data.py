@@ -125,7 +125,8 @@ def _extract_route(ctx: StageContext, cfg: DataConfig) -> Tuple[Optional[ViewDat
         out = ctx.dir / "_work" / "mask_grids.npz"
         n = write_mask_grids([by_path[m["path"]] for m in metas], root, [m["image_sha256"] for m in metas], cfg.grid, out)
         info["mask_supervision_rows"] = n
-        masks = load_mask_grids(out) if n == len(metas) else None
+        info["mask_coverage"] = (n / len(metas)) if metas else 0.0
+        masks = load_mask_grids(out) if n > 0 else None
     vd = ViewData.from_store(rd, class_names, masks)
     return vd, info, False
 

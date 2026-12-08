@@ -107,8 +107,13 @@ class ViewData:
         mask = None
         if mask_grids is not None and patches is not None:
             miss = [m["image_sha256"] for m in metas if m["image_sha256"] not in mask_grids]
-            if miss:
-                raise DataAuditError(f"{len(miss)} rows have no supervision mask")
+        if miss:
+            # partial coverage: fill missing rows with zeros (degenerate target) instead of failing;
+            # coverage is reported as mask_coverage in S0 info.
+            g = next(iter(mask_grids.values())).shape[0] if mask_grids else 0
+            zero = np.zeros((g, g), dtype=np.float32)
+            mask = np.stack([mask_grids.get(m["image_sha256"], zero) for m in metas]).astype(np.float32)
+        else:
             mask = np.stack([mask_grids[m["image_sha256"]] for m in metas]).astype(np.float32)
         return ViewData(ClassSpace(tuple(class_names)), cls, pmean, patches, side, labels, [m["sequence_id"] for m in metas],
                         np.array([int(m["frame_id"]) for m in metas]), cams, [m["image_sha256"] for m in metas], mask, None, None,

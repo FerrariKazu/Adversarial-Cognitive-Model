@@ -5,7 +5,7 @@
 | B-001 | Stage 0B closeout, Stage 1 design/feasibility/dataset-gate, Stage 1A.3/1A.4 and Stage 1B interface documents are not on any remote branch visible to the sandbox (rhan-exp HEAD d610dd4 has only the Stage 0A package) | user: paste or attach the Stage 1B semantic multi-view interface spec and the CO3D constraints note | W3 interface compatibility (see rhan/evidence/stage1b_compat.py: an adapter written from the task text only) |
 | B-002 | No GPU in the build sandbox: GPU code paths (AMP fp16, DDP over NCCL, per-GPU memory monitor, gradient checkpointing on CUDA) are implemented but only CPU/gloo-tested | first Kaggle run: notebook 00 executes the GPU smoke tests | TRAINING-READY claims for GPU |
 | B-003 | Real CO3D v2 layout was implemented from the public README/data_types description, never run against a real download | user attaches CO3D subset; notebook 01 audit | G0 |
-| B-004 | CO3D dataset-specific terms (LICENSE text) not read; only the codebase licence (CC BY-NC 4.0) was confirmed | user reads dataset LICENSE | derived-artifact uploads |
+| B-004 | ~~CO3D dataset-specific terms not read~~ **RESOLVED 2026-12-08**: terms are CC BY-NC 4.0 (matches codebase). Derived uploads allowed for non-commercial research with attribution. `UploadPolicy.default()` updated; `LICENSE_AND_DATA_RIGHTS.md` updated. | resolved | derived-artifact uploads (unblocked) |
 | B-005 | DINOv2 weights SHA-256 pin: HF repo commit pinned (timm/vit_base_patch14_dinov2.lvd142m @ 4685c99dabffe5affac90bd99dbffd25801ae58d, apache-2.0); the file SHA-256 could not be fetched from the sandbox | first run records it; compare with Stage 0A manifest backbone_weights_sha256 | W0 provenance |
 | B-006 | Action-labelled real-world data for W4-Action is not selected/licensed; only the built-in simulator is trainable | user decision (see docs/data_guides) | G6-action, G9 on real data |
 
@@ -23,9 +23,8 @@ predictor over frozen DINOv2 features instead, so nothing in v1 depends on this.
 `rhan/evidence/stage1b_compat.py` implements an ASSUMED schema (`assumed-v0`). No Stage 1B fixtures were available, so
 there is no conformance test. Compatibility is therefore NOT claimed. Needed: the Stage 1B view-output / decision schema.
 
-## B-010 Small open reasoning model not exercised (W6)
-`HFCausalLMAdapter` (transformers, greedy, pinned revision) has never loaded real weights here: this workspace has no `transformers` and no model download was approved/possible. Candidate small open models and licences must be chosen and
-their licence checked by the user before use. The harness for trying one exists: `scripts/smoke_controller_llm.py` (its `--selftest` mode, with a scripted stand-in model, is tested; it has never been run against real weights, so this blocker stays open). Required before any claim about a model-driven controller: run it with a pinned model on Kaggle (internet on), record `fingerprint()`, then pass `noninferiority_gate` on DEV with preregistered margins.
+## B-010 Small open reasoning model not exercised (W6) — IN PROGRESS
+Model chosen: **IBM Granite 4.2 3B** (`ibm-granite/granite-4.2-3b`, Apache 2.0, pinned revision `e459acceac81e5fe67c07d9cfc72329a332e7eb1`). Smoke-test command inserted into the Kaggle notebook (internet on, T4, fp16). `HFCausalLMAdapter` has still not loaded real weights in this workspace (no transformers, no network). B-010 stays open until: (1) the smoke run completes and `fingerprint()` is recorded, (2) `noninferiority_gate` passes on DEV with preregistered margins. Comparison model: SmolLM3 3B. NIM only for experiment (proprietary runtime dependency forbidden by G8).
 The vision-language path (images into the model) is not implemented.
 
 ## B-011 W7 is exercised only on SIMULATED closed-space SCMs (open)

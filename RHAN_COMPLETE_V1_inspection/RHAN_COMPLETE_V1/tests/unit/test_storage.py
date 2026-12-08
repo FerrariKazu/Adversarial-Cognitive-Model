@@ -52,13 +52,14 @@ def test_raw_images_never_uploaded():
 def test_unreviewed_dataset_blocks_derived_upload():
     pol = UploadPolicy.default()
     pol.check("checkpoint", ["synthetic"])                      # reviewed True
+    pol.check("feature_cache", ["co3d"])                       # now reviewed (B-004 resolved): derived uploads allowed
     with pytest.raises(UploadRefused):
-        pol.check("feature_cache", ["co3d"])                    # unreviewed
-    ok = UploadPolicy({"co3d": DatasetRights("co3d", "x", True)})
-    ok.check("feature_cache", ["co3d"])
-    no = UploadPolicy({"co3d": DatasetRights("co3d", "x", False)})
+        pol.check("feature_cache", ["mvimgnet"])                 # still unreviewed
+    ok = UploadPolicy({"mvimgnet": DatasetRights("mvimgnet", "x", True)})
+    ok.check("feature_cache", ["mvimgnet"])
+    no = UploadPolicy({"mvimgnet": DatasetRights("mvimgnet", "x", False)})
     with pytest.raises(UploadRefused):
-        no.check("feature_cache", ["co3d"])
+        no.check("feature_cache", ["mvimgnet"])
     with pytest.raises(UploadRefused):
         pol.check("not-a-category")
 
@@ -101,7 +102,7 @@ def test_hf_policy_checked_before_any_network(tmp_path):
     api = FakeApi()
     st = HFStore("me/repo", token="t", api=api)
     with pytest.raises(UploadRefused):
-        st.put_file(_f(tmp_path), "f.npy", "feature_cache", ["co3d"])
+        st.put_file(_f(tmp_path), "f.npy", "feature_cache", ["mvimgnet"])
     assert api.calls == 0 and api.created == []
 
 
@@ -138,7 +139,7 @@ def test_router_mirror_refused_for_unreviewed_derived_data_keeps_primary_clean(t
     try:
         r = StorageRouter(cfg, hf_api=api)
         with pytest.raises(UploadRefused):
-            r.put_file(_f(tmp_path), "f.npy", "feature_cache", ["co3d"])
+            r.put_file(_f(tmp_path), "f.npy", "feature_cache", ["mvimgnet"])
     finally:
         os.environ.pop("HF_TOKEN", None)
     assert api.files == {}
