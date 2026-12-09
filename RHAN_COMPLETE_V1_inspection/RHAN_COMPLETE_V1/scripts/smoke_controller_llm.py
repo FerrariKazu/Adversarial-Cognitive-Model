@@ -34,11 +34,12 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--dtype", default=None, help="a torch dtype name, e.g. float16")
     ap.add_argument("--local-files-only", action="store_true", help="never contact the network (the weights must already be on this machine)")
+    ap.add_argument("--no-json-prefill", action="store_true", help='do not start the model\'s turn with {"kind": " (default: start it, so the reply is JSON rather than prose)')
+    ap.add_argument("--no-chat-template", action="store_true", help="feed the prompt as plain text (default: use the model's chat template when it has one)")
     ap.add_argument("--max-new-tokens", type=int, default=160)
     ap.add_argument("--sequences", type=int, default=3, help="how many DEV-eval sequences to replay")
     ap.add_argument("--budget", type=float, default=5.0)
     ap.add_argument("--max-views", type=int, default=6)
-    ap.add_argument("--no-chat-template", action="store_true", help="disable the model's chat template (feed the prompt as plain text)")
     ap.add_argument("--out", default=None, help="write the report here as JSON (default: print only)")
     return ap
 
@@ -50,8 +51,7 @@ def make_model(a):
     from rhan.controller.adapter import HFCausalLMAdapter
     from rhan.core.errors import DependencyUnavailable
     try:
-        return HFCausalLMAdapter(a.model_id, a.revision, device=a.device, dtype=a.dtype, local_files_only=a.local_files_only,
-                                 use_chat_template=not a.no_chat_template)
+        return HFCausalLMAdapter(a.model_id, a.revision, device=a.device, dtype=a.dtype, local_files_only=a.local_files_only, use_chat_template=not a.no_chat_template, json_prefill=not a.no_json_prefill)
     except DependencyUnavailable as e:
         raise SystemExit(f"error: {e}") from None
 
@@ -73,12 +73,7 @@ def main(argv=None) -> int:
         print(f"error: {e}", file=sys.stderr)
         return 2
     model = make_model(a)
-    controllers = []
-    def _factory():
-        c = TextPromptController(model, max_new_tokens=a.max_new_tokens)
-        controllers.append(c)
-        return GuardedController(c)
-    dr.system.controller_factory = _factory
+    dr.system.controller_factory = lambda: GuardedController(TextPromptController(model, max_new_tokens=a.max_new_tokens))
     episodes, proposals = [], []
     for key in dr.keys:
         res = drive(dr.system, dr.world(key), "plan")
@@ -88,17 +83,14 @@ def main(argv=None) -> int:
                          "condition_hash": res.condition_hash, "n_proposals": len(props), "n_fallback": sum(bool(p["fallback_used"]) for p in props)})
     n = len(proposals)
     fb = sum(bool(p["fallback_used"]) for p in proposals)
-    from collections import Counter
-    why_fb = Counter(p.get("note", "") for p in proposals if p.get("fallback_used"))
-    all_rej = []
-    for c in controllers:
-        all_rej.extend(getattr(c, "rejections", []))
-    first_rej = [r.get("output_head") for r in all_rej[:5]]
+    notes = [str(p.get("note") or "") for p in proposals if p["fallback_used"]]
+    why = {}
+    for t in notes:
+        key = t.split(":")[0] if t else "(no reason recorded)"
+        why[key] = why.get(key, 0) + 1
     report = {"model": getattr(model, "fingerprint", lambda: {"name": model.name})(), "selftest": bool(a.selftest), "run_dir": str(a.run_dir), "sequences": len(episodes),
               "proposals": n, "fallbacks": fb, "fallback_rate": (fb / n) if n else None,
-              "model_calls": getattr(model, "calls", None),
-              "why_fallback": dict(why_fb), "first_rejections": first_rej,
-              "sources": sorted({p["source"] for p in proposals}), "episodes": episodes,
+              "sources": sorted({p["source"] for p in proposals}), "why_fallback": why, "first_rejections": notes[:3], "episodes": episodes,
               "reading": ("harness check only: the model is a scripted stand-in" if a.selftest else
                           "descriptive. Whether this model may drive the system is decided by the pre-registered non-inferiority gate (G8), not by this report"),
               "claims_nothing_about": "task performance, safety or non-inferiority"}

@@ -33,21 +33,21 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 
 | subsystem | what | packages | files | lines | public names | test files importing it |
 |---|---|---|---|---|---|---|
-| foundation | types, hashing, config, seeds, logging, hash-chained evidence ledger | `rhan/core`, `rhan/ledger` | 12 | 1307 | 64 | core: 29, ledger: 11 |
-| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets` | 16 | 1679 | 55 | storage: 6, encoders: 4, datasets: 9 |
+| foundation | types, hashing, config, seeds, logging, hash-chained evidence ledger | `rhan/core`, `rhan/ledger` | 12 | 1307 | 64 | core: 30, ledger: 11 |
+| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets` | 16 | 1685 | 56 | storage: 6, encoders: 4, datasets: 9 |
 | S1 semantic head | per-view semantic head and probe (Stage-1B-style logits) | `rhan/perception` | 3 | 182 | 6 | perception: 5 |
 | W1 objects | masks, pooling, slots, tracking, object encoder | `rhan/objects` | 9 | 901 | 40 | objects: 5 |
 | W2 reliability | calibration, ensembles, error predictor, shift, selective risk, certificates | `rhan/reliability` | 11 | 982 | 43 | reliability: 3 |
 | W3 evidence and belief | set-mode integration, dependence model, belief engine, decisions | `rhan/evidence`, `rhan/belief` | 8 | 986 | 26 | evidence: 9, belief: 4 |
 | W4 world model | decoder-free predictive models (passive, action-conditioned), baselines, simulator | `rhan/world_model`, `rhan/simulator` | 14 | 1076 | 39 | world_model: 3, simulator: 4 |
 | W5 active perception | planners compared under equal conditions | `rhan/active_perception` | 10 | 1099 | 34 | active_perception: 3 |
-| W6 controller | propose-only controller harness, validator, fallback, model adapters | `rhan/controller` | 10 | 664 | 27 | controller: 3 |
+| W6 controller | propose-only controller harness, validator, fallback, model adapters | `rhan/controller` | 10 | 699 | 28 | controller: 4 |
 | W7 causal engine | exact inference over closed simulated hypothesis spaces | `rhan/causal` | 7 | 1244 | 51 | causal: 1 |
 | gates | gate specs, collectors, partition vault, power, blockers register | `rhan/evaluation` | 5 | 811 | 27 | evaluation: 12 |
 | facade | RHANSystem / Session / drive / dev replay | `rhan/api` | 4 | 683 | 14 | api: 1 |
 | pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 28 | 7080 | 208 | orchestration: 16, training: 15 |
 | Kaggle | session budget, hand-over, notebook support | `rhan/kaggle` | 6 | 1277 | 55 | kaggle: 6 |
-| **total** | | | **143** | **19971** | **689** | |
+| **total** | | | **143** | **20012** | **691** | |
 
 ## Other deliverables (counted)
 
@@ -64,7 +64,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | test files | `tests/invariants/` | 2 |
 | test files | `tests/leakage/` | 1 |
 | test files | `tests/resume/` | 1 |
-| test files | `tests/synthetic/` | 7 |
+| test files | `tests/synthetic/` | 8 |
 
 Test counts are not recorded here: a number written into a file goes stale the next time a test is added. `pytest --collect-only -q tests` prints the current count.
 

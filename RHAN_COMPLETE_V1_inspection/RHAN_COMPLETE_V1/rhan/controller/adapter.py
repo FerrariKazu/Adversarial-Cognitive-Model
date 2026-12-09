@@ -33,6 +33,19 @@ def render_prompt(inp: ControllerInput) -> str:
     return f"{SYSTEM}\n<DATA>\n{data}\n</DATA>\nJSON:"
 
 
+PREFILL = '{"kind": "'
+_THINK_BLOCK = re.compile(r"<think(?:ing)?>.*?</think(?:ing)?>", re.S | re.I)
+
+
+def strip_reasoning(text: str) -> str:
+    """Remove ``<think>...</think>`` blocks that reasoning models write before their answer.  An opened block that never closes means the model ran out of tokens while
+    thinking: there is no answer in the text, and saying so (instead of parsing a half-thought) is the honest outcome."""
+    t = _THINK_BLOCK.sub("", text)
+    if re.search(r"<think(?:ing)?>", t, re.I):
+        raise ProposalParseError("the model was still thinking when its token budget ended (raise --max-new-tokens, or use a model/setting without a thinking phase)")
+    return t
+
+
 def extract_json_object(text: str) -> str:
     """First balanced top-level {...} in the text (string-aware); raises ProposalParseError if there is none."""
     start = text.find("{")
@@ -64,7 +77,7 @@ KEYS = {"kind", "target", "rationale", "confidence"}
 
 
 def parse_proposal(text: str, source: str, trace: Optional[Dict[str, str]] = None) -> Proposal:
-    obj = json.loads(extract_json_object(text)) if text else None
+    obj = json.loads(extract_json_object(strip_reasoning(text))) if text else None
     if not isinstance(obj, dict):
         raise ProposalParseError("model output is not a JSON object")
     extra = set(obj) - KEYS
@@ -97,7 +110,6 @@ class TextPromptController:
     def __init__(self, model: ReasoningModel, max_new_tokens: int = 160, seed: int = 0):
         self.model, self.max_new_tokens, self.seed = model, max_new_tokens, seed
         self.name = f"model:{model.name}"
-        self.rejections: List[Dict[str, Any]] = []
 
     def propose(self, inp: ControllerInput) -> Proposal:
         prompt = render_prompt(inp)
@@ -106,9 +118,10 @@ class TextPromptController:
                  "output_head": clean_text(raw, 300)}
         try:
             return parse_proposal(str(raw), self.name, trace)
-        except Exception as e:  # noqa: BLE001  (record the rejected reply before re-raising)
-            self.rejections.append({"reason": str(e), "output_head": trace["output_head"]})
-            raise
+        except ProposalParseError as e:
+            r = str(raw)
+            tail = f" ... and ended: {clean_text(r[-120:], 120)!r}" if len(r) > 280 else ""
+            raise ProposalParseError(f"{e}; the output began: {clean_text(r, 160)!r}{tail}") from e
 
 
 # ----------------------------------------------------------------------------------------------- real adapter (unexercised here)
@@ -116,7 +129,8 @@ class HFCausalLMAdapter:
     """Small open-weights causal LM via ``transformers`` (greedy decoding).  Requires the optional dependency; see requirements/llm.txt."""
 
     def __init__(self, model_id: str, revision: str, device: str = "cpu", dtype: Optional[str] = None, local_files_only: bool = False,
-                 use_chat_template: bool = True):
+                 use_chat_template: bool = True, json_prefill: bool = True):
+        self.use_chat_template, self.json_prefill = use_chat_template, json_prefill
         try:
             import torch  # noqa: F401
             import transformers
@@ -126,39 +140,38 @@ class HFCausalLMAdapter:
             raise ValueError("pin an explicit model revision (commit hash) for reproducibility")
         self.name = f"{model_id}@{revision[:8]}"
         self.model_id, self.revision, self.device = model_id, revision, device
-        self.use_chat_template = bool(use_chat_template)
-        self.calls = 0
         self.tok = transformers.AutoTokenizer.from_pretrained(model_id, revision=revision, local_files_only=local_files_only)
         kw = {} if dtype is None else {"torch_dtype": getattr(__import__("torch"), dtype)}
         self.model = transformers.AutoModelForCausalLM.from_pretrained(model_id, revision=revision, local_files_only=local_files_only, **kw)
         self.model.to(device).eval()
 
     def fingerprint(self) -> Dict[str, str]:
-        return {"model_id": self.model_id, "revision": self.revision, "config_sha256": sha256_bytes(str(self.model.config.to_dict()).encode())[:24],
-                "use_chat_template": str(self.use_chat_template)}
+        return {"model_id": self.model_id, "revision": self.revision, "config_sha256": sha256_bytes(str(self.model.config.to_dict()).encode())[:24]}
+
+    def _templated(self) -> bool:
+        return bool(getattr(self, "use_chat_template", True)) and bool(getattr(self.tok, "chat_template", None))
+
+    def _render(self, prompt: str) -> str:
+        """Instruction-tuned models expect their own chat format; a bare string is out of distribution for them.  Base models (no template) get the plain prompt."""
+        if not self._templated():
+            return prompt
+        text = self.tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
+        return text + self._prefill()
+
+    def _prefill(self) -> str:
+        """Start the model's own turn with ``{"kind": "``: many instruction and reasoning models otherwise open with prose ("We need to produce a JSON object ...") and run out of tokens
+        before any JSON.  The prefix is part of the reply (``generate`` returns it with the continuation), so the parser still sees one complete JSON object."""
+        return PREFILL if (self._templated() and getattr(self, "json_prefill", True)) else ""
 
     def generate(self, prompt: str, *, max_new_tokens: int = 160, seed: int = 0, images=None) -> str:
         import torch
         if images:
             raise NotImplementedError("vision-language path is not implemented (BLOCKERS B-010)")
-        self.calls += 1
-        text_prompt = prompt
-        if self.use_chat_template and getattr(self.tok, "chat_template", None):
-            try:
-                text_prompt = self.tok.apply_chat_template(
-                    [{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
-            except Exception:  # noqa: BLE001  (fall back to plain text if the template cannot be applied)
-                text_prompt = prompt
         torch.manual_seed(seed)
-        ids = self.tok(text_prompt, return_tensors="pt").to(self.device)
+        ids = self.tok(self._render(prompt), return_tensors="pt", add_special_tokens=not self._templated()).to(self.device)
         with torch.no_grad():
             out = self.model.generate(**ids, max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=self.tok.eos_token_id)
-        raw = self.tok.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True)
-        # Strip complete thinking blocks; an unclosed one means the model ran out of tokens while thinking.
-        cleaned = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL)
-        if "<think>" in cleaned:
-            raise ProposalParseError("ran out of tokens while thinking")
-        return cleaned
+        return self._prefill() + self.tok.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True)
 
 
 # ----------------------------------------------------------------------------------------------- test doubles
