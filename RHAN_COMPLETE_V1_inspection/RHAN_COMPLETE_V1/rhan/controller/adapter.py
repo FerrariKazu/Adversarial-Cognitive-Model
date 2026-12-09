@@ -97,20 +97,26 @@ class TextPromptController:
     def __init__(self, model: ReasoningModel, max_new_tokens: int = 160, seed: int = 0):
         self.model, self.max_new_tokens, self.seed = model, max_new_tokens, seed
         self.name = f"model:{model.name}"
+        self.rejections: List[Dict[str, Any]] = []
 
     def propose(self, inp: ControllerInput) -> Proposal:
         prompt = render_prompt(inp)
         raw = self.model.generate(prompt, max_new_tokens=self.max_new_tokens, seed=self.seed)
         trace = {"prompt_sha256": sha256_bytes(prompt.encode())[:24], "output_sha256": sha256_bytes(str(raw).encode())[:24],
                  "output_head": clean_text(raw, 300)}
-        return parse_proposal(str(raw), self.name, trace)
+        try:
+            return parse_proposal(str(raw), self.name, trace)
+        except Exception as e:  # noqa: BLE001  (record the rejected reply before re-raising)
+            self.rejections.append({"reason": str(e), "output_head": trace["output_head"]})
+            raise
 
 
 # ----------------------------------------------------------------------------------------------- real adapter (unexercised here)
 class HFCausalLMAdapter:
     """Small open-weights causal LM via ``transformers`` (greedy decoding).  Requires the optional dependency; see requirements/llm.txt."""
 
-    def __init__(self, model_id: str, revision: str, device: str = "cpu", dtype: Optional[str] = None, local_files_only: bool = False):
+    def __init__(self, model_id: str, revision: str, device: str = "cpu", dtype: Optional[str] = None, local_files_only: bool = False,
+                 use_chat_template: bool = True):
         try:
             import torch  # noqa: F401
             import transformers
@@ -120,23 +126,39 @@ class HFCausalLMAdapter:
             raise ValueError("pin an explicit model revision (commit hash) for reproducibility")
         self.name = f"{model_id}@{revision[:8]}"
         self.model_id, self.revision, self.device = model_id, revision, device
+        self.use_chat_template = bool(use_chat_template)
+        self.calls = 0
         self.tok = transformers.AutoTokenizer.from_pretrained(model_id, revision=revision, local_files_only=local_files_only)
         kw = {} if dtype is None else {"torch_dtype": getattr(__import__("torch"), dtype)}
         self.model = transformers.AutoModelForCausalLM.from_pretrained(model_id, revision=revision, local_files_only=local_files_only, **kw)
         self.model.to(device).eval()
 
     def fingerprint(self) -> Dict[str, str]:
-        return {"model_id": self.model_id, "revision": self.revision, "config_sha256": sha256_bytes(str(self.model.config.to_dict()).encode())[:24]}
+        return {"model_id": self.model_id, "revision": self.revision, "config_sha256": sha256_bytes(str(self.model.config.to_dict()).encode())[:24],
+                "use_chat_template": str(self.use_chat_template)}
 
     def generate(self, prompt: str, *, max_new_tokens: int = 160, seed: int = 0, images=None) -> str:
         import torch
         if images:
             raise NotImplementedError("vision-language path is not implemented (BLOCKERS B-010)")
+        self.calls += 1
+        text_prompt = prompt
+        if self.use_chat_template and getattr(self.tok, "chat_template", None):
+            try:
+                text_prompt = self.tok.apply_chat_template(
+                    [{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
+            except Exception:  # noqa: BLE001  (fall back to plain text if the template cannot be applied)
+                text_prompt = prompt
         torch.manual_seed(seed)
-        ids = self.tok(prompt, return_tensors="pt").to(self.device)
+        ids = self.tok(text_prompt, return_tensors="pt").to(self.device)
         with torch.no_grad():
             out = self.model.generate(**ids, max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=self.tok.eos_token_id)
-        return self.tok.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True)
+        raw = self.tok.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True)
+        # Strip complete thinking blocks; an unclosed one means the model ran out of tokens while thinking.
+        cleaned = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL)
+        if "<think>" in cleaned:
+            raise ProposalParseError("ran out of tokens while thinking")
+        return cleaned
 
 
 # ----------------------------------------------------------------------------------------------- test doubles
