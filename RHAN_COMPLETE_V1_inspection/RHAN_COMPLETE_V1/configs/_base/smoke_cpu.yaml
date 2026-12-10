@@ -14,3 +14,4 @@ data:
   side: 6
   synthetic_class_sep: 1.2          # lower = harder: enough errors to exercise the selective-risk and error-predictor paths
   synthetic_noise: 1.0
+  ood_synthetic_classes: 2          # two generated classes held out of every split: exercises the novel-category evaluation (S2 features, S3 report)

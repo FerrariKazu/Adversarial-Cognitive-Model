@@ -68,12 +68,33 @@ def acquisition_order(n: int, mode: str) -> List[int]:
     return list(range(n)) if mode == "consecutive" else spread_order(n)
 
 
-def fit_gain(Z: np.ndarray, y: np.ndarray) -> float:
-    """The one scalar g minimising the mean NLL of softmax(g * Z) (1-D bounded search on log g)."""
+MAX_GAIN = 30.0     # D-032: an evidence gain above this is never needed; past it the NLL surface is flat and the optimum is not identified
+
+
+def fit_gain_info(Z: np.ndarray, y: np.ndarray, max_gain: float = MAX_GAIN, flat_tol: float = 1e-3) -> Dict[str, Any]:
+    """The one scalar g minimising the mean NLL of softmax(g * Z), searched on log g in [-7, ln max_gain].
+
+    D-032: the old search ran to e^7 (about 1100).  On easy data the NLL is ~0 for every large g, the minimum is not identified, and the
+    optimiser landed anywhere on the plateau (146.6 in one run, 0.87 in another on identical config).  Now: (1) the upper bound is `max_gain`;
+    (2) among all gains whose NLL is within `flat_tol` of the best, the SMALLEST is returned (a plateau resolves to its least extreme member, so
+    the answer is a function of the data and not of the optimiser's path); (3) `capped` / `flat` report when either rule was needed."""
     def f(lg: float) -> float:
         return float(nll_per_item(softmax(np.exp(lg) * Z), y).mean())
-    r = minimize_scalar(f, bounds=(-7.0, 7.0), method="bounded", options={"xatol": 1e-6})
-    return float(np.exp(r.x))
+    hi = float(np.log(max_gain))
+    r = minimize_scalar(f, bounds=(-7.0, hi), method="bounded", options={"xatol": 1e-6})
+    best_lg, best_f = float(r.x), float(r.fun)
+    # the bounded search may stop anywhere on a plateau: walk down to the smallest log-gain still within flat_tol of the best value
+    grid = np.linspace(-7.0, best_lg, 200)
+    vals = np.array([f(float(g)) for g in grid])
+    ok = np.nonzero(vals <= best_f + flat_tol)[0]
+    lg = float(grid[ok[0]]) if len(ok) else best_lg
+    flat = bool(lg < best_lg - 0.1)          # the plateau mattered: the answer differs from the raw optimum by more than 10%
+    return {"gain": float(np.exp(lg)), "nll": f(lg), "nll_at_search_optimum": best_f, "capped": bool(best_lg > hi - 1e-3), "flat": flat,
+            "max_gain": float(max_gain), "flat_tol": float(flat_tol)}
+
+
+def fit_gain(Z: np.ndarray, y: np.ndarray) -> float:
+    return float(fit_gain_info(Z, y)["gain"])
 
 
 def _ci(ci: CI) -> Dict[str, float]:
@@ -399,7 +420,9 @@ def run_s4(ctx: StageContext) -> StageOutcome:
 
     F, E = collect(fit_seqs), collect(eval_seqs)
     methods = [m for m in ALL_METHODS if m in F["Z"]]
-    gains = {m: 1.0 if m in UNIT_GAIN else fit_gain(F["Z"][m][F["k"] >= 2], F["y"][F["k"] >= 2]) for m in methods}
+    gain_info = {m: ({"gain": 1.0, "capped": False, "flat": False, "unit": True} if m in UNIT_GAIN
+                     else fit_gain_info(F["Z"][m][F["k"] >= 2], F["y"][F["k"] >= 2])) for m in methods}
+    gains = {m: float(gain_info[m]["gain"]) for m in methods}
     P = {m: softmax(gains[m] * E["Z"][m]) for m in methods}
     P_fit = {m: softmax(gains[m] * F["Z"][m]) for m in methods}
     nll = {m: nll_per_item(P[m], E["y"]) for m in methods}
@@ -443,7 +466,8 @@ def run_s4(ctx: StageContext) -> StageOutcome:
         ablation_notes["unconstrained_gls_n_eff_exceeds_n_unique_fraction"] = float(np.mean(E["n_eff"]["set_unconstrained_gls"] > E["n_unique"] + 1e-6))
         ablation_notes["unconstrained_gls_max_n_eff_over_n_unique"] = float(np.max(E["n_eff"]["set_unconstrained_gls"] / np.maximum(E["n_unique"], 1.0)))
         ablation_notes["meaning"] = "the unconstrained BLUE can count MORE independent observations than were observed; the rule uses long-only weights (set-gls/2)"
-    integration = {"methods": methods, "gains_fitted_on_dev_fit": gains, "best_conventional_baseline_chosen_on_dev_fit": best_conv,
+    integration = {"methods": methods, "gains_fitted_on_dev_fit": gains, "gain_fit_diagnostics": gain_info,
+                   "gain_fit_flags": {m: [k for k in ("capped", "flat") if gain_info[m].get(k)] for m in methods if any(gain_info[m].get(k) for k in ("capped", "flat"))}, "best_conventional_baseline_chosen_on_dev_fit": best_conv,
                    "tables": tables, "by_prefix": by_k, "paired_set_fitted_minus_method_nll": paired, "paired_by_mode_vs_best_conventional": paired_by_mode,
                    "ablations": ablation_notes, "unit_gain_arms": list(UNIT_GAIN) if cfg.include_ablations else [],
                    "n_items_eval": int(len(E["k"])), "n_items_eval_k_ge_2": int(multi_e.sum()), "n_eval_sequences": len(eval_seqs), "n_fit_sequences": len(fit_seqs),

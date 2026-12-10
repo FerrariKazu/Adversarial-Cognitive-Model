@@ -113,6 +113,10 @@ class AuditReport:
             raise DataAuditError("; ".join(self.issues[:5]))
 
 
+def by_any_sequence(per_cat) -> bool:
+    return any(v.get("sequences", 0) > 0 for v in per_cat.values())
+
+
 def audit_co3d(root: str | Path, categories: Optional[Sequence[str]] = None, check_files_per_sequence: int = 2,
                min_frames_per_sequence: int = 20, max_sequences: Optional[int] = None) -> AuditReport:
     """G0 data audit: structure, camera validity, file presence (sampled), duplicate frame ids, tiny sequences."""
@@ -158,6 +162,8 @@ def audit_co3d(root: str | Path, categories: Optional[Sequence[str]] = None, che
                     R = f.camera.R
                     if abs(np.linalg.det(R) - 1) > 1e-2 or np.abs(R @ R.T - np.eye(3)).max() > 1e-2:
                         issues.append(f"{cat}/{s}: viewpoint R is not a rotation")
+    if n_fr == 0 or not by_any_sequence(per_cat):                       # an empty dataset is not a valid one (a shard with only annotation stubs looks like this)
+        issues.append("no frames found: every frame_annotations.jgz is empty, so there is nothing to train on (wrong or incomplete download?)")
     return AuditReport(not issues, len(ad.categories), n_seq, n_fr, issues, warns, per_cat)
 
 

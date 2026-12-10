@@ -34,7 +34,7 @@ from ..reliability.certificate import CertificateCriteria, Criterion, Reliabilit
 from ..reliability.ensemble import DeepEnsemble
 from ..reliability.error_predictor import descriptor_matrix, fit_error_predictor
 from ..reliability.metrics import (aurc, aurc_optimal, auroc, calibration_report, ece_with_ci, reliability_curve, softmax)
-from ..reliability.selective import select_threshold_for_risk
+from ..reliability.selective import conformal_risk_threshold, select_threshold_for_risk
 from ..reliability.shift import fit_shift_detector
 from ..evaluation.stats import CI, cluster_bootstrap_ci
 from .common import (cluster_bootstrap_stat, clusters_of, load_data, load_logits, role_indices, select_features, split_halves, stage_config_of)
@@ -192,7 +192,7 @@ def run_s3(ctx: StageContext) -> StageOutcome:
     risk_at_cov = cluster_bootstrap_stat(_risk_stat, [err_b, acc_b], cl_b, n_boot, ctx.seed)
     cov_b = cluster_bootstrap_ci(acc_b, cl_b, n_boot=n_boot, seed=ctx.seed)
     # (b) risk-controlled threshold (fixed-sequence Clopper-Pearson on CALIB), then checked on DEV-B
-    rc = select_threshold_for_risk(score_all[ca], correct_all[ca], cfg.target_risk, cfg.delta, cl_ca, min_accepted=int(min(20, max(5, len(ca) // 5))))
+    rc = select_threshold_for_risk(score_all[ca], correct_all[ca], cfg.target_risk, cfg.delta, cl_ca)
     sel: Dict[str, Any] = {"target_coverage": cfg.target_coverage, "threshold_at_target_coverage": thr_cov,
                            "risk_at_target_coverage_dev_b": _ci_d(risk_at_cov), "coverage_at_threshold_dev_b": _ci_d(cov_b),
                            "risk_controlled": {"target_risk": cfg.target_risk, "delta": cfg.delta, "threshold": rc.threshold, "calib_coverage": rc.coverage,
@@ -206,7 +206,102 @@ def run_s3(ctx: StageContext) -> StageOutcome:
         sel["risk_controlled"]["dev_b_risk_exceeds_target"] = bool(risk_rc.estimate > cfg.target_risk)
     else:
         notes.append("risk-controlled threshold unattainable on CALIB at the configured target risk: the proposal is 'abstain on everything'")
+    # (c) conformal risk control, SEQUENCE as the exchangeable unit (D-033): bounds the accepted-and-wrong rate, no design-effect approximation
+    crc_alpha = cfg.crc_alpha if cfg.crc_alpha is not None else cfg.target_risk * cfg.target_coverage
+    crc = conformal_risk_threshold(score_all[ca], correct_all[ca], crc_alpha, cl_ca)
+    sel["conformal_risk_control"] = {"alpha_on_accepted_and_wrong_rate": crc_alpha, "alpha_source": "config" if cfg.crc_alpha is not None else "target_risk * target_coverage",
+                                     "threshold": crc.threshold, "feasible": crc.feasible, "n_calibration_sequences": crc.n_units,
+                                     "sample_size_floor": crc.sample_size_floor, "calib_accepted_wrong": crc.calib_accepted_wrong,
+                                     "calib_coverage": crc.calib_coverage, "calib_selective_risk": crc.calib_selective_risk,
+                                     "implied_selective_risk_bound_at_calib_coverage": crc.guaranteed_selective_risk_at_coverage, "note": crc.note}
+    if crc.threshold is not None:
+        acc_crc = (score_all[dv_b] >= crc.threshold).astype(float)
+        sel["conformal_risk_control"]["dev_b_accepted_and_wrong"] = _ci_d(cluster_bootstrap_ci(err_b * acc_crc, cl_b, n_boot=n_boot, seed=ctx.seed))
+        sel["conformal_risk_control"]["dev_b_coverage"] = _ci_d(cluster_bootstrap_ci(acc_crc, cl_b, n_boot=n_boot, seed=ctx.seed))
+        sel["conformal_risk_control"]["dev_b_selective_risk"] = _ci_d(cluster_bootstrap_stat(_risk_stat, [err_b, acc_crc], cl_b, n_boot, ctx.seed))
+    else:
+        notes.append(f"conformal risk control infeasible at alpha={crc_alpha:.3f}: {crc.note}")
     ctx.write_json("selective.json", sel)
+
+    # ------------------------------------------------------------------ calibration under (simulated) shift: does fitting T on clean CALIB survive noisy inputs?
+    shift_cal: Dict[str, Any] = {"status": "SKIPPED"}
+    if cfg.shift_aware_calibration:
+        srng = np.random.default_rng(derive_seed("s3-shift-calib", ctx.seed))
+        sd_std = X[tr].std(0) * cfg.shift_sigma
+        lg_ca_shift = head0.logits_np(X[ca] + srng.normal(size=X[ca].shape) * sd_std)
+        lg_b_shift = head0.logits_np(X[dv_b] + srng.normal(size=X[dv_b].shape) * sd_std)
+        pooled = CalibrationData(np.concatenate([logits[ca], lg_ca_shift]), np.concatenate([y[ca], y[ca]]), SplitRole.CALIB, calib_id + "+shift",
+                                 np.concatenate([np.asarray(cl_ca, dtype=object), np.asarray(cl_ca, dtype=object)]).tolist())
+        temp_sa = TemperatureScaler().fit(pooled)
+        arms = {"clean_fit": temp, "shift_aware_fit": temp_sa}
+        shift_cal = {"status": "DONE", "shift_kind": shift_metrics["shift_kind"], "shift_sigma": cfg.shift_sigma,
+                     "temperature": {"clean_fit": float(temp.T), "shift_aware_fit": float(temp_sa.T), "raw": 1.0}, "evaluated_on": "DEV-B", "arms": {},
+                     "claim": "diagnostic only: one simulated shift type; the clean-fit temperature stays the primary calibrator"}
+        for name, cal in arms.items():
+            shift_cal["arms"][name] = {
+                "clean": {k: _ci_d(v) for k, v in calibration_report(cal.apply(logits[dv_b]), y[dv_b], cl_b, nb, n_boot, ctx.seed).items()},
+                "shifted": {k: _ci_d(v) for k, v in calibration_report(cal.apply(lg_b_shift), y[dv_b], cl_b, nb, n_boot, ctx.seed).items()}}
+        shift_cal["arms"]["raw_softmax"] = {
+            "clean": {k: _ci_d(v) for k, v in calibration_report(softmax(logits[dv_b]), y[dv_b], cl_b, nb, n_boot, ctx.seed).items()},
+            "shifted": {k: _ci_d(v) for k, v in calibration_report(softmax(lg_b_shift), y[dv_b], cl_b, nb, n_boot, ctx.seed).items()}}
+        shift_cal["shifted_ece_clean_fit_minus_shift_aware"] = float(shift_cal["arms"]["clean_fit"]["shifted"]["ece"]["estimate"]
+                                                                       - shift_cal["arms"]["shift_aware_fit"]["shifted"]["ece"]["estimate"])
+    ctx.write_json("calibration_under_shift.json", shift_cal)
+
+    # ------------------------------------------------------------------ REAL shift: held-out categories (never in the class space or any split)
+    novel: Dict[str, Any] = {"status": "NOT_CONFIGURED", "how": "set data.ood_categories (co3d) to hold categories out; they are then extracted but never trained on"}
+    ood_dir = ctx.upstream_dir("S0") / "ood_viewdata"
+    if ood_dir.exists():
+        from ..datasets import ViewData
+        vd_o = ViewData.load(ood_dir)
+        if which == "S1":
+            Xo = select_features(vd_o, stage_config_of(ctx, "S1")["feature"])
+            q_o, vis_o = (np.ones(len(vd_o)) if vd_o.quality is None else np.clip(np.asarray(vd_o.quality, float), 0, 1)), np.ones(len(vd_o))
+        else:
+            Xo = ctx.load_npy("S2", "ood_object_features.npy")
+            vis_o = np.clip(ctx.load_npy("S2", "ood_visibility.npy").astype(float), 0, 1)
+            q_o = np.ones(len(vd_o)) if vd_o.quality is None else np.clip(np.asarray(vd_o.quality, float), 0, 1)
+        lg_o = head0.logits_np(Xo)
+        probs_o = primary.apply(lg_o)
+        pred_o = ens.predict(Xo)
+        ood_o = sd.score(Xo)
+        D_o = descriptor_matrix(probs_o, pred_o["epistemic"], ood_o, q_o, vis_o)
+        pc_o = ep.predict(D_o) if ep is not None else None
+        cl_o = ["ood:" + x for x in vd_o.seq_ids]
+        cl_both = list(cl_b) + cl_o
+        lab_both = np.r_[np.zeros(len(dv_b)), np.ones(len(vd_o))]
+        detectors = {"shift_score_mahalanobis": (ood_all[dv_b], ood_o),                        # higher = more novel
+                     "one_minus_max_prob": (1.0 - probs_cal[dv_b].max(1), 1.0 - probs_o.max(1)),
+                     "ensemble_epistemic": (epistemic[dv_b], pred_o["epistemic"])}
+        if pc_o is not None:
+            detectors["one_minus_p_correct"] = (1.0 - score_all[dv_b], 1.0 - pc_o)
+        aur = {}
+        for nm, (a_in, a_out) in detectors.items():
+            sc = np.concatenate([a_in, a_out])
+            aur[nm] = _ci_d(cluster_bootstrap_stat(lambda s_, l_: auroc(s_, l_), [sc, lab_both], cl_both, n_boot, ctx.seed))
+        score_o = pc_o if pc_o is not None else probs_o.max(1)
+        ood_flag_in, ood_flag_out = sd.flag(X[dv_b]).astype(float), sd.flag(Xo).astype(float)
+        accepted: Dict[str, Any] = {}
+        for nm, thr in (("threshold_at_target_coverage", thr_cov), ("risk_controlled_threshold", rc.threshold), ("conformal_risk_threshold", crc.threshold)):
+            if thr is None:
+                accepted[nm] = {"threshold": None, "note": "abstains on everything: accepts no novel-category row, and no in-distribution row either"}
+                continue
+            a_out = (score_o >= thr).astype(float)
+            a_in = (score_all[dv_b] >= thr).astype(float)
+            accepted[nm] = {"threshold": float(thr),
+                            "novel_rows_accepted": _ci_d(cluster_bootstrap_ci(a_out, cl_o, n_boot=n_boot, seed=ctx.seed)),
+                            "in_distribution_rows_accepted": _ci_d(cluster_bootstrap_ci(a_in, cl_b, n_boot=n_boot, seed=ctx.seed)),
+                            "meaning": "every accepted novel-category row is a confident wrong answer (its true class is not in the label space)"}
+        novel = {"status": "DONE", "categories": list(vd_o.classes.names), "n_rows": int(len(vd_o)), "n_sequences": int(len(set(vd_o.seq_ids))),
+                 "in_distribution_reference": "DEV-B", "auroc_novel_vs_in_distribution": aur,
+                 "shift_detector_flag_rate": {"in_distribution_dev_b": _ci_d(cluster_bootstrap_ci(ood_flag_in, cl_b, n_boot=n_boot, seed=ctx.seed)),
+                                              "novel_categories": _ci_d(cluster_bootstrap_ci(ood_flag_out, cl_o, n_boot=n_boot, seed=ctx.seed)),
+                                              "threshold_quantile_on_calib": cfg.shift_quantile},
+                 "acceptance_by_selective_rule": accepted,
+                 "max_prob_mean_novel": float(probs_o.max(1).mean()), "max_prob_mean_in_distribution": float(probs_cal[dv_b].max(1).mean()),
+                 "scope": "held-out categories of the same dataset (same camera, same capture protocol): a real semantic-novelty test, not natural covariate shift"}
+        notes.append("novel-category evaluation done on held-out categories")
+    ctx.write_json("novel_category_shift.json", novel)
 
     # ------------------------------------------------------------------ certificates: criteria frozen first, estimators fitted elsewhere, metrics from DEV-B
     work = ctx.dir / "_work"
@@ -281,7 +376,7 @@ def run_s3(ctx: StageContext) -> StageOutcome:
     gates = {"G3": {"ece": _ci_d(rep["temperature" if primary is temp else "vector"]["ece"]),
                     "selective_risk_at_target_coverage": _ci_d(risk_at_cov), "shift_detector_auroc": _ci_d(shift_auc)}}
     metrics = {"calibration_dev_b": calib_metrics, "primary_calibrator": cfg.calibrator, "temperature": temp.T, "error_predictor": ep_report, "selective": sel,
-               "shift": shift_metrics, "ensemble": {"members": len(members), "mean_epistemic_dev_b": float(epistemic[dv_b].mean())},
+               "calibration_under_shift": shift_cal, "novel_category_shift": novel, "shift": shift_metrics, "ensemble": {"members": len(members), "mean_epistemic_dev_b": float(epistemic[dv_b].mean())},
                "certificate_outcomes": {k: {"passed": v["passed"], "scope": v["scope"], "failed_criteria": [r["metric"] for r in v["results"] if not r["passed"]]}
                                         for k, v in certs.items()},
                "registry_resolution": {"production_style_registry": st_prod.value, "development_accepting_registry": st_open.value},

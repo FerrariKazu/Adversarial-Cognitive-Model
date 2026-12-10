@@ -32,3 +32,5 @@ Update 2026-12-09 (see D-030): a first run on Kaggle (Granite 4.2 3B) gave 0 usa
 
 ## B-011 W7 is exercised only on SIMULATED closed-space SCMs (open)
 No real-system executor exists by design (`RealWorldExecutor` is a stub that raises). Before any claim about a real system: the user must choose the target system and approve a safety/ethics review, supply an executor implementing `ExecutorInterface`, enumerate the hypothesis space and prior with domain experts, and preregister the conclusion thresholds (`ConclusionRule` defaults are UNVALIDATED conventions). The out-of-space guard is conditional on the realised design (approximate under adaptive design).
+
+Update 2026-12-10: third run gave fallback rate 0.0 (valid proposals), so the format problem is closed; whether the model's proposals are GOOD is decided only by G8 with preregistered margins, still not run. The blocker stays open.

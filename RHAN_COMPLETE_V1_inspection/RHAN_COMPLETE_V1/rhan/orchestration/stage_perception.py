@@ -12,6 +12,7 @@ import torch
 
 from ..core.provenance import SplitRole
 from ..core.seed import derive_seed
+from ..datasets import ViewData
 from ..evaluation.stats import cluster_bootstrap_ci
 from ..objects import ObjectPipeline, PredictedMaskProvider, train_mask_head
 from ..objects.compare import compare_representations
@@ -128,6 +129,13 @@ def run_s2(ctx: StageContext) -> StageOutcome:
     arr = _perceive_chunked(pipe, vd)
     ctx.save_npy("object_features.npy", arr["appearance"])
     ctx.save_npy("visibility.npy", arr["visibility"])
+    ood_dir = ctx.upstream_dir("S0") / "ood_viewdata"
+    if ood_dir.exists():                                   # held-out categories: the SAME mask head + pooling, for the S3 novel-category evaluation only
+        vd_ood = ViewData.load(ood_dir)
+        if vd_ood.patches is not None:
+            arr_o = _perceive_chunked(pipe, vd_ood)
+            ctx.save_npy("ood_object_features.npy", arr_o["appearance"])
+            ctx.save_npy("ood_visibility.npy", arr_o["visibility"])
     ctx.save_npy("boxes.npy", arr["box"])
     ctx.save_npy("centroids.npy", arr["centroid"])
     ctx.write_json("objects.json", {"mask_source": mask_source, "n_rows": len(vd), "side": vd.side, "occluded_fraction": float(arr["occluded"].mean()),

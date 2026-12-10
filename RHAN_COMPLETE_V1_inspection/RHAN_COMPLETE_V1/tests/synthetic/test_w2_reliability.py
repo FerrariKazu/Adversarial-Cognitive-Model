@@ -270,8 +270,9 @@ def test_selective_returns_none_when_target_unreachable_and_uses_design_effect()
     assert select_threshold_for_risk(conf, corr, 0.05).threshold is None
     c2 = (rng.random(2000) < 0.5 + 0.5 * rng.random(2000)).astype(float)
     s2 = rng.random(2000)
-    iid = select_threshold_for_risk(s2, c2, 0.3, 0.1)
-    clustered = select_threshold_for_risk(s2, c2, 0.3, 0.1, clusters=np.repeat(np.arange(50), 40))
+    # same explicit scan start for both arms: the default start now depends on cluster size (D-033), which would confound the comparison
+    iid = select_threshold_for_risk(s2, c2, 0.3, 0.1, min_accepted=20)
+    clustered = select_threshold_for_risk(s2, c2, 0.3, 0.1, clusters=np.repeat(np.arange(50), 40), min_accepted=20)
     assert clustered.design_effect >= 1.0 and clustered.coverage <= iid.coverage + 1e-9
 
 

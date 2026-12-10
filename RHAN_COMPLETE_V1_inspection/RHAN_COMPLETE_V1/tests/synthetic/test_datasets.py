@@ -165,3 +165,15 @@ def test_manifest_adapter(tmp_path):
     (tmp_path / "m.jsonl").write_text("\n".join(lines))
     it = MultiViewManifestAdapter(tmp_path / "m.jsonl", tmp_path).items()
     assert len(it) == 2 and it[0].camera is not None and it[1].camera is None and it[0].label == 2
+
+
+def test_co3d_audit_fails_when_every_annotation_file_is_empty(tmp_path):
+    """A partial download can leave category folders whose annotation files list nothing; that must not pass as a valid dataset."""
+    root = write_fake_co3d(tmp_path / "co3d", categories=("apple", "chair"), seqs=2, frames=4)
+    for cat in ("apple", "chair"):
+        for name in ("frame_annotations.jgz", "sequence_annotations.jgz"):
+            with gzip.open(root / cat / name, "wt") as f:
+                json.dump([], f)
+    rep = audit_co3d(root, max_sequences=3)
+    assert not rep.ok and rep.n_sequences == 0 and rep.n_frames == 0
+    assert any("no frames" in i for i in rep.issues)

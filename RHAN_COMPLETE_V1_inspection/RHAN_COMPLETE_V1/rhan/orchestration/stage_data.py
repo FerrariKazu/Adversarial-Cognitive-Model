@@ -83,7 +83,11 @@ def _items_for(ctx: StageContext, cfg: DataConfig) -> Tuple[List[ImageItem], Pat
                                                          "n_frames": rep.n_frames, "per_category": rep.per_category}})
         rep.raise_if_bad()
         ad = CO3DAdapter(cfg.data_root, cfg.categories or None)
-        cats = sorted(ad.categories)
+        missing = sorted(set(cfg.ood_categories) - set(ad.categories))
+        if missing:
+            raise DataAuditError(f"ood_categories {missing} are not under data_root (found: {sorted(ad.categories)[:60]})")
+        cats = sorted(c for c in ad.categories if c not in set(cfg.ood_categories))
+        info["ood_categories_held_out"] = sorted(cfg.ood_categories)
         index = {c: i for i, c in enumerate(cats)}
         items: List[ImageItem] = []
         for c in cats:
@@ -94,6 +98,48 @@ def _items_for(ctx: StageContext, cfg: DataConfig) -> Tuple[List[ImageItem], Pat
             items += ad.image_items(ad.subsample(fr, cfg.per_sequence), index)
         return items, Path(cfg.data_root), cats, info
     raise ConfigError(f"no image route for kind={cfg.kind}")
+
+
+def _ood_items(cfg: DataConfig) -> Tuple[List[ImageItem], List[str]]:
+    ad = CO3DAdapter(cfg.data_root, list(cfg.ood_categories))
+    cats = sorted(cfg.ood_categories)
+    index = {c: i for i, c in enumerate(cats)}
+    items: List[ImageItem] = []
+    for c in cats:
+        fr = ad.frames(c)
+        if cfg.max_sequences_per_category:
+            keep = set(sorted({f.sequence for f in fr})[:cfg.max_sequences_per_category])
+            fr = [f for f in fr if f.sequence in keep]
+        items += ad.image_items(ad.subsample(fr, cfg.per_sequence), index)
+    return items, cats
+
+
+def _prefixed(v: ViewData, tag: str) -> ViewData:
+    """Rename classes, sequences and images of a generated held-out set so they can never collide with the in-distribution ids."""
+    from ..core.types import ClassSpace
+    return ViewData(ClassSpace(tuple(f"{tag}_{n}" for n in v.classes.names)), v.cls, v.pmean, v.patches, v.side, v.labels, [f"{tag}-{x}" for x in v.seq_ids],
+                    v.frame_ids, list(v.cameras), [f"{tag}-{x}" for x in v.image_ids], v.mask, v.visibility, v.quality, v.source, v.encoder_id)
+
+
+def _extract_ood(ctx: StageContext, cfg: DataConfig) -> Tuple[Optional[ViewData], Dict[str, Any], bool]:
+    """Held-out categories: extracted with the SAME encoder into their own store; they never enter the class space or any split."""
+    items, cats = _ood_items(cfg)
+    name = cfg.store_name + "_ood"
+    store_root = ctx.dir / "_work" / "store"
+    root = Path(cfg.data_root)
+    nprocs = resolve_procs(cfg.num_gpus) if cfg.num_gpus >= 2 else 1
+    if nprocs >= 2:
+        res = extract_features_parallel(items, root, f"{__name__}:make_adapter_from_dict", cfg.to_dict(), store_root, nprocs=nprocs, name=name,
+                                        batch_size=cfg.extract_batch, shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger)
+    else:
+        res = extract_features(items, root, make_adapter(cfg), store_root, name=name, device=resolve_device(cfg), batch_size=cfg.extract_batch,
+                               shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger)
+    if res["paused"]:
+        return None, {"extraction": {"remaining": res["remaining"]}}, True
+    if res["failed_images"]:
+        raise DataAuditError(f"{res['failed_images']} held-out images could not be decoded")
+    rd = FeatureStoreReader(store_root, name, verify=True)
+    return ViewData.from_store(rd, cats, None), {"categories": cats}, False
 
 
 def _extract_route(ctx: StageContext, cfg: DataConfig) -> Tuple[Optional[ViewData], Dict[str, Any], bool]:
@@ -252,9 +298,35 @@ def run_s0(ctx: StageContext) -> StageOutcome:
         vd = vd0                                      # type: ignore[assignment]
         if cfg.encoder == "random-projection":
             notes.append("features come from the CPU stand-in encoder (random projection), NOT DINOv2: plumbing only")
+    vd_ood: Optional[ViewData] = None
+    if cfg.kind == "co3d" and cfg.ood_categories:
+        vd_ood, ood_info, paused = _extract_ood(ctx, cfg)
+        if paused:
+            return StageOutcome(StageStatus.PAUSED, notes=["held-out-category extraction paused at a shard boundary; run `resume` to continue"], metrics=ood_info)
+    elif cfg.kind == "synthetic" and cfg.ood_synthetic_classes > 0:
+        vd_ood = ViewData.from_synthetic(make_multiview_dataset(n_classes=cfg.ood_synthetic_classes, seqs_per_class=cfg.seqs_per_class, frames=cfg.frames,
+                                                                dim=cfg.dim, side=cfg.side, seed=cfg.data_seed + 7919, class_sep=cfg.synthetic_class_sep,
+                                                                noise_sigma=cfg.synthetic_noise))
+        vd_ood = _prefixed(vd_ood, "ood")
+        notes.append("synthetic held-out classes: plumbing only")
     seq_cls = vd.sequence_classes()
     parts = stratified_partition(seq_cls, cfg.split_salt, fractions_of(cfg))
     audit = audit_viewdata(vd, parts, cfg, info)
+    if vd_ood is not None:
+        overlap = len(set(vd.image_ids) & set(vd_ood.image_ids))
+        seq_overlap = len(set(vd.seq_ids) & set(vd_ood.seq_ids))
+        audit["ood"] = {"n_rows": len(vd_ood), "n_sequences": len(vd_ood.sequence_classes()), "categories": list(vd_ood.classes.names),
+                        "image_overlap_with_in_distribution": overlap, "sequence_overlap_with_in_distribution": seq_overlap,
+                        "role": "held-out novel categories: not in the class space, not in any split; used only to evaluate shift detection and abstention"}
+        if overlap or seq_overlap:
+            audit["issues"].append(f"held-out set shares {overlap} images / {seq_overlap} sequences with the in-distribution data")
+            audit["passed"] = False
+            audit["invariants"]["audit_passed"] = False
+        if set(vd_ood.classes.names) & set(vd.classes.names):
+            audit["issues"].append("held-out categories overlap the in-distribution class space")
+            audit["passed"] = False
+            audit["invariants"]["audit_passed"] = False
+        vd_ood.save(ctx.dir / "ood_viewdata", compact=cfg.kind != "synthetic")
     ph = partition_hash(parts)
     vd.save(ctx.dir / "viewdata", compact=cfg.kind != "synthetic")
     atomic_write_text(ctx.dir / "splits.json", json.dumps({

@@ -298,3 +298,26 @@ def test_run_stops_at_the_first_paused_stage_and_resume_continues_from_there(smo
     assert [r.skipped for r in done][1:2] == [False] and RunLayout(run.dir).load_manifest("S1")["resumed"] is True
     for sid in STAGE_ORDER:
         assert layout.load_manifest(sid)["digest"] == RunLayout(smoke_run.dir).load_manifest(sid)["digest"], sid
+
+
+# ------------------------------------------------------------------------------------------------------------------ held-out categories (step 2)
+def test_held_out_classes_never_enter_the_class_space_or_a_split(smoke_run):
+    layout = RunLayout(smoke_run.dir)
+    s0 = layout.stage_dir("S0") if hasattr(layout, "stage_dir") else next(smoke_run.dir.glob("stages/S0*"))
+    audit = json.loads((s0 / "audit.json").read_text())
+    assert audit["passed"] and audit["ood"]["image_overlap_with_in_distribution"] == 0 and audit["ood"]["sequence_overlap_with_in_distribution"] == 0
+    splits = json.loads((s0 / "splits.json").read_text())
+    in_seqs = {s for v in splits["roles"].values() for s in v}
+    assert not any(s.startswith("ood-") for s in in_seqs)
+    assert all(n.startswith("ood_") for n in audit["ood"]["categories"])
+
+
+def test_s3_reports_the_novel_category_evaluation(smoke_run):
+    s3 = next(smoke_run.dir.glob("stages/S3*"))
+    nov = json.loads((s3 / "novel_category_shift.json").read_text())
+    assert nov["status"] == "DONE" and nov["n_rows"] > 0
+    assert {"shift_score_mahalanobis", "one_minus_max_prob", "ensemble_epistemic"} <= set(nov["auroc_novel_vs_in_distribution"])
+    assert set(nov["acceptance_by_selective_rule"]) == {"threshold_at_target_coverage", "risk_controlled_threshold", "conformal_risk_threshold"}
+    crc = json.loads((s3 / "selective.json").read_text())["conformal_risk_control"]
+    assert "sample_size_floor" in crc
+    assert (s3 / "calibration_under_shift.json").exists()

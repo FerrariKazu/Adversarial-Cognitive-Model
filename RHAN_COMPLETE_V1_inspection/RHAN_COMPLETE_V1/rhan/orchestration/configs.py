@@ -49,6 +49,8 @@ class DataConfig(BaseConfig):
     per_sequence: int = 12
     max_sequences_per_category: int = 0      # 0 = all
     class_names: Tuple[str, ...] = ()        # required for kind=feature_store
+    ood_categories: Tuple[str, ...] = ()     # co3d: categories HELD OUT of every split and of the class space (real novel-category shift test; found under data_root)
+    ood_synthetic_classes: int = 0           # synthetic/png smoke only: extra generated classes used as the held-out set
     store_name: str = "features"
     # ---- encoder (kind != synthetic)
     encoder: str = "random-projection"       # random-projection (CPU stand-in) | dinov2-b14
@@ -81,6 +83,12 @@ class DataConfig(BaseConfig):
             raise ConfigError("every split fraction must be positive")
         if self.num_gpus < 0:
             raise ConfigError("num_gpus must be >= 0")
+        if set(self.ood_categories) & set(self.categories):
+            raise ConfigError(f"ood_categories overlap categories: {sorted(set(self.ood_categories) & set(self.categories))}")
+        if self.ood_categories and self.kind != "co3d":
+            raise ConfigError("ood_categories is for kind=co3d (use ood_synthetic_classes for the smoke generator)")
+        if self.ood_synthetic_classes < 0:
+            raise ConfigError("ood_synthetic_classes must be >= 0")
         if self.kind == "feature_store" and not self.class_names:
             raise ConfigError("kind=feature_store needs class_names")
         if self.scope == "development" and (self.kind == "synthetic" or (self.kind != "feature_store" and self.encoder == "random-projection")):
@@ -131,6 +139,8 @@ class ReliabilityConfig(BaseConfig):                   # S3
     delta: float = 0.10
     shift_quantile: float = 0.95
     shift_sigma: float = 2.0                           # SIMULATED additive feature noise (in units of per-dimension TRAIN std) for the shift check
+    crc_alpha: Optional[float] = None                  # conformal-risk-control level on the accepted-AND-wrong rate; None -> target_risk * target_coverage
+    shift_aware_calibration: bool = True               # also fit a temperature on CALIB + noise-shifted CALIB and report both on clean and shifted DEV-B (diagnostic)
     min_clusters_per_half: int = 2                     # DEV is split by sequence into two halves; each needs this many sequences
     n_boot: int = 300
     ensemble_train: Dict[str, Any] = field(default_factory=dict)
@@ -144,6 +154,8 @@ class ReliabilityConfig(BaseConfig):                   # S3
             raise ConfigError("target_coverage must be in (0, 1]")
         if not (2 <= self.ensemble_members <= 10):
             raise ConfigError("ensemble_members must be in [2, 10]")
+        if self.crc_alpha is not None and not (0.0 < self.crc_alpha < 1.0):
+            raise ConfigError("crc_alpha must be in (0, 1)")
 
 
 @dataclass(frozen=True)
