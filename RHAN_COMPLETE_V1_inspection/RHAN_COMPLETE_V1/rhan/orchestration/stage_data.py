@@ -169,7 +169,7 @@ def _extract_route(ctx: StageContext, cfg: DataConfig) -> Tuple[Optional[ViewDat
         return None, info, True
     if res["failed_images"]:
         raise DataAuditError(f"{res['failed_images']} images could not be decoded; fix the data (undecodable files are never silently dropped)")
-    rd = FeatureStoreReader(store_root, cfg.store_name, verify=True)
+    rd = FeatureStoreReader(store_root, _store_name(cfg), verify=True)
     info["store_merkle"] = merkle_root(sorted(h for s in rd.shards for h in s["files"].values()))
     info["provenance_gaps"] = provenance_gaps(rd)
     masks = None

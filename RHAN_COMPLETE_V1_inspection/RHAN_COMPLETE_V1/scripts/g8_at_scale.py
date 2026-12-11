@@ -44,6 +44,10 @@ def main(argv=None) -> int:
     summary = run_g8(a.run_dir, cfg, models, tag=a.tag, n_episodes=a.episodes, margin_nll=a.margin_nll, margin_acc=a.margin_acc, device=a.device, dtype=a.dtype,
                      local_files_only=a.local_files_only)
     print(json.dumps({k: summary[k] for k in ("prereg", "margins_used", "exploratory", "models")}, indent=2))
+    failed = sorted(m for m, r in summary["models"].items() if r.get("verdict") == "ERROR")
+    if failed:
+        print(f"\nERROR for {failed}: no verdict was produced (see the 'error' lines above); exit code 1", file=sys.stderr)
+        return 1
     return 0
 
 

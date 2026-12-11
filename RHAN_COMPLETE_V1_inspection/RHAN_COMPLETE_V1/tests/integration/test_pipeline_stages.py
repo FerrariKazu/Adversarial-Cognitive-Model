@@ -352,3 +352,22 @@ def test_g8_at_scale_harness_applies_the_preregistered_verdict_rules(smoke_run):
     assert verdict(comp, pre, False)["verdict"] == "UNDERPOWERED"
     comp.update({"negative_control": {"flagged_by_the_gate": True}, "fallback": {"decisions": 100, "fallback_used": 60}})
     assert verdict(comp, pre, False)["verdict"] == "UNDERPOWERED"
+
+
+# ------------------------------------------------------------------------------------------------------------------ degraded views reach S0 (V1.2 regression)
+def test_s0_runs_with_degradation_active_and_keeps_clean_and_degraded_stores_apart(tmp_path):
+    """V1.1 wrote the store under the degraded name but read it back under the clean one (FileNotFoundError on Kaggle); the smoke fixture never exercised a degraded S0."""
+    from pathlib import Path
+    base = RunConfig.from_file(Path(__file__).resolve().parents[2] / "configs" / "_base" / "smoke_cpu.yaml")
+    d = base.to_dict()
+    d["data"].update(kind="png", encoder="random-projection", n_classes=3, seqs_per_class=6, frames=4, ood_synthetic_classes=0)
+    out = {}
+    for tag, extra in (("clean", {}), ("deg", {"degrade_kinds": ["occlusion", "blur", "lowres"], "degrade_p": 1.0})):
+        dd = json.loads(json.dumps(d))
+        dd["data"].update(extra)
+        cfg = RunConfig.from_dict(dd)
+        res = PipelineRunner(tmp_path / tag, cfg).run_stages(["S0"])
+        assert [r.status for r in res] == [StageStatus.DONE], tag
+        out[tag] = sorted(p.name for p in (tmp_path / tag / "stages").rglob("STORE.json"))
+        out[tag + "_dirs"] = sorted(p.parent.name for p in (tmp_path / tag).rglob("STORE.json"))
+    assert out["clean_dirs"] == ["features"] and len(out["deg_dirs"]) == 1 and out["deg_dirs"][0].startswith("features_deg-")
