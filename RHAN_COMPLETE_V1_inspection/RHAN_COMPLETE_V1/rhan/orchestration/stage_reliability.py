@@ -14,6 +14,8 @@ A FINAL-TEST certificate needs the gate vault (G3) and the sealed TEST partition
 """
 from __future__ import annotations
 
+import hashlib
+
 import dataclasses
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -34,7 +36,7 @@ from ..reliability.certificate import CertificateCriteria, Criterion, Reliabilit
 from ..reliability.ensemble import DeepEnsemble
 from ..reliability.error_predictor import descriptor_matrix, fit_error_predictor
 from ..reliability.metrics import (aurc, aurc_optimal, auroc, calibration_report, ece_with_ci, reliability_curve, softmax)
-from ..reliability.selective import conformal_risk_threshold, select_threshold_for_risk
+from ..reliability.selective import conformal_risk_threshold, mixture_risk_threshold, select_threshold_for_risk
 from ..reliability.shift import fit_shift_detector
 from ..evaluation.stats import CI, cluster_bootstrap_ci
 from .common import (cluster_bootstrap_stat, clusters_of, load_data, load_logits, role_indices, select_features, split_halves, stage_config_of)
@@ -227,25 +229,48 @@ def run_s3(ctx: StageContext) -> StageOutcome:
     shift_cal: Dict[str, Any] = {"status": "SKIPPED"}
     if cfg.shift_aware_calibration:
         srng = np.random.default_rng(derive_seed("s3-shift-calib", ctx.seed))
-        sd_std = X[tr].std(0) * cfg.shift_sigma
-        lg_ca_shift = head0.logits_np(X[ca] + srng.normal(size=X[ca].shape) * sd_std)
-        lg_b_shift = head0.logits_np(X[dv_b] + srng.normal(size=X[dv_b].shape) * sd_std)
-        pooled = CalibrationData(np.concatenate([logits[ca], lg_ca_shift]), np.concatenate([y[ca], y[ca]]), SplitRole.CALIB, calib_id + "+shift",
-                                 np.concatenate([np.asarray(cl_ca, dtype=object), np.asarray(cl_ca, dtype=object)]).tolist())
-        temp_sa = TemperatureScaler().fit(pooled)
-        arms = {"clean_fit": temp, "shift_aware_fit": temp_sa}
-        shift_cal = {"status": "DONE", "shift_kind": shift_metrics["shift_kind"], "shift_sigma": cfg.shift_sigma,
-                     "temperature": {"clean_fit": float(temp.T), "shift_aware_fit": float(temp_sa.T), "raw": 1.0}, "evaluated_on": "DEV-B", "arms": {},
-                     "claim": "diagnostic only: one simulated shift type; the clean-fit temperature stays the primary calibrator"}
-        for name, cal in arms.items():
-            shift_cal["arms"][name] = {
-                "clean": {k: _ci_d(v) for k, v in calibration_report(cal.apply(logits[dv_b]), y[dv_b], cl_b, nb, n_boot, ctx.seed).items()},
-                "shifted": {k: _ci_d(v) for k, v in calibration_report(cal.apply(lg_b_shift), y[dv_b], cl_b, nb, n_boot, ctx.seed).items()}}
-        shift_cal["arms"]["raw_softmax"] = {
-            "clean": {k: _ci_d(v) for k, v in calibration_report(softmax(logits[dv_b]), y[dv_b], cl_b, nb, n_boot, ctx.seed).items()},
-            "shifted": {k: _ci_d(v) for k, v in calibration_report(softmax(lg_b_shift), y[dv_b], cl_b, nb, n_boot, ctx.seed).items()}}
+        sd_std = X[tr].std(0)
+
+        def noisy_logits(idx, sigma):
+            return head0.logits_np(X[idx] + srng.normal(size=X[idx].shape) * sd_std * sigma)
+
+        sig = float(cfg.shift_sigma)
+        fit_levels = [0.5 * sig, sig]                              # D-036: several intensities, as in post-hoc calibration under drift (Tomani et al.)
+        eval_levels = [0.0, 0.5 * sig, sig, 1.5 * sig, 2.0 * sig]  # the last two were never seen by any calibrator
+        lg_fit = {lv: noisy_logits(ca, lv) for lv in fit_levels}
+        cl_list = np.asarray(cl_ca, dtype=object)
+
+        def pooled_fit(levels, tag):
+            lg = np.concatenate([logits[ca]] + [lg_fit[lv] for lv in levels])
+            yy = np.concatenate([y[ca]] * (1 + len(levels)))
+            cc = np.concatenate([cl_list] * (1 + len(levels))).tolist()
+            return TemperatureScaler().fit(CalibrationData(lg, yy, SplitRole.CALIB, calib_id + tag, cc))
+
+        temp_single = pooled_fit([sig], "+shift1")
+        temp_multi = pooled_fit(fit_levels, "+shiftN")
+        arms = {"clean_fit": temp, "shift_aware_single_level": temp_single, "shift_aware_multi_level": temp_multi}
+        lg_eval = {lv: (logits[dv_b] if lv == 0.0 else noisy_logits(dv_b, lv)) for lv in eval_levels}
+        shift_cal = {"status": "DONE", "shift_kind": shift_metrics["shift_kind"], "shift_sigma": sig, "fit_levels_sigma": fit_levels, "eval_levels_sigma": eval_levels,
+                     "never_seen_by_any_calibrator": [1.5 * sig, 2.0 * sig],
+                     "temperature": {"clean_fit": float(temp.T), "shift_aware_single_level": float(temp_single.T), "shift_aware_multi_level": float(temp_multi.T), "raw": 1.0},
+                     "evaluated_on": "DEV-B", "arms": {}, "by_level": {},
+                     "claim": "diagnostic only: one simulated shift type (additive feature noise); the clean-fit temperature stays the primary calibrator"}
+        for nm in list(arms) + ["raw_softmax"]:
+            shift_cal["arms"][nm] = {}
+            for lv in eval_levels:
+                pr = softmax(logits[dv_b] if lv == 0.0 and nm == "raw_softmax" else lg_eval[lv]) if nm == "raw_softmax" else arms[nm].apply(lg_eval[lv])
+                rep_s = calibration_report(pr, y[dv_b], cl_b, nb, n_boot, ctx.seed)
+                shift_cal["arms"][nm][f"sigma_{lv:g}"] = {k: _ci_d(v) for k, v in rep_s.items()}
+        shift_cal["by_level"] = {nm: {lv_k: {"ece": v["ece"]["estimate"], "nll": v["nll"]["estimate"]} for lv_k, v in lv.items() if "nll" in v}
+                                 for nm, lv in shift_cal["arms"].items()}
+        # kept for the earlier report format: clean / shifted at the single configured sigma
+        for nm, lv in shift_cal["arms"].items():
+            lv["clean"], lv["shifted"] = lv["sigma_0"], lv[f"sigma_{sig:g}"]
         shift_cal["shifted_ece_clean_fit_minus_shift_aware"] = float(shift_cal["arms"]["clean_fit"]["shifted"]["ece"]["estimate"]
-                                                                       - shift_cal["arms"]["shift_aware_fit"]["shifted"]["ece"]["estimate"])
+                                                                       - shift_cal["arms"]["shift_aware_single_level"]["shifted"]["ece"]["estimate"])
+        shift_cal["unseen_level_nll_clean_minus_multi"] = {f"sigma_{lv:g}": float(shift_cal["arms"]["clean_fit"][f"sigma_{lv:g}"]["nll"]["estimate"]
+                                                                                   - shift_cal["arms"]["shift_aware_multi_level"][f"sigma_{lv:g}"]["nll"]["estimate"])
+                                                           for lv in shift_cal["never_seen_by_any_calibrator"]}
     ctx.write_json("calibration_under_shift.json", shift_cal)
 
     # ------------------------------------------------------------------ REAL shift: held-out categories (never in the class space or any split)
@@ -300,6 +325,67 @@ def run_s3(ctx: StageContext) -> StageOutcome:
                  "acceptance_by_selective_rule": accepted,
                  "max_prob_mean_novel": float(probs_o.max(1).mean()), "max_prob_mean_in_distribution": float(probs_cal[dv_b].max(1).mean()),
                  "scope": "held-out categories of the same dataset (same camera, same capture protocol): a real semantic-novelty test, not natural covariate shift"}
+        # per-category view and the whole trade-off curve (descriptive; the operating point is chosen from DEV-fit data before any sealed look)
+        per_cat: Dict[str, Any] = {}
+        for ci, nm in enumerate(vd_o.classes.names):
+            mk = np.asarray(vd_o.labels) == ci
+            if not mk.any():
+                continue
+            row = {"n_rows": int(mk.sum()), "mean_max_prob": float(probs_o[mk].max(1).mean())}
+            for dn, (a_in, a_out) in detectors.items():
+                sc = np.concatenate([a_in, a_out[mk]])
+                lb = np.r_[np.zeros(len(a_in)), np.ones(int(mk.sum()))]
+                row[f"auroc_{dn}"] = float(auroc(sc, lb))
+            row["accepted_at_target_coverage_threshold"] = float((score_o[mk] >= thr_cov).mean())
+            per_cat[nm] = row
+        qs = np.unique(np.quantile(score_all[dv_b], np.linspace(0.0, 0.95, 20)))
+        sweep = []
+        for thr in qs:
+            a_in = score_all[dv_b] >= thr
+            sweep.append({"threshold": float(thr), "in_distribution_coverage": float(a_in.mean()),
+                          "in_distribution_selective_risk": float(err_b[a_in].mean()) if a_in.any() else None,
+                          "novel_rows_accepted": float((score_o >= thr).mean())})
+        # ---- novelty-aware operating point (D-036): calibrate on HALF of the held-out categories, judge on the OTHER half
+        order = sorted(range(len(vd_o.classes.names)), key=lambda i: hashlib.sha256(vd_o.classes.names[i].encode()).hexdigest())
+        cal_cats = {order[i] for i in range(0, len(order), 2)}
+        lab_o = np.asarray(vd_o.labels)
+        m_cal = np.isin(lab_o, sorted(cal_cats))
+        m_test = ~m_cal
+        names_cal = [vd_o.classes.names[i] for i in sorted(cal_cats)]
+        names_test = [vd_o.classes.names[i] for i in range(len(vd_o.classes.names)) if i not in cal_cats]
+        if m_cal.any() and m_test.any():
+            mix = mixture_risk_threshold(score_all[ca], correct_all[ca], cl_ca, score_o[m_cal], [cl_o[i] for i in np.nonzero(m_cal)[0]], cfg.novelty_prior, cfg.novelty_alpha)
+            nov_pol: Dict[str, Any] = {"calibration_categories": names_cal, "test_categories": names_test, "prior": cfg.novelty_prior, "alpha": cfg.novelty_alpha,
+                                       "feasible": mix.feasible, "threshold": mix.threshold, "sample_size_floor": mix.sample_size_floor, "n_in_sequences": mix.n_in,
+                                       "n_novel_calibration_sequences": mix.n_novel, "calib_in_accepted_wrong": mix.calib_in_accepted_wrong,
+                                       "calib_in_coverage": mix.calib_in_coverage, "calib_novel_accepted": mix.calib_novel_accepted, "caveat": mix.note,
+                                       "reference_policies_on_test_categories": {}}
+            cl_t = [cl_o[i] for i in np.nonzero(m_test)[0]]
+            sc_t = score_o[m_test]
+            pols = {"mixture_conformal": mix.threshold, "in_distribution_conformal": crc.threshold, "target_coverage": thr_cov}
+            for nm, thr in pols.items():
+                if thr is None:
+                    nov_pol["reference_policies_on_test_categories"][nm] = {"threshold": None, "note": "abstains on everything"}
+                    continue
+                a_t = (sc_t >= thr).astype(float)
+                a_in = (score_all[dv_b] >= thr).astype(float)
+                mark = np.r_[np.zeros(len(a_in)), np.ones(len(a_t))]
+                vals = np.r_[err_b * a_in, a_t]
+                cl_mix = list(cl_b) + cl_t
+                nov_pol["reference_policies_on_test_categories"][nm] = {
+                    "threshold": float(thr),
+                    "in_distribution_coverage": _ci_d(cluster_bootstrap_ci(a_in, cl_b, n_boot=n_boot, seed=ctx.seed)),
+                    "in_distribution_selective_risk": _ci_d(cluster_bootstrap_stat(_risk_stat, [err_b, a_in], cl_b, n_boot, ctx.seed)),
+                    "novel_test_categories_accepted": _ci_d(cluster_bootstrap_ci(a_t, cl_t, n_boot=n_boot, seed=ctx.seed)),
+                    "mixture_accepted_and_wrong_at_prior": _ci_d(cluster_bootstrap_stat(
+                        lambda v_, k_, pr=cfg.novelty_prior: (1 - pr) * float(v_[k_ == 0].mean()) + pr * float(v_[k_ == 1].mean()), [vals, mark], cl_mix, n_boot, ctx.seed))}
+            novel["operating_point"] = nov_pol
+        else:
+            novel["operating_point"] = {"status": "SKIPPED", "reason": "needs at least two held-out categories (one to calibrate on, one to judge on)"}
+        novel["per_category"] = per_cat
+        novel["tradeoff_curve"] = sweep
+        novel["tradeoff_note"] = ("each row is one threshold: what it costs in in-distribution coverage and what it lets through from novel categories; "
+                                  "the conformal threshold controls in-distribution risk only, so its novel acceptance is a consequence, not a target")
         notes.append("novel-category evaluation done on held-out categories")
     ctx.write_json("novel_category_shift.json", novel)
 

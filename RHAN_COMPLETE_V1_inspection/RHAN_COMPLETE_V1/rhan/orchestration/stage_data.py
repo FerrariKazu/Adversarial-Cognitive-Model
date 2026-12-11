@@ -100,6 +100,12 @@ def _items_for(ctx: StageContext, cfg: DataConfig) -> Tuple[List[ImageItem], Pat
     raise ConfigError(f"no image route for kind={cfg.kind}")
 
 
+def _store_name(cfg: DataConfig) -> str:
+    """A degraded dataset never shares a feature store with the clean one (the identity is part of the name and of the store's preprocess id)."""
+    d = cfg.degradation().identity()
+    return cfg.store_name + ("_" + d if d else "")
+
+
 def _ood_items(cfg: DataConfig) -> Tuple[List[ImageItem], List[str]]:
     ad = CO3DAdapter(cfg.data_root, list(cfg.ood_categories))
     cats = sorted(cfg.ood_categories)
@@ -124,16 +130,17 @@ def _prefixed(v: ViewData, tag: str) -> ViewData:
 def _extract_ood(ctx: StageContext, cfg: DataConfig) -> Tuple[Optional[ViewData], Dict[str, Any], bool]:
     """Held-out categories: extracted with the SAME encoder into their own store; they never enter the class space or any split."""
     items, cats = _ood_items(cfg)
-    name = cfg.store_name + "_ood"
+    name = _store_name(cfg) + "_ood"
     store_root = ctx.dir / "_work" / "store"
     root = Path(cfg.data_root)
     nprocs = resolve_procs(cfg.num_gpus) if cfg.num_gpus >= 2 else 1
     if nprocs >= 2:
         res = extract_features_parallel(items, root, f"{__name__}:make_adapter_from_dict", cfg.to_dict(), store_root, nprocs=nprocs, name=name,
-                                        batch_size=cfg.extract_batch, shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger)
+                                        batch_size=cfg.extract_batch, shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger,
+                               degrade=cfg.degradation())
     else:
         res = extract_features(items, root, make_adapter(cfg), store_root, name=name, device=resolve_device(cfg), batch_size=cfg.extract_batch,
-                               shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger)
+                               shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger, degrade=cfg.degradation())
     if res["paused"]:
         return None, {"extraction": {"remaining": res["remaining"]}}, True
     if res["failed_images"]:
@@ -147,13 +154,14 @@ def _extract_route(ctx: StageContext, cfg: DataConfig) -> Tuple[Optional[ViewDat
     store_root = ctx.dir / "_work" / "store"
     nprocs = resolve_procs(cfg.num_gpus) if cfg.num_gpus >= 2 else 1
     if nprocs >= 2:
-        res = extract_features_parallel(items, root, f"{__name__}:make_adapter_from_dict", cfg.to_dict(), store_root, nprocs=nprocs, name=cfg.store_name,
-                                        batch_size=cfg.extract_batch, shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger)
+        res = extract_features_parallel(items, root, f"{__name__}:make_adapter_from_dict", cfg.to_dict(), store_root, nprocs=nprocs, name=_store_name(cfg),
+                                        batch_size=cfg.extract_batch, shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger,
+                               degrade=cfg.degradation())
         info["encoder_id"] = res["encoder_id"]
     else:
         adapter = make_adapter(cfg)
-        res = extract_features(items, root, adapter, store_root, name=cfg.store_name, device=resolve_device(cfg), batch_size=cfg.extract_batch,
-                               shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger)
+        res = extract_features(items, root, adapter, store_root, name=_store_name(cfg), device=resolve_device(cfg), batch_size=cfg.extract_batch,
+                               shard_rows=cfg.shard_rows, grid=cfg.grid, session=ctx.session, logger=ctx.logger, degrade=cfg.degradation())
         info["encoder_id"] = adapter.encoder_id
     info["extraction"] = {k: res[k] for k in ("shards_total", "shards_written", "failed_images", "paused", "remaining")}
     info["extraction"]["procs"] = nprocs                    # how the shards were produced (not part of any identity: shards do not depend on it)

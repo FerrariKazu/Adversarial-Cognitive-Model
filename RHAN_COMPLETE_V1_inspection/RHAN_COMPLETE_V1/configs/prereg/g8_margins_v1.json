@@ -1,0 +1,18 @@
+{
+  "id": "g8_margins_v1",
+  "frozen_on": "2026-12-11",
+  "frozen_before": "any G8 run with a real language model at more than 3 sequences (the Granite 4.2 3B smoke report, 3 sequences, is the only real-model output seen)",
+  "claim_tested": "a language-model controller that may only propose among valid actions, with deterministic fallback and a guard, is not worse than the deterministic controller on the DEV-eval episodes",
+  "margins": {"nll": 0.03, "accuracy": 0.03},
+  "margin_rationale": "the deterministic controller's episode NLL is about 0.09 and accuracy about 0.96-0.97 on the 30-class DEV-eval in the first full real run (results_3, a development run); a margin of 0.03 is about one third of the NLL and three accuracy points. Smaller than the 0.05 documented defaults so that the gate is not trivially satisfied.",
+  "minimum_episodes": 100,
+  "maximum_fallback_rate": 0.25,
+  "maximum_fallback_rate_rationale": "above this the result describes the fallback path, not the model",
+  "power_requirement": "the deliberately poor negative-control controller must be flagged by the same gate at the same margins; otherwise the verdict is UNDERPOWERED, never NONINFERIOR",
+  "verdicts": {
+    "NONINFERIOR": "gate passed, negative control flagged, episodes >= minimum, fallback rate <= maximum",
+    "NOT_SHOWN": "the gate did not pass (the model is not shown to be non-inferior; this is not a finding of inferiority)",
+    "UNDERPOWERED": "negative control not flagged, or fewer episodes than the minimum, or fallback rate above the maximum"
+  },
+  "scope": "development partition only; no sealed look is involved"
+}

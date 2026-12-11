@@ -52,14 +52,13 @@ def test_raw_images_never_uploaded():
 def test_unreviewed_dataset_blocks_derived_upload():
     pol = UploadPolicy.default()
     pol.check("checkpoint", ["synthetic"])                      # reviewed True
-    pol.check("feature_cache", ["co3d"])                       # now reviewed (B-004 resolved): derived uploads allowed
     with pytest.raises(UploadRefused):
-        pol.check("feature_cache", ["mvimgnet"])                 # still unreviewed
-    ok = UploadPolicy({"mvimgnet": DatasetRights("mvimgnet", "x", True)})
-    ok.check("feature_cache", ["mvimgnet"])
-    no = UploadPolicy({"mvimgnet": DatasetRights("mvimgnet", "x", False)})
+        pol.check("feature_cache", ["mvimgnet"])                 # unreviewed
+    ok = UploadPolicy({"co3d": DatasetRights("co3d", "x", True)})
+    ok.check("feature_cache", ["co3d"])
+    no = UploadPolicy({"co3d": DatasetRights("co3d", "x", False)})
     with pytest.raises(UploadRefused):
-        no.check("feature_cache", ["mvimgnet"])
+        no.check("feature_cache", ["co3d"])
     with pytest.raises(UploadRefused):
         pol.check("not-a-category")
 

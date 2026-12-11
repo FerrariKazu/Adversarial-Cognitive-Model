@@ -133,5 +133,64 @@ def conformal_risk_threshold(score: np.ndarray, correct: np.ndarray, alpha: floa
                      "distribution (it is not a statement under distribution shift)")
 
 
+@dataclass(frozen=True)
+class MixtureCRCResult:
+    threshold: Optional[float]
+    alpha: float
+    prior: float                                # assumed fraction of incoming sequences that come from NOVEL categories
+    n_in: int
+    n_novel: int
+    sample_size_floor: float
+    feasible: bool
+    calib_in_accepted_wrong: float
+    calib_in_coverage: float
+    calib_novel_accepted: float
+    note: str
+
+
+def mixture_risk_threshold(score_in: np.ndarray, correct_in: np.ndarray, clusters_in: Optional[Sequence], score_novel: np.ndarray,
+                           clusters_novel: Optional[Sequence], prior: float, alpha: float, max_candidates: int = 2000) -> MixtureCRCResult:
+    """Conformal risk control for a MIXTURE of in-distribution and novel-category sequences with a stated novelty rate ``prior`` (D-036).
+
+    loss of an in-distribution sequence at lam = fraction of its frames accepted AND wrong; loss of a novel-category sequence = fraction accepted (every
+    answer is wrong, its class is not in the label space).  Risk(lam) = (1-prior) E[loss_in] + prior E[loss_novel]; each term gets its own finite-sample
+    correction (n/(n+1) mean + 1/(n+1)), and the sum must be <= alpha.  By linearity the bound holds for a fresh sequence drawn from the mixture IF the
+    novel calibration sequences are exchangeable with the novel sequences met later.  That last condition is NOT guaranteed when the later novel
+    sequences belong to NEW categories (calibration categories are few): it is what the held-out-category test half measures."""
+    if not (0.0 < prior < 1.0) or not (alpha > 0):
+        raise ValueError("prior must be in (0, 1) and alpha > 0")
+    s_in, w_in = np.asarray(score_in, float), 1.0 - np.asarray(correct_in, float)
+    s_nv = np.asarray(score_novel, float)
+    u_in, n_in = _units(w_in, clusters_in)
+    u_nv, n_nv = _units(s_nv, clusters_novel)
+    c_in = np.bincount(u_in, minlength=n_in).astype(float)
+    c_nv = np.bincount(u_nv, minlength=n_nv).astype(float)
+    floor = (1 - prior) / (n_in + 1.0) + prior / (n_nv + 1.0)
+    cand = np.unique(np.concatenate([s_in, s_nv]))
+    if len(cand) > max_candidates:
+        cand = np.unique(np.quantile(cand, np.linspace(0, 1, max_candidates)))
+
+    def bound(lam):
+        l_in = np.bincount(u_in, weights=(s_in >= lam) * w_in, minlength=n_in) / c_in
+        l_nv = np.bincount(u_nv, weights=(s_nv >= lam).astype(float), minlength=n_nv) / c_nv
+        b = (1 - prior) * (n_in / (n_in + 1.0) * l_in.mean() + 1.0 / (n_in + 1.0)) + prior * (n_nv / (n_nv + 1.0) * l_nv.mean() + 1.0 / (n_nv + 1.0))
+        return b, float(l_in.mean()), float(l_nv.mean())
+
+    best = None
+    for lam in cand:
+        b, _, _ = bound(lam)
+        if b <= alpha + 1e-12:
+            best = float(lam)
+            break
+    if best is None:
+        return MixtureCRCResult(None, alpha, prior, n_in, n_nv, floor, False, 0.0, 0.0, 0.0,
+                                f"infeasible: the finite-sample floor with {n_in} in-distribution and {n_nv} novel calibration sequences is {floor:.4f}, and even the most "
+                                f"conservative threshold exceeds alpha={alpha}")
+    _, l_in, l_nv = bound(best)
+    cov_in = float(((s_in >= best).astype(float)).mean())
+    return MixtureCRCResult(best, alpha, prior, n_in, n_nv, floor, True, l_in, cov_in, l_nv,
+                            "guarantee needs the novel calibration sequences to be exchangeable with future novel sequences; new categories are not guaranteed to be")
+
+
 def apply_threshold(score: np.ndarray, threshold: Optional[float]) -> np.ndarray:
     return np.zeros(len(score), bool) if threshold is None else np.asarray(score) >= threshold

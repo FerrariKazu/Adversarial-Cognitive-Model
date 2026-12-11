@@ -30,6 +30,8 @@ The vision-language path (images into the model) is not implemented.
 
 Update 2026-12-09 (see D-030): a first run on Kaggle (Granite 4.2 3B) gave 0 usable proposals out of 10. The adapter then had no chat template and kept no record of rejected replies; both are fixed in the code, and the smoke report now says why each fallback happened. Second run (chat template applied): the model answered with prose reasoning and ran out of its 160 tokens before any JSON (D-031: the reply is now started with a JSON prefix). Not re-run since; the blocker stays open.
 
+Update 2026-12-11 (see D-037): `scripts/g8_at_scale.py` compares several small models on the same S8 episodes against pre-registered margins (`configs/prereg/g8_margins_v1.json`). It has been run only with scripted stand-ins; no real-model comparison exists yet, so this blocker stays open.
+
 ## B-011 W7 is exercised only on SIMULATED closed-space SCMs (open)
 No real-system executor exists by design (`RealWorldExecutor` is a stub that raises). Before any claim about a real system: the user must choose the target system and approve a safety/ethics review, supply an executor implementing `ExecutorInterface`, enumerate the hypothesis space and prior with domain experts, and preregister the conclusion thresholds (`ConclusionRule` defaults are UNVALIDATED conventions). The out-of-space guard is conditional on the realised design (approximate under adaptive design).
 

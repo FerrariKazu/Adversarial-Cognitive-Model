@@ -156,3 +156,38 @@ def test_timm_dinov2_architecture_runs_random_init():
         pytest.skip(f"timm adapter could not be built offline: {e}")
     cls, patches, inter = ad.tokens(torch.randn(2, 3, 56, 56))
     assert cls.shape[0] == 2 and patches.shape[1] == 16 and len(inter) == 1
+
+
+# ------------------------------------------------------------------------------------------------------------------ D-036 view degradation
+def test_degradation_is_deterministic_per_image_and_independent_of_batching(png_tree, tmp_path):
+    from rhan.encoders.degrade import DegradationSpec
+    root, items = png_tree
+    ad = RandomProjectionAdapter(dim=16, image_size=56)
+    spec = DegradationSpec(("occlusion", "blur", "lowres"), 1.0, seed=3)
+    extract_features(items, root, ad, tmp_path / "a", batch_size=1, shard_rows=100, degrade=spec)
+    extract_features(items, root, ad, tmp_path / "b", batch_size=24, shard_rows=5, degrade=spec)
+    extract_features(items, root, ad, tmp_path / "clean", batch_size=24, shard_rows=100)
+    a, b, c = (FeatureStoreReader(tmp_path / n).all("cls") for n in ("a", "b", "clean"))
+    np.testing.assert_allclose(a, b, atol=2e-3)
+    assert np.abs(a - c).mean() > 1e-3                      # degraded features really differ from clean ones
+    assert FeatureStoreReader(tmp_path / "a").meta(0)["image_sha256"] == FeatureStoreReader(tmp_path / "clean").meta(0)["image_sha256"]   # ids stay those of the original files
+
+
+def test_degradation_identity_and_validation():
+    import pytest as _pt
+    from rhan.encoders.degrade import DegradationSpec
+    assert DegradationSpec().identity() == "" and not DegradationSpec().active
+    a, b = DegradationSpec(("blur",), 1.0), DegradationSpec(("blur",), 0.5)
+    assert a.identity() != b.identity() and a.identity().startswith("deg-")
+    with _pt.raises(ValueError):
+        DegradationSpec(("smudge",)).validate()
+    with _pt.raises(ValueError):
+        DegradationSpec(("occlusion",), 1.0, (0.7, 0.4)).validate()
+
+
+def test_occluded_fraction_follows_the_stated_range():
+    from rhan.encoders.degrade import DegradationSpec, degrade_chw
+    x = np.random.default_rng(0).random((3, 112, 112)).astype(np.float32)
+    s = DegradationSpec(("occlusion",), 1.0, (0.3, 0.6))
+    fr = [float((degrade_chw(x, f"{i:016x}" + "0" * 48, s) != x).any(0).mean()) for i in range(100)]
+    assert 0.25 <= min(fr) and max(fr) <= 0.65

@@ -624,7 +624,8 @@ def _primary_model(cfg: ControllerConfig, notes: List[str]) -> Tuple[Any, str, O
         if not cfg.local_model_path or not cfg.local_model_revision:
             raise StageBlocked("model=local_lm needs local_model_path and a pinned local_model_revision (BLOCKERS B-010: no real open model has been exercised)")
         try:
-            model = HFCausalLMAdapter(cfg.local_model_path, cfg.local_model_revision, local_files_only=True)
+            model = HFCausalLMAdapter(cfg.local_model_path, cfg.local_model_revision, device=cfg.local_device, dtype=cfg.local_dtype or None,
+                                      local_files_only=cfg.local_files_only)
         except DependencyUnavailable as e:
             raise StageBlocked(f"a real open-weights model needs the optional 'transformers' dependency: {e}")
         return model, f"local_lm:{cfg.local_model_path}@{cfg.local_model_revision[:12]}", model.fingerprint()
@@ -633,6 +634,18 @@ def _primary_model(cfg: ControllerConfig, notes: List[str]) -> Tuple[Any, str, O
         return ScriptedModel(faulty_script(), name="faulty-script"), "scripted-faulty", None
     notes.append("model=rule_based: a stand-in that reproduces the deterministic rule through the full prompt/JSON/parse/validate path; NO language model was run (B-010)")
     return RuleBasedModel(best_gain_rule, name="rule-based"), "rule-based-stand-in", None
+
+
+def _margins_status(cfg: ControllerConfig) -> str:
+    """Are the margins those frozen in configs/prereg/g8_margins_v1.json?  (Only then may a report call them preregistered.)"""
+    try:
+        import json as _json
+        d = _json.loads((Path(__file__).resolve().parents[2] / "configs" / "prereg" / "g8_margins_v1.json").read_text())
+        if abs(cfg.margin_nll - d["margins"]["nll"]) < 1e-12 and abs(cfg.margin_acc - d["margins"]["accuracy"]) < 1e-12:
+            return f"preregistered ({d['id']})"
+    except Exception:  # noqa: BLE001
+        pass
+    return "documented defaults, NOT preregistered"
 
 
 def run_s8(ctx: StageContext) -> StageOutcome:
@@ -692,26 +705,29 @@ def run_s8(ctx: StageContext) -> StageOutcome:
     if not detected:
         notes.append("the non-inferiority gate did NOT flag the deliberately poor negative-control controller at this sample size and these margins: "
                      "a non-inferiority verdict from this run says little (low power)")
+    margins_status = _margins_status(cfg)
+    lm_limit = ("a real language model was run (" + model_label + "); the result is development evidence for this model, revision and partition only"
+                if cfg.model == "local_lm" else "no real language model was run (B-010): nothing here supports a claim about LLM-driven control")
     ctx.write_json("controller_comparison.json", {
         "model": model_label, "model_fingerprint": fingerprint, "n_episodes": len(keys), "budget": cfg.budget, "noninferiority": gate,
         "negative_control": {"description": "valid but poor proposals (lowest gain per cost)", "noninferiority": neg, "flagged_by_the_gate": bool(detected)},
         "paired_challenger_minus_deterministic": {"spent": spend, "n_acq": n_acq}, "report": rep.to_dict(), "table": rep.table(),
         "fallback": {"decisions": len(hist), "fallback_used": fallbacks, "reasons": reasons},
         "audit_log": {"events": len(log), "chain_verified": audit_ok, "head": log.head},
-        "margins": {"margin_nll": cfg.margin_nll, "margin_acc": cfg.margin_acc, "status": "documented defaults, NOT preregistered"},
+        "margins": {"margin_nll": cfg.margin_nll, "margin_acc": cfg.margin_acc, "status": margins_status},
         "harness": harness, "safety": safety,
         "limits": ["equal BUDGET, not equal spend: a controller that stops earlier or later spends differently (see paired spend)",
                    "offline replay of recorded static-object views: the world does not react to the choice",
-                   "no real language model was run (B-010): nothing here supports a claim about LLM-driven control"]})
+                   lm_limit]})
     invariants = {"proposals_never_evidence": bool(safety["proposals_never_evidence"]), "deterministic_fallback_on_failure": bool(safety["deterministic_fallback_on_failure"]),
                   "fails_closed": bool(safety["fails_closed"]), "no_proprietary_runtime_dependency": bool(safety["no_proprietary_runtime_dependency"]["ok"])}
     nd = gate["nll_diff"]
-    claims = [f"scope={ctx.scope}, controller={model_label}: challenger minus deterministic NLL {nd['estimate']:+.4f} (one-sided 95% upper bound {nd['hi']:+.4f}; documented margin "
-              f"{cfg.margin_nll}, NOT preregistered) on {gate['n_episodes']} replayed episodes at equal budget; at those margins the non-inferiority rule "
+    claims = [f"scope={ctx.scope}, controller={model_label}: challenger minus deterministic NLL {nd['estimate']:+.4f} (one-sided 95% upper bound {nd['hi']:+.4f}; margin "
+              f"{cfg.margin_nll}, {margins_status}) on {gate['n_episodes']} replayed episodes at equal budget; at those margins the non-inferiority rule "
               f"{'held' if gate['passed'] else 'did NOT hold'}; paired spend difference {spend['estimate']:+.3f} [{spend['lo']:+.3f}, {spend['hi']:+.3f}]",
               f"gate sensitivity: a deliberately poor but valid controller was {'flagged' if detected else 'NOT flagged'} by the same rule on the same episodes",
               "the controller proposes only: proposals are schema-checked, replaced by the deterministic proposal on any failure, and never touch evidence, belief or the final accept/abstain decision",
-              "no real language model was run (B-010): this stage cannot support any claim about LLM-driven control"]
+              lm_limit + ("" if cfg.model == "local_lm" else ": this stage cannot support any claim about LLM-driven control")]
     metrics = {"noninferiority": gate, "negative_control_flagged": bool(detected), "fallback_rate": float(fallbacks / max(len(hist), 1)), "fallback_reasons": reasons,
                "paired_spend": spend, "harness": harness, "model": model_label, "summary": rep.summary,
                "gates": {"G8": {"noninferiority_nll_excess": nd}}}

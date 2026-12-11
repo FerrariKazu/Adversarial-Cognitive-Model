@@ -64,6 +64,14 @@ was not available), so **G10 cannot pass in this build**.
    if the confirmation is missing, if the run's scope cannot count, or if a dry run on three DEV sequences crashes (so a harness bug cannot waste the look). One look per gate; it is irrevocable.
 7. Report the result whatever it is. A FAIL or INCONCLUSIVE is a result; freezing a different spec afterwards "proves nothing" and the vault refuses it.
 
+## Pre-registering before the run (D-038)
+
+Thresholds chosen after a run has produced its numbers are dev-derived at best. To pre-register, freeze them into the run directory *before S1 starts*:
+`python scripts/freeze_thresholds.py --run-dir RUN --spec configs/prereg/gate_thresholds_v1.json`. The shipped file holds PROPOSED numbers for G2–G10; the project owner approves or edits it first.
+The script keeps a cleaned copy and a sha256 record under `RUN/prereg/`, refuses a different file for the same run, and refuses to freeze once any stage S1–S9 has started
+(`--allow-after-start` records `pre_registered: false`). Then `rhan validate --run-dir RUN --specs RUN/prereg/frozen_specs.json` grades every gate against exactly those numbers. Write the printed sha256
+down outside the run directory: a hash kept next to its data catches accidents, not a deliberate swap.
+
 ## What a gate does not do
 
 A PASS is a statement about one frozen criterion on one sealed partition of one dataset: it does not transfer to other data, other encoders or other budgets. A gate with an open blocker is not a failed

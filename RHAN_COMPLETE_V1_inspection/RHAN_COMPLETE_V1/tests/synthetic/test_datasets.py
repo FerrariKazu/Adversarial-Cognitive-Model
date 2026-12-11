@@ -177,3 +177,19 @@ def test_co3d_audit_fails_when_every_annotation_file_is_empty(tmp_path):
     rep = audit_co3d(root, max_sequences=3)
     assert not rep.ok and rep.n_sequences == 0 and rep.n_frames == 0
     assert any("no frames" in i for i in rep.issues)
+
+
+def test_from_store_without_masks_builds_unsupervised_viewdata():
+    """The held-out-category route reads a store with no supervision masks (mask_grids=None); it must not touch the mask bookkeeping."""
+    import numpy as np
+    from rhan.datasets.viewdata import ViewData
+
+    class Reader:
+        encoder_id = "fake"
+        def all_metas(self):
+            return [{"label": i % 2, "image_sha256": f"h{i}", "sequence_id": f"s{i // 2}", "frame_id": i, "camera": None} for i in range(6)]
+        def all(self, name):
+            return {"cls": np.ones((6, 4)), "pmean": np.ones((6, 4)), "grid": np.ones((6, 9, 4))}[name]
+
+    vd = ViewData.from_store(Reader(), ["a", "b"], None)
+    assert len(vd) == 6 and vd.mask is None and vd.side == 3

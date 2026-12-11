@@ -55,3 +55,34 @@ def test_crc_selective_risk_is_reported_consistently():
     s, c, cl = _sequences(rng, 80)
     r = conformal_risk_threshold(s, c, 0.1, cl)
     assert r.feasible and abs(r.calib_selective_risk - r.calib_accepted_wrong / r.calib_coverage) < 1e-9
+
+
+# ------------------------------------------------------------------------------------------------------------------ D-036 mixture control
+def _mix_data(rng, G=100, m=12):
+    cl = np.repeat(np.arange(G), m)
+    p = rng.beta(20, 1, G)[cl]
+    corr = (rng.random(G * m) < p).astype(float)
+    sc = p + rng.normal(0, 0.05, G * m)
+    cln = np.repeat(np.arange(G), m)
+    scn = rng.beta(3, 3, G)[cln] * 0.8 + rng.normal(0, 0.05, G * m)
+    return sc, corr, list(cl), scn, list(cln)
+
+
+def test_mixture_threshold_rejects_novel_rows_that_in_distribution_control_lets_through():
+    from rhan.reliability.selective import mixture_risk_threshold
+    rng = np.random.default_rng(5)
+    sc, corr, cl, scn, cln = _mix_data(rng)
+    in_only = conformal_risk_threshold(sc, corr, 0.16, cl)
+    mix = mixture_risk_threshold(sc, corr, cl, scn, cln, 0.1, 0.05)
+    assert mix.feasible and mix.threshold >= in_only.threshold
+    assert (scn >= mix.threshold).mean() < (scn >= in_only.threshold).mean()
+
+
+def test_mixture_threshold_is_monotone_in_the_novelty_prior_and_reports_infeasibility():
+    from rhan.reliability.selective import mixture_risk_threshold
+    rng = np.random.default_rng(6)
+    sc, corr, cl, scn, cln = _mix_data(rng)
+    t = [mixture_risk_threshold(sc, corr, cl, scn, cln, pr, 0.08).threshold for pr in (0.05, 0.2, 0.5)]
+    assert all(x is not None for x in t) and t[0] <= t[1] + 1e-12 <= t[2] + 2e-12
+    r = mixture_risk_threshold(sc, corr, cl, scn, cln, 0.1, 0.001)
+    assert not r.feasible and r.threshold is None and "floor" in r.note

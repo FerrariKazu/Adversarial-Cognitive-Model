@@ -49,6 +49,12 @@ class DataConfig(BaseConfig):
     per_sequence: int = 12
     max_sequences_per_category: int = 0      # 0 = all
     class_names: Tuple[str, ...] = ()        # required for kind=feature_store
+    degrade_kinds: Tuple[str, ...] = ()      # D-036 view degradation applied to EVERY image at extraction: any of occlusion | blur | lowres (empty = clean)
+    degrade_p: float = 1.0                   # probability an image is degraded
+    degrade_occlusion: Tuple[float, float] = (0.3, 0.6)   # occluded fraction of the image, uniform in this range
+    degrade_blur_sigma: float = 2.5
+    degrade_lowres_factor: int = 4
+    degrade_seed: int = 0
     ood_categories: Tuple[str, ...] = ()     # co3d: categories HELD OUT of every split and of the class space (real novel-category shift test; found under data_root)
     ood_synthetic_classes: int = 0           # synthetic/png smoke only: extra generated classes used as the held-out set
     store_name: str = "features"
@@ -87,6 +93,10 @@ class DataConfig(BaseConfig):
             raise ConfigError(f"ood_categories overlap categories: {sorted(set(self.ood_categories) & set(self.categories))}")
         if self.ood_categories and self.kind != "co3d":
             raise ConfigError("ood_categories is for kind=co3d (use ood_synthetic_classes for the smoke generator)")
+        try:
+            self.degradation().validate()
+        except ValueError as e:
+            raise ConfigError(str(e)) from e
         if self.ood_synthetic_classes < 0:
             raise ConfigError("ood_synthetic_classes must be >= 0")
         if self.kind == "feature_store" and not self.class_names:
@@ -94,6 +104,11 @@ class DataConfig(BaseConfig):
         if self.scope == "development" and (self.kind == "synthetic" or (self.kind != "feature_store" and self.encoder == "random-projection")):
             raise ConfigError("scope='development' needs real data and the pinned frozen encoder: the synthetic generator and the random-projection stand-in "
                               "are smoke fixtures (scope='smoke')")
+
+    def degradation(self):
+        from ..encoders.degrade import DegradationSpec
+        return DegradationSpec(tuple(self.degrade_kinds), float(self.degrade_p), (float(self.degrade_occlusion[0]), float(self.degrade_occlusion[1])),
+                               float(self.degrade_blur_sigma), int(self.degrade_lowres_factor), int(self.degrade_seed))
 
 
 @dataclass(frozen=True)
@@ -140,6 +155,8 @@ class ReliabilityConfig(BaseConfig):                   # S3
     shift_quantile: float = 0.95
     shift_sigma: float = 2.0                           # SIMULATED additive feature noise (in units of per-dimension TRAIN std) for the shift check
     crc_alpha: Optional[float] = None                  # conformal-risk-control level on the accepted-AND-wrong rate; None -> target_risk * target_coverage
+    novelty_prior: float = 0.1                         # assumed share of incoming sequences from NOVEL categories (mixture risk control); a policy input, not an estimate
+    novelty_alpha: float = 0.05                        # target for the mixture accepted-and-wrong rate: (1-prior) x in-distribution + prior x novel acceptance
     shift_aware_calibration: bool = True               # also fit a temperature on CALIB + noise-shifted CALIB and report both on clean and shifted DEV-B (diagnostic)
     min_clusters_per_half: int = 2                     # DEV is split by sequence into two halves; each needs this many sequences
     n_boot: int = 300
@@ -154,6 +171,8 @@ class ReliabilityConfig(BaseConfig):                   # S3
             raise ConfigError("target_coverage must be in (0, 1]")
         if not (2 <= self.ensemble_members <= 10):
             raise ConfigError("ensemble_members must be in [2, 10]")
+        if not (0.0 < self.novelty_prior < 1.0) or not (0.0 < self.novelty_alpha < 1.0):
+            raise ConfigError("novelty_prior and novelty_alpha must be in (0, 1)")
         if self.crc_alpha is not None and not (0.0 < self.crc_alpha < 1.0):
             raise ConfigError("crc_alpha must be in (0, 1)")
 
@@ -264,6 +283,9 @@ class ControllerConfig(BaseConfig):                    # S8
     margin_acc: float = 0.05                           # non-inferiority margin on accuracy: a documented default, NOT preregistered
     local_model_path: str = ""
     local_model_revision: str = ""                     # a pinned revision is mandatory for a real model
+    local_device: str = "cpu"                          # cpu | cuda | cuda:0 ...
+    local_dtype: str = ""                              # "" (library default) | float16 | bfloat16 | float32
+    local_files_only: bool = True                      # False lets transformers download the pinned revision (Kaggle with Internet on)
 
     def validate(self) -> None:
         if self.model not in ("rule_based", "scripted", "local_lm"):

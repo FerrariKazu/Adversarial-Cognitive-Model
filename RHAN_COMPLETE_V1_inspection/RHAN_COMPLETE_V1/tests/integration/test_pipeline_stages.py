@@ -321,3 +321,34 @@ def test_s3_reports_the_novel_category_evaluation(smoke_run):
     crc = json.loads((s3 / "selective.json").read_text())["conformal_risk_control"]
     assert "sample_size_floor" in crc
     assert (s3 / "calibration_under_shift.json").exists()
+
+
+def test_s3_novelty_operating_point_and_multi_level_calibration(smoke_run):
+    s3 = next(smoke_run.dir.glob("stages/S3*"))
+    nov = json.loads((s3 / "novel_category_shift.json").read_text())
+    op = nov["operating_point"]
+    assert set(op["calibration_categories"]).isdisjoint(op["test_categories"]) and op["test_categories"]
+    assert {"mixture_conformal", "in_distribution_conformal", "target_coverage"} <= set(op["reference_policies_on_test_categories"])
+    assert "per_category" in nov and "tradeoff_curve" in nov
+    cal = json.loads((s3 / "calibration_under_shift.json").read_text())
+    assert cal["status"] == "DONE" and len(cal["fit_levels_sigma"]) >= 2 and cal["never_seen_by_any_calibrator"]
+    assert {"clean_fit", "shift_aware_single_level", "shift_aware_multi_level", "raw_softmax"} <= set(cal["by_level"])
+
+
+def test_g8_at_scale_harness_applies_the_preregistered_verdict_rules(smoke_run):
+    from rhan.orchestration.configs import RunConfig
+    from rhan.orchestration.g8_scale import load_prereg, run_g8, verdict
+    cfg = RunConfig.from_run_dir(smoke_run.dir)
+    summ = run_g8(smoke_run.dir, cfg, [{"stand_in": "rule_based"}], tag="pytest", n_episodes=6, device="cpu", dtype="")
+    v = summ["models"]["rule_based"]
+    assert summ["prereg"]["id"] == "g8_margins_v1" and summ["exploratory"] is False
+    assert v["verdict"] == "UNDERPOWERED" and any("episodes" in r for r in v["reasons"])         # the smoke fixture has far fewer than 100 episodes
+    pre = load_prereg()
+    comp = {"noninferiority": {"passed": True}, "negative_control": {"flagged_by_the_gate": True}, "n_episodes": 150, "fallback": {"decisions": 100, "fallback_used": 5}}
+    assert verdict(comp, pre, False)["verdict"] == "NONINFERIOR"
+    comp["noninferiority"]["passed"] = False
+    assert verdict(comp, pre, False)["verdict"] == "NOT_SHOWN"
+    comp["negative_control"]["flagged_by_the_gate"] = False
+    assert verdict(comp, pre, False)["verdict"] == "UNDERPOWERED"
+    comp.update({"negative_control": {"flagged_by_the_gate": True}, "fallback": {"decisions": 100, "fallback_used": 60}})
+    assert verdict(comp, pre, False)["verdict"] == "UNDERPOWERED"
