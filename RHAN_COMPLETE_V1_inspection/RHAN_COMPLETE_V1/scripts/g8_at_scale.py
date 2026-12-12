@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rhan.orchestration.configs import RunConfig            # noqa: E402
+from rhan.orchestration.context import RunLayout            # noqa: E402
 from rhan.orchestration.g8_scale import run_g8              # noqa: E402
 
 
@@ -43,6 +44,18 @@ def main(argv=None) -> int:
     if not models:
         ap.error("give at least one --model or --stand-in")
     cfg = RunConfig.from_run_dir(a.run_dir)
+    layout = RunLayout(a.run_dir)
+    required = ("S0", "S1", "S2", "S4", "S5", "S7")
+    missing = [s for s in required if layout.status(s).value != "DONE"]
+    if missing:
+        print("G8 at scale cannot run: upstream stage(s) are not DONE:", file=sys.stderr)
+        for s in missing:
+            print(f"  {s}: {layout.status(s).value}", file=sys.stderr)
+        print("", file=sys.stderr)
+        print("Run the missing stages first, then re-run this cell.  Example:", file=sys.stderr)
+        print(f"  python -m rhan.orchestration.cli train --config <config> --run-dir {a.run_dir} --stages " + ",".join(missing), file=sys.stderr)
+        print("(S7 in particular must be DONE before S8/g8_at_scale; see notebook 08_active_perception.)", file=sys.stderr)
+        return 2
     summary = run_g8(a.run_dir, cfg, models, tag=a.tag, n_episodes=1_000_000 if a.all_episodes else a.episodes, prereg_path=a.prereg, margin_nll=a.margin_nll, margin_acc=a.margin_acc, device=a.device, dtype=a.dtype,
                      local_files_only=a.local_files_only)
     print(json.dumps({k: summary[k] for k in ("prereg", "prereg_frozen_in_this_run", "margins_used", "exploratory", "models")}, indent=2))

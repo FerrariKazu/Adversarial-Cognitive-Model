@@ -127,6 +127,27 @@ def _prefixed(v: ViewData, tag: str) -> ViewData:
                     v.frame_ids, list(v.cameras), [f"{tag}-{x}" for x in v.image_ids], v.mask, v.visibility, v.quality, v.source, v.encoder_id)
 
 
+def _drop_viewdata_by_image(vd: ViewData, drop: set) -> ViewData:
+    """Return a copy of ``vd`` with rows whose image_id is in ``drop`` removed (arrays kept aligned)."""
+    keep = [i for i, h in enumerate(vd.image_ids) if h not in drop]
+    if len(keep) == len(vd.image_ids):
+        return vd
+    return ViewData(vd.classes,
+                    vd.cls[keep],
+                    vd.pmean[keep],
+                    None if vd.patches is None else vd.patches[keep],
+                    vd.side,
+                    vd.labels[keep],
+                    [vd.seq_ids[i] for i in keep],
+                    vd.frame_ids[keep],
+                    [vd.cameras[i] for i in keep],
+                    [vd.image_ids[i] for i in keep],
+                    None if vd.mask is None else vd.mask[keep],
+                    None if vd.visibility is None else vd.visibility[keep],
+                    None if vd.quality is None else vd.quality[keep],
+                    vd.source, vd.encoder_id)
+
+
 def _extract_ood(ctx: StageContext, cfg: DataConfig) -> Tuple[Optional[ViewData], Dict[str, Any], bool]:
     """Held-out categories: extracted with the SAME encoder into their own store; they never enter the class space or any split."""
     items, cats = _ood_items(cfg)
@@ -323,8 +344,23 @@ def run_s0(ctx: StageContext) -> StageOutcome:
     if vd_ood is not None:
         overlap = len(set(vd.image_ids) & set(vd_ood.image_ids))
         seq_overlap = len(set(vd.seq_ids) & set(vd_ood.seq_ids))
+        deduped = 0
+        if seq_overlap:
+            pass  # handled below as a hard block
+        elif overlap:
+            # A handful of image files can be byte-identical across categories in CO3D even though their
+            # sequences are disjoint.  That is a real (if tiny) leakage, so drop those frames from the
+            # held-out set rather than silently keeping them (or weakening the audit).
+            drop = set(vd.image_ids) & set(vd_ood.image_ids)
+            before = len(vd_ood)
+            vd_ood = _drop_viewdata_by_image(vd_ood, drop)
+            deduped = before - len(vd_ood)
+            notes.append(f"deduplicated {deduped} held-out frame(s) whose image bytes also appear in the in-distribution set")
+            overlap = len(set(vd.image_ids) & set(vd_ood.image_ids))
+            seq_overlap = len(set(vd.seq_ids) & set(vd_ood.seq_ids))
         audit["ood"] = {"n_rows": len(vd_ood), "n_sequences": len(vd_ood.sequence_classes()), "categories": list(vd_ood.classes.names),
                         "image_overlap_with_in_distribution": overlap, "sequence_overlap_with_in_distribution": seq_overlap,
+                        "deduplicated_images": deduped,
                         "role": "held-out novel categories: not in the class space, not in any split; used only to evaluate shift detection and abstention"}
         if overlap or seq_overlap:
             audit["issues"].append(f"held-out set shares {overlap} images / {seq_overlap} sequences with the in-distribution data")
