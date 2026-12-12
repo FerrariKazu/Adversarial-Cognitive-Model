@@ -124,7 +124,7 @@ def test_export_json_records_identity_scope_status_withholding_blockers_and_cave
     assert "UNVALIDATED" in caveats and "smoke" in caveats and "counts_as_evidence" in caveats and "BLOCKERS.md" in caveats
     assert meta["upload_policy"]["allow_unreviewed"] is False
     assert meta["upload_policy"]["dataset_rights"]["synthetic"]["allow_derived_upload"] is True
-    assert meta["upload_policy"]["dataset_rights"]["co3d"]["allow_derived_upload"] is None, "an unreviewed dataset must be recorded as UNREVIEWED, not as allowed"
+    assert meta["upload_policy"]["dataset_rights"]["mvimgnet"]["allow_derived_upload"] is None, "an unreviewed dataset must be recorded as UNREVIEWED, not as allowed"
     assert text == json.dumps(meta, indent=2, sort_keys=True, allow_nan=False), "canonical serialisation: the same facts give the same bytes"
 
 
@@ -258,17 +258,17 @@ def test_every_rule_names_a_known_category_and_the_catch_alls_come_last():
 
 # ------------------------------------------------------------------------------------------------------------------ data rights
 def test_derived_artifacts_of_an_unreviewed_dataset_are_withheld_and_the_reason_says_so(smoke_run, as_dataset, tmp_path):
-    as_dataset("co3d")
+    as_dataset("mvimgnet")
     r = build_export(smoke_run.dir, tmp_path / "b")
     for cat in ("feature_cache", "logits", "checkpoint", "ledger"):
         assert cat not in r.included, cat
-        assert "data-rights review missing" in r.withheld[cat]["reason"] and "'co3d'" in r.withheld[cat]["reason"], cat
+        assert "data-rights review missing" in r.withheld[cat]["reason"] and "'mvimgnet'" in r.withheld[cat]["reason"], cat
         assert r.withheld[cat]["files"] > 0
     assert set(r.included) == {"config", "metrics", "logs", "manifest"}, "only non-derived categories travel"
     got = files_of(tmp_path / "b")
     assert not [f for f in got if f.endswith((".npy", ".npz", ".pt"))] and not [f for f in got if f.endswith(".ledger.jsonl")]
     meta = read_json(tmp_path / "b" / EXPORT_NAME)
-    assert meta["dataset_id"] == "co3d" and set(meta["withheld"]) >= {"feature_cache", "logits", "checkpoint", "ledger"}
+    assert meta["dataset_id"] == "mvimgnet" and set(meta["withheld"]) >= {"feature_cache", "logits", "checkpoint", "ledger"}
     assert verify_bundle(tmp_path / "b")["ok"], "a bundle with withheld categories is still a consistent bundle"
 
 
@@ -297,7 +297,7 @@ def test_the_dataset_id_comes_from_the_audit_and_is_unknown_when_the_audit_does_
 
 
 def test_the_unreviewed_override_exports_derived_artifacts_and_records_that_it_was_used(smoke_run, as_dataset, tmp_path):
-    as_dataset("co3d")
+    as_dataset("mvimgnet")
     r = build_export(smoke_run.dir, tmp_path / "b", allow_unreviewed=True)
     assert set(r.included) >= {"feature_cache", "logits", "checkpoint", "ledger"} and set(r.withheld) == {"training-state"}
     assert read_json(tmp_path / "b" / EXPORT_NAME)["upload_policy"]["allow_unreviewed"] is True, "the bundle must say the override was used"
@@ -379,7 +379,7 @@ def test_an_earlier_export_inside_the_run_directory_is_not_exported_again(smoke_
 
 def test_the_withheld_report_adds_up(smoke_run, as_dataset, tmp_path):
     """files and bytes per withheld category match the run directory, so the report cannot hide or inflate anything."""
-    as_dataset("co3d")
+    as_dataset("mvimgnet")
     r = build_export(smoke_run.dir, tmp_path / "b")
     exported = set(files_of(tmp_path / "b"))
     checked = 0

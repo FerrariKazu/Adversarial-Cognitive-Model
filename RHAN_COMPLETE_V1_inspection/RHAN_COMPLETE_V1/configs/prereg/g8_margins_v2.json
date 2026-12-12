@@ -1,0 +1,35 @@
+{
+  "id": "g8_margins_v2",
+  "frozen_on": "2026-12-12",
+  "frozen_before": "any data of the V1.3 replication run (new seed, about 120 sequences per category); v1 (g8_margins_v1.json) stays on record with its result, NOT_SHOWN on the rhan-kaggle-v3-medium run",
+  "claim_tested": "a language-model controller that may only propose among valid actions, with deterministic fallback and a guard, is not worse than the deterministic controller on accuracy, on NLL, AND on cost, on the DEV-eval episodes",
+  "why_v2": "On the v3 run (100 episodes) the v1 gate could not pass any controller: the accuracy bound sat ~4 points below its estimate against a 3-point margin, so even a truly equal controller fails; the 'negative control flagged' power check only showed that the gate fails things. Both language models also spent ~2.2x the deterministic controller's cost (5.3-5.4 against 2.4 units for 4.0 against 2.0 views) at equal accuracy, which the equal-budget comparison did not see.",
+  "margins": {"nll": 0.05, "accuracy": 0.05, "spend": 0.6},
+  "margin_rationale": {
+    "nll_and_accuracy": "0.05 is the documented default of the stage; it is about a quarter of the deterministic controller's episode NLL (~0.2 on the medium-degraded benchmark) and five accuracy points. The v1 value 0.03 was set on the clean benchmark's NLL scale and is not attainable at the sample size this partition can give (see power_requirement).",
+    "spend": "0.6 cost units is 25% of the deterministic controller's mean spend on the v3 run (2.4 units). It was chosen AFTER seeing v3's spend numbers and BEFORE any data of the replication run; it is not blind to v3.",
+    "disclosure": "These margins were chosen after the v1 verdict, from a power analysis on v3's variance, not from any v4 result. A reader may still call them lenient; v1's NOT_SHOWN at 0.03 remains reported."
+  },
+  "nuisance_estimates_from_v3": {
+    "sd_of_paired_episode_difference": {"accuracy": 0.22, "nll": 0.35, "spend": 1.05},
+    "how": "from the bootstrap interval widths of the two v3 language-model comparisons (100 episodes); the NLL value ranges 0.28 (Granite) to 0.44 (SmolLM3)",
+    "episodes_needed_for_80pct_power_if_the_controller_is_truly_equal": {"accuracy": 120, "nll": 303, "spend": 19, "note": "NLL needs about 190 to 470 depending on which v3 comparison is used"}
+  },
+  "minimum_episodes": 250,
+  "power_requirement": {
+    "joint_power_at_equal_gap_must_be_at_least": 0.8,
+    "gap_fraction": 0.0,
+    "reading": "computed by rhan.controller.gate.gate_power on the run's own paired episode differences (variance only); if the gate would pass a truly equal controller less than 80% of the time at this number of episodes, the verdict is UNDERPOWERED, whatever the point estimates say"
+  },
+  "positive_control": {"rule": "near-equivalent: the deterministic rule, but 10% of its observe choices take the second-best affordable candidate", "rate": 0.10,
+                       "requirement": "must PASS the same gate on the same episodes; otherwise UNDERPOWERED"},
+  "negative_control": {"rule": "valid proposals with the LOWEST gain per cost", "requirement": "must be flagged (NOT pass) by the same gate; otherwise UNDERPOWERED"},
+  "maximum_fallback_rate": 0.25,
+  "maximum_fallback_rate_rationale": "above this the result describes the fallback path, not the model",
+  "verdicts": {
+    "NONINFERIOR": "all three criteria (NLL, accuracy, spend) met at the one-sided 95% bound, positive control passed, negative control flagged, episodes >= minimum, power at equal gap >= 0.8, fallback rate <= maximum",
+    "NOT_SHOWN": "powered and controlled, but at least one criterion not met; the report lists which, with estimate, bound and limit (not a finding of inferiority)",
+    "UNDERPOWERED": "too few episodes, power at equal gap below 0.8, positive control not passed, negative control not flagged, or fallback rate above the maximum"
+  },
+  "scope": "development partition only; no sealed look is involved"
+}

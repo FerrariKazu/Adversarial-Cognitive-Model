@@ -281,6 +281,8 @@ class ControllerConfig(BaseConfig):                    # S8
     margin_nll: float = 0.05                           # non-inferiority margin: a documented default, NOT preregistered
     n_boot: int = 300
     margin_acc: float = 0.05                           # non-inferiority margin on accuracy: a documented default, NOT preregistered
+    margin_spend: float = 0.0                          # third criterion: upper bound of the paired SPEND excess must be below this (cost units); 0 = not evaluated
+    positive_control_rate: float = 0.10                # near-equivalent control: the deterministic rule, but this share of its choices takes the second-best candidate
     local_model_path: str = ""
     local_model_revision: str = ""                     # a pinned revision is mandatory for a real model
     local_device: str = "cpu"                          # cpu | cuda | cuda:0 ...
@@ -290,6 +292,8 @@ class ControllerConfig(BaseConfig):                    # S8
     def validate(self) -> None:
         if self.model not in ("rule_based", "scripted", "local_lm"):
             raise ConfigError("model must be rule_based | scripted | local_lm")
+        if self.margin_spend < 0 or not (0.0 <= self.positive_control_rate < 1.0):
+            raise ConfigError("margin_spend must be >= 0 and positive_control_rate in [0, 1)")
 
 
 @dataclass(frozen=True)

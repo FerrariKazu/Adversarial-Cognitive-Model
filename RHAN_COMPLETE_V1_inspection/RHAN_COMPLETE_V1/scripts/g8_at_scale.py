@@ -24,7 +24,9 @@ def main(argv=None) -> int:
     ap.add_argument("--model", action="append", default=[], help="<model id>@<pinned revision>; repeat for several models")
     ap.add_argument("--stand-in", action="append", default=[], choices=["rule_based", "scripted"], help="harness check without weights")
     ap.add_argument("--tag", default="scale")
-    ap.add_argument("--episodes", type=int, default=None)
+    ap.add_argument("--episodes", type=int, default=None, help="number of DEV-eval episodes (default: the pre-registered minimum)")
+    ap.add_argument("--all-episodes", action="store_true", help="use every DEV-eval sequence with >= 4 views (more episodes = more power)")
+    ap.add_argument("--prereg", default=None, help="pre-registration file (default: configs/prereg/g8_margins_v2.json)")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--dtype", default="float16")
     ap.add_argument("--local-files-only", action="store_true")
@@ -41,9 +43,9 @@ def main(argv=None) -> int:
     if not models:
         ap.error("give at least one --model or --stand-in")
     cfg = RunConfig.from_run_dir(a.run_dir)
-    summary = run_g8(a.run_dir, cfg, models, tag=a.tag, n_episodes=a.episodes, margin_nll=a.margin_nll, margin_acc=a.margin_acc, device=a.device, dtype=a.dtype,
+    summary = run_g8(a.run_dir, cfg, models, tag=a.tag, n_episodes=1_000_000 if a.all_episodes else a.episodes, prereg_path=a.prereg, margin_nll=a.margin_nll, margin_acc=a.margin_acc, device=a.device, dtype=a.dtype,
                      local_files_only=a.local_files_only)
-    print(json.dumps({k: summary[k] for k in ("prereg", "margins_used", "exploratory", "models")}, indent=2))
+    print(json.dumps({k: summary[k] for k in ("prereg", "prereg_frozen_in_this_run", "margins_used", "exploratory", "models")}, indent=2))
     failed = sorted(m for m, r in summary["models"].items() if r.get("verdict") == "ERROR")
     if failed:
         print(f"\nERROR for {failed}: no verdict was produced (see the 'error' lines above); exit code 1", file=sys.stderr)

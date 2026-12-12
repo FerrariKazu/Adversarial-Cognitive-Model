@@ -8,7 +8,7 @@ from __future__ import annotations
 import datetime as _dt
 import json
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, Sequence
 
 from ..core.errors import ConfigError
 from ..core.hashing import atomic_write_text, sha256_bytes
@@ -20,12 +20,13 @@ def _clean(raw: Dict[str, Any]) -> Dict[str, Any]:
     return {k: {kk: vv for kk, vv in v.items() if kk in ("thresholds", "min_clusters", "derivation")} for k, v in raw.items() if not k.startswith("_")}
 
 
-def freeze(run_dir: str | Path, spec_file: str | Path, who: str = "operator", allow_after_start: bool = False) -> Dict[str, Any]:
+def freeze(run_dir: str | Path, spec_file: str | Path, who: str = "operator", allow_after_start: bool = False, also: Sequence[str | Path] = ()) -> Dict[str, Any]:
     layout = RunLayout(run_dir)
     pre = layout.root / "prereg"
     src = Path(spec_file)
     raw_bytes = src.read_bytes()
-    digest = sha256_bytes(raw_bytes)
+    extras = {Path(a).name: sha256_bytes(Path(a).read_bytes()) for a in also}      # other pre-registered files (e.g. the G8 margins) frozen with the thresholds
+    digest = sha256_bytes(raw_bytes + b"".join(f"|{k}:{v}".encode() for k, v in sorted(extras.items())))
     started = [s for s in ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9") if layout.status(s) != StageStatus.PENDING]
     mark = pre / "FROZEN.json"
     if mark.exists():
@@ -48,8 +49,10 @@ def freeze(run_dir: str | Path, spec_file: str | Path, who: str = "operator", al
         tmp.unlink(missing_ok=True)
     frozen = [g for g, s in specs.items() if s.is_frozen]
     atomic_write_text(pre / "frozen_specs.json", json.dumps(cleaned, indent=2, sort_keys=True))
+    for a in also:
+        atomic_write_text(pre / Path(a).name, Path(a).read_text())
     rec = {"sha256": digest, "source": str(src.name), "frozen_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"), "who": who,
-           "gates_frozen": frozen, "stages_already_started": started, "pre_registered": not started,
+           "gates_frozen": frozen, "also_frozen": extras, "stages_already_started": started, "pre_registered": not started,
            "note": "record this sha256 outside the run directory (a file kept next to its data detects corruption, not deliberate replacement)"}
     atomic_write_text(mark, json.dumps(rec, indent=2, sort_keys=True))
     return rec

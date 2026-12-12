@@ -40,3 +40,15 @@ def test_freezing_after_a_stage_started_is_refused_unless_acknowledged(tmp_path)
         freeze(run, SPEC)
     rec = freeze(run, SPEC, allow_after_start=True)
     assert rec["pre_registered"] is False and rec["stages_already_started"] == ["S1"]
+
+
+def test_other_preregistered_files_are_frozen_with_the_thresholds_and_change_the_identity(tmp_path):
+    g8 = Path(__file__).resolve().parents[2] / "configs" / "prereg" / "g8_margins_v2.json"
+    spec2 = Path(__file__).resolve().parents[2] / "configs" / "prereg" / "gate_thresholds_v2.json"
+    rec = freeze(tmp_path / "run", spec2, also=[g8])
+    assert (tmp_path / "run" / "prereg" / "g8_margins_v2.json").read_bytes() == g8.read_bytes() and list(rec["also_frozen"]) == ["g8_margins_v2.json"]
+    assert freeze(tmp_path / "run", spec2, also=[g8])["sha256"] == rec["sha256"]
+    with pytest.raises(ConfigError, match="refused"):
+        freeze(tmp_path / "run", spec2)                                   # the same thresholds without the G8 file are a different pre-registration
+    g8spec = load_specs(tmp_path / "run" / "prereg" / "frozen_specs.json")["G8"]
+    assert g8spec.is_frozen and [c.threshold for c in g8spec.criteria if c.metric == "noninferiority_nll_excess"] == [0.05]

@@ -2,10 +2,11 @@
 (``configs/prereg/g8_margins_v1.json``).  Each model gets its own output directory under ``<run>/evaluation/g8_<tag>/<model>``; nothing in a stage directory
 is touched and no sealed partition is involved.
 
-Verdicts (defined in the pre-registration file, applied mechanically here):
-    NONINFERIOR  gate passed at the frozen margins, the negative control was flagged, episodes >= minimum, fallback rate <= maximum
-    NOT_SHOWN    the gate did not pass (not a finding of inferiority)
-    UNDERPOWERED negative control not flagged, too few episodes, or too many fallbacks
+Verdicts (defined in the pre-registration file, applied mechanically here; v2 = D-040):
+    NONINFERIOR  every criterion (NLL, accuracy, spend) met, positive control passed, negative control flagged, episodes >= minimum, power at an equal gap >= 0.8,
+                 fallback rate <= maximum
+    NOT_SHOWN    powered and controlled, but a criterion was not met (the verdict lists which, with estimate, bound and limit; not a finding of inferiority)
+    UNDERPOWERED too few episodes, low power, positive control not passed, negative control not flagged, or too many fallbacks
 Changing a margin makes the run EXPLORATORY: it is still run, and the report is labelled so, with the hash of the pre-registration it departs from."""
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ from .context import RunLayout
 from .evaluate import EvalContext
 from .stage_active import run_s8
 
-PREREG = Path(__file__).resolve().parents[2] / "configs" / "prereg" / "g8_margins_v1.json"
+PREREG = Path(__file__).resolve().parents[2] / "configs" / "prereg" / "g8_margins_v2.json"      # v1 stays on record (D-037); v2 is D-040
 
 
 def load_prereg(path: Optional[str | Path] = None) -> Dict[str, Any]:
@@ -44,17 +45,32 @@ def verdict(comp: Dict[str, Any], prereg: Dict[str, Any], exploratory: bool) -> 
     if not neg["flagged_by_the_gate"]:
         powered = False
         reasons.append("the negative control was not flagged at these margins and this sample size")
+    pos = comp.get("positive_control")                                           # absent in v1-era comparison files
+    pw = (comp.get("power") or {}).get("truly_equal")
+    if pos is not None and not pos["passed_by_the_gate"]:
+        powered = False
+        reasons.append("the near-equivalent positive control was not passed by the gate at this sample size and these margins")
+    need = (prereg.get("power_requirement") or {}).get("joint_power_at_equal_gap_must_be_at_least")
+    if pw is not None and need is not None and pw["joint_power"] < need:
+        powered = False
+        reasons.append(f"power to pass a truly equal controller is {pw['joint_power']:.2f} at {n} episodes (needs {need}); about {pw['required_episodes']:.0f} episodes would be needed")
     if fb is not None and fb > prereg["maximum_fallback_rate"]:
         powered = False
         reasons.append(f"fallback rate {fb:.3f} above the maximum {prereg['maximum_fallback_rate']}")
+    criteria = gate.get("criteria") or []
+    unmet = [c for c in criteria if not c["met"]]
     if not powered:
         v = "UNDERPOWERED"
     elif gate["passed"]:
         v = "NONINFERIOR"
     else:
         v = "NOT_SHOWN"
+        for c in unmet:
+            reasons.append(f"{c['name']}: estimate {c['estimate']:+.4f}, {c['bound_kind']} bound {c['bound']:+.4f}, limit {c['limit']:+.4f} -> not met")
     return {"verdict": v, "reasons": reasons, "exploratory": exploratory, "episodes": n, "fallback_rate": fb, "gate_passed": bool(gate["passed"]),
-            "negative_control_flagged": bool(neg["flagged_by_the_gate"])}
+            "negative_control_flagged": bool(neg["flagged_by_the_gate"]), "positive_control_passed": None if pos is None else bool(pos["passed_by_the_gate"]),
+            "power_if_equal": None if pw is None else pw["joint_power"], "episodes_needed_for_80pct_power": None if pw is None else pw["required_episodes"],
+            "criteria": criteria, "paired_spend": comp.get("paired_challenger_minus_deterministic", {}).get("spent")}
 
 
 def run_g8(run_dir: str | Path, run_cfg: RunConfig, models: Sequence[Dict[str, str]], *, tag: str = "scale", n_episodes: Optional[int] = None,
@@ -65,20 +81,26 @@ def run_g8(run_dir: str | Path, run_cfg: RunConfig, models: Sequence[Dict[str, s
     prereg = load_prereg(prereg_path)
     nll = prereg["margins"]["nll"] if margin_nll is None else margin_nll
     acc = prereg["margins"]["accuracy"] if margin_acc is None else margin_acc
+    spend = float(prereg["margins"].get("spend", 0.0))
+    pc_rate = float((prereg.get("positive_control") or {}).get("rate", 0.10))
     exploratory = (nll != prereg["margins"]["nll"]) or (acc != prereg["margins"]["accuracy"])
+    frozen_copy = layout.root / "prereg" / Path(prereg_path or PREREG).name
+    frozen_in_run = bool(frozen_copy.exists() and sha256_bytes(frozen_copy.read_bytes()) == prereg["_sha256"])
     base = run_cfg.stage_config("S8")
     ne = n_episodes if n_episodes is not None else max(base.n_episodes, prereg["minimum_episodes"])
     scope = (layout.load_manifest("S0") or {}).get("scope", "smoke")
     out_root = layout.root / "evaluation" / f"g8_{tag}"
-    summary: Dict[str, Any] = {"prereg": {"id": prereg["id"], "sha256": prereg["_sha256"]}, "margins_used": {"nll": nll, "accuracy": acc}, "exploratory": exploratory,
+    summary: Dict[str, Any] = {"prereg": {"id": prereg["id"], "sha256": prereg["_sha256"]}, "margins_used": {"nll": nll, "accuracy": acc, "spend": spend}, "exploratory": exploratory,
+                               "prereg_frozen_in_this_run": frozen_in_run,
                                "scope": scope, "models": {}, "reading": "development evidence about one controller on one partition; says nothing about the sealed test"}
     for m in models:
         name = m.get("name") or (m.get("stand_in") or m["id"]).split("/")[-1]
         if m.get("stand_in"):                                                    # harness check without weights: rule_based | scripted
-            cfg = base.with_overrides(model=m["stand_in"], n_episodes=int(ne), margin_nll=float(nll), margin_acc=float(acc))      # type: ignore[assignment]
+            cfg = base.with_overrides(model=m["stand_in"], n_episodes=int(ne), margin_nll=float(nll), margin_acc=float(acc), margin_spend=spend,
+                                       positive_control_rate=pc_rate)      # type: ignore[assignment]
         else:
             cfg = base.with_overrides(model="local_lm", local_model_path=m["id"], local_model_revision=m["revision"], n_episodes=int(ne),
-                                      margin_nll=float(nll), margin_acc=float(acc), local_device=device, local_dtype=dtype,
+                                      margin_nll=float(nll), margin_acc=float(acc), margin_spend=spend, positive_control_rate=pc_rate, local_device=device, local_dtype=dtype,
                                       local_files_only=local_files_only)                         # type: ignore[assignment]
         out = out_root / name
         ctx = EvalContext(layout, "S8", cfg, run_cfg.data_config(), run_cfg.seed, scope, JsonlLogger(out / "log.jsonl", echo=False, name=f"rhan.g8.{name}"), None, None,

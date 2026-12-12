@@ -32,6 +32,8 @@ Update 2026-12-09 (see D-030): a first run on Kaggle (Granite 4.2 3B) gave 0 usa
 
 Update 2026-12-11 (see D-037): `scripts/g8_at_scale.py` compares several small models on the same S8 episodes against pre-registered margins (`configs/prereg/g8_margins_v1.json`). It has been run only with scripted stand-ins; no real-model comparison exists yet, so this blocker stays open.
 
+Update 2026-12-12 (B-010, see D-040): the G8 harness now has a spend criterion, positive control and power check; the v3-medium result (NOT_SHOWN for both small models, about twice the planner's spend) came from a gate that could not have passed at n=100. Still open: no real controller has passed a gate that could pass.
+
 ## B-011 W7 is exercised only on SIMULATED closed-space SCMs (open)
 No real-system executor exists by design (`RealWorldExecutor` is a stub that raises). Before any claim about a real system: the user must choose the target system and approve a safety/ethics review, supply an executor implementing `ExecutorInterface`, enumerate the hypothesis space and prior with domain experts, and preregister the conclusion thresholds (`ConclusionRule` defaults are UNVALIDATED conventions). The out-of-space guard is conditional on the realised design (approximate under adaptive design).
 

@@ -72,6 +72,11 @@ def files():
         rel = p.relative_to(ROOT)
         if not p.is_file() or p.is_symlink() or set(rel.parts) & SKIP_DIRS or p.name in SKIP_FILES or p.suffix in SKIP_SUFFIX or any(x.endswith(".egg-info") for x in rel.parts):
             continue
+        # Run artifacts / downloaded bundles are never part of the source tree.
+        if any(part.startswith("results_") or part == "kaggle_outputs" for part in rel.parts):
+            continue
+        if p.suffix in (".tar", ".zip", ".tar.gz") or p.name.startswith("RHAN COMPLETE") or p.name.endswith(":Zone.Identifier") or p.name == "r4_full_numbers.md":
+            continue
         out.append(rel.as_posix())
     return out
 

@@ -67,7 +67,7 @@ was not available), so **G10 cannot pass in this build**.
 ## Pre-registering before the run (D-038)
 
 Thresholds chosen after a run has produced its numbers are dev-derived at best. To pre-register, freeze them into the run directory *before S1 starts*:
-`python scripts/freeze_thresholds.py --run-dir RUN --spec configs/prereg/gate_thresholds_v1.json`. The shipped file holds PROPOSED numbers for G2–G10; the project owner approves or edits it first.
+`python scripts/freeze_thresholds.py --run-dir RUN --spec configs/prereg/gate_thresholds_v2.json --also configs/prereg/g8_margins_v2.json`. The shipped files hold the numbers approved on 2026-12-12 for G2–G10 and the G8 margins (v1 files are kept for the record); the project owner edits them first if wanted. G8 is judged with a positive control, a negative control, a spend criterion and a power check (D-040).
 The script keeps a cleaned copy and a sha256 record under `RUN/prereg/`, refuses a different file for the same run, and refuses to freeze once any stage S1–S9 has started
 (`--allow-after-start` records `pre_registered: false`). Then `rhan validate --run-dir RUN --specs RUN/prereg/frozen_specs.json` grades every gate against exactly those numbers. Write the printed sha256
 down outside the run directory: a hash kept next to its data catches accidents, not a deliberate swap.

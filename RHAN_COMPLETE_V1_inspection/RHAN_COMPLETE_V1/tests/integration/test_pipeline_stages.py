@@ -336,18 +336,36 @@ def test_s3_novelty_operating_point_and_multi_level_calibration(smoke_run):
 
 
 def test_g8_at_scale_harness_applies_the_preregistered_verdict_rules(smoke_run):
+    import json as _json
+    from pathlib import Path as _P
     from rhan.orchestration.configs import RunConfig
     from rhan.orchestration.g8_scale import load_prereg, run_g8, verdict
     cfg = RunConfig.from_run_dir(smoke_run.dir)
     summ = run_g8(smoke_run.dir, cfg, [{"stand_in": "rule_based"}], tag="pytest", n_episodes=6, device="cpu", dtype="")
     v = summ["models"]["rule_based"]
-    assert summ["prereg"]["id"] == "g8_margins_v1" and summ["exploratory"] is False
-    assert v["verdict"] == "UNDERPOWERED" and any("episodes" in r for r in v["reasons"])         # the smoke fixture has far fewer than 100 episodes
+    assert summ["prereg"]["id"] == "g8_margins_v2" and summ["exploratory"] is False and summ["margins_used"]["spend"] == 0.6
+    assert summ["prereg_frozen_in_this_run"] is False                                              # nothing was frozen into this smoke run
+    assert v["verdict"] == "UNDERPOWERED" and any("episodes" in r for r in v["reasons"])         # the smoke fixture has far fewer than 250 episodes
+    comp_file = _json.loads((_P(smoke_run.dir) / "evaluation" / "g8_pytest" / "rule_based" / "controller_comparison.json").read_text())
+    assert comp_file["positive_control"]["passed_by_the_gate"] in (True, False) and "truly_equal" in comp_file["power"]
+    assert [c["name"] for c in comp_file["noninferiority"]["criteria"]] == ["nll", "accuracy", "spend"] and comp_file["margins"]["margin_spend"] == 0.6
     pre = load_prereg()
-    comp = {"noninferiority": {"passed": True}, "negative_control": {"flagged_by_the_gate": True}, "n_episodes": 150, "fallback": {"decisions": 100, "fallback_used": 5}}
+
+    def crit(**met):
+        return [{"name": n, "estimate": 0.0, "bound": 0.1, "bound_kind": "upper", "limit": 0.05, "met": m} for n, m in met.items()]
+    comp = {"noninferiority": {"passed": True, "criteria": crit(nll=True, accuracy=True, spend=True)}, "negative_control": {"flagged_by_the_gate": True},
+            "positive_control": {"passed_by_the_gate": True}, "power": {"truly_equal": {"joint_power": 0.9, "required_episodes": 200}},
+            "n_episodes": 300, "fallback": {"decisions": 100, "fallback_used": 5}}
     assert verdict(comp, pre, False)["verdict"] == "NONINFERIOR"
-    comp["noninferiority"]["passed"] = False
-    assert verdict(comp, pre, False)["verdict"] == "NOT_SHOWN"
+    comp["noninferiority"] = {"passed": False, "criteria": crit(nll=True, accuracy=True, spend=False)}
+    out = verdict(comp, pre, False)
+    assert out["verdict"] == "NOT_SHOWN" and any(r.startswith("spend:") and "not met" in r for r in out["reasons"]), "NOT_SHOWN says which criterion failed"
+    comp["positive_control"]["passed_by_the_gate"] = False
+    assert verdict(comp, pre, False)["verdict"] == "UNDERPOWERED"
+    comp["positive_control"]["passed_by_the_gate"] = True
+    comp["power"]["truly_equal"]["joint_power"] = 0.5
+    assert verdict(comp, pre, False)["verdict"] == "UNDERPOWERED"
+    comp["power"]["truly_equal"]["joint_power"] = 0.9
     comp["negative_control"]["flagged_by_the_gate"] = False
     assert verdict(comp, pre, False)["verdict"] == "UNDERPOWERED"
     comp.update({"negative_control": {"flagged_by_the_gate": True}, "fallback": {"decisions": 100, "fallback_used": 60}})

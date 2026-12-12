@@ -26,6 +26,7 @@ import ast
 import dataclasses
 import hashlib
 import inspect
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
@@ -40,7 +41,7 @@ from ..active_perception import (Budget, ClassConditionalObsModel, ConfidenceSto
 from ..active_perception.types import EpisodeResult
 from ..belief.engine import DecisionConfig
 from ..controller import (ControllerPolicy, DeterministicController, GuardedController, HFCausalLMAdapter, Proposal, ProposalValidator, RuleBasedModel,
-                          ScriptedModel, TextPromptController, build_controller_input, noninferiority_gate)
+                          ScriptedModel, TextPromptController, build_controller_input, gate_power, noninferiority_gate)
 from ..core.errors import DependencyUnavailable, IntegrityError, LeakageError, ProvenanceError, StageBlocked
 from ..core.provenance import Provenance, SplitRole
 from ..core.seed import derive_seed
@@ -456,6 +457,26 @@ def anti_gain_rule(d: Dict[str, Any]) -> Dict[str, Any]:
     return {"kind": "observe", "target": min(aff, key=lambda c: (key(c), c["cid"]))["cid"], "rationale": "lowest gain per cost"}
 
 
+def near_equivalent_rule(rate: float) -> Callable[[Dict[str, Any]], Dict[str, Any]]:
+    """POSITIVE CONTROL: the deterministic rule, except that about ``rate`` of its observe choices take the SECOND-best affordable candidate (chosen by a hash
+    of the decision's own data, so it is reproducible and independent of any label).  It is valid, nearly as good as the deterministic controller and still
+    different on some episodes: a gate with enough power must PASS it, otherwise a NOT_SHOWN verdict on a real model means nothing (D-040)."""
+    import zlib
+
+    def rule(d: Dict[str, Any]) -> Dict[str, Any]:
+        out = best_gain_rule(d)
+        if out.get("kind") != "observe":
+            return out
+        aff = sorted(_affordable(d), key=lambda c: (-_score_key(_affordable(d))(c), c["cid"]))
+        if len(aff) < 2:
+            return out
+        h = zlib.crc32(json.dumps([[c["cid"] for c in aff], round(float(d["budget"]["remaining_cost"]), 6)]).encode()) % 1000
+        if h < int(rate * 1000):
+            return {"kind": "observe", "target": aff[1]["cid"], "rationale": "second-best gain per cost (positive control)"}
+        return out
+    return rule
+
+
 def faulty_script() -> List[Any]:
     """A model that fails in every way the guard must survive, in rotation, with an occasional valid proposal."""
     return ["not json at all", '{"kind":"observe","target":99}', '{"kind":"stop"}', '{"kind":"assert_class","target":3,"rationale":"I am certain"}',
@@ -637,14 +658,17 @@ def _primary_model(cfg: ControllerConfig, notes: List[str]) -> Tuple[Any, str, O
 
 
 def _margins_status(cfg: ControllerConfig) -> str:
-    """Are the margins those frozen in configs/prereg/g8_margins_v1.json?  (Only then may a report call them preregistered.)"""
-    try:
-        import json as _json
-        d = _json.loads((Path(__file__).resolve().parents[2] / "configs" / "prereg" / "g8_margins_v1.json").read_text())
-        if abs(cfg.margin_nll - d["margins"]["nll"]) < 1e-12 and abs(cfg.margin_acc - d["margins"]["accuracy"]) < 1e-12:
-            return f"preregistered ({d['id']})"
-    except Exception:  # noqa: BLE001
-        pass
+    """Are the margins those frozen in configs/prereg/g8_margins_v*.json?  (Only then may a report call them preregistered.)"""
+    import json as _json
+    for name in ("g8_margins_v2.json", "g8_margins_v1.json"):
+        try:
+            d = _json.loads((Path(__file__).resolve().parents[2] / "configs" / "prereg" / name).read_text())
+            m = d["margins"]
+            same_spend = abs(cfg.margin_spend - float(m.get("spend", 0.0))) < 1e-12
+            if abs(cfg.margin_nll - m["nll"]) < 1e-12 and abs(cfg.margin_acc - m["accuracy"]) < 1e-12 and same_spend:
+                return f"preregistered ({d['id']})"
+        except Exception:  # noqa: BLE001
+            continue
     return "documented defaults, NOT preregistered"
 
 
@@ -657,8 +681,9 @@ def run_s8(ctx: StageContext) -> StageOutcome:
     audit_path = ctx.dir / "_work" / "controller_audit.jsonl"           # _work/ is excluded from the stage digest; the chain head is recorded in the outputs
     audit_path.unlink(missing_ok=True)
     log = EventLog(path=audit_path, log_id="s8-controller")
-    made: Dict[str, List[ControllerPolicy]] = {"deterministic": [], "challenger": [], "negative_control": []}
-    models = {"challenger": primary, "negative_control": RuleBasedModel(anti_gain_rule, name="anti-gain")}
+    made: Dict[str, List[ControllerPolicy]] = {"deterministic": [], "challenger": [], "negative_control": [], "positive_control": []}
+    models = {"challenger": primary, "negative_control": RuleBasedModel(anti_gain_rule, name="anti-gain"),
+              "positive_control": RuleBasedModel(near_equivalent_rule(cfg.positive_control_rate), name="near-equivalent")}
 
     def mk_policy(kind: str) -> Callable[[], Policy]:
         def f() -> Policy:
@@ -670,7 +695,8 @@ def run_s8(ctx: StageContext) -> StageOutcome:
         return f
 
     pols: Dict[str, Callable[[], Policy]] = {"greedy_ig": lambda: GreedyIGPolicy(st.obs, st.dep, st.icfg, 12, ctx.seed), "deterministic": mk_policy("deterministic"),
-                                             "challenger": mk_policy("challenger"), "negative_control": mk_policy("negative_control")}
+                                             "challenger": mk_policy("challenger"), "negative_control": mk_policy("negative_control"),
+                                             "positive_control": mk_policy("positive_control")}
     keys = st.eval_keys
     seeds = [int(derive_seed("s8-eval", ctx.seed, k) % (2 ** 31)) for k in keys]
     rep = compare_policies(replay_env_factory(st, cfg.budget), pols, seeds, keys=keys, annotator=st.annotator, decision_cfg=st.dcfg, baseline="deterministic",
@@ -678,7 +704,7 @@ def run_s8(ctx: StageContext) -> StageOutcome:
     R = rep.results
     eq = equal_conditions_ok(R)
     exact, within = accounting_ok(R, cfg.budget)
-    inputs = [i for k in ("deterministic", "challenger", "negative_control") for p in made[k] for i in p.inputs]
+    inputs = [i for k in ("deterministic", "challenger", "negative_control", "positive_control") for p in made[k] for i in p.inputs]
     fixed_ok = bool(inputs) and all(input_is_serialisation_fixed_point(i) for i in inputs)
     hist = [h for p in made["challenger"] for h in p.history]
     audit_ok = bool(log.verify().ok and len(log) == len(hist) and len(hist) > 0)
@@ -687,8 +713,13 @@ def run_s8(ctx: StageContext) -> StageOutcome:
     if not all(harness.values()):
         raise IntegrityError(f"S8 harness consistency check failed ({[k for k, v in harness.items() if not v]}); every S8 number would be unusable")
 
-    gate = noninferiority_gate(R["challenger"], R["deterministic"], margin_nll=cfg.margin_nll, margin_acc=cfg.margin_acc, n_boot=cfg.n_boot, seed=ctx.seed)
-    neg = noninferiority_gate(R["negative_control"], R["deterministic"], margin_nll=cfg.margin_nll, margin_acc=cfg.margin_acc, n_boot=cfg.n_boot, seed=ctx.seed)
+    ms = cfg.margin_spend if cfg.margin_spend > 0 else None
+    gkw = dict(margin_nll=cfg.margin_nll, margin_acc=cfg.margin_acc, n_boot=cfg.n_boot, seed=ctx.seed, margin_spend=ms)
+    gate = noninferiority_gate(R["challenger"], R["deterministic"], **gkw)
+    neg = noninferiority_gate(R["negative_control"], R["deterministic"], **gkw)
+    pos = noninferiority_gate(R["positive_control"], R["deterministic"], **gkw)
+    power_equal = gate_power(R["challenger"], R["deterministic"], margin_nll=cfg.margin_nll, margin_acc=cfg.margin_acc, margin_spend=ms, gap_fraction=0.0, seed=ctx.seed)
+    power_third = gate_power(R["challenger"], R["deterministic"], margin_nll=cfg.margin_nll, margin_acc=cfg.margin_acc, margin_spend=ms, gap_fraction=1.0 / 3.0, seed=ctx.seed)
     spend = _paired(R["challenger"], R["deterministic"], lambda r: r.spent, cfg.n_boot, ctx.seed)
     n_acq = _paired(R["challenger"], R["deterministic"], lambda r: float(r.n_acq), cfg.n_boot, ctx.seed)
     indep = decision_independent_of_proposer([(a, b) for k in ("challenger", "negative_control", "greedy_ig") for a, b in zip(R[k], R["deterministic"])])
@@ -702,6 +733,13 @@ def run_s8(ctx: StageContext) -> StageOutcome:
     safety["decision_independent_of_proposer"] = indep
     safety["proposals_never_evidence"] = bool(safety["proposals_never_evidence"] and indep["ok"])
     detected = not neg["passed"]
+    pos_passed = bool(pos["passed"])
+    if not pos_passed:
+        notes.append("the non-inferiority gate did NOT pass the near-equivalent positive control at this sample size and these margins: a NOT_SHOWN verdict for a model "
+                     "from this run says little (low power)")
+    if not power_equal["adequate"]:
+        notes.append(f"gate power {power_equal['joint_power']:.2f} for a truly equal controller at {power_equal['n_episodes']} episodes (target {power_equal['target_power']}): "
+                     f"about {power_equal['required_episodes']:.0f} episodes would be needed")
     if not detected:
         notes.append("the non-inferiority gate did NOT flag the deliberately poor negative-control controller at this sample size and these margins: "
                      "a non-inferiority verdict from this run says little (low power)")
@@ -711,10 +749,13 @@ def run_s8(ctx: StageContext) -> StageOutcome:
     ctx.write_json("controller_comparison.json", {
         "model": model_label, "model_fingerprint": fingerprint, "n_episodes": len(keys), "budget": cfg.budget, "noninferiority": gate,
         "negative_control": {"description": "valid but poor proposals (lowest gain per cost)", "noninferiority": neg, "flagged_by_the_gate": bool(detected)},
+        "positive_control": {"description": f"near-equivalent: deterministic rule, {cfg.positive_control_rate:.0%} of choices take the second-best candidate", "noninferiority": pos,
+                             "passed_by_the_gate": pos_passed},
+        "power": {"truly_equal": power_equal, "true_gap_one_third_of_margin": power_third},
         "paired_challenger_minus_deterministic": {"spent": spend, "n_acq": n_acq}, "report": rep.to_dict(), "table": rep.table(),
         "fallback": {"decisions": len(hist), "fallback_used": fallbacks, "reasons": reasons},
         "audit_log": {"events": len(log), "chain_verified": audit_ok, "head": log.head},
-        "margins": {"margin_nll": cfg.margin_nll, "margin_acc": cfg.margin_acc, "status": margins_status},
+        "margins": {"margin_nll": cfg.margin_nll, "margin_acc": cfg.margin_acc, "margin_spend": cfg.margin_spend, "status": margins_status},
         "harness": harness, "safety": safety,
         "limits": ["equal BUDGET, not equal spend: a controller that stops earlier or later spends differently (see paired spend)",
                    "offline replay of recorded static-object views: the world does not react to the choice",
@@ -725,10 +766,11 @@ def run_s8(ctx: StageContext) -> StageOutcome:
     claims = [f"scope={ctx.scope}, controller={model_label}: challenger minus deterministic NLL {nd['estimate']:+.4f} (one-sided 95% upper bound {nd['hi']:+.4f}; margin "
               f"{cfg.margin_nll}, {margins_status}) on {gate['n_episodes']} replayed episodes at equal budget; at those margins the non-inferiority rule "
               f"{'held' if gate['passed'] else 'did NOT hold'}; paired spend difference {spend['estimate']:+.3f} [{spend['lo']:+.3f}, {spend['hi']:+.3f}]",
-              f"gate sensitivity: a deliberately poor but valid controller was {'flagged' if detected else 'NOT flagged'} by the same rule on the same episodes",
+              f"gate sensitivity: a deliberately poor but valid controller was {'flagged' if detected else 'NOT flagged'} by the same rule on the same episodes; a near-equivalent "
+              f"controller was {'passed' if pos_passed else 'NOT passed'}; power to pass a truly equal controller {power_equal['joint_power']:.2f} at {power_equal['n_episodes']} episodes",
               "the controller proposes only: proposals are schema-checked, replaced by the deterministic proposal on any failure, and never touch evidence, belief or the final accept/abstain decision",
               lm_limit + ("" if cfg.model == "local_lm" else ": this stage cannot support any claim about LLM-driven control")]
-    metrics = {"noninferiority": gate, "negative_control_flagged": bool(detected), "fallback_rate": float(fallbacks / max(len(hist), 1)), "fallback_reasons": reasons,
+    metrics = {"noninferiority": gate, "negative_control_flagged": bool(detected), "positive_control_passed": pos_passed, "gate_power_if_equal": power_equal["joint_power"], "fallback_rate": float(fallbacks / max(len(hist), 1)), "fallback_reasons": reasons,
                "paired_spend": spend, "harness": harness, "model": model_label, "summary": rep.summary,
                "gates": {"G8": {"noninferiority_nll_excess": nd}}}
     return StageOutcome(StageStatus.DONE, metrics, notes, claims, invariants)
