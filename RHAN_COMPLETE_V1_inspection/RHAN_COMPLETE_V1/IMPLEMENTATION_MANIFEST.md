@@ -45,9 +45,9 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | W7 causal engine | exact inference over closed simulated hypothesis spaces | `rhan/causal` | 7 | 1244 | 51 | causal: 1 |
 | gates | gate specs, collectors, partition vault, power, blockers register | `rhan/evaluation` | 5 | 811 | 27 | evaluation: 13 |
 | facade | RHANSystem / Session / drive / dev replay | `rhan/api` | 4 | 683 | 14 | api: 1 |
-| pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 31 | 7787 | 218 | orchestration: 19, training: 15 |
+| pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 31 | 7829 | 218 | orchestration: 19, training: 15 |
 | Kaggle | session budget, hand-over, notebook support | `rhan/kaggle` | 6 | 1277 | 55 | kaggle: 6 |
-| **total** | | | **147** | **21004** | **709** | |
+| **total** | | | **147** | **21046** | **709** | |
 
 ## Other deliverables (counted)
 
@@ -55,7 +55,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 |---|---|---|
 | notebooks | `notebooks/` | 12 |
 | YAML configs | `configs/` | 20 |
-| command-line scripts | `scripts/` | 14 |
+| command-line scripts | `scripts/` | 16 |
 | examples | `examples/` | 7 (plus a shared helper) |
 | Kaggle wrappers | `kaggle/` | 4 |
 | documents | `docs/` | 7 |

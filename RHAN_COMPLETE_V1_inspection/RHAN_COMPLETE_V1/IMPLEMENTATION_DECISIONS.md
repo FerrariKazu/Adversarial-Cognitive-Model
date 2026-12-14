@@ -231,3 +231,7 @@ Each of these came from a test that exposed a silent failure mode; none changes 
 ## D-041 V1.3: replication run design (2026-12-12)
 - Cell 1 v4: `SEED = 29` (applied as `seed=29`), 120 sequences per category (was 60), 60 per held-out category, disk check before the download, `FREEZE_THRESHOLDS = True`: gate_thresholds_v2 and g8_margins_v2 are frozen into the run directory right after the workspace exists and before any stage (idempotent for the same files; a different file is refused). Run name `rhan-kaggle-v4-medium-s29`.
 - Honest limits: the first 60 sequences per category are the same as in v3 (hash order) and splits are recomputed, so this is a replication on a larger overlapping pool, not an independent sample. The thresholds were approved after the v3 numbers were seen; what is pre-registered is that no threshold is changed after the v4 data exist. The sealed TEST partition is still unopened.
+
+## D-042 V1.4: G8 prints a progress line (2026-12-14)
+- Why: with a real language model S8 evaluates about 1,200 controller decisions per model and wrote nothing to the screen while it did (`JsonlLogger(echo=False)`), so a long Kaggle cell looked identical to a hung one and its log froze mid progress bar of the weight loading.
+- S8 now prints one line per 10 episodes (model label, episode count, seconds elapsed, path of the audit file). The audit file `<run>/evaluation/g8_<tag>/<model>/_work/controller_audit.jsonl` gains one line per decision, so `wc -l` on it shows progress from a Kaggle Console. No number, gate or output file changes.

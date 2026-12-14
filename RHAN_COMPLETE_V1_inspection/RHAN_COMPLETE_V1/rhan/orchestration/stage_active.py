@@ -27,6 +27,7 @@ import dataclasses
 import hashlib
 import inspect
 import json
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
@@ -685,8 +686,13 @@ def run_s8(ctx: StageContext) -> StageOutcome:
     models = {"challenger": primary, "negative_control": RuleBasedModel(anti_gain_rule, name="anti-gain"),
               "positive_control": RuleBasedModel(near_equivalent_rule(cfg.positive_control_rate), name="near-equivalent")}
 
+    t_start = time.time()
+
     def mk_policy(kind: str) -> Callable[[], Policy]:
         def f() -> Policy:
+            if kind == "challenger" and len(made[kind]) % 10 == 0:          # one progress line per 10 episodes: a language-model run is otherwise silent for hours
+                print(f"[S8 {model_label}] episode {len(made[kind])}/{len(st.eval_keys)}, {int(time.time() - t_start)} s elapsed; "
+                      f"progress is also in {audit_path} (one line per controller decision)", flush=True)
             ranker = GreedyIGPolicy(st.obs, st.dep, st.icfg, 12, ctx.seed)
             guard = GuardedController(None if kind == "deterministic" else TextPromptController(models[kind]), log=log if kind == "challenger" else None)
             p = ControllerPolicy(guard, st.class_names, ranker=ranker, decision_cfg=st.dcfg, name=kind)
