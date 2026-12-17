@@ -35,11 +35,11 @@ freezing thresholds. **It ships no thresholds and no gate has passed.** Nothing 
 | G7 | W5 active perception | paired NLL vs random (≤) and vs greedy information gain (≤); information per observation (≥) | equal-conditions hash; no label or future access; exact cost accounting; budget never exceeded; stop and abstain available | none |
 | G8 | W6 reasoning controller | non-inferiority NLL excess vs the deterministic controller (≤, preregistered margin) | proposals never evidence; deterministic fallback on failure; fails closed; no proprietary runtime dependency | B-010 |
 | G9 | W7 causal engine (simulated) | calibration of wrong identifications, \|z\| (≤); out-of-closed-space detection rate (≥); in-space identification rate (≥) | observations cannot separate equivalent hypotheses; outcomes only from executors; a real system needs approval; audit log replays; claims scoped to the closed space | B-011, B-006 |
-| G10 | integrated system | paired NLL vs the best conventional baseline at equal views (≤); selective risk at the preregistered coverage (≤) | end-to-end reproducible; provenance chain complete; **Stage 1B conformance** | B-001, B-009 |
+| G10 | integrated system | paired NLL vs the best conventional baseline at equal views (≤); selective risk at the preregistered coverage (≤) | end-to-end reproducible; provenance chain complete; **Stage 1B conformance** (project spec stage1b-v1) | none (Stage 1B promoted to project spec; true external compatibility unverified) |
 | G11 | V2 extension (stage S10): open-set rejection of unseen parts | share of held-out novel-category rows still ACCEPTED with the added rule (≤); paired drop versus the V1 rule (≥); paired known-class coverage loss (≤); accepted-and-wrong share among accepted known rows (≤) | threshold chosen without the evaluation novelty (leave-class-out inside TRAIN/CALIB); novel categories absent from every split; scorers fitted on TRAIN, reference on CALIB; deterministic; an unfamiliar verdict is never evidence | none (thresholds PROPOSED, `configs/prereg/gate_thresholds_v3_ext.json`, not yet approved) |
 
-Gates G6 and G9 judge components whose open blockers mean they cannot pass in this build regardless of numbers. G10's `stage1b_conformance` is never evaluated here (the Stage 1B specification
-was not available), so **G10 cannot pass in this build**.
+Gates G6 and G9 judge components whose open blockers mean they cannot pass in this build regardless of numbers. G10's Stage 1B conformance is now evaluated against the project spec `stage1b-v1`
+(promoted from the assumed schema); true external compatibility remains unverified, so a real-data G10 verdict still cannot count as external conformance.
 
 ## What is wired and what is not (read this before relying on a gate)
 
