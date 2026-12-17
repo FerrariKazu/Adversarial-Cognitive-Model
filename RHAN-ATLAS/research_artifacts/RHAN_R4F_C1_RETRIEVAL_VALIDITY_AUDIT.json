@@ -1,0 +1,55 @@
+{
+  "schema": "rhan-atlas/r4f-c1-retrieval-validity-audit/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-03",
+  "scope": "Forensic audit of retrieval baselines and labels in R4f-C (no historical C4 changes)",
+  "implementation_inspected": {
+    "file": "scripts/r4f_c_matched_experiment.py",
+    "functions": ["retrieval_metrics", "EvidenceMemoryModel.retrieval_relevant_sets", "EvidenceMemoryModel._coverage_mask_per_glimpse"]
+  },
+  "multi_positive_labels": {
+    "definition": "For each glimpse, every token (record) of that glimpse is marked relevant to every grid cell inside that glimpse's footprint/coverage mask.",
+    "implementation": "retrieval_relevant_sets iterates glimpses; for each token increments rid and adds rid to sets[c] for all cells c where coverage mask True.",
+    "consequence": "Multi-positive by construction; a cell covered by K glimpses has sum of token counts of those glimpses relevant records."
+  },
+  "coverage_frequency_baseline": {
+    "implementation": "For each cell, find glimpses whose coverage mask contains the cell; pick the glimpse with the largest total coverage count; predict its first record index.",
+    "why_reaches_1.0": "Relevant sets are defined so that all records of any glimpse covering a cell are relevant to that cell. Therefore the first record of a covering glimpse is always in the relevant set.",
+    "information_access": "Uses coverage masks that directly define retrieval correctness, plus record index ranges per glimpse.",
+    "classification": "Oracle-like diagnostic baseline, not a fair learned-retrieval comparator."
+  },
+  "location_only_baseline": {
+    "implementation": "Nearest stored record to cell center by Euclidean distance in scene coordinates.",
+    "score": 0.9386654167974963,
+    "information_access": "Stored record coordinates only; no coverage masks."
+  },
+  "random_baseline": {
+    "implementation": "Expected hit rate len(relevant_set)/M averaged over observed cells.",
+    "score": 0.44768610477055404
+  },
+  "learned_top1": {
+    "score_mean_over_seeds": 0.8335951117826953,
+    "per_seed": {
+      "20261203": 0.8598140522453496,
+      "20261204": 0.7949704120142359,
+      "20261205": 0.8460008710885001
+    }
+  },
+  "learned_topk": {
+    "k": 5,
+    "score_mean_over_seeds": 0.9562422631176636
+  },
+  "coverage_frequency_score": 1.0,
+  "C4_criteria": {
+    "rule": "learned top-1 > max(baseline accuracies) + 0.10",
+    "max_baseline": 1.0,
+    "required": 1.1,
+    "learned_top1": 0.8335951117826953,
+    "result": "FAIL (as reported)"
+  },
+  "assessment": {
+    "does_retrieval_measure_learned_content_dependent_retrieval": "Partially at most. Labels are geometric coverage, so a baseline with access to coverage masks scores 1.0. Learned retriever (0.834) and location-only (0.939) both trail the oracle coverage-frequency baseline, indicating much of the task is solvable by geometry/spatial heuristics rather than learned content-dependent retrieval.",
+    "fairness_conclusion": "Coverage-frequency baseline is not a fair learned-retrieval comparator because it is constructed from the masks that define correctness. C4 as preregistered cannot be satisfied by any learned model while this baseline remains at 1.0.",
+    "historical_C4_unchanged": true
+  }
+}

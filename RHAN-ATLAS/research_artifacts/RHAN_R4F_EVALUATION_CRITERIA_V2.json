@@ -1,0 +1,68 @@
+{
+  "schema": "rhan-atlas/r4f-evaluation-criteria/v2",
+  "generated_at_utc": "2026-12-02T17:00:00+00:00",
+  "supersedes": "RHAN_R4F_EXPERIMENT_DESIGN.json selection_criteria (v1)",
+  "historical_criteria_preserved_in": "RHAN_R4F_EXPERIMENT_DESIGN.json",
+  "criteria": {
+    "C1_multi_glimpse_improvement": {
+      "definition": "Paired 1-to-4-glimpse whole-grid MSE improvement with uncertainty.",
+      "metric": "mean(MSE_1 - MSE_4) across evaluation sequences",
+      "uncertainty": "paired bootstrap LCB95 over independent physical-object groups (not individual frames); resample at group level",
+      "pass": "LCB95 of (MSE_1 - MSE_4) > 0",
+      "reporting": "sequence-level and object-group-level results; distinguish statistical uncertainty over evaluation objects from variation across the 3 training seeds"
+    },
+    "C2_beats_no_canvas": {
+      "definition": "Evidence-memory candidate beats no-canvas baseline at 4 glimpses.",
+      "pass": "candidate MSE_4 < no-canvas MSE_4 in every predetermined seed",
+      "unchanged_from_v1": true
+    },
+    "C3_evidence_preservation": {
+      "definition": "First-glimpse footprint MSE does not degrade.",
+      "metric": "MSE on first glimpse's footprint after 4 glimpses",
+      "pass": "MSE_firstfootprint_4 <= 1.05 * MSE_firstfootprint_1",
+      "reporting": "absolute MSE values at 1 and 4 glimpses reported"
+    },
+    "C4_retrieval": {
+      "definition": "Learned retrieval beats baselines by a preregistered margin.",
+      "metric": "retrieval accuracy (top-1 and top-k) vs random, coverage-frequency, and location-only baselines",
+      "pass": "learned top-1 retrieval accuracy > max(baseline accuracies) + 0.10 on model-selection partition",
+      "chance": "computed from candidate-slot distribution, not assumed 1/M",
+      "multi_positive": "relevant-slot membership, not single arbitrary correct glimpse"
+    },
+    "C5_provenance": {
+      "definition": "All retained original evidence records carry valid provenance.",
+      "pass": "100% valid provenance for retained original records; consolidated summaries retain source-record references",
+      "unchanged_threshold_from_v1": false,
+      "v1_threshold": ">=95%",
+      "v2_threshold": "100%"
+    },
+    "C6_contradiction": {
+      "definition": "Contradiction handling distinguished by evidence type.",
+      "synthetic": "AUROC > 0.6 on synthetic contradictory pairs (mechanism test)",
+      "genuine": "if genuine conflicting evidence cannot be defined/tested, record NOT ASSESSED",
+      "pass_rule": "NOT ASSESSED does not count as PASS; full contradiction-preservation claim requires genuine-evidence test",
+      "pass": "synthetic AUROC > 0.6 AND genuine test passed (or documented inability recorded as failure of full claim)"
+    },
+    "C7_consistency": {
+      "definition": "Seed-level and object-group-level consistency.",
+      "pass": "C1 holds in >= 2/3 seeds; object-group-level bootstrap LCB95 > 0 in >= 2/3 seeds",
+      "note": "three random seeds are not three independent dataset replications; report separately"
+    },
+    "C8_resources": {
+      "definition": "Practical on target hardware.",
+      "limits": {
+        "peak_vram_gb": 7.5,
+        "memory_records": 1024,
+        "memory_dim": 128,
+        "training_minutes_per_run": 15,
+        "eval_minutes": 10,
+        "throughput_frames_per_sec_min": 1.0
+      },
+      "pass": "all limits respected on RTX 4060 8GB",
+      "measured_before_results": true
+    }
+  },
+  "decision_rule": "All of C1..C8 must hold for qualification. C6 NOT ASSESSED fails the full contradiction-preservation claim but may still allow a reduced claim if all others pass; reduced claim must be documented.",
+  "no_manufactured_candidate": true,
+  "resampling_unit": "independent physical-object group (first-token subset), not individual frames or sequences"
+}

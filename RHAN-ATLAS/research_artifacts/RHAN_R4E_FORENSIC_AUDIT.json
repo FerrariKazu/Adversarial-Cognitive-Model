@@ -1,0 +1,368 @@
+{
+  "schema": "rhan-atlas/r4e-forensic-audit/v1",
+  "status": "ACTUAL (forensic audit of existing artifacts)",
+  "date": "2026-12-02",
+  "backbone": "dinov2-vitb14",
+  "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+  "scope_note": "Audit of existing R4e/R4b/R4d artifacts only. No new training, no new data, no detection integration.",
+  "sections": {
+    "data_provenance": {
+      "r4b_reused_population": {
+        "source": "data/g5_development/images (CO3D-derived development set, sequences not consumed by R3/R4)",
+        "total_remaining_sequences": 20,
+        "r4b_train_sequences": [
+          "101_11757_21046",
+          "101_11762_21582",
+          "110_13059_23040",
+          "110_13060_23672",
+          "110_13065_24309",
+          "129_14948_30340",
+          "132_15257_29872",
+          "20_692_1363",
+          "20_731_1374",
+          "20_735_1524",
+          "339_35200_63937",
+          "34_1420_4409"
+        ],
+        "r4b_val_sequences": [
+          "34_1433_4388",
+          "34_1438_4509",
+          "41_1922_5519",
+          "41_1936_5590"
+        ],
+        "r4b_train_frames": 48,
+        "r4b_val_frames": 16,
+        "r4b_train_categories": {
+          "vase": 8,
+          "orange": 4,
+          "apple": 12,
+          "cake": 4,
+          "cup": 12,
+          "donut": 4,
+          "bottle": 4
+        },
+        "r4b_val_categories": {
+          "bottle": 8,
+          "banana": 8
+        },
+        "frames_per_sequence": 4,
+        "overlap_train_val_sequences": [],
+        "standardization": "per-position per-channel z-score from R4b train teachers (mean/std arrays computed in scripts; not persisted as separate files)"
+      },
+      "r4e_gated_memory_diagnostics": {
+        "script": "scripts/r4e_gate_diag.py",
+        "epochs": 4,
+        "seed": 20261204,
+        "train_sequences": [
+          "101_11757_21046",
+          "101_11762_21582",
+          "110_13059_23040",
+          "110_13060_23672",
+          "110_13065_24309",
+          "129_14948_30340",
+          "132_15257_29872",
+          "20_692_1363",
+          "20_731_1374",
+          "20_735_1524",
+          "339_35200_63937",
+          "34_1420_4409"
+        ],
+        "val_sequences": [
+          "34_1433_4388",
+          "34_1438_4509",
+          "41_1922_5519",
+          "41_1936_5590"
+        ],
+        "train_frames": 48,
+        "val_frames": 16,
+        "val_sequences_used": [
+          "34_1433_4388",
+          "34_1438_4509",
+          "41_1922_5519",
+          "41_1936_5590"
+        ],
+        "val_category_counts": {
+          "bottle": 8,
+          "banana": 8
+        },
+        "partition_overlap_with_training": "none (seq-disjoint)",
+        "checkpoint": "none persisted (diagnostic model in-memory only; no checkpoint file)"
+      },
+      "r4e_12epoch_baseline_training": {
+        "script": "scripts/r4e_diagnostics.py",
+        "epochs": 12,
+        "seed": 20261204,
+        "train_sequences": [
+          "101_11757_21046",
+          "101_11762_21582",
+          "110_13059_23040",
+          "110_13060_23672",
+          "110_13065_24309",
+          "129_14948_30340",
+          "132_15257_29872",
+          "20_692_1363",
+          "20_731_1374",
+          "20_735_1524",
+          "339_35200_63937",
+          "34_1420_4409"
+        ],
+        "val_sequences": [
+          "34_1433_4388",
+          "34_1438_4509",
+          "41_1922_5519",
+          "41_1936_5590"
+        ],
+        "train_frames": 48,
+        "val_frames": 16,
+        "model": "CanvasModel gated, D=128, uniform crops, sinusoidal scene PE, scale embed",
+        "final_val_cos_4": 0.4941207729279995,
+        "final_val_obs_mse_4": 2.3641738146543503,
+        "final_train_loss": 0.8973209311564764,
+        "checkpoint": "none persisted"
+      },
+      "r4e_coverage_gated_training": {
+        "script": "scripts/r4e_diagnostics.py",
+        "epochs": 12,
+        "seed": 20261204,
+        "train_sequences": [
+          "101_11757_21046",
+          "101_11762_21582",
+          "110_13059_23040",
+          "110_13060_23672",
+          "110_13065_24309",
+          "129_14948_30340",
+          "132_15257_29872",
+          "20_692_1363",
+          "20_731_1374",
+          "20_735_1524",
+          "339_35200_63937",
+          "34_1420_4409"
+        ],
+        "val_sequences": [
+          "34_1433_4388",
+          "34_1438_4509",
+          "41_1922_5519",
+          "41_1936_5590"
+        ],
+        "train_frames": 48,
+        "val_frames": 16,
+        "model": "CanvasModel gated (same architecture; coverage-aware variant NOT actually differentiated in code)",
+        "final_val_cos_4": 0.5015221517533064,
+        "final_val_obs_mse_4": 2.355685994029045,
+        "final_train_loss": 0.9271614402532578,
+        "checkpoint": "none persisted"
+      },
+      "r4d_inherited": {
+        "script": "scripts/r4d_uniform_matched.py",
+        "seeds": [
+          20261204,
+          20261205,
+          20261206
+        ],
+        "split": "12 train / 4 val seqs per seed, shuffled from the 16 R4b seqs (seed-varied)",
+        "frames_train_per_seed": 48,
+        "frames_val_per_seed": 16,
+        "epochs": 4,
+        "methods": [
+          "direct_scatter",
+          "residual_canvas",
+          "gated_canvas",
+          "gated_canvas_lora",
+          "gated_canvas_scene_pe"
+        ],
+        "checkpoint": "none persisted",
+        "note": "R4d metrics are the source of the 0.508->0.571 and 1.940->1.863 direct-scatter numbers; not reproduced in R4e."
+      },
+      "genuinely_new_data_results": "NONE. No new CO3D sequences materialized. Independent replication NOT RUN."
+    },
+    "model_selection_influence": {
+      "r4b_validation_data_influenced_selection": true,
+      "detail": "Model selection performed on reused R4b val (4 seqs) because no independent model-selection partition existed. RHAN_R4E_MODEL_SELECTION_RESULTS.json explicitly marks this as forensic/reused.",
+      "frozen_candidate_evaluation_partition": "R4b val (forensic), not independent."
+    },
+    "seeds_and_checkpoints": {
+      "r4e_gate_diag": {
+        "seed": 20261204,
+        "checkpoint_files": []
+      },
+      "r4e_12epoch_baseline": {
+        "seed": 20261204,
+        "checkpoint_files": []
+      },
+      "r4e_12epoch_coverage": {
+        "seed": 20261204,
+        "checkpoint_files": []
+      },
+      "r4d": {
+        "seeds": [
+          20261204,
+          20261205,
+          20261206
+        ],
+        "checkpoint_files": []
+      },
+      "r4c": {
+        "seed": 20261204,
+        "checkpoint_files": []
+      },
+      "dinov2_backbone": {
+        "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+        "file": "checkpoints/dinov2_vitb14_pretrain.pth",
+        "frozen": true,
+        "fine_tuning": "none for primary targets"
+      },
+      "note": "No learned-model checkpoints were persisted for R4e/R4d/R4c; metrics come from in-memory final models. Reproducibility relies on seeds + scripts, not checkpoint files."
+    },
+    "evaluation_conditions": {
+      "all_metrics_use_identical_conditions": false,
+      "detail": {
+        "r4d": {
+          "metrics": [
+            "mse_mean",
+            "cosine_mean",
+            "observed_mse_mean"
+          ],
+          "n_glimpses": [
+            1,
+            2,
+            4
+          ],
+          "eval_set": "R4b val (seed-varied, 4 seqs)",
+          "standardization": "R4b train teachers"
+        },
+        "r4e_gate_diag": {
+          "metrics": [
+            "mse (whole-grid)",
+            "cos (not reported at aggregate? diag has per-frame mse only)",
+            "observed/unobserved mse at 4"
+          ],
+          "n_glimpses": [
+            1,
+            2,
+            4
+          ]
+        },
+        "r4e_12epoch": {
+          "metrics": [
+            "val_cos_4",
+            "val_obs_mse_4",
+            "per_glimpse cos/mse/obs_mse at 1,2,4"
+          ],
+          "n_glimpses": [
+            1,
+            2,
+            4
+          ]
+        },
+        "inconsistencies": [
+          "Coverage-gated training run is not a controlled ablation: identical architecture, different random init; no coverage-aware gate logic differentiated in code.",
+          "R4e gate diagnostics use a single fixed split; R4d uses 3 shuffled splits.",
+          "R4e 12-epoch curves track only cos@4 and obs_mse@4 per epoch; full per-glimpse metrics only at final.",
+          "Direct-scatter metrics (R4d) use non-learned nearest accumulation; learned-canvas metrics use decoder outputs; not the same quantity family but both compared on same val sets."
+        ]
+      }
+    },
+    "coverage_gating_discrepancy": {
+      "baseline_cos4": 0.4941207729279995,
+      "coverage_cos4": 0.5015221517533064,
+      "difference_cos4": 0.007401378825306892,
+      "baseline_obs_mse4": 2.3641738146543503,
+      "coverage_obs_mse4": 2.355685994029045,
+      "difference_obs_mse4": -0.008487820625305176,
+      "per_glimpse_baseline": [
+        {
+          "n": 1,
+          "mse": 2.278186798095703,
+          "cos": 0.4917496293783188,
+          "obs_mse": 2.327789008617401
+        },
+        {
+          "n": 2,
+          "mse": 2.2863989025354385,
+          "cos": 0.4915265217423439,
+          "obs_mse": 2.3417424708604813
+        },
+        {
+          "n": 4,
+          "mse": 2.2973637133836746,
+          "cos": 0.4941207729279995,
+          "obs_mse": 2.3641738146543503
+        }
+      ],
+      "per_glimpse_coverage": [
+        {
+          "n": 1,
+          "mse": 2.2381089478731155,
+          "cos": 0.5095224827528,
+          "obs_mse": 2.3001551777124405
+        },
+        {
+          "n": 2,
+          "mse": 2.2435111701488495,
+          "cos": 0.5105247925966978,
+          "obs_mse": 2.3028774708509445
+        },
+        {
+          "n": 4,
+          "mse": 2.290770322084427,
+          "cos": 0.5015221517533064,
+          "obs_mse": 2.355685994029045
+        }
+      ],
+      "interpretation": "Coverage-gated cos4 is higher by ~0.0074 and obs_mse4 lower by ~0.0085, but (a) the coverage-aware gate is not actually differentiated in code, (b) coverage-gated cos1 (0.510) > cos4 (0.502), so it also shows no accumulation, (c) models differ only in random init. The 0.008 difference is not meaningful; coverage gating is NOT demonstrated superior, and NOT worse. Status: not a valid ablation of coverage gating.",
+      "paired_uncertainty": "No per-frame paired metrics stored for the 12-epoch runs; paired comparison not supported. The 4-epoch gated diagnostic provides per-frame paired glimpse counts (n=16 val frames):",
+      "gated_4epoch_paired_glimpse_counts": {
+        "n_frames": 16,
+        "mse_1_mean": 2.4214461594820023,
+        "mse_2_mean": 2.4214051365852356,
+        "mse_4_mean": 2.5044125020504,
+        "mse2_minus_mse1_mean": -4.10228967666626e-05,
+        "mse2_minus_mse1_std": 0.021973149578700626,
+        "mse4_minus_mse1_mean": 0.08296634256839752,
+        "mse4_minus_mse1_std": 0.06258145379259143,
+        "mse4_minus_mse2_mean": 0.08300736546516418,
+        "mse4_minus_mse2_std": 0.0522963007833055,
+        "observed_region_mse_4": 2.555456444621086,
+        "unobserved_region_mse_4": 2.2986088693141937,
+        "conclusion": "Adding glimpses does not reduce MSE (mse4-mse1=+0.083\u00b10.063); observed-region MSE (2.555) exceeds unobserved-region MSE (2.299), indicating no accumulation / destructive updates."
+      }
+    },
+    "direct_scatter_provenance": {
+      "cosine_1_to_4": "0.508 -> 0.571",
+      "observed_mse_1_to_4": "1.940 -> 1.863",
+      "source": "R4D (RHAN_R4D_UNIFORM_MATCHED_RESULTS.json), 3-seed mean, direct_scatter method",
+      "status_in_r4e": "INHERITED from R4d; NOT newly reproduced in R4e.",
+      "must_not_be_presented_as": "new R4e result or independent replication."
+    },
+    "r4d_3seed_summary_inherited": {
+      "direct_scatter": {
+        "cos1": 0.508,
+        "cos4": 0.571,
+        "obs1": 1.94,
+        "obs4": 1.863,
+        "gain_cos": "+0.063"
+      },
+      "gated_canvas": {
+        "cos1": 0.421,
+        "cos4": 0.409,
+        "obs1": 2.567,
+        "obs4": 2.576,
+        "gain_cos": "-0.012"
+      },
+      "residual_canvas": {
+        "cos1": 0.328,
+        "cos4": 0.326,
+        "obs1": 2.746,
+        "obs4": 2.74
+      },
+      "gated_canvas_lora": {
+        "cos1": 0.4,
+        "cos4": 0.371
+      },
+      "gated_canvas_scene_pe": {
+        "cos1": 0.41,
+        "cos4": 0.408
+      }
+    }
+  }
+}

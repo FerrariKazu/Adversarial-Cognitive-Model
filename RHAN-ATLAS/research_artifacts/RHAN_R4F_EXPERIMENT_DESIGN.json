@@ -1,0 +1,81 @@
+{
+  "schema": "rhan-atlas/r4f-experiment-design/v1",
+  "generated_at_utc": "2026-12-02T16:00:00+00:00",
+  "stage": "R4f",
+  "arms": {
+    "A_direct_scatter": "geometric reference, no learned parameters",
+    "B_no_canvas": "learned decoder over pooled glimpse tokens, no persistent memory",
+    "D_gated_canvas": "existing gated canvas (carried over from R4e-B)",
+    "E_evidence_memory": "append-only bounded evidence memory with learned retrieval, association, consolidation, contradiction preservation"
+  },
+  "training": {
+    "epochs": 12,
+    "seeds": [20261203, 20261204, 20261205],
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "grad_clip": 1.0,
+    "batch_size": 1,
+    "training_exposure": "separate forward pass per glimpse count (1,2,3,4) for every arm, removing the R4e-B asymmetry",
+    "standardization": "training partition only",
+    "teacher": "DINOv2 ViT-B/14 (frozen)",
+    "cached_features": true
+  },
+  "selection_criteria": {
+    "C1_accumulation": "mean across seeds: whole-grid MSE at 4 < MSE at 1; paired LCB95 of (MSE1 - MSE4) > 0",
+    "C2_beats_no_canvas": "candidate MSE4 < no-canvas MSE4 in every seed",
+    "C3_preserves_previous": "first-glimpse-region MSE at 4 <= 1.05 x the same at 1",
+    "C4_retrieval": "retrieval accuracy > 0.5 on model-selection partition",
+    "C5_provenance": "provenance preserved for >= 95% of slots",
+    "C6_contradiction": "contradiction AUROC > 0.6 (or documented inability to test)",
+    "C7_consistent": "C1 holds in >= 2/3 seeds",
+    "C8_practical": "RTX 4060, bounded slots, cached features",
+    "decision": "all of C1..C8 must hold; otherwise report failure and stop before replication",
+    "no_manufactured_candidate": true
+  },
+  "population": {
+    "dev_training": "consumed R4e-B model-selection partition (50 sequences) redesignated as development data",
+    "model_selection": "fresh, physically disjoint by first-token group; count justified by eligible object groups",
+    "replication": "replacement required: existing partition compromised (first-token overlap in every category); sealed until candidate frozen",
+    "frames_per_sequence": 8
+  },
+  "metrics": [
+    "cosine_1", "cosine_2", "cosine_4",
+    "mse_1", "mse_2", "mse_4",
+    "observed_mse", "previously_observed_mse", "newly_observed_mse", "unobserved_mse",
+    "coverage",
+    "retention_first_glimpse_mse",
+    "retrieval_accuracy",
+    "memory_state_change",
+    "provenance_preservation",
+    "contradiction_auroc",
+    "runtime_seconds", "peak_gpu_mb"
+  ],
+  "boundaries": {
+    "r3c_modified": false,
+    "adr016_modified": false,
+    "option_b_modified": false,
+    "s02_or_s09_modified": false,
+    "g5_margin_or_alpha_changed": false,
+    "historical_r4_modified": false,
+    "detector_modified": false,
+    "holdout_plaintext_accessed": false,
+    "h7_or_h8_executed": false,
+    "confirmatory_g5_run": false,
+    "git_commits": false,
+    "sealed_replication_opened": false
+  },
+  "deliverables_status": {
+    "RHAN_R4F_OBJECT_INDEPENDENCE_AUDIT.json": "DONE",
+    "RHAN_R4F_OBJECT_INDEPENDENCE_REPORT.md": "DONE",
+    "RHAN_R4F_MECHANISM_AUDIT.json": "DONE",
+    "RHAN_R4F_MECHANISM_AUDIT_REPORT.md": "DONE",
+    "RHAN_R4F_EVIDENCE_MEMORY_SPECIFICATION.md": "DONE",
+    "RHAN_R4F_EXPERIMENT_DESIGN.json": "DONE",
+    "RHAN_R4F_MODEL_COMPARISON.json": "PENDING (experiment not yet run; model implemented in scripts/r4f_models.py and smoke-tested)",
+    "RHAN_R4F_TRAINING_CURVES.json": "PENDING (experiment not yet run)",
+    "RHAN_R4F_MODEL_SELECTION_RESULTS.json": "PENDING (experiment not yet run)",
+    "RHAN_R4F_FROZEN_CANDIDATE.json": "PENDING (no candidate yet)",
+    "RHAN_R4F_INDEPENDENT_REPLICATION_RESULTS.json": "PENDING (replication sealed / replacement needed)",
+    "RHAN_R4F_EXECUTION_REPORT.md": "PENDING (experiment not yet run)"
+  }
+}

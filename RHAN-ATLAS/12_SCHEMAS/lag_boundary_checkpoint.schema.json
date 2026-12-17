@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/lag_boundary_checkpoint.schema.json",
+  "title": "LagBoundaryCheckpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "checkpoint_id",
+    "epoch",
+    "created_at_ns",
+    "particles",
+    "discrete",
+    "continuous",
+    "categorical",
+    "open_groups",
+    "ancestry_ids",
+    "model_versions",
+    "schema_version",
+    "parent_checkpoint_id",
+    "content_sha256"
+  ],
+  "properties": {
+    "checkpoint_id": {"type": "string", "format": "uuid"},
+    "epoch": {"type": "integer", "minimum": 0},
+    "created_at_ns": {"type": "integer", "minimum": 0},
+    "particles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "n", "sha256", "weights_sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "n": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "weights_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "discrete": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "continuous": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "categorical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "open_groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "ancestry_ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "model_versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["encoder", "factor", "transition", "ontology"],
+      "properties": {
+        "encoder": {"type": "string", "minLength": 1},
+        "factor": {"type": "string", "minLength": 1},
+        "transition": {"type": "string", "minLength": 1},
+        "ontology": {"type": "string", "minLength": 1}
+      }
+    },
+    "schema_version": {"const": "1.0"},
+    "parent_checkpoint_id": {"type": ["string", "null"], "format": "uuid"},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

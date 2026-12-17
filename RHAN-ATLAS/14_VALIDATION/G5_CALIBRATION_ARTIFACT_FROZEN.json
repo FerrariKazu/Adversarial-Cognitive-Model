@@ -1,0 +1,57 @@
+{
+  "artifact_hash_convention": "field_excluded (sha256 of JSON with artifact_sha256 excluded; sorted keys, compact separators)",
+  "artifact_sha256": "7ff1132c1ccefd1eb792f581c75cbc6529ca2e573ea4230fac9732aa794506ac",
+  "calibration_population": {
+    "calibration_sequence_ids_sha256": "f51c0e4d733f30e7ebf9d2b91dc0a8464d0bd0f432b82fd9a8a5704af067851f",
+    "frames": 80,
+    "positive_rate": 0.0126953125,
+    "positives": 65,
+    "queries": 5120,
+    "sequences": 20,
+    "source_manifest": "RHAN-ATLAS/14_VALIDATION/G5_DEV_SPLIT_MANIFEST.json"
+  },
+  "candidate_checkpoint": {
+    "path": "checkpoints/rhan_head_trained.pt",
+    "sha256": "fb3620e20a174adeabf528746db5b3e0f70a180eed76cafdc0c1d1bc8eff27ab"
+  },
+  "code_hash": {
+    "detector_py_sha256": "bf4eb5e626b9e83d4e55974e740dc4ec9967891a9ffd07483e60da5680a36768",
+    "fit_function": "rhan_atlas.training.detector.fit_validation_temperature"
+  },
+  "guard": {
+    "calibration_sequence_ids_enforced": true,
+    "partition_tag_required": "validation",
+    "result": "PASS (20 calibration sequences only; no non-calibration frames)"
+  },
+  "interpretation": "B_one_to_one_matching",
+  "label_construction": "label=1 if query is in matched_pred_indices from frozen evaluator match_detections (IoU>=0.5, one-to-one, max cardinality then total IoU)",
+  "metrics": {
+    "after": {
+      "accuracy_iou50": 0.0126953125,
+      "brier": 0.012382451992729646,
+      "ece_10bin": 0.001000045669478207,
+      "mean_confidence": 0.011695266830521793,
+      "nll": 0.06268820423932024
+    },
+    "before": {
+      "accuracy_iou50": 0.0126953125,
+      "brier": 0.024314105325838144,
+      "ece_10bin": 0.10968467121719581,
+      "mean_confidence": 0.1223799837171958,
+      "nll": 0.15312573019010223
+    }
+  },
+  "optimizer": {
+    "bounds": "none",
+    "deterministic": "LBFGS deterministic given inputs; data order fixed by manifest",
+    "lr": 0.1,
+    "max_iter": 200,
+    "method": "LBFGS on log_temperature",
+    "seed": null,
+    "seed_note": "No stochastic optimizer; LBFGS deterministic given inputs; data order fixed by G5_DEV_SPLIT_MANIFEST calibration_sequences (sorted) + annotation manifest order."
+  },
+  "owner_decision": "Interpretation B chosen 2026-12-05 (one-to-one matching; matches evaluator; improvement survives 20-fold LOOCV). Gating for calibration secondary endpoints (ECE/Brier); non-gating for AP50 primary.",
+  "schema": "rhan-atlas/g5-calibration-frozen/v1",
+  "status": "FROZEN_CALIBRATION_ARTIFACT_INTERPRETATION_B",
+  "temperature": 0.4385987576976335
+}

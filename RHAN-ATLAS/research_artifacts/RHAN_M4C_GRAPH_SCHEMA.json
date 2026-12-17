@@ -1,0 +1,60 @@
+{
+  "graph_name": "RHAN_M4C_EvidenceRelationshipGraph",
+  "version": "m4c_v1.0",
+  "node_types": [
+    "ObservationNode",
+    "EvidenceAssessmentNode",
+    "StateSnapshotNode",
+    "StateUpdateNode",
+    "CounterfactualEvaluationNode",
+    "PairInteractionNode"
+  ],
+  "edge_types": [
+    "RECEIVED_AS",
+    "ASSESSED_BY",
+    "EXACT_DUPLICATE_OF",
+    "VIEWPOINT_SIMILAR_TO",
+    "VIEWPOINT_DIFFERENT_FROM",
+    "APPEARANCE_SIMILAR_TO",
+    "PROCESSED_BY",
+    "UPDATED_STATE",
+    "STATE_PRECEDES",
+    "COUNTERFACTUAL_GAIN_OBSERVED",
+    "SUBADDITIVE_INTERACTION_OBSERVED",
+    "REGION_IMPROVEMENT_OBSERVED"
+  ],
+  "availability_categories": [
+    "online",
+    "offline"
+  ],
+  "node_required_fields": [
+    "node_id",
+    "node_type",
+    "source_ref",
+    "creation_event",
+    "model_checkpoint_hash",
+    "preprocessing_version",
+    "validity_status",
+    "provenance"
+  ],
+  "edge_required_fields": [
+    "edge_id",
+    "source_node_id",
+    "destination_node_id",
+    "edge_type",
+    "measurement",
+    "calculation_method",
+    "event_order",
+    "validity",
+    "supporting_artifact_refs",
+    "availability",
+    "confidence_limitations"
+  ],
+  "invariants": [
+    "append_only",
+    "deterministic_reconstruction",
+    "referential_integrity",
+    "source_records_not_modified",
+    "offline_not_available_online"
+  ]
+}

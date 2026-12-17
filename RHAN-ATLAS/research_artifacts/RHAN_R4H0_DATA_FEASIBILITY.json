@@ -1,0 +1,84 @@
+{
+  "schema": "rhan-atlas/r4h0-data-feasibility/v1",
+  "status": "DEVELOPMENT_DATA_ONLY",
+  "official_co3d_index_totals": {
+    "apple": 919,
+    "banana": 675,
+    "bottle": 850,
+    "bowl": 705,
+    "cake": 482,
+    "cup": 603,
+    "donut": 276,
+    "orange": 921,
+    "sandwich": 394,
+    "vase": 1081,
+    "total": 6906
+  },
+  "excluded_totals": {
+    "apple": 134,
+    "banana": 138,
+    "bottle": 140,
+    "bowl": 110,
+    "cake": 138,
+    "cup": 140,
+    "donut": 118,
+    "orange": 140,
+    "sandwich": 130,
+    "vase": 140,
+    "total": 1328
+  },
+  "eligible_totals": {
+    "apple": 785,
+    "banana": 537,
+    "bottle": 710,
+    "bowl": 595,
+    "cake": 344,
+    "cup": 463,
+    "donut": 158,
+    "orange": 781,
+    "sandwich": 264,
+    "vase": 941,
+    "total": 5578
+  },
+  "acquisitions": {
+    "candidate_g5_holdout": {
+      "sequences": 316,
+      "frames": 2040,
+      "status": "materialized",
+      "access": "sealed; not inspected beyond manifest for R4h0"
+    },
+    "reference_acquisition": {
+      "sequences": 1019,
+      "frames": 174098,
+      "status": "materialized images only",
+      "masks_available": false,
+      "frame_selection_available": false
+    }
+  },
+  "r4g_partitions": {
+    "train": {"sequences": 100, "frames": 800, "usable_with_8_cached_frames": 96},
+    "dev_select": {"sequences": 50, "frames": 400},
+    "dev_ms": {"sequences": 46, "frames": 368},
+    "independent": {"sequences": 45, "frames": 360},
+    "total": 241
+  },
+  "camera_pose_validation": {
+    "banana_dev_sequences": 9,
+    "orthogonality_error_max": 8.15e-08,
+    "determinant_min": 0.999999915,
+    "selected_frame_rotation_gap_degrees": {
+      "min": 2.8736066643562217,
+      "median": 56.43876608681999,
+      "max": 96.00128147049196,
+      "fraction_pairs_below_10deg": 0.03278688524590164
+    }
+  },
+  "development_baseline_data": {
+    "sequences": 96,
+    "categories": 10,
+    "frames_per_sequence": 8,
+    "queries_per_budget": 96,
+    "evidence_budgets": [1, 2, 4, 7]
+  },
+  "conclusion": "Development data supports deterministic prototype and development-only baselines. Fresh independent evaluation data with masks is not currently available: candidate sequences are sealed G5 holdout, reference sequences lack materialized masks/frame selections, and the R4g independent population must remain untouched. Therefore no independent validation claim is made."
+}

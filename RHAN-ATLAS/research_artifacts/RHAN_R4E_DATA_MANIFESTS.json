@@ -1,0 +1,636 @@
+{
+  "schema": "rhan-atlas/r4e-data-manifests/v1",
+  "status": "ACQUISITION BLOCKED (HTTP 403 on CO3D image archives)",
+  "selection": {
+    "schema": "rhan-atlas/r4e-data-manifests/v1",
+    "seed": 20261202,
+    "categories": [
+      "apple",
+      "banana",
+      "bottle",
+      "bowl",
+      "cake",
+      "cup",
+      "donut",
+      "orange",
+      "sandwich",
+      "vase"
+    ],
+    "train_sequences": [
+      {
+        "category": "apple",
+        "sequence_id": "589_88111_174224"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "350_36672_68063"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "41_1977_6052"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "624_103390_207526"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "523_75442_147275"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "272_29080_57804"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "606_94860_190637"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "612_97760_196533"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "350_36623_66857"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "360_37857_72528"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "577_85143_168651"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "589_88437_176469"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "436_62198_122772"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "612_97766_196580"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "438_62665_123997"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "434_61741_121724"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "601_92874_186074"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "618_100293_200696"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "438_62726_124765"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "586_87394_173021"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "581_86305_171336"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "612_97512_195697"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "575_84372_166620"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "42_2091_6409"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "614_98710_198518"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "581_86259_171237"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "581_86126_170482"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "579_85898_170152"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "46_2487_7392"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "38_1708_5100"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "69_5698_13110"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6098_13927"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6257_14134"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6235_14112"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "69_5648_13035"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6217_14093"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "69_5665_13054"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_5918_13733"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6039_13862"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6014_13836"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "401_51901_101699"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "622_102057_204677"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "618_100648_201522"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "373_41511_82874"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "620_101103_202699"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "407_54920_106132"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "386_46180_92276"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "624_103398_207541"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "430_60638_118166"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "420_58336_112942"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "620_101033_202210"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "46_2529_7456"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "44_2241_6750"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "610_97170_195041"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "586_87455_173418"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "592_89339_179651"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "612_97580_195864"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "46_2559_7500"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "604_94061_188196"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "598_91943_182701"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "426_59675_115603"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "372_41015_81652"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "428_60173_117157"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "392_47523_94521"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "409_55549_107308"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "614_98647_198444"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "374_41902_83675"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "369_40220_78811"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "385_45515_91098"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "369_40265_78962"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "501_72018_140085"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "391_47120_93795"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "380_45047_90127"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "387_46837_93181"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "39_1756_5203"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "620_101629_204007"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "339_35112_63192"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "395_49045_97006"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "375_42408_84868"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "353_37447_70483"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "370_40628_80600"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "403_53254_103869"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "563_81320_160856"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "392_47517_94509"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "414_56863_109906"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "426_59692_115671"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "620_101242_203021"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "378_44216_88152"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "369_40282_79373"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "400_51523_101473"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "396_49447_97596"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "589_88108_174221"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "397_50133_98572"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "589_88097_174219"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "404_53740_104798"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "614_98352_197395"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "398_50562_99253"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "604_93935_187661"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "94_10360_18830"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "372_40978_81687"
+      }
+    ],
+    "model_selection_sequences": [
+      {
+        "category": "apple",
+        "sequence_id": "210_22197_44976"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "506_73013_142017"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "350_36691_68250"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "581_86422_171721"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "589_88559_177355"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "436_62174_122632"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "614_98712_198526"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "579_85869_170127"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "579_85957_170333"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_5935_13752"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "69_5583_12959"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6037_13860"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "614_98737_198560"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "444_63795_125983"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "420_58304_112833"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "604_93840_187254"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "612_97531_195748"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "368_39845_77797"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "391_47032_93657"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "45_2376_6842"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "394_48522_95996"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "386_46261_92281"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "387_46803_93134"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "566_81811_162396"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "398_50735_99550"
+      }
+    ],
+    "replication_sequences": [
+      {
+        "category": "apple",
+        "sequence_id": "589_88417_176250"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "39_1814_5254"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "434_61659_121070"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "436_62141_122330"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "589_88310_175365"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "46_2527_7458"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_5755_13237"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_5796_13368"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "402_52402_102593"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "407_55096_106827"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "620_101040_202348"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "401_51947_101871"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "610_96953_194322"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "407_55032_106554"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "369_40269_79095"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "410_55717_107376"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "210_22204_46636"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "378_44175_88043"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "391_46890_93282"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "404_53493_104290"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "369_40233_78847"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "373_41363_82597"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "403_53053_103633"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "375_42812_85681"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "398_50614_99292"
+      }
+    ]
+  },
+  "acquisition_attempt": {
+    "sequences_attempted": 150,
+    "sequences_ok": 0,
+    "sequences_failed": 150,
+    "frame_statuses": [
+      "FETCH_ERR"
+    ],
+    "note": "All 1200 frame fetches returned HTTP 403 Forbidden from dl.fbaipublicfiles.com/co3dv2_231130. No new images acquired. Selected sequences remain unmaterialized."
+  },
+  "consumed_exclusions_note": "Excluded data/g5_development, candidate, reference, holdout sealed, R3/R4 consumed sequence IDs."
+}

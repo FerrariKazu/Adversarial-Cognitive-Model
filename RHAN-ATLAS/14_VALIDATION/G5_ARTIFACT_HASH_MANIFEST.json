@@ -1,0 +1,97 @@
+{
+  "artifacts": {
+    "bootstrap_py": {
+      "default_resamples": 10000,
+      "path": "rhan_atlas/evaluation/bootstrap.py",
+      "sha256": "4d038b527e9330a006685be1e3b8f85aafacae550c18cf3299fe20919b34a490"
+    },
+    "calibration_artifact_frozen": {
+      "artifact_sha256_field": "7ff1132c1ccefd1eb792f581c75cbc6529ca2e573ea4230fac9732aa794506ac",
+      "interpretation": "B (one-to-one matching)",
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_CALIBRATION_ARTIFACT_FROZEN.json",
+      "sha256": "70f62d7e973f68cd5bb1cebd38ad86b3547958c51276a53997f2711b01ce112e",
+      "temperature": 0.4385987576976335
+    },
+    "calibration_sequence_ids": {
+      "note": "sha256 of sorted calibration sequence ids",
+      "sha256": "f51c0e4d733f30e7ebf9d2b91dc0a8464d0bd0f432b82fd9a8a5704af067851f"
+    },
+    "candidate_checkpoint": {
+      "parameters": 504837,
+      "path": "checkpoints/rhan_head_trained.pt",
+      "queries": 64,
+      "sha256": "fb3620e20a174adeabf528746db5b3e0f70a180eed76cafdc0c1d1bc8eff27ab"
+    },
+    "comparator_code": {
+      "description": "prior-only detection baseline (no detector; prior confidence per candidate)",
+      "note": "prior-only comparator implementation_sha256 (from preregistration)",
+      "sha256": "594efbd266f4d6e4877de9cd69f67d797d17efba79ebd015a8343beaa4c2a0ec"
+    },
+    "conformance_tests_group_root": {
+      "note": "group root from evaluator manifest (conformance_tests)",
+      "sha256": "608737cedba2a6233f31a0cdc360bf1ed2b328f362c656430dba89ec17ef9165"
+    },
+    "dependency_lock": {
+      "path": "RHAN-ATLAS/13_AUDIT_AND_REPRODUCIBILITY/G5_EVALUATOR_DEPENDENCY_LOCK.json",
+      "sha256": "8f4d1ee835505a2328ec3bd8760711bc0ecd42585c756b9ac9e30eebfb57ce9c"
+    },
+    "detector_py": {
+      "path": "rhan_atlas/training/detector.py",
+      "sha256": "bf4eb5e626b9e83d4e55974e740dc4ec9967891a9ffd07483e60da5680a36768"
+    },
+    "dino_prototype_frozen": {
+      "artifact_sha256_field": "e8f4999606cd7503d2951a894ccd17998fbc6a98459bd961fa83ab149bfde6d4",
+      "categories": 10,
+      "feature_dim": 768,
+      "note": "REGISTERED construction rebuilt from R3 training features/annotations (79 sequences; model-selection 20 excluded). Counts 62/64/64/64/64/64/64/58/56/64 match freeze. Replaces predecessor 7479da68... (not registered).",
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_DINO_PROTOTYPE_FROZEN.json",
+      "sha256": "e8f4999606cd7503d2951a894ccd17998fbc6a98459bd961fa83ab149bfde6d4"
+    },
+    "dino_prototype_not_registered_predecessor": {
+      "artifact_sha256_field": "7479da6849dec3f1edbaf17afca3d69cb2bba8c43af75bf41aef598243302965",
+      "note": "NOT REGISTERED. Prior frozen artifact using non-registered construction (model-selection sequences included). Retained on disk as G5_DINO_PROTOTYPE_NOT_REGISTERED_7479da68.json for audit trail only; must not be loaded by confirmatory code.",
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_DINO_PROTOTYPE_NOT_REGISTERED_7479da68.json",
+      "sha256": "7479da6849dec3f1edbaf17afca3d69cb2bba8c43af75bf41aef598243302965"
+    },
+    "evaluator_manifest": {
+      "entry_count": 29,
+      "manifest_root_sha256": "638458ca8462d04111b9316a02172923f2d5271247f3a9238806b1a094a5dc8c",
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_EVALUATOR_MANIFEST.json",
+      "sha256": "89191235151d2af7659cf31535ca81a75daf1cbd2304711ae7385c6b6700b8d3"
+    },
+    "evaluator_manifest_sha256_file": {
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_EVALUATOR_MANIFEST.sha256",
+      "sha256": "2676b4e8536857222de8101be13c951b93d5df6c585e4a7ce77d5981a71ddca5"
+    },
+    "h6_amendment": {
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_H6_AMENDMENT_01.json",
+      "sha256": "1f6a871fd10db9f6b21f504373011412d9f465361acfbe7740e11b10248c70da"
+    },
+    "owner_decision_record": {
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_OWNER_DECISION_RECORD_2026-12-05.md",
+      "sha256": "e26084ad953b2902a394476e5999ade0c9af7ca4ba5ff91afd389d98db82c491"
+    },
+    "preregistration_draft": {
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_PREREGISTRATION_DRAFT.json",
+      "role": "draft preregistration (source)",
+      "sha256": "d06c049bf6219b90ec39479a4c93388ea6197ef3cbabf78563e115db8227c3e3"
+    },
+    "preregistration_osf_snapshot": {
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_PREREGISTRATION.json",
+      "role": "OSF preregistration snapshot",
+      "sha256": "7b27405ce73fedae31c6583b209cd07ea4857e8cd4df4e5bc88dcf0594ac1df6"
+    },
+    "result_serialization_py": {
+      "path": "rhan_atlas/evaluation/result_serialization.py",
+      "sha256": "ebab5d10cadd28342f55e0c1e4efc28af6329a140a611658721d53a57338e4ea"
+    }
+  },
+  "generated_utc": "2026-12-05",
+  "missing_for_internal_freeze": [
+    "frame_manifest_sha256 (holdout population not yet defined)",
+    "holdout_population",
+    "sample_size (unresolved: ~2354 required vs 316 capacity)"
+  ],
+  "schema": "rhan-atlas/g5-artifact-hash-manifest/v1",
+  "status": "OSF registration snapshot; internal H-7 freeze pending"
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "rhan-atlas/r4f-mechanism-audit/v1",
+  "generated_at_utc": "2026-12-02T15:37:54.278256+00:00",
+  "source_file": "scripts/r4e_b_matched_experiment.py",
+  "verified_facts": [
+    {
+      "id": "VF-1",
+      "topic": "direct spatial scatter",
+      "fact": "Deterministic, zero parameters: per-glimpse patch tokens are splatted into a 37x37 grid by scene coordinate, confidence-weighted (token L2 norm), nearest cell; observed cells average accumulated tokens/weights; unobserved cells keep the fill (standardized training mean).",
+      "source": "scatter_reconstruct()"
+    },
+    {
+      "id": "VF-2",
+      "topic": "no-canvas decoder retains individual tokens",
+      "fact": "NoCanvasModel concatenates ALL glimpse tokens from all glimpses into one sequence (torch.cat then unsqueeze) and lets grid queries cross-attend to the full pooled set in a single pass. It does not compress observations into a recurrent state.",
+      "source": "NoCanvasModel.forward_glimpses"
+    },
+    {
+      "id": "VF-3",
+      "topic": "canvas compresses into a fixed grid",
+      "fact": "CanvasModel keeps a single canvas of shape (37*37, 128). Each glimpse reads from and writes to this same canvas; the canvas is the only persistent state. Information from earlier glimpses must survive in these 1369*128 scalars.",
+      "source": "CanvasModel.forward_glimpses"
+    },
+    {
+      "id": "VF-4",
+      "topic": "in-place overwrite risk",
+      "fact": "Canvas write is additive in place (canvas = canvas + written, or canvas = canvas + gate*written) followed by RMSNorm. Later glimpses' writes and the normalization can overwrite or distort earlier evidence; there is no separate evidence store.",
+      "source": "CanvasModel.forward_glimpses"
+    },
+    {
+      "id": "VF-5",
+      "topic": "sequential gradient flow",
+      "fact": "Canvas updates are sequential: glimpse t's gradient must flow back through glimpses 1..t-1. The gate (D) is sigmoid with bias -2.0 (initial gate ~0.12), further attenuating writes and their gradients.",
+      "source": "CanvasModel.forward_glimpses; gate_proj bias init"
+    },
+    {
+      "id": "VF-6",
+      "topic": "training exposure differs",
+      "fact": "B_no_canvas is trained with a separate forward pass per glimpse count (1,2,3,4) and 4 distinct losses. C/D are trained from a single forward pass returning all intermediate states. This is a real training-exposure asymmetry, not a matched one.",
+      "source": "train_run(): losses construction for B vs C/D"
+    },
+    {
+      "id": "VF-7",
+      "topic": "attention block counts",
+      "fact": "No-canvas uses 2 attention blocks (cross + self). Canvas uses 3 (read + self + write) per glimpse, repeated per glimpse. Canvas has more compute per observation but a recurrent bottleneck.",
+      "source": "model class definitions"
+    },
+    {
+      "id": "VF-8",
+      "topic": "parameter counts",
+      "fact": "Trainable parameters: A=0, B=505216, C=571264, D=604160. Differences are ~20%, unlikely to explain the performance gap alone.",
+      "source": "counted from build_model()"
+    },
+    {
+      "id": "VF-9",
+      "topic": "objective",
+      "fact": "All learned arms optimize mean squared error against frozen DINOv2 ViT-B/14 teacher features at 1/2/4 glimpses. The objective rewards reconstruction similarity; it does not explicitly reward evidence retention, provenance, or non-overwrite.",
+      "source": "train_run(); standardized_target/output"
+    },
+    {
+      "id": "VF-10",
+      "topic": "C3 degeneracy",
+      "fact": "previously_observed mask = union of glimpses 0..n-2. At n=1 this mask is empty, so previously_observed_mse is NaN (squared[mask].mean() on empty -> nan). Hence C3 (prev MSE at 4 <= 1.05 x prev MSE at 1) is undefined and evaluates False for every candidate. This is a criterion/metric degeneracy, not a model result.",
+      "source": "region_metrics()"
+    },
+    {
+      "id": "VF-11",
+      "topic": "gate statistics",
+      "fact": "D gate mean 0.103 (min 0.006, max 0.422): the gate is mostly closed, so writes are heavily attenuated. State drift D=127 vs C=168 (C drifts more).",
+      "source": "RHAN_R4E_B_MEMORY_DIAGNOSTICS.json"
+    },
+    {
+      "id": "VF-12",
+      "topic": "gradient norms",
+      "fact": "Mean grad norm: B=0.34, C=71.5, D=0.43. C has ~200x larger gradient norms, indicating optimization instability in the additive (ungated) canvas.",
+      "source": "RHAN_R4E_B_MEMORY_DIAGNOSTICS.json"
+    },
+    {
+      "id": "VF-13",
+      "topic": "performance on model-selection data",
+      "fact": "Whole-grid MSE at 4 glimpses: A=2.143, B=1.831, C=2.326 (mean), D=1.939 (mean). Cosine at 4: A=0.516, B=0.609, C=0.446, D=0.587. D improves 1->4 (1.997->1.939) but stays above B.",
+      "source": "RHAN_R4E_B_MODEL_COMPARISON.json"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H-1",
+      "hypothesis": "No-canvas wins because it retains individual glimpse tokens instead of compressing them into a fixed-size recurrent state; cross-attention over the full token set preserves spatial detail.",
+      "support": "VF-2, VF-3, VF-13",
+      "status": "plausible, consistent with results"
+    },
+    {
+      "id": "H-2",
+      "hypothesis": "Canvas writes overwrite earlier evidence: in-place additive updates plus RMSNorm destroy or distort previously stored features.",
+      "support": "VF-4, VF-11, C3 failure (prev-region MSE degrades)",
+      "status": "plausible; C's large drift and B beating D support it"
+    },
+    {
+      "id": "H-3",
+      "hypothesis": "Sequential writes cause vanishing/attenuated gradients, especially with the mostly-closed gate.",
+      "support": "VF-5, VF-11, VF-12",
+      "status": "plausible for D (gate ~0.10); C shows the opposite (exploding gradients), so gradient magnitude alone does not explain the gap"
+    },
+    {
+      "id": "H-4",
+      "hypothesis": "Training-exposure asymmetry (B uses 4 separate forwards; C/D use one pass with intermediate states) gives B cleaner gradients and better calibration.",
+      "support": "VF-6",
+      "status": "unverified; must be controlled in R4f by matched training"
+    },
+    {
+      "id": "H-5",
+      "hypothesis": "The MSE reconstruction objective does not reward evidence preservation, so a model that pools tokens (B) can score well without maintaining a persistent, retrievable memory.",
+      "support": "VF-9, and the R4e-B negative result",
+      "status": "plausible; motivates R4f's evidence-retention and retrieval metrics"
+    },
+    {
+      "id": "H-6",
+      "hypothesis": "Canvas capacity (1369x128) is not the bottleneck; the bottleneck is the write/retrieval mechanism, not storage size.",
+      "support": "VF-8 (similar param counts), VF-13",
+      "status": "hypothesis; R4f should test bounded evidence buffers"
+    }
+  ],
+  "c3_failure_reason": "C3 fails for two reasons: (a) metric degeneracy at n=1 (empty previous mask -> NaN), and (b) even where defined, the canvas's previously-observed-region MSE does not stay within 5% of its 1-glimpse value, indicating that later writes degrade earlier evidence.",
+  "most_plausible_failure_mechanisms": [
+    "compression of all observations into one fixed-size canvas (VF-2, VF-3, H-1)",
+    "in-place overwrite of earlier evidence by later writes (VF-4, H-2)",
+    "reconstruction objective does not reward retention (VF-9, H-5)"
+  ],
+  "training_exposure_asymmetry_to_control": "VF-6",
+  "recommended_for_r4f": [
+    "retain individual evidence records (append-only) rather than overwrite a canvas",
+    "learned retrieval over the evidence set, not a single state",
+    "matched training exposure across all arms",
+    "add evidence-retention and retrieval metrics beyond reconstruction MSE",
+    "report provenance preservation and contradiction handling"
+  ],
+  "boundaries": {
+    "new_architecture_introduced": false,
+    "detector_modified": false,
+    "git_commits": false
+  }
+}

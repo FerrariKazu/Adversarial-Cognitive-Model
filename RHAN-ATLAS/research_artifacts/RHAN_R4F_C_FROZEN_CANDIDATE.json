@@ -1,0 +1,59 @@
+{
+  "schema": "rhan-atlas/r4f-c-frozen-candidate/v1",
+  "status": "NO_CANDIDATE",
+  "date": "2026-12-03",
+  "candidate_arm": null,
+  "candidate_seed": null,
+  "replication_opened": false,
+  "replication_reason": "No candidate qualified under amended criteria; sealed replication remains closed.",
+  "criteria_source": "RHAN_R4F_B_EVALUATION_CRITERIA.json",
+  "amended_criteria_applied": true,
+  "c6_status": "NOT_ASSESSED (non-gating)",
+  "assessment": {
+    "A_direct_scatter": {
+      "C1_multi_glimpse_improvement": "PASS (lcb95>0)",
+      "C2_beats_no_canvas": "N/A (reference baseline)",
+      "C3_evidence_preservation": "PASS (ratio<1.05)",
+      "C4_retrieval": "N/A (no learned retrieval)",
+      "C5_provenance": "N/A (no retained records)",
+      "C7_consistency": "PASS",
+      "C8_resources": "PASS (no training)"
+    },
+    "B_no_canvas": {
+      "C1_multi_glimpse_improvement": "PASS",
+      "C2_beats_no_canvas": "N/A (baseline)",
+      "C3_evidence_preservation": "PASS",
+      "C4_retrieval": "N/A",
+      "C5_provenance": "N/A",
+      "C7_consistency": "PASS",
+      "C8_resources": "FAIL (seed 20261205 training 21.2 min > 15 min limit)"
+    },
+    "D_gated_canvas": {
+      "C1_multi_glimpse_improvement": "PASS",
+      "C2_beats_no_canvas": "FAIL (MSE4 > B in all seeds)",
+      "C3_evidence_preservation": "PASS",
+      "C4_retrieval": "N/A",
+      "C5_provenance": "N/A",
+      "C7_consistency": "PASS",
+      "C8_resources": "FAIL (training 16-18 min > 15 min limit)"
+    },
+    "E_evidence_memory": {
+      "C1_multi_glimpse_improvement": "PASS",
+      "C2_beats_no_canvas": "FAIL (MSE4 > B in all 3 seeds)",
+      "C3_evidence_preservation": "PASS",
+      "C4_retrieval": "FAIL (top1 ~0.86 < coverage-frequency baseline 1.0 + 0.10)",
+      "C5_provenance": "PASS (100% valid, 0 evictions)",
+      "C7_consistency": "PASS",
+      "C8_resources": "FAIL (training 33-36 min > 15 min limit)"
+    }
+  },
+  "blocking_failures": [
+    "E fails C2 (does not beat no-canvas baseline at 4 glimpses)",
+    "E fails C4 (learned retrieval does not exceed coverage-frequency baseline by 0.10)",
+    "E fails C8 (training time exceeds 15 min per run)",
+    "D fails C2 and C8",
+    "B fails C8 (seed 20261205)"
+  ],
+  "qualified_claims": [],
+  "notes": "No arm satisfies C1..C5, C7, C8 simultaneously. Evidence-memory candidate E shows multi-glimpse improvement and valid provenance but does not beat the no-canvas baseline and fails retrieval margin and resource limits. Reduced claim not granted."
+}

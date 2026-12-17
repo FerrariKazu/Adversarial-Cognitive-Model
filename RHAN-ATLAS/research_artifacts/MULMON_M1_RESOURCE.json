@@ -1,0 +1,36 @@
+{
+  "model_parameters": 471671,
+  "trainable_parameters": 471671,
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "benchmarks": {
+    "k1": {
+      "n_scenes": 5,
+      "mean_scene_sec": 0.07628545761108399,
+      "std_scene_sec": 0.00818255833146036,
+      "mean_per_obs_sec": 0.07628545761108399,
+      "mean_per_query_sec": 0.015257091522216798,
+      "peak_gpu_mem_mb": 155.44775390625
+    },
+    "k5": {
+      "n_scenes": 5,
+      "mean_scene_sec": 0.32527313232421873,
+      "std_scene_sec": 0.019178829608373752,
+      "mean_per_obs_sec": 0.06505462646484375,
+      "mean_per_query_sec": 0.06505462646484375,
+      "peak_gpu_mem_mb": 508.49853515625
+    },
+    "repeated_k5": {
+      "n_scenes": 5,
+      "mean_scene_sec": 0.33364129066467285,
+      "std_scene_sec": 0.012489669966692128,
+      "mean_per_obs_sec": 0.06672825813293456,
+      "mean_per_query_sec": 0.06672825813293456,
+      "peak_gpu_mem_mb": 508.49853515625
+    }
+  },
+  "system_ram": {
+    "total_gb": 8.328011776,
+    "available_gb": 4.836122624,
+    "used_gb": 3.491889152
+  }
+}

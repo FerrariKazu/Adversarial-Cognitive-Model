@@ -1,0 +1,91 @@
+{
+  "title": "M4-A Evidence Assessment Schema",
+  "computation_version": "m4a_v1.0",
+  "assessment_object": {
+    "assessment_id": "string",
+    "evidence_id": "string|null",
+    "source_scene_id": "int|null",
+    "source_view_id": "int|null",
+    "input_hash": "string|null",
+    "checkpoint_hash": "string|null",
+    "preprocessing_version": "string|null",
+    "computation_version": "string",
+    "timestamp": "float",
+    "quality": {
+      "measurement": {
+        "reconstruction_residual": "float|null",
+        "reconstruction_nelbo": "float|null",
+        "segmentation_entropy": "float|null",
+        "blur": "float|null",
+        "brightness": "float|null",
+        "contrast": "float|null",
+        "input_validity": "bool",
+        "mask_quality": "float|null",
+        "missing_metadata": "list[string]"
+      },
+      "method": "string",
+      "available_metadata": "object",
+      "validity_status": "string",
+      "confidence_limitations": "string",
+      "supporting_refs": "list[string]",
+      "computation_version": "string"
+    },
+    "novelty": {
+      "measurement": {
+        "camera_rotation_diff": "float|null",
+        "camera_translation_diff": "float|null",
+        "image_level_diff": "float|null",
+        "patch_level_diff": "float|null",
+        "visible_region_changes": "any|null",
+        "similarity_to_previous": "float|null",
+        "exact_duplicate_status": "bool"
+      },
+      "method": "string",
+      "available_metadata": "object",
+      "validity_status": "string",
+      "confidence_limitations": "string",
+      "supporting_refs": "list[string]",
+      "computation_version": "string"
+    },
+    "contribution": {
+      "measurement": {
+        "offline_marginal_contribution": "float|null",
+        "offline_status": "OFFLINE_MEASUREMENT|NOT_AVAILABLE",
+        "online_status": "UNDETERMINED",
+        "online_proxies_unvalidated": "object"
+      },
+      "method": "string",
+      "available_metadata": {"query_gt_accessed": "bool"},
+      "validity_status": "string",
+      "confidence_limitations": "string",
+      "supporting_refs": "list[string]",
+      "computation_version": "string"
+    },
+    "computation": {
+      "measurement": {
+        "n_observation_receipts": "int|null",
+        "n_updates_processed": "int|null",
+        "refinement_iterations": "int|null",
+        "state_before_ref": "string|null",
+        "state_after_ref": "string|null",
+        "latent_state_displacement": "float|null",
+        "processing_time": "float|null",
+        "rng_state_ref": "string|null",
+        "associated_query_results": "any|null (offline only)"
+      },
+      "method": "string",
+      "available_metadata": "object",
+      "validity_status": "string",
+      "confidence_limitations": "string",
+      "supporting_refs": "list[string]",
+      "computation_version": "string"
+    }
+  },
+  "rules": [
+    "Four dimensions must be independently represented; no scalar collapse.",
+    "No automatic accept/reject/suppress/defer thresholds.",
+    "Low-quality or redundant observations are still retained in the evidence ledger.",
+    "Online assessment must not access query ground truth.",
+    "Offline contribution measurements must be isolated from online assessment."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "audit_id": "00000000-0000-4000-8000-000000000009",
+  "sequence": 0,
+  "timestamp_ns": 0,
+  "episode_id": "ep-1",
+  "entry_type": "observation",
+  "belief_version": 0,
+  "payload": {},
+  "prev_hash": null,
+  "hash": "not-a-sha256"
+}

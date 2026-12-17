@@ -1,0 +1,20 @@
+paper_id: rhan-atlas-web
+palette_id: rhan-atlas-web-v1
+status: frozen
+background: "#020617"
+panel: "#0F172A"
+border: "#334155"
+text_primary: "#E2E8F0"
+text_secondary: "#94A3B8"
+roles:
+  input: "#22D3EE"
+  model: "#A78BFA"
+  execution: "#FBBF24"
+  verified: "#34D399"
+  failure: "#FB7185"
+  context: "#94A3B8"
+rules:
+  gradients: forbidden
+  decorative_effects: forbidden
+  minimum_svg_text_px: 12
+  status_requires_text_label: true

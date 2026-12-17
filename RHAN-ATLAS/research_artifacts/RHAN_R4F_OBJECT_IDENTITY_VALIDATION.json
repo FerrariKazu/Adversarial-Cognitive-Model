@@ -1,0 +1,393 @@
+{
+  "schema": "rhan-atlas/r4f-object-identity-validation/v1",
+  "generated_at_utc": "2026-12-02T16:10:19.397795+00:00",
+  "sources": {
+    "manifest": "RHAN_R4E_B_DATA_MANIFESTS.json",
+    "content_duplicate_audit": "RHAN_R4E_B_CONTENT_DUPLICATE_AUDIT.json",
+    "object_independence_audit": "RHAN_R4F_OBJECT_INDEPENDENCE_AUDIT.json",
+    "identity_schema_audit": "research/stage1_dataset_gate_v2/CO3D_IDENTITY_SCHEMA_AUDIT.md"
+  },
+  "physical_object_identifier_status": "CO3D v2 exposes no physical-instance identifier in FrameAnnotation or SequenceAnnotation. Physical-object identity is NOT conclusively established by metadata alone (CO3D_IDENTITY_SCHEMA_AUDIT.md).",
+  "first_token_semantics": {
+    "definition": "First token of CO3D sequence_name is the subset_id, grouping multiple video captures of the same object instance.",
+    "documented_meaning": "NOT a documented physical-object id; subset grouping inferred from CO3D set_lists/subset structure and shared category.",
+    "supports_same_object_claim": "Strongly suspected: sequences sharing subset_id are captures of the same object instance (same subset).",
+    "supports_distinct_object_claim": "Not proven: CO3D does not track identity across subsets, so distinct first tokens cannot be guaranteed to be distinct physical objects.",
+    "absence_of_duplicate_not_proof": "Absence of a detected duplicate (content audit) does not prove two sequences depict different physical objects."
+  },
+  "classification_tiers": {
+    "1_verified_same_physical_object": "geometry-confirmed duplicate pairs (pHash+ORB) from content audit.",
+    "2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token).",
+    "3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation.",
+    "4_unknown_identity": "different first tokens; identity not established by metadata."
+  },
+  "per_category": {
+    "apple": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 14,
+      "effective_independent_groups_upper_bound": 14,
+      "content_audit_effective_upper_bound": null,
+      "first_token_multi_sequence_groups": 4,
+      "sequences_in_multi_sequence_tokens": 10,
+      "verified_same_physical_object_sequences": 0,
+      "verified_same_sequence_ids": [],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "350"
+        ],
+        "train_vs_replication": [
+          "589",
+          "606"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 0 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 10 sequences in 4 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    },
+    "banana": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 11,
+      "effective_independent_groups_upper_bound": 11,
+      "content_audit_effective_upper_bound": null,
+      "first_token_multi_sequence_groups": 6,
+      "sequences_in_multi_sequence_tokens": 15,
+      "verified_same_physical_object_sequences": 0,
+      "verified_same_sequence_ids": [],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "436",
+          "589",
+          "612"
+        ],
+        "train_vs_replication": [
+          "434",
+          "436",
+          "577",
+          "612"
+        ],
+        "model_selection_vs_replication": [
+          "436",
+          "612"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 0 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 15 sequences in 6 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    },
+    "bottle": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 12,
+      "effective_independent_groups_upper_bound": 12,
+      "content_audit_effective_upper_bound": null,
+      "first_token_multi_sequence_groups": 4,
+      "sequences_in_multi_sequence_tokens": 12,
+      "verified_same_physical_object_sequences": 0,
+      "verified_same_sequence_ids": [],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "579",
+          "614"
+        ],
+        "train_vs_replication": [
+          "46",
+          "581"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 0 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 12 sequences in 4 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    },
+    "bowl": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 2,
+      "effective_independent_groups_upper_bound": 2,
+      "content_audit_effective_upper_bound": 9,
+      "first_token_multi_sequence_groups": 2,
+      "sequences_in_multi_sequence_tokens": 20,
+      "verified_same_physical_object_sequences": 9,
+      "verified_same_sequence_ids": [
+        "69_5648_13035",
+        "70_5935_13752",
+        "70_6014_13836",
+        "70_6037_13860",
+        "70_6039_13862",
+        "70_6098_13927",
+        "70_6217_14093",
+        "70_6235_14112",
+        "70_6257_14134"
+      ],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "69",
+          "70"
+        ],
+        "train_vs_replication": [
+          "69",
+          "70"
+        ],
+        "model_selection_vs_replication": [
+          "69",
+          "70"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 9 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 20 sequences in 2 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    },
+    "cake": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 16,
+      "effective_independent_groups_upper_bound": 16,
+      "content_audit_effective_upper_bound": null,
+      "first_token_multi_sequence_groups": 3,
+      "sequences_in_multi_sequence_tokens": 7,
+      "verified_same_physical_object_sequences": 0,
+      "verified_same_sequence_ids": [],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "407",
+          "420"
+        ],
+        "train_vs_replication": [
+          "407",
+          "620"
+        ],
+        "model_selection_vs_replication": [
+          "407"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 0 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 7 sequences in 3 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    },
+    "cup": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 13,
+      "effective_independent_groups_upper_bound": 13,
+      "content_audit_effective_upper_bound": null,
+      "first_token_multi_sequence_groups": 5,
+      "sequences_in_multi_sequence_tokens": 12,
+      "verified_same_physical_object_sequences": 0,
+      "verified_same_sequence_ids": [],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "604",
+          "612"
+        ],
+        "train_vs_replication": [
+          "610",
+          "620"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 0 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 12 sequences in 5 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    },
+    "donut": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 16,
+      "effective_independent_groups_upper_bound": 16,
+      "content_audit_effective_upper_bound": null,
+      "first_token_multi_sequence_groups": 3,
+      "sequences_in_multi_sequence_tokens": 7,
+      "verified_same_physical_object_sequences": 0,
+      "verified_same_sequence_ids": [],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "374"
+        ],
+        "train_vs_replication": [
+          "369"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 0 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 7 sequences in 3 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    },
+    "orange": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 18,
+      "effective_independent_groups_upper_bound": 18,
+      "content_audit_effective_upper_bound": null,
+      "first_token_multi_sequence_groups": 2,
+      "sequences_in_multi_sequence_tokens": 4,
+      "verified_same_physical_object_sequences": 0,
+      "verified_same_sequence_ids": [],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "387"
+        ],
+        "train_vs_replication": [
+          "391"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 0 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 4 sequences in 2 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    },
+    "sandwich": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 15,
+      "effective_independent_groups_upper_bound": 15,
+      "content_audit_effective_upper_bound": null,
+      "first_token_multi_sequence_groups": 4,
+      "sequences_in_multi_sequence_tokens": 9,
+      "verified_same_physical_object_sequences": 0,
+      "verified_same_sequence_ids": [],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "369",
+          "378"
+        ],
+        "train_vs_replication": [
+          "369",
+          "426"
+        ],
+        "model_selection_vs_replication": [
+          "369",
+          "373"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 0 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 9 sequences in 4 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    },
+    "vase": {
+      "sequences_total": 20,
+      "distinct_first_tokens_combined": 17,
+      "effective_independent_groups_upper_bound": 17,
+      "content_audit_effective_upper_bound": null,
+      "first_token_multi_sequence_groups": 2,
+      "sequences_in_multi_sequence_tokens": 5,
+      "verified_same_physical_object_sequences": 0,
+      "verified_same_sequence_ids": [],
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "398"
+        ],
+        "train_vs_replication": [
+          "398"
+        ],
+        "model_selection_vs_replication": [
+          "398"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification_tiers": {
+        "tier1_verified_same_physical_object": "geometry-confirmed duplicate pairs from content audit (pHash+ORB); 0 sequences",
+        "tier2_strongly_suspected_same_physical_object": "sequences sharing a CO3D subset (first token); same subset = same capture instance per CO3D subset semantics; 5 sequences in 2 groups",
+        "tier3_no_detected_relationship": "content audit reviewed pairs with no geometry confirmation",
+        "tier4_unknown_identity": "different first tokens; CO3D schema exposes no physical-instance id, so distinct subsets cannot be proven to be distinct physical objects"
+      },
+      "co3d_subset_semantics": "CO3D sequence_name = '<subset_id>_<sequence_number>_<n_frames>'; subset_id groups multiple video captures of the same object instance. Schema has no instance_id/object_id field (CO3D_IDENTITY_SCHEMA_AUDIT.md)."
+    }
+  },
+  "content_audit_summary": {
+    "confirm_pairs": 10,
+    "review_pairs": 48,
+    "all_confirmed_in_bowl": true,
+    "confirmed_sequence_count": 9
+  },
+  "effective_independent_group_counts": {
+    "apple": {
+      "first_token_groups_combined": 14,
+      "content_audit_upper_bound": null,
+      "usable_for_conservative_splitting": 14
+    },
+    "banana": {
+      "first_token_groups_combined": 11,
+      "content_audit_upper_bound": null,
+      "usable_for_conservative_splitting": 11
+    },
+    "bottle": {
+      "first_token_groups_combined": 12,
+      "content_audit_upper_bound": null,
+      "usable_for_conservative_splitting": 12
+    },
+    "bowl": {
+      "first_token_groups_combined": 2,
+      "content_audit_upper_bound": 9,
+      "usable_for_conservative_splitting": 2
+    },
+    "cake": {
+      "first_token_groups_combined": 16,
+      "content_audit_upper_bound": null,
+      "usable_for_conservative_splitting": 16
+    },
+    "cup": {
+      "first_token_groups_combined": 13,
+      "content_audit_upper_bound": null,
+      "usable_for_conservative_splitting": 13
+    },
+    "donut": {
+      "first_token_groups_combined": 16,
+      "content_audit_upper_bound": null,
+      "usable_for_conservative_splitting": 16
+    },
+    "orange": {
+      "first_token_groups_combined": 18,
+      "content_audit_upper_bound": null,
+      "usable_for_conservative_splitting": 18
+    },
+    "sandwich": {
+      "first_token_groups_combined": 15,
+      "content_audit_upper_bound": null,
+      "usable_for_conservative_splitting": 15
+    },
+    "vase": {
+      "first_token_groups_combined": 17,
+      "content_audit_upper_bound": null,
+      "usable_for_conservative_splitting": 17
+    }
+  },
+  "boundaries": {
+    "sealed_replication_images_opened": false,
+    "g5_holdout_plaintext_accessed": false,
+    "git_commits": false
+  }
+}

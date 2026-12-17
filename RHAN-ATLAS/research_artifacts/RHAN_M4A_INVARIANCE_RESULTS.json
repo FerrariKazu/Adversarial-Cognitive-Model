@@ -1,0 +1,8 @@
+{
+  "max_state_diff": 0.0,
+  "max_query_recon_diff": 0.0,
+  "max_query_seg_diff": 0.0,
+  "max_refinement_count_diff": 0,
+  "n_scenes": 5,
+  "method": "MulMON baseline vs MulMON+M4A sidecar on 5 CLEVR-Aug scenes; assessment layer does not touch model inputs/state/RNG."
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "rhan-atlas/r4f-c1-resource-profile/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-03",
+  "device": "NVIDIA GeForce RTX 4060",
+  "profiled_without_retraining": true,
+  "frame_profiled": "train first frame (representative development frame; 4 glimpses x 256 tokens)",
+  "B_no_canvas": {
+    "forward_ms": 16.4,
+    "loss_ms": 11.4,
+    "backward_ms": 16.9,
+    "total_ms_per_frame": 44.6,
+    "training_minutes_reported": {
+      "seed20261203": 14.28,
+      "seed20261204": 14.92,
+      "seed20261205": 21.2
+    }
+  },
+  "E_evidence_memory": {
+    "forward_ms": 94.1,
+    "loss_ms": 8.4,
+    "backward_ms": 39.1,
+    "total_ms_per_frame": 141.7,
+    "training_minutes_reported": {
+      "seed20261203": 35.52,
+      "seed20261204": 35.35,
+      "seed20261205": 33.31
+    },
+    "forward_stage_breakdown_ms_eval_nograd": {
+      "token_projection": 6.7,
+      "evidence_insertion": 0.0,
+      "tensor_build": 5.1,
+      "capacity_enforcement": 0.0,
+      "association": 1.1,
+      "consolidation_summary": 2.4,
+      "retrieval_cross_attention_self_attention_decoder": 6.8,
+      "sum_stages": 22.1
+    },
+    "bottleneck_notes": [
+      "Forward pass is ~5.7x slower than B primarily due to autograd graph construction over an evidence store that grows to 1024 records.",
+      "Cross-attention retrieval operates over 1024+4 memory entries for 1369 grid queries; association builds a 1024x1024 matrix.",
+      "Evidence insertion itself is cheap (list append); tensor rebuild (torch.cat over growing lists) dominates build cost.",
+      "Backward is ~2.3x B but not the dominant factor; forward graph dominates training time.",
+      "Auxiliary losses (4-state MSE) are cheap (8.4 ms)."
+    ],
+    "optimization_opportunities_not_implemented": [
+      "Cap or compress the evidence store before 1024 records (e.g., merge tokens per glimpse).",
+      "Replace list-append plus full torch.cat rebuild with preallocated buffers.",
+      "Retrieve from compacted summary memory instead of all 1024 records.",
+      "Avoid reconstructing at every glimpse during training (single final-state loss) if consistent with criteria.",
+      "Use mixed precision / gradient checkpointing for cross-attention.",
+      "Limit association matrix computation or compute on detached store features."
+    ]
+  },
+  "relative": {
+    "E_total_ms_per_frame": 141.7,
+    "B_total_ms_per_frame": 44.6,
+    "ratio_E_over_B": 3.18
+  }
+}

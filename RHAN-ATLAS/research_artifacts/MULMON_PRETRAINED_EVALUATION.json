@@ -1,0 +1,20 @@
+{
+  "dataset": "CLEVR-MV (clevr_mv)",
+  "checkpoint": "MulMON_REPRODUCTION/logs/mv_MulMON_log/saved_models/checkpoint-epoch2000.pth",
+  "architecture": "mv_MulMON",
+  "num_slots": 7,
+  "latent_dim": 16,
+  "view_dim": 5,
+  "pixel_sigma": 0.1,
+  "num_obs_views": 5,
+  "mc_samples": 20,
+  "test_scenes_evaluated": 20,
+  "metrics": {
+    "obs_reconstruction_rmse": 0.04612203314900398,
+    "query_observation_rmse": 0.04398044943809509,
+    "obs_segmentation_miou": 0.7643353939056396,
+    "query_segmentation_miou": 0.7826744914054871
+  },
+  "visual_outputs": "MulMON_REPRODUCTION/logs/mv_MulMON_log/generated/",
+  "status": "pretrained evaluation reproduced"
+}

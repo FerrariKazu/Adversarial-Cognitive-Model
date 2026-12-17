@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/decision.schema.json",
+  "title": "Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "task",
+    "choice",
+    "posterior",
+    "expected_loss",
+    "calibration_version",
+    "belief_version",
+    "conflict_ids",
+    "evidence_sufficiency",
+    "inference_status",
+    "dependence_sensitivity",
+    "budget",
+    "abstained",
+    "abstention_reason",
+    "escalation",
+    "limitations"
+  ],
+  "properties": {
+    "decision_id": {"type": "string", "format": "uuid"},
+    "task": {"type": "string", "minLength": 1},
+    "choice": {"type": ["string", "null"], "minLength": 1},
+    "posterior": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "expected_loss": {"type": "number", "minimum": 0},
+    "calibration_version": {"type": ["string", "null"], "minLength": 1},
+    "belief_version": {"type": "integer", "minimum": 0},
+    "conflict_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "evidence_sufficiency": {"enum": ["SUFFICIENT", "INSUFFICIENT", "UNKNOWN"]},
+    "inference_status": {"enum": ["COMPLETE", "INCOMPLETE", "FAILED"]},
+    "dependence_sensitivity": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["decision_invariance", "authoritative_single_posterior", "posterior_range"],
+      "properties": {
+        "decision_invariance": {"enum": ["INVARIANT", "SENSITIVE", "NOT_EVALUATED"]},
+        "authoritative_single_posterior": {"const": false},
+        "posterior_range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": {"type": "number"},
+            "max": {"type": "number"}
+          }
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["computations_used", "requests_used", "exhausted"],
+      "properties": {
+        "computations_used": {"type": "integer", "minimum": 0},
+        "requests_used": {"type": "integer", "minimum": 0},
+        "exhausted": {"type": "boolean"}
+      }
+    },
+    "abstained": {"type": "boolean"},
+    "abstention_reason": {"type": ["string", "null"], "minLength": 1},
+    "escalation": {"type": ["string", "null"], "minLength": 1},
+    "limitations": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/belief_snapshot.schema.json",
+  "title": "BeliefSnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "belief_version",
+    "epoch",
+    "timestamp",
+    "filter",
+    "smoothed",
+    "boundary",
+    "lag",
+    "entities",
+    "scene_relations",
+    "events",
+    "conflicts",
+    "uncertainty",
+    "inference_status",
+    "provenance"
+  ],
+  "properties": {
+    "belief_version": {"type": "integer", "minimum": 0},
+    "epoch": {"type": "integer", "minimum": 0},
+    "timestamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_ns", "end_ns"],
+      "properties": {
+        "start_ns": {"type": "integer", "minimum": 0},
+        "end_ns": {"type": "integer", "minimum": 0}
+      }
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n_particles", "path", "sha256", "weights_sha256", "ess", "resampled", "rejuvenation_acceptance"],
+      "properties": {
+        "n_particles": {"type": "integer", "minimum": 1},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "weights_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "ess": {"type": "number", "minimum": 0},
+        "resampled": {"type": "boolean"},
+        "rejuvenation_acceptance": {
+          "type": ["array", "null"],
+          "items": {"type": "number", "minimum": 0, "maximum": 1},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "smoothed": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["lag_start_epoch", "lag_end_epoch", "path", "sha256", "unique_ancestors_min", "diversity_status"],
+      "properties": {
+        "lag_start_epoch": {"type": "integer", "minimum": 0},
+        "lag_end_epoch": {"type": "integer", "minimum": 0},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "unique_ancestors_min": {"type": "integer", "minimum": 0},
+        "diversity_status": {"enum": ["OK", "LOW_DIVERSITY"]}
+      }
+    },
+    "boundary": {
+      "anyOf": [
+        {"$ref": "lag_boundary_checkpoint.schema.json"},
+        {"type": "null"}
+      ]
+    },
+    "lag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_epoch", "end_epoch", "checkpoint_epoch", "dropped_through_epoch"],
+      "properties": {
+        "start_epoch": {"type": "integer", "minimum": 0},
+        "end_epoch": {"type": "integer", "minimum": 0},
+        "checkpoint_epoch": {"type": ["integer", "null"], "minimum": 0},
+        "dropped_through_epoch": {"type": ["integer", "null"]}
+      }
+    },
+    "entities": {"type": "array", "items": {"$ref": "entity_state.schema.json"}},
+    "scene_relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relation_id", "subject_entity_id", "object_entity_id", "relation_type", "posterior", "uncertainty"],
+        "properties": {
+          "relation_id": {"type": "string", "minLength": 1},
+          "subject_entity_id": {"type": "string", "format": "uuid"},
+          "object_entity_id": {"type": "string", "format": "uuid"},
+          "relation_type": {"type": "string", "minLength": 1},
+          "posterior": {"type": "number", "minimum": 0, "maximum": 1},
+          "uncertainty": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event_id", "type", "participants", "start_epoch", "end_epoch", "support_refs", "posterior", "uncertainty"],
+        "properties": {
+          "event_id": {"type": "string", "format": "uuid"},
+          "type": {"type": "string", "minLength": 1},
+          "participants": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true},
+          "start_epoch": {"type": "integer", "minimum": 0},
+          "end_epoch": {"type": "integer", "minimum": 0},
+          "support_refs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "posterior": {"type": "number", "minimum": 0, "maximum": 1},
+          "uncertainty": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "conflicts": {"type": "array", "items": {"$ref": "conflict_record.schema.json"}},
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "model", "calibration", "dependence"],
+      "properties": {
+        "state": {"type": ["number", "null"], "minimum": 0},
+        "model": {"type": ["number", "null"], "minimum": 0},
+        "calibration": {"type": ["number", "null"], "minimum": 0},
+        "dependence": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "inference_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "reason",
+        "assignment_tail_bound",
+        "ess",
+        "n_particles",
+        "resampled",
+        "mh_performed",
+        "rejuvenation_acceptance",
+        "unique_discrete_histories",
+        "diversity_status",
+        "budget"
+      ],
+      "properties": {
+        "state": {"enum": ["COMPLETE", "INCOMPLETE", "FAILED"]},
+        "reason": {
+          "enum": [
+            null,
+            "ASSIGNMENT_TAIL",
+            "NO_ADMISSIBLE_BOUND",
+            "PARTICLE_DEPLETION",
+            "LOW_DIVERSITY",
+            "NUMERICAL",
+            "BUDGET"
+          ]
+        },
+        "assignment_tail_bound": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "ess": {"type": "number", "minimum": 0},
+        "n_particles": {"type": "integer", "minimum": 1},
+        "resampled": {"type": "boolean"},
+        "mh_performed": {"type": "boolean"},
+        "rejuvenation_acceptance": {
+          "type": ["array", "null"],
+          "items": {"type": "number", "minimum": 0, "maximum": 1},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "unique_discrete_histories": {"type": "integer", "minimum": 0},
+        "diversity_status": {"enum": ["OK", "LOW_DIVERSITY"]},
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["assignments_evaluated", "search_nodes_expanded", "computations_used", "requests_used"],
+          "properties": {
+            "assignments_evaluated": {"type": "integer", "minimum": 0},
+            "search_nodes_expanded": {"type": "integer", "minimum": 0},
+            "computations_used": {"type": "integer", "minimum": 0},
+            "requests_used": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_ids",
+        "factor_ids",
+        "acquisition_ids",
+        "checkpoint_id",
+        "provenance_group",
+        "trusted_provenance",
+        "unknown_fields"
+      ],
+      "properties": {
+        "observation_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "factor_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "acquisition_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "checkpoint_id": {"type": ["string", "null"], "format": "uuid"},
+        "provenance_group": {"type": ["string", "null"], "minLength": 1},
+        "trusted_provenance": {"type": "boolean"},
+        "unknown_fields": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    }
+  }
+}

@@ -1,0 +1,1266 @@
+{
+  "70_5957_13774": "pHash_band",
+  "69_5706_13124": "pHash_band",
+  "69_5712_13128": "pHash_band",
+  "70_6026_13848": "pHash_band",
+  "70_5894_13709": "pHash_band",
+  "69_5590_12969": "pHash_band",
+  "69_5679_13088": "pHash_band",
+  "70_6174_14048": "pHash_band",
+  "602_93517_186985": {
+    "status": "probed",
+    "hashes": [
+      [
+        3215307839405482465,
+        3215380197256389089,
+        4466536467726763393
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "digests": [
+      {
+        "frame_id": "frame000001",
+        "sha256": "92f41b1ef44cd74022a78e8a56f114221af623c697b94fa104416bcfa90d3880"
+      },
+      {
+        "frame_id": "frame000030",
+        "sha256": "0f0010779c063e21b75d7ff8c989f21bd3956d842586331b18e09c12b1be17ad"
+      },
+      {
+        "frame_id": "frame000058",
+        "sha256": "0f0010779c063e21b75d7ff8c989f21bd3956d842586331b18e09c12b1be17ad"
+      }
+    ],
+    "plan": [
+      {
+        "frame_id": "frame000001",
+        "member": "bowl/602_93517_186985/images/frame000001.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 5152831940,
+        "compress_size": 27138,
+        "file_size": 28369,
+        "crc32": 1009989345,
+        "method": 8,
+        "byte_range": [
+          5152831940,
+          5152859619
+        ]
+      },
+      {
+        "frame_id": "frame000030",
+        "member": "bowl/602_93517_186985/images/frame000030.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 5153271447,
+        "compress_size": 502,
+        "file_size": 10247,
+        "crc32": 295330805,
+        "method": 8,
+        "byte_range": [
+          5153271447,
+          5153272490
+        ]
+      },
+      {
+        "frame_id": "frame000058",
+        "member": "bowl/602_93517_186985/images/frame000058.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 5153703416,
+        "compress_size": 502,
+        "file_size": 10247,
+        "crc32": 295330805,
+        "method": 8,
+        "byte_range": [
+          5153703416,
+          5153704459
+        ]
+      },
+      {
+        "frame_id": "frame000087",
+        "member": "bowl/602_93517_186985/images/frame000087.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 5154130072,
+        "compress_size": 502,
+        "file_size": 10247,
+        "crc32": 295330805,
+        "method": 8,
+        "byte_range": [
+          5154130072,
+          5154131115
+        ]
+      },
+      {
+        "frame_id": "frame000116",
+        "member": "bowl/602_93517_186985/images/frame000116.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 5154555205,
+        "compress_size": 502,
+        "file_size": 10247,
+        "crc32": 295330805,
+        "method": 8,
+        "byte_range": [
+          5154555205,
+          5154556248
+        ]
+      },
+      {
+        "frame_id": "frame000145",
+        "member": "bowl/602_93517_186985/images/frame000145.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 5154952992,
+        "compress_size": 25592,
+        "file_size": 27036,
+        "crc32": 2651953911,
+        "method": 8,
+        "byte_range": [
+          5154952992,
+          5154979125
+        ]
+      },
+      {
+        "frame_id": "frame000173",
+        "member": "bowl/602_93517_186985/images/frame000173.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 5155329055,
+        "compress_size": 33950,
+        "file_size": 34933,
+        "crc32": 448962049,
+        "method": 8,
+        "byte_range": [
+          5155329055,
+          5155363546
+        ]
+      },
+      {
+        "frame_id": "frame000202",
+        "member": "bowl/602_93517_186985/images/frame000202.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 5155792463,
+        "compress_size": 29917,
+        "file_size": 31076,
+        "crc32": 107094955,
+        "method": 8,
+        "byte_range": [
+          5155792463,
+          5155822921
+        ]
+      }
+    ]
+  },
+  "70_6185_14060": "pHash_band",
+  "70_5843_13630": "pHash_band",
+  "70_6077_13902": "pHash_band",
+  "70_6016_13838": "pHash_band",
+  "69_5505_12870": {
+    "status": "probed",
+    "hashes": [
+      [
+        3646252609218122370,
+        1305163620703378066,
+        673514531511179930
+      ],
+      [
+        7041680433254026114,
+        2439010427336969154,
+        2133327704976820938
+      ],
+      [
+        7184861823276197806,
+        6030553833164550095,
+        6031028854929534927
+      ]
+    ],
+    "digests": [
+      {
+        "frame_id": "frame000001",
+        "sha256": "f628c89e6c3f7d3f6cf1c95fe00c7ea03df1eb7c524b4ffb389949d9c3d43916"
+      },
+      {
+        "frame_id": "frame000030",
+        "sha256": "c8b659581b5fe5707283552145257691d877de6cc5401f6591e864575de56391"
+      },
+      {
+        "frame_id": "frame000058",
+        "sha256": "d6b47dc07c4594bb09edb4dcd880846cbffaa6e32021ab62ebfdda4171504376"
+      }
+    ],
+    "plan": [
+      {
+        "frame_id": "frame000001",
+        "member": "bowl/69_5505_12870/images/frame000001.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1590757103,
+        "compress_size": 11976,
+        "file_size": 12200,
+        "crc32": 2457188987,
+        "method": 8,
+        "byte_range": [
+          1590757103,
+          1590769620
+        ]
+      },
+      {
+        "frame_id": "frame000030",
+        "member": "bowl/69_5505_12870/images/frame000030.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1591069496,
+        "compress_size": 10346,
+        "file_size": 10594,
+        "crc32": 3967992263,
+        "method": 8,
+        "byte_range": [
+          1591069496,
+          1591080383
+        ]
+      },
+      {
+        "frame_id": "frame000058",
+        "member": "bowl/69_5505_12870/images/frame000058.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1591384095,
+        "compress_size": 11187,
+        "file_size": 11423,
+        "crc32": 3408204930,
+        "method": 8,
+        "byte_range": [
+          1591384095,
+          1591395823
+        ]
+      },
+      {
+        "frame_id": "frame000087",
+        "member": "bowl/69_5505_12870/images/frame000087.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1591719295,
+        "compress_size": 11754,
+        "file_size": 11965,
+        "crc32": 3685881102,
+        "method": 8,
+        "byte_range": [
+          1591719295,
+          1591731590
+        ]
+      },
+      {
+        "frame_id": "frame000116",
+        "member": "bowl/69_5505_12870/images/frame000116.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1592010379,
+        "compress_size": 10067,
+        "file_size": 10315,
+        "crc32": 3973285609,
+        "method": 8,
+        "byte_range": [
+          1592010379,
+          1592020987
+        ]
+      },
+      {
+        "frame_id": "frame000145",
+        "member": "bowl/69_5505_12870/images/frame000145.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1592323379,
+        "compress_size": 11161,
+        "file_size": 11382,
+        "crc32": 1342012061,
+        "method": 8,
+        "byte_range": [
+          1592323379,
+          1592335081
+        ]
+      },
+      {
+        "frame_id": "frame000173",
+        "member": "bowl/69_5505_12870/images/frame000173.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1592644201,
+        "compress_size": 10440,
+        "file_size": 10673,
+        "crc32": 2825274441,
+        "method": 8,
+        "byte_range": [
+          1592644201,
+          1592655182
+        ]
+      },
+      {
+        "frame_id": "frame000202",
+        "member": "bowl/69_5505_12870/images/frame000202.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1592936235,
+        "compress_size": 10102,
+        "file_size": 10345,
+        "crc32": 3557858775,
+        "method": 8,
+        "byte_range": [
+          1592936235,
+          1592946878
+        ]
+      }
+    ]
+  },
+  "70_6199_14076": "pHash_band",
+  "70_6246_14123": "pHash_band",
+  "69_5482_12843": {
+    "status": "probed",
+    "hashes": [
+      [
+        798155115890907416,
+        1806854775767496760,
+        4105933520722391352
+      ],
+      [
+        8655654160966339464,
+        4152195219477464000,
+        2134019722833267144
+      ],
+      [
+        4154891343925819960,
+        8348656291157842480,
+        4889975528647235600
+      ]
+    ],
+    "digests": [
+      {
+        "frame_id": "frame000001",
+        "sha256": "3670dfd7e683fb6765bb1e191dc21d889711e126d8592993a5b34b64296aef66"
+      },
+      {
+        "frame_id": "frame000030",
+        "sha256": "9c75a85ddd151f5701778ff63f632af8f43f15a35e29b430a646df4da2df48b1"
+      },
+      {
+        "frame_id": "frame000058",
+        "sha256": "f9710a0ed1f3486ec696a2ea1f3857a3d7e4f908e872c22359585a356070cfc9"
+      }
+    ],
+    "plan": [
+      {
+        "frame_id": "frame000001",
+        "member": "bowl/69_5482_12843/images/frame000001.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 15452761677,
+        "compress_size": 25931,
+        "file_size": 26083,
+        "crc32": 2246391955,
+        "method": 8,
+        "byte_range": [
+          15452761677,
+          15452788149
+        ]
+      },
+      {
+        "frame_id": "frame000030",
+        "member": "bowl/69_5482_12843/images/frame000030.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 15453388420,
+        "compress_size": 24699,
+        "file_size": 24846,
+        "crc32": 3721737109,
+        "method": 8,
+        "byte_range": [
+          15453388420,
+          15453413660
+        ]
+      },
+      {
+        "frame_id": "frame000058",
+        "member": "bowl/69_5482_12843/images/frame000058.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 15454000628,
+        "compress_size": 24589,
+        "file_size": 24728,
+        "crc32": 3896882398,
+        "method": 8,
+        "byte_range": [
+          15454000628,
+          15454025758
+        ]
+      },
+      {
+        "frame_id": "frame000087",
+        "member": "bowl/69_5482_12843/images/frame000087.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 15454665010,
+        "compress_size": 25618,
+        "file_size": 25766,
+        "crc32": 4197410605,
+        "method": 8,
+        "byte_range": [
+          15454665010,
+          15454691169
+        ]
+      },
+      {
+        "frame_id": "frame000116",
+        "member": "bowl/69_5482_12843/images/frame000116.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 15455316407,
+        "compress_size": 23562,
+        "file_size": 23711,
+        "crc32": 1844331288,
+        "method": 8,
+        "byte_range": [
+          15455316407,
+          15455340510
+        ]
+      },
+      {
+        "frame_id": "frame000145",
+        "member": "bowl/69_5482_12843/images/frame000145.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 15455979188,
+        "compress_size": 21249,
+        "file_size": 21397,
+        "crc32": 2066344153,
+        "method": 8,
+        "byte_range": [
+          15455979188,
+          15456000978
+        ]
+      },
+      {
+        "frame_id": "frame000173",
+        "member": "bowl/69_5482_12843/images/frame000173.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 15456612529,
+        "compress_size": 18330,
+        "file_size": 18506,
+        "crc32": 1984059399,
+        "method": 8,
+        "byte_range": [
+          15456612529,
+          15456631400
+        ]
+      },
+      {
+        "frame_id": "frame000202",
+        "member": "bowl/69_5482_12843/images/frame000202.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 15457239426,
+        "compress_size": 22860,
+        "file_size": 23016,
+        "crc32": 3468888198,
+        "method": 8,
+        "byte_range": [
+          15457239426,
+          15457262827
+        ]
+      }
+    ]
+  },
+  "70_6045_13868": "pHash_band",
+  "70_6080_13909": {
+    "status": "probed",
+    "hashes": [
+      [
+        7610631341290186148,
+        7610809461101192612,
+        8776133182530405764
+      ],
+      [
+        8727454778572826984,
+        8781779175475126688,
+        7627697549205184929
+      ],
+      [
+        6421611511676874088,
+        8763483302060239008,
+        7610528812643524768
+      ]
+    ],
+    "digests": [
+      {
+        "frame_id": "frame000001",
+        "sha256": "772a548ff3febc5a80f85e6e347934022da89f3af148715af8252c72a963e063"
+      },
+      {
+        "frame_id": "frame000030",
+        "sha256": "aed00a1de586328c23eab0df64b587100447f21ae9b67a3db74cc82d89c60ef8"
+      },
+      {
+        "frame_id": "frame000058",
+        "sha256": "a7cd28cb10d08a76e9cfe3fd23193dd70caf13e36de53cb771a8d5e2149845da"
+      }
+    ],
+    "plan": [
+      {
+        "frame_id": "frame000001",
+        "member": "bowl/70_6080_13909/images/frame000001.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 8535295982,
+        "compress_size": 18330,
+        "file_size": 18490,
+        "crc32": 1740473253,
+        "method": 8,
+        "byte_range": [
+          8535295982,
+          8535314853
+        ]
+      },
+      {
+        "frame_id": "frame000030",
+        "member": "bowl/70_6080_13909/images/frame000030.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 8535810041,
+        "compress_size": 17764,
+        "file_size": 17950,
+        "crc32": 4270755167,
+        "method": 8,
+        "byte_range": [
+          8535810041,
+          8535828346
+        ]
+      },
+      {
+        "frame_id": "frame000058",
+        "member": "bowl/70_6080_13909/images/frame000058.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 8536287850,
+        "compress_size": 17380,
+        "file_size": 17555,
+        "crc32": 767214252,
+        "method": 8,
+        "byte_range": [
+          8536287850,
+          8536305771
+        ]
+      },
+      {
+        "frame_id": "frame000087",
+        "member": "bowl/70_6080_13909/images/frame000087.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 8536806737,
+        "compress_size": 14233,
+        "file_size": 14432,
+        "crc32": 3670620543,
+        "method": 8,
+        "byte_range": [
+          8536806737,
+          8536821511
+        ]
+      },
+      {
+        "frame_id": "frame000116",
+        "member": "bowl/70_6080_13909/images/frame000116.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 8537294300,
+        "compress_size": 18317,
+        "file_size": 18489,
+        "crc32": 1232403652,
+        "method": 8,
+        "byte_range": [
+          8537294300,
+          8537313158
+        ]
+      },
+      {
+        "frame_id": "frame000145",
+        "member": "bowl/70_6080_13909/images/frame000145.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 8537790855,
+        "compress_size": 18937,
+        "file_size": 19094,
+        "crc32": 1503838497,
+        "method": 8,
+        "byte_range": [
+          8537790855,
+          8537810333
+        ]
+      },
+      {
+        "frame_id": "frame000173",
+        "member": "bowl/70_6080_13909/images/frame000173.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 8538299264,
+        "compress_size": 16674,
+        "file_size": 16857,
+        "crc32": 1198332393,
+        "method": 8,
+        "byte_range": [
+          8538299264,
+          8538316479
+        ]
+      },
+      {
+        "frame_id": "frame000202",
+        "member": "bowl/70_6080_13909/images/frame000202.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 8538834498,
+        "compress_size": 19890,
+        "file_size": 20053,
+        "crc32": 1826325956,
+        "method": 8,
+        "byte_range": [
+          8538834498,
+          8538854929
+        ]
+      }
+    ]
+  },
+  "69_5635_13020": {
+    "status": "probed",
+    "hashes": [
+      [
+        6419324717802344865,
+        8761196627583959425,
+        693086818152613249
+      ],
+      [
+        8761513114389602784,
+        8779213053385113984,
+        8781464715692736896
+      ],
+      [
+        7636527863987853344,
+        7636160506847187072,
+        2731950038861894784
+      ]
+    ],
+    "digests": [
+      {
+        "frame_id": "frame000001",
+        "sha256": "4a58effb955622c3155d70a8583c428f71d85ff583e4d599d15f8bb5e955fa79"
+      },
+      {
+        "frame_id": "frame000030",
+        "sha256": "f962c18057dc22e86bf20bf76e9c7a4d024b17a55a34497a9f7b2879326d2b1e"
+      },
+      {
+        "frame_id": "frame000058",
+        "sha256": "8ff901ea596f222b8fb7b750b4def01bd456f00bd6db675945b7588068f3456e"
+      }
+    ],
+    "plan": [
+      {
+        "frame_id": "frame000001",
+        "member": "bowl/69_5635_13020/images/frame000001.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1999040454,
+        "compress_size": 20777,
+        "file_size": 20932,
+        "crc32": 462631626,
+        "method": 8,
+        "byte_range": [
+          1999040454,
+          1999061772
+        ]
+      },
+      {
+        "frame_id": "frame000030",
+        "member": "bowl/69_5635_13020/images/frame000030.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 1999564722,
+        "compress_size": 21586,
+        "file_size": 21742,
+        "crc32": 387695646,
+        "method": 8,
+        "byte_range": [
+          1999564722,
+          1999586849
+        ]
+      },
+      {
+        "frame_id": "frame000058",
+        "member": "bowl/69_5635_13020/images/frame000058.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 2000057869,
+        "compress_size": 17258,
+        "file_size": 17434,
+        "crc32": 2812622471,
+        "method": 8,
+        "byte_range": [
+          2000057869,
+          2000075668
+        ]
+      },
+      {
+        "frame_id": "frame000087",
+        "member": "bowl/69_5635_13020/images/frame000087.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 2000572245,
+        "compress_size": 18393,
+        "file_size": 18557,
+        "crc32": 862722296,
+        "method": 8,
+        "byte_range": [
+          2000572245,
+          2000591179
+        ]
+      },
+      {
+        "frame_id": "frame000116",
+        "member": "bowl/69_5635_13020/images/frame000116.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 2001071205,
+        "compress_size": 17910,
+        "file_size": 18084,
+        "crc32": 1112933117,
+        "method": 8,
+        "byte_range": [
+          2001071205,
+          2001089656
+        ]
+      },
+      {
+        "frame_id": "frame000145",
+        "member": "bowl/69_5635_13020/images/frame000145.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 2001586755,
+        "compress_size": 16719,
+        "file_size": 16887,
+        "crc32": 3825646082,
+        "method": 8,
+        "byte_range": [
+          2001586755,
+          2001604015
+        ]
+      },
+      {
+        "frame_id": "frame000173",
+        "member": "bowl/69_5635_13020/images/frame000173.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 2002095713,
+        "compress_size": 18209,
+        "file_size": 18381,
+        "crc32": 86595112,
+        "method": 8,
+        "byte_range": [
+          2002095713,
+          2002114463
+        ]
+      },
+      {
+        "frame_id": "frame000202",
+        "member": "bowl/69_5635_13020/images/frame000202.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 2002626265,
+        "compress_size": 20171,
+        "file_size": 20320,
+        "crc32": 427369768,
+        "method": 8,
+        "byte_range": [
+          2002626265,
+          2002646977
+        ]
+      }
+    ]
+  },
+  "70_6056_13879": "pHash_band",
+  "70_6104_13932": {
+    "status": "probed",
+    "hashes": [
+      [
+        1884160343766628840,
+        1875650130344831400,
+        6563475259895210400
+      ],
+      [
+        1958892019741256040,
+        6451237006631397856,
+        9045204839954276832
+      ],
+      [
+        6424210912035895656,
+        6414922393497516256,
+        8761196489673150881
+      ]
+    ],
+    "digests": [
+      {
+        "frame_id": "frame000001",
+        "sha256": "bd8d7c179a8aed8d2d274898b223a91d4c216401433a866b514f78b9199931e9"
+      },
+      {
+        "frame_id": "frame000030",
+        "sha256": "a81e278f99008a3df03285d055e30e8c432dfaadd1df08c399170f6e37d64386"
+      },
+      {
+        "frame_id": "frame000058",
+        "sha256": "5848104c5cc4c0fe8a3c70f40f8b7e672083e77d6f606c9e6747009abc223add"
+      }
+    ],
+    "plan": [
+      {
+        "frame_id": "frame000001",
+        "member": "bowl/70_6104_13932/images/frame000001.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 1001663695,
+        "compress_size": 20157,
+        "file_size": 20309,
+        "crc32": 3174998044,
+        "method": 8,
+        "byte_range": [
+          1001663695,
+          1001684393
+        ]
+      },
+      {
+        "frame_id": "frame000030",
+        "member": "bowl/70_6104_13932/images/frame000030.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 1002187929,
+        "compress_size": 20232,
+        "file_size": 20392,
+        "crc32": 2751734159,
+        "method": 8,
+        "byte_range": [
+          1002187929,
+          1002208702
+        ]
+      },
+      {
+        "frame_id": "frame000058",
+        "member": "bowl/70_6104_13932/images/frame000058.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 1002709574,
+        "compress_size": 16772,
+        "file_size": 16950,
+        "crc32": 1987848169,
+        "method": 8,
+        "byte_range": [
+          1002709574,
+          1002726887
+        ]
+      },
+      {
+        "frame_id": "frame000087",
+        "member": "bowl/70_6104_13932/images/frame000087.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 1003259051,
+        "compress_size": 17258,
+        "file_size": 17442,
+        "crc32": 8475397,
+        "method": 8,
+        "byte_range": [
+          1003259051,
+          1003276850
+        ]
+      },
+      {
+        "frame_id": "frame000116",
+        "member": "bowl/70_6104_13932/images/frame000116.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 1003776641,
+        "compress_size": 19330,
+        "file_size": 19500,
+        "crc32": 1458271416,
+        "method": 8,
+        "byte_range": [
+          1003776641,
+          1003796512
+        ]
+      },
+      {
+        "frame_id": "frame000145",
+        "member": "bowl/70_6104_13932/images/frame000145.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 1004304622,
+        "compress_size": 19009,
+        "file_size": 19175,
+        "crc32": 2825284245,
+        "method": 8,
+        "byte_range": [
+          1004304622,
+          1004324172
+        ]
+      },
+      {
+        "frame_id": "frame000173",
+        "member": "bowl/70_6104_13932/images/frame000173.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 1004839249,
+        "compress_size": 16557,
+        "file_size": 16757,
+        "crc32": 2927195341,
+        "method": 8,
+        "byte_range": [
+          1004839249,
+          1004856347
+        ]
+      },
+      {
+        "frame_id": "frame000202",
+        "member": "bowl/70_6104_13932/images/frame000202.jpg",
+        "archive": "bowl_002.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_002.zip",
+        "local_header_offset": 1005376416,
+        "compress_size": 19418,
+        "file_size": 19575,
+        "crc32": 1455911066,
+        "method": 8,
+        "byte_range": [
+          1005376416,
+          1005396375
+        ]
+      }
+    ]
+  },
+  "70_5868_13700": {
+    "status": "probed",
+    "hashes": [
+      [
+        7149913932715994488,
+        7059947472076351864,
+        7197272024799504760
+      ],
+      [
+        7370697083586779928,
+        7379352301149027608,
+        7055163496716238136
+      ],
+      [
+        4851777136914542104,
+        4850932984159108664,
+        6292083731046300792
+      ]
+    ],
+    "digests": [
+      {
+        "frame_id": "frame000001",
+        "sha256": "745d5e127dee660029afe377122899d8b0a6fd55c8f01b6c8a6ba6ced6e808ab"
+      },
+      {
+        "frame_id": "frame000030",
+        "sha256": "8517f7a11e3f6e23dded3c9f9608bf470a2cbd0e17454699221273e119d8401f"
+      },
+      {
+        "frame_id": "frame000058",
+        "sha256": "4e695be60724e3035950a659408207241ef6502bc84670ea9153c0166655de15"
+      }
+    ],
+    "plan": [
+      {
+        "frame_id": "frame000001",
+        "member": "bowl/70_5868_13700/images/frame000001.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 6380404677,
+        "compress_size": 19053,
+        "file_size": 19216,
+        "crc32": 2257923943,
+        "method": 8,
+        "byte_range": [
+          6380404677,
+          6380424271
+        ]
+      },
+      {
+        "frame_id": "frame000030",
+        "member": "bowl/70_5868_13700/images/frame000030.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 6380962456,
+        "compress_size": 21712,
+        "file_size": 21879,
+        "crc32": 3786558670,
+        "method": 8,
+        "byte_range": [
+          6380962456,
+          6380984709
+        ]
+      },
+      {
+        "frame_id": "frame000058",
+        "member": "bowl/70_5868_13700/images/frame000058.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 6381488081,
+        "compress_size": 20711,
+        "file_size": 20865,
+        "crc32": 185629540,
+        "method": 8,
+        "byte_range": [
+          6381488081,
+          6381509333
+        ]
+      },
+      {
+        "frame_id": "frame000087",
+        "member": "bowl/70_5868_13700/images/frame000087.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 6382067632,
+        "compress_size": 15010,
+        "file_size": 15199,
+        "crc32": 2997100518,
+        "method": 8,
+        "byte_range": [
+          6382067632,
+          6382083183
+        ]
+      },
+      {
+        "frame_id": "frame000116",
+        "member": "bowl/70_5868_13700/images/frame000116.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 6382645508,
+        "compress_size": 23213,
+        "file_size": 23366,
+        "crc32": 3705046852,
+        "method": 8,
+        "byte_range": [
+          6382645508,
+          6382669262
+        ]
+      },
+      {
+        "frame_id": "frame000145",
+        "member": "bowl/70_5868_13700/images/frame000145.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 6383213065,
+        "compress_size": 18668,
+        "file_size": 18810,
+        "crc32": 3293308771,
+        "method": 8,
+        "byte_range": [
+          6383213065,
+          6383232274
+        ]
+      },
+      {
+        "frame_id": "frame000173",
+        "member": "bowl/70_5868_13700/images/frame000173.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 6383791724,
+        "compress_size": 17832,
+        "file_size": 18013,
+        "crc32": 2825239136,
+        "method": 8,
+        "byte_range": [
+          6383791724,
+          6383810097
+        ]
+      },
+      {
+        "frame_id": "frame000202",
+        "member": "bowl/70_5868_13700/images/frame000202.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 6384384380,
+        "compress_size": 22820,
+        "file_size": 22970,
+        "crc32": 1501924252,
+        "method": 8,
+        "byte_range": [
+          6384384380,
+          6384407741
+        ]
+      }
+    ]
+  },
+  "69_5661_13051": {
+    "status": "probed",
+    "hashes": [
+      [
+        2765766086373046760,
+        442999669200937449,
+        443033755673993633
+      ],
+      [
+        3919514698333448696,
+        1596492924145002976,
+        1587419892709982688
+      ],
+      [
+        2190686593421293624,
+        6352012650302814448,
+        8725273037460353264
+      ]
+    ],
+    "digests": [
+      {
+        "frame_id": "frame000001",
+        "sha256": "e2adc3b1e3f6d50b56823ffbcd10b3456d75b63f82a97de24f1decba0a5ca247"
+      },
+      {
+        "frame_id": "frame000030",
+        "sha256": "9e2cdd20d576ceb591c88c94d116d2f3ae53a02b356f816892efe39c0f911852"
+      },
+      {
+        "frame_id": "frame000058",
+        "sha256": "97f49c6ce076171eded25b0779c0e0a43f2e33833f719b38bffd6d4115c79ddc"
+      }
+    ],
+    "plan": [
+      {
+        "frame_id": "frame000001",
+        "member": "bowl/69_5661_13051/images/frame000001.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 17918879284,
+        "compress_size": 19052,
+        "file_size": 19218,
+        "crc32": 3509730961,
+        "method": 8,
+        "byte_range": [
+          17918879284,
+          17918898877
+        ]
+      },
+      {
+        "frame_id": "frame000030",
+        "member": "bowl/69_5661_13051/images/frame000030.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 17919373768,
+        "compress_size": 19300,
+        "file_size": 19458,
+        "crc32": 3141352636,
+        "method": 8,
+        "byte_range": [
+          17919373768,
+          17919393609
+        ]
+      },
+      {
+        "frame_id": "frame000058",
+        "member": "bowl/69_5661_13051/images/frame000058.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 17919854624,
+        "compress_size": 17308,
+        "file_size": 17474,
+        "crc32": 1528064793,
+        "method": 8,
+        "byte_range": [
+          17919854624,
+          17919872473
+        ]
+      },
+      {
+        "frame_id": "frame000087",
+        "member": "bowl/69_5661_13051/images/frame000087.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 17920329791,
+        "compress_size": 17780,
+        "file_size": 17952,
+        "crc32": 2450924523,
+        "method": 8,
+        "byte_range": [
+          17920329791,
+          17920348112
+        ]
+      },
+      {
+        "frame_id": "frame000116",
+        "member": "bowl/69_5661_13051/images/frame000116.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 17920812173,
+        "compress_size": 15684,
+        "file_size": 15872,
+        "crc32": 2461773798,
+        "method": 8,
+        "byte_range": [
+          17920812173,
+          17920828398
+        ]
+      },
+      {
+        "frame_id": "frame000145",
+        "member": "bowl/69_5661_13051/images/frame000145.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 17921298250,
+        "compress_size": 14311,
+        "file_size": 14493,
+        "crc32": 3235512652,
+        "method": 8,
+        "byte_range": [
+          17921298250,
+          17921313102
+        ]
+      },
+      {
+        "frame_id": "frame000173",
+        "member": "bowl/69_5661_13051/images/frame000173.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 17921760948,
+        "compress_size": 17552,
+        "file_size": 17725,
+        "crc32": 739060394,
+        "method": 8,
+        "byte_range": [
+          17921760948,
+          17921779041
+        ]
+      },
+      {
+        "frame_id": "frame000202",
+        "member": "bowl/69_5661_13051/images/frame000202.jpg",
+        "archive": "bowl_001.zip",
+        "archive_url": "https://dl.fbaipublicfiles.com/co3dv2_231130/bowl_001.zip",
+        "local_header_offset": 17922263438,
+        "compress_size": 19263,
+        "file_size": 19423,
+        "crc32": 4122547540,
+        "method": 8,
+        "byte_range": [
+          17922263438,
+          17922283242
+        ]
+      }
+    ]
+  }
+}

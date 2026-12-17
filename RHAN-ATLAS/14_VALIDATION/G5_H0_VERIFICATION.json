@@ -1,0 +1,56 @@
+{
+  "candidate": "RHAN-ATLAS/14_VALIDATION/G5_H0_FREEZE_CANDIDATE.json",
+  "candidate_root": "fab2fa6bd5c1489f1bb948b8d192c4d02ea2e5171ae743fe9d5dcf85da1c7aad",
+  "checks": {
+    "byte_identical_rebuild": {
+      "pass": true
+    },
+    "candidate_root": {
+      "pass": true,
+      "recomputed": "fab2fa6bd5c1489f1bb948b8d192c4d02ea2e5171ae743fe9d5dcf85da1c7aad",
+      "recorded": "fab2fa6bd5c1489f1bb948b8d192c4d02ea2e5171ae743fe9d5dcf85da1c7aad"
+    },
+    "input_hashes": {
+      "exposure_classification": {
+        "actual": "088d206c3086e0045ea622c77cdba8a60cf1815f2bdfe3a1e183c3a2446105e6",
+        "pass": true,
+        "path": "RHAN-ATLAS/14_VALIDATION/G5_SEQUENCE_EXPOSURE_CLASSIFICATION.json",
+        "recorded": "088d206c3086e0045ea622c77cdba8a60cf1815f2bdfe3a1e183c3a2446105e6"
+      },
+      "inventory": {
+        "actual": "4b1b54dd01141270672a6da12b04aa19a1a926adf018dd19510680c54b4c5a09",
+        "pass": true,
+        "path": "research/stage1d_m1_approval_capacity_v1/co3d_exact_sequence_inventory.csv",
+        "recorded": "4b1b54dd01141270672a6da12b04aa19a1a926adf018dd19510680c54b4c5a09"
+      },
+      "quarantine_registry": {
+        "actual": "e92f98f4fdff0808416294b32110f8b18e92143ac378f12b033449f07c3593f3",
+        "pass": true,
+        "path": "RHAN-ATLAS/14_VALIDATION/G5_QUARANTINE_REGISTRY.json",
+        "recorded": "e92f98f4fdff0808416294b32110f8b18e92143ac378f12b033449f07c3593f3"
+      }
+    },
+    "per_category_ranking": {
+      "pass": true
+    },
+    "population": {
+      "pass": true,
+      "primary": 316,
+      "sensitivity": 194
+    },
+    "ranking": {
+      "pass": true,
+      "recomputed_sha256": "86154c441a88d8e5084a08989857daad7de3cfa99b753b7bbf84dd8f68191c8a",
+      "recorded_sha256": "86154c441a88d8e5084a08989857daad7de3cfa99b753b7bbf84dd8f68191c8a"
+    },
+    "seed_and_salt": {
+      "pass": true,
+      "salt": "h0-category-stratified-random-rank-v1",
+      "seed": 20261129
+    }
+  },
+  "date": "2026-11-29",
+  "schema": "rhan-atlas/g5-h0-verification/v1",
+  "scope": "Recomputed the full per-category ranking from the recorded pool manifest, reserve list, salt, seed and timestamp. The separate owner sign-off sheet OWNER-SIGN-OFF-H0-2026-11-29 is recorded and valid (signed 2026-11-29T01:55:00Z). This JSON remains frozen:false by verifier design; frozen:true is not required to establish the signature. This does not appoint a custodian, and does not seal or reserve anything.",
+  "status": "VERIFIED_REPRODUCIBLE_SIGNED"
+}

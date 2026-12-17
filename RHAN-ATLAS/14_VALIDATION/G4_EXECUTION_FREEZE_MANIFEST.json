@@ -1,0 +1,27 @@
+{
+  "freeze_date": "2026-12-04",
+  "proposal_contract": "ADR-017 Option A (posterior)",
+  "particles": 512,
+  "t1_target": 1000,
+  "t2_target": 1000,
+  "seed_base_t1": 20260426,
+  "seed_base_t2": 20260427,
+  "ess_fraction_default": 0.5,
+  "thresholds": {
+    "per_det_kl_median": 0.01,
+    "per_det_kl_p95": 0.05,
+    "per_det_kl_p99": 0.1
+  },
+  "artifacts": {
+    "rhan_atlas/belief/filter.py": "017321737f7e3d67d318a68972d6fd00a5dd64ea85954057e92c5311d53cd22b",
+    "rhan_atlas/inference/weights.py": "5951a3948f33d68e69580ffb2be98c51af4ea28baf18f045e92a4cdea3b2aaf7",
+    "rhan_atlas/config/runtime.py": "92fce9267646aa4975a74544b881f5fa94de4d651acf8631404b3497f12627d6",
+    "rhan_atlas/inference/resample.py": "1f1ad0eea1894536f0d5a22e51e27c64038f6992c4958c4ab40c56f36d273f15",
+    "rhan_atlas/verification/flrbpf_reference.py": "dff6fea78691ac4f4691a9974648b7212ad5172b27fb69839b33d63523aedc41",
+    "RHAN-ATLAS/14_VALIDATION/harness/g4_flrbpf_kl.py": "0ac7b4bcd3939ce4ef4a9ce511ab9ccdd3ebef883e84070b759e047bcf337869",
+    "RHAN-ATLAS/05_PROBABILISTIC_INFERENCE/IMPORTANCE_WEIGHTING.md": "fcc72b3cedb4dca07e764f1c250c66c63dab547fc1bad7596358edd36610127f",
+    "RHAN-ATLAS/16_ARCHITECTURE_DECISIONS/ADR_017_ASSIGNMENT_PROPOSAL_CONTRACT.md": "47cf12f1031ae2b180b34cf6b6b8366822c06e5dad3647dc394f54c7627e32e3",
+    "tests/test_rhan_atlas_c1_probabilistic.py": "efdbd768213ac66a68d3d110f3e117c5bbb89bdf26ac6360e7cdf0f9c1be27ac",
+    "tests/test_rhan_atlas_g4_regression.py": "17bb79d875daa337ce23fc29c3ddac8a68f5e2a5ec357ed6fc060b9d240b12d7"
+  }
+}

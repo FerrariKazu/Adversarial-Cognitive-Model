@@ -1,0 +1,60 @@
+{
+  "schema": "rhan-atlas/r4f-c-checkpoint-inventory/v1",
+  "status": "ACTUAL",
+  "checkpoints": [
+    {
+      "arm": "B_no_canvas",
+      "seed": 20261203,
+      "checkpoint": "checkpoints/r4f_c/B_no_canvas__seed20261203.pt",
+      "sha256": "7562320f83c0e10d3ded243bbbb2999c33a31bd06cbbfe21addc2e17cd63d84a"
+    },
+    {
+      "arm": "B_no_canvas",
+      "seed": 20261204,
+      "checkpoint": "checkpoints/r4f_c/B_no_canvas__seed20261204.pt",
+      "sha256": "a072f6c0decd2ceb683fd9147808e1e77f7529d7f476c6d8a2c91eddff33ed5f"
+    },
+    {
+      "arm": "B_no_canvas",
+      "seed": 20261205,
+      "checkpoint": "checkpoints/r4f_c/B_no_canvas__seed20261205.pt",
+      "sha256": "e561230c0e1b5561868bbd3a3405723e950b6791b1d84acd311f527c15c43893"
+    },
+    {
+      "arm": "D_gated_canvas",
+      "seed": 20261203,
+      "checkpoint": "checkpoints/r4f_c/D_gated_canvas__seed20261203.pt",
+      "sha256": "006e000b5d3ac85a7daf00beb94e3ef8df095250fc60060a13204fde680ee8bb"
+    },
+    {
+      "arm": "D_gated_canvas",
+      "seed": 20261204,
+      "checkpoint": "checkpoints/r4f_c/D_gated_canvas__seed20261204.pt",
+      "sha256": "99f5557e0c593c1d80769a33df78cc3f82037f0d95f16dbc917f6f9a3996ed92"
+    },
+    {
+      "arm": "D_gated_canvas",
+      "seed": 20261205,
+      "checkpoint": "checkpoints/r4f_c/D_gated_canvas__seed20261205.pt",
+      "sha256": "8c60db286376be79e221b026bd7305742f8c7064a0dcfa5bdc140ac597491068"
+    },
+    {
+      "arm": "E_evidence_memory",
+      "seed": 20261203,
+      "checkpoint": "checkpoints/r4f_c/E_evidence_memory__seed20261203.pt",
+      "sha256": "d3849ce33f96e5d1dbd485a60329b4eca781d2ce6c244fca170701fe20934605"
+    },
+    {
+      "arm": "E_evidence_memory",
+      "seed": 20261204,
+      "checkpoint": "checkpoints/r4f_c/E_evidence_memory__seed20261204.pt",
+      "sha256": "638610c36687eb6a866c0f812e99f67d75a0264c508cc5d7d71a894ce515bad6"
+    },
+    {
+      "arm": "E_evidence_memory",
+      "seed": 20261205,
+      "checkpoint": "checkpoints/r4f_c/E_evidence_memory__seed20261205.pt",
+      "sha256": "f2ea9ea97829d95976575a8678618b4d28dbbf0d6fd36d72b18639da76214663"
+    }
+  ]
+}

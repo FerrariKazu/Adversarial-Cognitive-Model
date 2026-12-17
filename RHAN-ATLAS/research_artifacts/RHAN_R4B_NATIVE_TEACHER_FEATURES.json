@@ -1,0 +1,21 @@
+{
+  "schema": "rhan-atlas/r4b-native-teacher-features/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-01",
+  "backbone": "dinov2-vitb14",
+  "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+  "preprocess": "resize short side 518 bicubic center-crop 518x518, imagenet normalize",
+  "layer": 12,
+  "target_shape": [
+    37,
+    37,
+    768
+  ],
+  "n_train_frames": 64,
+  "n_eval_frames": 16,
+  "n_train_seqs": 16,
+  "n_eval_seqs": 4,
+  "standardization": "per-position (37x37) per-channel (768) z-score from train teachers",
+  "frames_total": 80,
+  "frames_per_seq": 4
+}

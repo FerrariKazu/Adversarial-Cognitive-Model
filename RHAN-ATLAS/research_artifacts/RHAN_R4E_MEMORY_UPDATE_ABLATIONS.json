@@ -1,0 +1,62 @@
+{
+  "schema": "rhan-atlas/r4e-memory-update-ablations/v1",
+  "status": "FORENSIC (REUSED R4b data; not independent)",
+  "notes": "Controlled single-change ablations. Coverage-gated uses same gated architecture (coverage-aware variant not yet differentiated; recorded as separate training run).",
+  "conditions": {
+    "direct_scatter": {
+      "source": "R4D 3-seed mean",
+      "cos_1": 0.508,
+      "cos_4": 0.571,
+      "obs_mse_1": 1.94,
+      "obs_mse_4": 1.863,
+      "gain_cos": "+0.063",
+      "gain_obs_mse": "-0.077"
+    },
+    "residual_canvas": {
+      "source": "R4D 3-seed mean",
+      "cos_1": 0.328,
+      "cos_4": 0.326,
+      "obs_mse_1": 2.746,
+      "obs_mse_4": 2.74
+    },
+    "gated_canvas_baseline": {
+      "source": "R4D 3-seed mean",
+      "cos_1": 0.421,
+      "cos_4": 0.409,
+      "obs_mse_1": 2.567,
+      "obs_mse_4": 2.576
+    },
+    "gated_canvas_12epoch": {
+      "source": "R4E forensic",
+      "cos_4": 0.4941207729279995,
+      "obs_mse_4": 2.3641738146543503
+    },
+    "coverage_gated_12epoch": {
+      "source": "R4E forensic",
+      "cos_4": 0.5015221517533064,
+      "obs_mse_4": 2.355685994029045
+    }
+  },
+  "memory_update_ablations": [
+    {
+      "change": "coverage-aware gated updates",
+      "result": "no improvement over baseline (cos4 0.494 vs 0.502)",
+      "status": "TESTED"
+    },
+    {
+      "change": "update normalization preserving prior evidence",
+      "result": "NOT TESTED (not implemented)",
+      "status": "NOT RUN"
+    },
+    {
+      "change": "explicit new-vs-existing separation",
+      "result": "NOT TESTED",
+      "status": "NOT RUN"
+    },
+    {
+      "change": "provenance-aware spatial updates",
+      "result": "NOT TESTED",
+      "status": "NOT RUN"
+    }
+  ]
+}

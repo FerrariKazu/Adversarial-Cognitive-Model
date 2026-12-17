@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/evidence_group.schema.json",
+  "title": "EvidenceGroup",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "group_id",
+    "factor_ids",
+    "proposition",
+    "joint_model",
+    "dependence",
+    "calibration_version",
+    "version",
+    "sensitivity"
+  ],
+  "properties": {
+    "group_id": {"type": "string", "minLength": 1},
+    "factor_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "proposition": {"type": "string", "minLength": 1},
+    "joint_model": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["model_id", "family", "parameters", "verified"],
+      "properties": {
+        "model_id": {"type": "string", "minLength": 1},
+        "family": {"enum": ["gaussian_copula", "shared_latent", "explicit_joint_table"]},
+        "parameters": {"type": "object"},
+        "verified": {"type": "boolean"}
+      }
+    },
+    "dependence": {
+      "enum": [
+        "independent",
+        "exact_duplicate",
+        "same_acquisition",
+        "same_session",
+        "same_source",
+        "shared_latent",
+        "near_duplicate",
+        "unknown"
+      ]
+    },
+    "calibration_version": {"type": ["string", "null"], "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "sensitivity": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "candidates",
+        "posterior_range",
+        "decision_invariance",
+        "authoritative_single_posterior",
+        "independent_is_default"
+      ],
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rho", "posterior_summary", "log_marginal"],
+            "properties": {
+              "rho": {"type": "number", "minimum": 0, "maximum": 1},
+              "posterior_summary": {"type": "object"},
+              "log_marginal": {"type": "number"}
+            }
+          }
+        },
+        "posterior_range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": {"type": "number"},
+            "max": {"type": "number"}
+          }
+        },
+        "decision_invariance": {"enum": ["INVARIANT", "SENSITIVE", "NOT_EVALUATED"]},
+        "authoritative_single_posterior": {"const": false},
+        "independent_is_default": {"const": false}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"dependence": {"const": "unknown"}}, "required": ["dependence"]},
+      "then": {
+        "properties": {
+          "joint_model": {"type": "null"},
+          "sensitivity": {"type": "object"}
+        }
+      }
+    }
+  ]
+}

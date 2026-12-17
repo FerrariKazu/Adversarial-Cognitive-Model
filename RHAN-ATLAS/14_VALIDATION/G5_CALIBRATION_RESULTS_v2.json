@@ -1,0 +1,75 @@
+{
+  "artifact_sha256": "2c23f2b8f442a9b38449d88ecc24e19181a0bd1cf48a45b7e47fbe1be943b0d9",
+  "calibration_population": {
+    "calibration_sequence_ids_sha256": "f51c0e4d733f30e7ebf9d2b91dc0a8464d0bd0f432b82fd9a8a5704af067851f",
+    "frames": 80,
+    "sequences": 20,
+    "source_manifest": "RHAN-ATLAS/14_VALIDATION/G5_DEV_SPLIT_MANIFEST.json"
+  },
+  "candidate_checkpoint_hash": "1126ed94032f169cf14bb6e5d55b92ad8279fbcb7b038d48724d7aa091d90a80",
+  "guard_fix": "rhan_atlas/training/detector.py fit_validation_temperature now accepts calibration_sequence_ids + sequence_ids for fail-closed membership.",
+  "invalid_artifact_preserved": {
+    "classification": "INVALID_FOR_G5_CONFIRMATORY_CALIBRATION",
+    "file": "RHAN-ATLAS/14_VALIDATION/G5_RHAN_CALIBRATION_RESULTS.json",
+    "reason": "Fitted on union of 20 calibration + 20 pilot sequences (160 frames) using frame-level all-positive labels; violates calibration/pilot separation and degenerate labels.",
+    "status_recorded": "CALIBRATED",
+    "temperature": 68.4268528961233,
+    "validation_frames": 160
+  },
+  "label_interpretations": {
+    "A_per_query_iou_threshold": {
+      "description": "label=1 if query predicted box IoU>=0.5 with frame GT (no one-to-one matching)",
+      "metrics_after": {
+        "nll": 0.6882951481061749,
+        "brier": 0.2475809351542168,
+        "ece_10bin": 0.006254118212740967,
+        "mean_confidence": 0.450972444287259,
+        "accuracy_iou50": 0.4572265625
+      },
+      "metrics_before": {
+        "nll": 1.024664623435134,
+        "brier": 0.3575629348576613,
+        "ece_10bin": 0.33484657835252873,
+        "mean_confidence": 0.12237998414747134,
+        "accuracy_iou50": 0.4572265625
+      },
+      "positive_rate": 0.4572265625,
+      "positives": 2341,
+      "temperature": 10.08301446542394,
+      "verdict": "CORRECTED: repo optimizer (max_iter=200) converges to T~10.083 (not 1.0). Earlier T=1.0 with identical before/after metrics was a non-fit. NLL 1.0247->0.6883, Brier and ECE improve. Label semantics still owner decision. Note: at T~10.08, mean confidence (0.451) ~ positive rate (0.457); calibrated scores are nearly constant, evidence against interp A as a calibration target."
+    },
+    "B_one_to_one_matching": {
+      "description": "label=1 if query is in matched_pred_indices from frozen evaluator match_detections (IoU>=0.5, one-to-one, max cardinality then total IoU)",
+      "metrics_after": {
+        "accuracy_iou50": 0.0126953125,
+        "brier": 0.012379911515858641,
+        "ece_10bin": 0.0007350020222368168,
+        "mean_confidence": 0.011960310477763183,
+        "nll": 0.06269144141998131
+      },
+      "metrics_before": {
+        "accuracy_iou50": 0.0126953125,
+        "brier": 0.024314105325838144,
+        "ece_10bin": 0.10968467121719581,
+        "mean_confidence": 0.1223799837171958,
+        "nll": 0.15312573019010223
+      },
+      "positive_rate": 0.0126953125,
+      "positives": 65,
+      "temperature": 0.4408967428524343,
+      "verdict": "T=0.4409; NLL 0.1531->0.0627, Brier and ECE improve. Requires owner decision."
+    }
+  },
+  "optimizer": {
+    "bounds": "none (unchanged; document if boundary hit)",
+    "deterministic": "LBFGS deterministic given inputs; seed not applicable to optimizer but data order fixed by manifest",
+    "lr": 0.1,
+    "max_iter": 200,
+    "method": "LBFGS on log_temperature",
+    "seed": "none recorded (gap)"
+  },
+  "owner_decision_required": "Which query-to-GT matching defines the calibration target (A vs B vs soft-IoU). Not resolved.",
+  "schema": "rhan-atlas/g5-calibration-repair/v1",
+  "status": "EXPLORATORY_NOT_CONFIRMATORY_LABEL_SEMANTICS_UNRESOLVED_V2_INTERP_A_CORRECTED",
+  "correction_note": "Task 4 of G5 follow-up checks found interpretation A T=1.0 was a non-fit. Repo optimizer with max_iter=200 converges to T~10.08. Original G5_CALIBRATION_RESULTS.json preserved (sha256 13a969d1...). Float-ties check (Task 5 addendum) confirms AP50 invariant under T in {1,0.44,10,68}."
+}

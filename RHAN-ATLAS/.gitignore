@@ -1,0 +1,26 @@
+# RHAN-ATLAS: exclude heavy / non-doc artifacts from git
+node_modules/
+**/.git/
+*.7z
+*.zip
+*.tar.gz
+*.tar
+*.pth
+*.npy
+*.pkl
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
+*.pdf
+# files larger than GitHub's 100MB hard limit are excluded via git (see commit note)
+
+# large audit artifact over GitHub 100MB limit
+14_VALIDATION/G5_NEAR_DUPLICATE_AUDIT.json
+
+# nested repo and build output
+research_artifacts/MulMON_REPRODUCTION/
+rhan-system-architecture-specification/dist/
+rhan-system-architecture-specification/.vercel/

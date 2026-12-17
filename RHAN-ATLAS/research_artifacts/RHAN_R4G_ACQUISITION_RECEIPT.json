@@ -1,0 +1,1981 @@
+{
+ "schema": "rhan-atlas/r4g-mask-acquisition/v1",
+ "generated_at_utc": "2026-12-03T01:38:52.862014+00:00",
+ "sequences": [
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "589_88111_174224",
+   "archive": "apple_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "350_36672_68063",
+   "archive": "apple_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "41_1977_6052",
+   "archive": "apple_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "624_103390_207526",
+   "archive": "apple_006.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "523_75442_147275",
+   "archive": "apple_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "272_29080_57804",
+   "archive": "apple_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "606_94860_190637",
+   "archive": "apple_006.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "612_97760_196533",
+   "archive": "apple_006.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "350_36623_66857",
+   "archive": "apple_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "apple",
+   "sequence_id": "360_37857_72528",
+   "archive": "apple_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "210_22197_44976",
+   "archive": "apple_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "506_73013_142017",
+   "archive": "apple_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "350_36691_68250",
+   "archive": "apple_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "501_71936_139989",
+   "archive": "apple_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "210_22201_45657",
+   "archive": "apple_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "39_1773_5183",
+   "archive": "apple_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "555_79776_154886",
+   "archive": "apple_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "342_35810_65026",
+   "archive": "apple_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "610_97135_194908",
+   "archive": "apple_006.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "apple",
+   "sequence_id": "96_10748_18781",
+   "archive": "apple_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "577_85143_168651",
+   "archive": "banana_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "589_88437_176469",
+   "archive": "banana_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "436_62198_122772",
+   "archive": "banana_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "612_97766_196580",
+   "archive": "banana_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "438_62665_123997",
+   "archive": "banana_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "434_61741_121724",
+   "archive": "banana_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "601_92874_186074",
+   "archive": "banana_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "618_100293_200696",
+   "archive": "banana_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "438_62726_124765",
+   "archive": "banana_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "banana",
+   "sequence_id": "586_87394_173021",
+   "archive": "banana_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "581_86422_171721",
+   "archive": "banana_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "589_88559_177355",
+   "archive": "banana_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "436_62174_122632",
+   "archive": "banana_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "612_97770_196578",
+   "archive": "banana_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "49_2831_7772",
+   "archive": "banana_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "598_91648_181899",
+   "archive": "banana_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "51_3064_8521",
+   "archive": "banana_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "614_98575_198347",
+   "archive": "banana_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "583_86725_172322",
+   "archive": "banana_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "banana",
+   "sequence_id": "45_2367_6753",
+   "archive": "banana_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "581_86305_171336",
+   "archive": "bottle_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "612_97512_195697",
+   "archive": "bottle_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "575_84372_166620",
+   "archive": "bottle_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "42_2091_6409",
+   "archive": "bottle_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "614_98710_198518",
+   "archive": "bottle_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "581_86259_171237",
+   "archive": "bottle_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "581_86126_170482",
+   "archive": "bottle_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "579_85898_170152",
+   "archive": "bottle_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "46_2487_7392",
+   "archive": "bottle_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bottle",
+   "sequence_id": "38_1708_5100",
+   "archive": "bottle_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "614_98712_198526",
+   "archive": "bottle_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "579_85869_170127",
+   "archive": "bottle_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "579_85957_170333",
+   "archive": "bottle_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "618_100641_201606",
+   "archive": "bottle_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "586_87365_172889",
+   "archive": "bottle_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "620_101050_202394",
+   "archive": "bottle_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "601_92939_186579",
+   "archive": "bottle_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "624_103126_207206",
+   "archive": "bottle_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "592_89383_179809",
+   "archive": "bottle_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bottle",
+   "sequence_id": "589_88126_174263",
+   "archive": "bottle_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "69_5698_13110",
+   "archive": "bowl_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "70_6098_13927",
+   "archive": "bowl_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "70_6257_14134",
+   "archive": "bowl_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "70_6235_14112",
+   "archive": "bowl_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "69_5648_13035",
+   "archive": "bowl_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "70_6217_14093",
+   "archive": "bowl_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "69_5665_13054",
+   "archive": "bowl_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "70_5918_13733",
+   "archive": "bowl_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "70_6039_13862",
+   "archive": "bowl_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "bowl",
+   "sequence_id": "70_6014_13836",
+   "archive": "bowl_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bowl",
+   "sequence_id": "70_5935_13752",
+   "archive": "bowl_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bowl",
+   "sequence_id": "69_5583_12959",
+   "archive": "bowl_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bowl",
+   "sequence_id": "70_6037_13860",
+   "archive": "bowl_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bowl",
+   "sequence_id": "70_6155_14016",
+   "archive": "bowl_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bowl",
+   "sequence_id": "69_5482_12843",
+   "archive": "bowl_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "bowl",
+   "sequence_id": "602_93517_186985",
+   "archive": "bowl_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "401_51901_101699",
+   "archive": "cake_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "622_102057_204677",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "618_100648_201522",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "373_41511_82874",
+   "archive": "cake_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "620_101103_202699",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "407_54920_106132",
+   "archive": "cake_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "386_46180_92276",
+   "archive": "cake_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "624_103398_207541",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "430_60638_118166",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cake",
+   "sequence_id": "420_58336_112942",
+   "archive": "cake_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "614_98737_198560",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "444_63795_125983",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "420_58304_112833",
+   "archive": "cake_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "424_59174_115048",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "407_55081_106812",
+   "archive": "cake_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "432_61284_120596",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "380_45232_90461",
+   "archive": "cake_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "379_44742_89291",
+   "archive": "cake_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "377_43434_86430",
+   "archive": "cake_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cake",
+   "sequence_id": "426_59786_116444",
+   "archive": "cake_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "620_101033_202210",
+   "archive": "cup_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "46_2529_7456",
+   "archive": "cup_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "44_2241_6750",
+   "archive": "cup_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "610_97170_195041",
+   "archive": "cup_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "586_87455_173418",
+   "archive": "cup_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "592_89339_179651",
+   "archive": "cup_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "612_97580_195864",
+   "archive": "cup_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "46_2559_7500",
+   "archive": "cup_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "604_94061_188196",
+   "archive": "cup_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "cup",
+   "sequence_id": "598_91943_182701",
+   "archive": "cup_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "604_93840_187254",
+   "archive": "cup_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "612_97531_195748",
+   "archive": "cup_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "34_1440_4478",
+   "archive": "cup_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "31_1364_4189",
+   "archive": "cup_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "612_97619_195942",
+   "archive": "cup_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "38_1701_5090",
+   "archive": "cup_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "589_88581_177531",
+   "archive": "cup_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "391_47256_93993",
+   "archive": "cup_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "386_46253_92255",
+   "archive": "cup_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "cup",
+   "sequence_id": "618_100542_201218",
+   "archive": "cup_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "426_59675_115603",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "372_41015_81652",
+   "archive": "donut_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "428_60173_117157",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "392_47523_94521",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "409_55549_107308",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "614_98647_198444",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "374_41902_83675",
+   "archive": "donut_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "369_40220_78811",
+   "archive": "donut_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "385_45515_91098",
+   "archive": "donut_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "donut",
+   "sequence_id": "369_40265_78962",
+   "archive": "donut_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "368_39845_77797",
+   "archive": "donut_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "391_47032_93657",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "374_42069_84146",
+   "archive": "donut_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "391_46893_93395",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "378_44040_87789",
+   "archive": "donut_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "434_61642_120955",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "410_55717_107376",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "579_85712_169388",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "416_57504_111728",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "donut",
+   "sequence_id": "624_102915_206940",
+   "archive": "donut_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "501_72018_140085",
+   "archive": "orange_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "391_47120_93795",
+   "archive": "orange_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "380_45047_90127",
+   "archive": "orange_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "387_46837_93181",
+   "archive": "orange_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "39_1756_5203",
+   "archive": "orange_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "620_101629_204007",
+   "archive": "orange_006.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "339_35112_63192",
+   "archive": "orange_002.zip",
+   "frames_expected": 8,
+   "mask_files": 0,
+   "missing": [
+    "frame000001",
+    "frame000019",
+    "frame000037",
+    "frame000055",
+    "frame000072",
+    "frame000091",
+    "frame000119",
+    "frame000143"
+   ],
+   "status": "MISSING:8"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "395_49045_97006",
+   "archive": "orange_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "375_42408_84868",
+   "archive": "orange_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "orange",
+   "sequence_id": "353_37447_70483",
+   "archive": "orange_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "45_2376_6842",
+   "archive": "orange_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "394_48522_95996",
+   "archive": "orange_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "386_45914_91955",
+   "archive": "orange_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "393_48226_95600",
+   "archive": "orange_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "387_46499_92716",
+   "archive": "orange_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "506_72964_141821",
+   "archive": "orange_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "442_63476_125453",
+   "archive": "orange_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "581_86409_171687",
+   "archive": "orange_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "47_2680_7554",
+   "archive": "orange_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "orange",
+   "sequence_id": "618_100575_201293",
+   "archive": "orange_006.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "370_40628_80600",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "403_53254_103869",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "563_81320_160856",
+   "archive": "sandwich_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "392_47517_94509",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "414_56863_109906",
+   "archive": "sandwich_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "426_59692_115671",
+   "archive": "sandwich_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "620_101242_203021",
+   "archive": "sandwich_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "378_44216_88152",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "369_40282_79373",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "sandwich",
+   "sequence_id": "400_51523_101473",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "386_46261_92281",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "387_46803_93134",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "373_41594_83058",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "378_44147_88115",
+   "archive": "sandwich_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "369_40204_78580",
+   "archive": "sandwich_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "409_55539_107261",
+   "archive": "sandwich_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "606_95088_191494",
+   "archive": "sandwich_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "416_57470_111211",
+   "archive": "sandwich_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "436_62204_122886",
+   "archive": "sandwich_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "sandwich",
+   "sequence_id": "618_100183_200259",
+   "archive": "sandwich_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "396_49447_97596",
+   "archive": "vase_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "589_88108_174221",
+   "archive": "vase_008.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "397_50133_98572",
+   "archive": "vase_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "589_88097_174219",
+   "archive": "vase_008.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "404_53740_104798",
+   "archive": "vase_006.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "614_98352_197395",
+   "archive": "vase_009.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "398_50562_99253",
+   "archive": "vase_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "604_93935_187661",
+   "archive": "vase_009.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "94_10360_18830",
+   "archive": "vase_001.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "development",
+   "category": "vase",
+   "sequence_id": "372_40978_81687",
+   "archive": "vase_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "566_81811_162396",
+   "archive": "vase_007.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "398_50735_99550",
+   "archive": "vase_005.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "377_43826_87196",
+   "archive": "vase_003.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "401_52213_102319",
+   "archive": "vase_006.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "391_47091_93869",
+   "archive": "vase_004.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "338_34925_64265",
+   "archive": "vase_002.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "592_89385_179812",
+   "archive": "vase_009.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "606_94972_191126",
+   "archive": "vase_009.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "624_102921_206832",
+   "archive": "vase_010.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  },
+  {
+   "partition": "dev_model_selection",
+   "category": "vase",
+   "sequence_id": "612_97578_195861",
+   "archive": "vase_009.zip",
+   "frames_expected": 8,
+   "mask_files": 8,
+   "missing": [],
+   "status": "OK"
+  }
+ ],
+ "summary": {
+  "frames_expected": 1568,
+  "sequences_ok": 195,
+  "sequences_failed": 1,
+  "sequences_total": 196
+ }
+}

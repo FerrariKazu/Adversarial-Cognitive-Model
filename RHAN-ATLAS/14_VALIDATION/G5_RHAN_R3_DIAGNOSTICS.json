@@ -1,0 +1,34 @@
+{
+  "box_distribution": {
+    "cx_mean": 0.46014420000836254,
+    "cx_std": 0.07039464169961843,
+    "cy_mean": 0.3956069654005114,
+    "cy_std": 0.11880948742080123,
+    "h_mean": 0.32985845827686716,
+    "h_std": 0.17205504187817283,
+    "w_mean": 0.4208440812584013,
+    "w_std": 0.1662543137227264
+  },
+  "checkpoint": "checkpoints/rhan_head_r3c.pt",
+  "distinct_boxes_per_frame_mean": 64.0,
+  "distinct_boxes_per_frame_min": 64,
+  "fraction_queries_iou_ge_0.5": 0.7521875,
+  "frames_evaluated": 200,
+  "mean_best_iou": 0.8550749333202838,
+  "mean_top1_iou": 0.6030176910758018,
+  "median_best_iou": 0.8977446854114532,
+  "query_box_std_mean": 0.03565683257766068,
+  "recall_at_iou50_top1": 0.715,
+  "recall_at_iou50_topk": {
+    "top1": 0.715,
+    "top10": 0.905,
+    "top5": 0.87,
+    "top64": 0.965
+  },
+  "schema": "rhan-atlas/g5-rhan-r3-diagnostics/v1",
+  "score_iou_spearman": -0.03142931922029832,
+  "score_mean": 0.11887857395340688,
+  "score_std": 0.012981494402153734,
+  "score_std_per_frame_mean": 0.005678573303157464,
+  "status": "ACTUAL"
+}

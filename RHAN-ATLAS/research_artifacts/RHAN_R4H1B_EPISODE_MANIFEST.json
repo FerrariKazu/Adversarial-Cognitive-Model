@@ -1,0 +1,18 @@
+{
+  "schema": "rhan-atlas/r4h1b-episode-manifest/v1",
+  "eligible_sequences_input": 0,
+  "episodes_built": 0,
+  "excluded_during_episode_construction": [],
+  "blocking_reason": "no_eligible_sequences (BLOCKED_BY_EXPOSURE)",
+  "budgets": [
+    1,
+    2,
+    4,
+    7
+  ],
+  "thresholds": {
+    "min_query_support_deg": 15.0,
+    "min_evidence_pair_deg": 10.0
+  },
+  "episodes": []
+}

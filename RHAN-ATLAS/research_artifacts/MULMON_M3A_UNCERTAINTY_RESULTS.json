@@ -1,0 +1,112 @@
+{
+  "checkpoint_sha256": "e472efb46b1c2377a6c5e60d899421a1a00ce9df5725128dfffbedf444d56ebd",
+  "n_scenes_signal_audit": 200,
+  "n_scenes_causal_attribution": 100,
+  "candidate_signals": {
+    "posterior_variance": {
+      "description": "Mean exp(logvar) of slot latent lmbda before update",
+      "pearson_corr_with_qry_rmse": 0.5363932888333435,
+      "auroc_corrupted_vs_clean": {
+        "gaussian_noise": 0.60425,
+        "blur": 0.54665,
+        "brightness_contrast": 0.966925,
+        "occlusion": 0.499775
+      }
+    },
+    "reconstruction_nelbo": {
+      "description": "Neg-ELBO returned by _iterative_inference",
+      "pearson_corr_with_qry_rmse": 0.8914390896957017,
+      "auroc_corrupted_vs_clean": {
+        "gaussian_noise": 1.0,
+        "blur": 1.0,
+        "brightness_contrast": 1.0,
+        "occlusion": 1.0
+      }
+    },
+    "observation_reconstruction_residual": {
+      "description": "MSE between reconstructed and input observation",
+      "pearson_corr_with_qry_rmse": 0.8842476363985357,
+      "auroc_corrupted_vs_clean": {
+        "gaussian_noise": 1.0,
+        "blur": 1.0,
+        "brightness_contrast": 1.0,
+        "occlusion": 1.0
+      }
+    },
+    "segmentation_entropy": {
+      "description": "Entropy of slot mask distribution",
+      "pearson_corr_with_qry_rmse": 0.30961731188910524,
+      "auroc_corrupted_vs_clean": {
+        "gaussian_noise": 0.931825,
+        "blur": 0.53695,
+        "brightness_contrast": 0.25005,
+        "occlusion": 1.0
+      }
+    },
+    "input_laplacian_variance": {
+      "description": "Blur metric (higher=sharper)",
+      "pearson_corr_with_qry_rmse": 0.2498600918901243,
+      "auroc_corrupted_vs_clean": {
+        "gaussian_noise": 1.0,
+        "blur": 0.0,
+        "brightness_contrast": 1.0,
+        "occlusion": 1.0
+      }
+    },
+    "input_brightness": {
+      "pearson_corr_with_qry_rmse": 0.5006442254375792,
+      "auroc_corrupted_vs_clean": {
+        "gaussian_noise": 0.5081,
+        "blur": 0.285025,
+        "brightness_contrast": 1.0,
+        "occlusion": 0.0
+      }
+    },
+    "input_contrast": {
+      "pearson_corr_with_qry_rmse": 0.6052946979692357,
+      "auroc_corrupted_vs_clean": {
+        "gaussian_noise": 1.0,
+        "blur": 0.562625,
+        "brightness_contrast": 0.99395,
+        "occlusion": 1.0
+      }
+    }
+  },
+  "causal_attribution_summary": {
+    "mean_state_change_per_step": [
+      45.721563491821286,
+      11.464865536689759,
+      6.3206605005264285,
+      5.046878809928894,
+      4.479333837032318
+    ],
+    "mean_query_rmse_delta_per_step": [
+      0.07733991328626871,
+      0.015776366107165814,
+      0.0035681907646358015,
+      0.0023443759605288506,
+      0.0010146340727806092
+    ]
+  },
+  "conflict_summary": {
+    "unrelated_scene": {
+      "mean_residual_delta": 0.0016955302661517636,
+      "mean_state_deviation": 11.191180639266967,
+      "mean_rmse_delta": 0.03362303413450718
+    },
+    "wrong_viewpoint": {
+      "mean_residual_delta": 0.003649809610738885,
+      "mean_state_deviation": 28.65556941986084,
+      "mean_rmse_delta": 0.10785683393478393
+    },
+    "appearance_alter": {
+      "mean_residual_delta": 0.0073173859316739255,
+      "mean_state_deviation": 30.323950781822205,
+      "mean_rmse_delta": 0.09206578247249127
+    }
+  },
+  "predictive_variance_across_latent_samples": {
+    "status": "not_computed_in_M3A",
+    "reason": "MulMON.sample_qz_uncertainty exists but was not run as a separate candidate in this phase; posterior variance used as proxy."
+  }
+}

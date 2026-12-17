@@ -1,0 +1,7 @@
+{
+  "schema": "rhan-atlas/r4e-b-frozen-candidate/v1",
+  "status": "NO_CANDIDATE",
+  "frozen_at_utc": "2026-12-02T15:12:09.275815+00:00",
+  "reason": "no learned candidate demonstrates credible accumulation on the new model-selection data; reported as a failure and replication is not run",
+  "replication": "NOT RUN"
+}

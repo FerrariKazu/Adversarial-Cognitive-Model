@@ -1,0 +1,36 @@
+{
+  "checkpoint_id": "00000000-0000-4000-8000-000000000020",
+  "epoch": 0,
+  "created_at_ns": 0,
+  "particles": {
+    "path": "particles.npz",
+    "n": 512,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "weights_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "discrete": {
+    "path": "discrete.npz",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "continuous": {
+    "path": "continuous.npz",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "categorical": {
+    "path": "categorical.npz",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "open_groups": {
+    "path": "open_groups.npz",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "model_versions": {
+    "encoder": "enc-1",
+    "factor": "fac-1",
+    "transition": "tr-1",
+    "ontology": "ont-1"
+  },
+  "schema_version": "1.0",
+  "parent_checkpoint_id": null,
+  "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

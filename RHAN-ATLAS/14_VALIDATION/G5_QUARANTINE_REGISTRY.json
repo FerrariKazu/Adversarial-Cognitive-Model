@@ -1,0 +1,51 @@
+{
+  "entries": [
+    {
+      "category": "orange",
+      "disposition": "excluded from Stage 1C validation by VEA-2026-001 v1",
+      "frame_evidence": "8 validation frames excluded by amendment VEA-2026-001",
+      "gaps": [
+        "Stage 1B used 120_14053_27893 and 120_14058_28338 in the same or different partitions must be checked before any reuse; not yet recorded"
+      ],
+      "propagated_to": [
+        "stage1c"
+      ],
+      "reason": "Overlapping captures of the same object/session as Stage 1C training sequence 120_14053_27893 (same archive orange_002.zip; interleaved 8x8 frame matrix, dHash 0-7, correlation up to 0.9988).",
+      "related_sequence_ids": [
+        "120_14053_27893"
+      ],
+      "sequence_id": "120_14058_28338",
+      "source_records": [
+        "research/stage1c_post_acquisition_closeout_v1/validation_exclusion_amendment.csv",
+        "research/stage1c_post_acquisition_closeout_v1/cross_partition_register.csv",
+        "research/stage1c_post_acquisition_closeout_v1/evidence/orange_pairwise_matrix.csv"
+      ]
+    },
+    {
+      "category": "apple",
+      "disposition": "excluded from Stage 1C; retained in Stage 1B and pilot history unchanged",
+      "frame_evidence": "Stage 1C: 0 rows in the frozen final manifest and 0 rows in the acquisition manifest. Stage 1B: 8 frames in the validation partition. Stage 1D pilot: 8 frames and 24 prediction rows (8 models x 3 seeds) inside the pilot's 12,000-row output.",
+      "gaps": [
+        "not propagated to Stage 1B, where the sequence is a validation member while its near-duplicate is a training member",
+        "not propagated to the Stage 1D pilot, which reused the sequence under diagnostic inference",
+        "no versioned written exception exists"
+      ],
+      "propagated_to": [
+        "stage1c"
+      ],
+      "reason": "Near-identical capture of Stage 1C training sequence 12_108_643 (same physical object/session, frames 1 and 55, dHash 0/1, pixel MSE 7.42/11.29). Excluded from Stage 1C before acquisition.",
+      "related_sequence_ids": [
+        "12_108_643"
+      ],
+      "sequence_id": "12_104_640",
+      "source_records": [
+        "research/stage1c_final_readiness_v1/near_duplicate_final.csv",
+        "research/stage1c_post_acquisition_closeout_v1/cross_partition_register.csv",
+        "research/stage1c_post_acquisition_closeout_v1/cross_partition_adjudication.md"
+      ]
+    }
+  ],
+  "entry_count": 2,
+  "root_sha256": "2f23afcfa575944964950395c3c8b246c3f0f8c11c919defcceb7d519a387afd",
+  "schema": "rhan-atlas/g5-quarantine-registry/v1"
+}

@@ -1,0 +1,64 @@
+{
+  "archive": {
+    "path": "/home/ferrarikazu/youssef_custody/h4_archive.tar.gz.gpg",
+    "sha256": "2a2a61a24e45d8ac4c9d84fb52a757d9e2ff081ddf4ade9bbeec244efc9c9477",
+    "size_bytes": 131505850
+  },
+  "attestation": {
+    "no_plaintext_masks_or_annotations": true,
+    "no_reference_or_excluded_images": true,
+    "owner_never_held_passphrase": true,
+    "passphrase_exclusively_custodian_controlled": true,
+    "receipt_is_mandatory": true
+  },
+  "binding": {
+    "h0_commitment_sha256": "fab2fa6bd5c1489f1bb948b8d192c4d02ea2e5171ae743fe9d5dcf85da1c7aad",
+    "h1_reservation_file_sha256": "2f91cd4ec5f39048eca4b81e43937921f5b444ca751dbefc13d5a1192085d44c",
+    "h1_reservation_sha256": "65d356616f0cdb3f3fa27d02692850b189b668e1d6f1b9c0507c67fdbc302266",
+    "h2_audit_file_sha256": "4e5cb3777900efb2e158f299d3e3ba9481cec6d24bfeb3d5ef2447f79378d2af",
+    "h2_audit_root_sha256": "c017785fcc13d40d69441ac1ace953917ae909b9ce6e71e9cba695a8d20efee4",
+    "h2_clean_inventory_count": 1836,
+    "h2_clean_inventory_sha256": "2cd9df7a08df4e04fe1a69a1efbfd6886cace631c7118b1c5cdddb59db602efe",
+    "h3_rows_sha256": "4d02a0959721f224348c8744f9c71357161f0012621a9dc41576d0ba1dca02ee",
+    "h3_seal_sha256": "209b95dc8f5745890a52b73c53c5fcc3a3a7ac3d63fabcd9805b615213e6b8fb",
+    "h3_sealed_file_sha256": "88f0f1887638e1e271eeea8406590cd54a11523f6b1cb1e6fec6f3fa73246212",
+    "image_manifest_sha256": "2cd9df7a08df4e04fe1a69a1efbfd6886cace631c7118b1c5cdddb59db602efe"
+  },
+  "custodian": "Youssef Mekky",
+  "custodian_independent_of_owner": true,
+  "encryption": {
+    "aes256": true,
+    "listing_sha256": "c3bd20e5937731071ecb5d59c222390ce18998163e84b3a9e5d78effe5e6f467",
+    "passphrase_custodian_controlled": true,
+    "scheme": "gpg-aes256",
+    "symmetric": true,
+    "verified": true,
+    "verified_by": "gpg --list-packets (no passphrase requested)"
+  },
+  "issued_at_utc": "2026-12-01T08:19:23.157596+00:00",
+  "plaintext": {
+    "erasure_guarantee": "not_claimed",
+    "note": "rm -rf is deletion, not proof of destruction on an SSD (wear levelling, snapshots, filesystem journal). No guaranteed-erasure claim is made.",
+    "retirement": "custodian_attested",
+    "staging": "controlled_encrypted_staging"
+  },
+  "receipt_sha256": "494bb97f422ea064bd5709356f371a57271d1d13bc224f45037cf374a6e93c0a",
+  "recovery_verification": {
+    "all_hashes_verified": true,
+    "contains_excluded_candidates": false,
+    "contains_masks_or_annotations": false,
+    "contains_reference_images": false,
+    "files_expected": 1836,
+    "files_recovered": 1836,
+    "hash_mismatches": 0,
+    "missing": 0,
+    "recovered_root": "/tmp/youssef_verify",
+    "sequences_verified": 289,
+    "unexpected": 0
+  },
+  "schema": "rhan-atlas/g5-custody-receipt/v1",
+  "schema_version": 2,
+  "scope": "H-4 custody receipt. Binds H-0, H-1, H-2, H-3, the surviving-image manifest and the encrypted archive, and records a verified recovery of exactly the audited candidate image bytes. The passphrase is never handled here.",
+  "status": "CUSTODY_RECEIPT_RECORDED",
+  "subject": "co3d-holdout"
+}

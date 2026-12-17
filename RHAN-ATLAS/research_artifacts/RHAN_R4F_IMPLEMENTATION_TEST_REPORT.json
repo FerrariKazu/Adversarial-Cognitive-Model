@@ -1,0 +1,28 @@
+{
+  "schema": "rhan-atlas/r4f-implementation-test-report/v1",
+  "generated_at_utc": "2026-12-02T16:13:47.312287+00:00",
+  "source_file": "scripts/r4f_models.py",
+  "source_sha256": "6c4bcde28f539707b3678b43b62ed358893dc9a873d7780946fec53ba350c233",
+  "test_file": "tests/test_r4f_evidence_memory.py",
+  "tests_passed": 12,
+  "tests_failed": 0,
+  "test_items": [
+    "1 original records unchanged after writes",
+    "2 provenance valid",
+    "3 summaries retain source refs",
+    "4 multi-target retrieval",
+    "5 contradictory records distinguishable",
+    "6 capacity enforced",
+    "7 overflow not silent",
+    "8 spatial coords map",
+    "9 masks distinguish observed",
+    "10 seed reproducibility",
+    "11 no cross-partition leakage",
+    "12 gradients reach retrieval and consolidation"
+  ],
+  "result": "PASS",
+  "boundaries": {
+    "git_commits": false,
+    "holdout_accessed": false
+  }
+}

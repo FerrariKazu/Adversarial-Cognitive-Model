@@ -1,0 +1,16 @@
+{
+  "checkpoint_sha256": "78329cd358b8774bc99101ce5bdbfa7d35c37ab43456d63d02b0bc79c7611c77",
+  "dataset_archive_sha256": "d21f896e49810100da9589b2ccf86817971d8ba23351d8fcc27075b774a8a92a",
+  "test_json_sha256": "472c2a35bddf068eaba3ce648aca8d8a6f9475f5ca777d243196aa3dbcb3a736",
+  "train_json_sha256": "83001bfe7cb4b041ff10500bbee5857212a7e44d150244155c98d3901afc4a16",
+  "split_manifests_sha256": "55c2cad37d03879efebf3b560fdae0b668b7cc59e7500b72d97ea88022e16b08",
+  "script_hashes": {
+    "run_m3c_factorial.py": "fc9635f89cf17650ca000084fa6a734bedb4214b09adcf1475e1130c45f7af10",
+    "run_m3c_slot_analysis.py": "c017a885a840771432573085352a6d0385f722debd7f5af0d8cb94836951ee2a"
+  },
+  "rng": {
+    "setup_seed": 0,
+    "query_seed": 999,
+    "corruption_seeds": "deterministic per scene/view/corruption"
+  }
+}

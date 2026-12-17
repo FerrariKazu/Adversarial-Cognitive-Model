@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/association_belief.schema.json",
+  "title": "AssociationBelief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["belief_version", "epoch", "hypotheses", "inference_status", "tail_bound"],
+  "properties": {
+    "belief_version": {"type": "integer", "minimum": 0},
+    "epoch": {"type": "integer", "minimum": 0},
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assignment_id", "assignment", "log_weight", "rank", "tail_bound"],
+        "properties": {
+          "assignment_id": {"type": "string", "minLength": 1},
+          "assignment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["detection_to_entity", "births", "clutter", "missed_entities"],
+            "properties": {
+              "detection_to_entity": {
+                "type": "object",
+                "additionalProperties": {"type": ["string", "null"]}
+              },
+              "births": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+              "clutter": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+              "missed_entities": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+            }
+          },
+          "log_weight": {"type": "number"},
+          "rank": {"type": "integer", "minimum": 0},
+          "tail_bound": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "inference_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "reason", "assignment_tail_bound", "ess", "n_particles", "resampled", "diversity_status", "budget"],
+      "properties": {
+        "state": {"enum": ["COMPLETE", "INCOMPLETE", "FAILED"]},
+        "reason": {
+          "enum": [
+            null,
+            "ASSIGNMENT_TAIL",
+            "NO_ADMISSIBLE_BOUND",
+            "PARTICLE_DEPLETION",
+            "LOW_DIVERSITY",
+            "NUMERICAL",
+            "BUDGET"
+          ]
+        },
+        "assignment_tail_bound": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "ess": {"type": "number", "minimum": 0},
+        "n_particles": {"type": "integer", "minimum": 1},
+        "resampled": {"type": "boolean"},
+        "diversity_status": {"enum": ["OK", "LOW_DIVERSITY"]},
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["assignments_evaluated", "search_nodes_expanded", "computations_used", "requests_used"],
+          "properties": {
+            "assignments_evaluated": {"type": "integer", "minimum": 0},
+            "search_nodes_expanded": {"type": "integer", "minimum": 0},
+            "computations_used": {"type": "integer", "minimum": 0},
+            "requests_used": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "tail_bound": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "max_state_diff": 0.0,
+  "max_query_recon_diff": 0.0,
+  "max_query_seg_diff": 0.0,
+  "max_refinement_count_diff": 0,
+  "n_scenes": 5,
+  "graph_construction_modified_source_records": false
+}

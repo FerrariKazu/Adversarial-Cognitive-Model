@@ -1,0 +1,338 @@
+{
+  "schema": "rhan-atlas/r4e-b-data-audit/v1",
+  "generated_at_utc": "2026-12-01T23:45:46.014915+00:00",
+  "status": "ACTUAL",
+  "verdict": {
+    "option_b_supportable": true,
+    "binding_category": "donut",
+    "binding_eligible_count": 158,
+    "all_selected_sequences_present_in_official_indexes": true,
+    "all_selected_sequences_eligible": true,
+    "original_150_preserved": true,
+    "improvised_substitutions": false
+  },
+  "category_counts": {
+    "apple": {
+      "official_index": 919,
+      "excluded": 134,
+      "eligible": 785,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    },
+    "banana": {
+      "official_index": 675,
+      "excluded": 138,
+      "eligible": 537,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    },
+    "bottle": {
+      "official_index": 850,
+      "excluded": 140,
+      "eligible": 710,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    },
+    "bowl": {
+      "official_index": 705,
+      "excluded": 110,
+      "eligible": 595,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    },
+    "cake": {
+      "official_index": 482,
+      "excluded": 138,
+      "eligible": 344,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    },
+    "cup": {
+      "official_index": 603,
+      "excluded": 140,
+      "eligible": 463,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    },
+    "donut": {
+      "official_index": 276,
+      "excluded": 118,
+      "eligible": 158,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    },
+    "orange": {
+      "official_index": 921,
+      "excluded": 140,
+      "eligible": 781,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    },
+    "sandwich": {
+      "official_index": 394,
+      "excluded": 130,
+      "eligible": 264,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    },
+    "vase": {
+      "official_index": 1081,
+      "excluded": 140,
+      "eligible": 941,
+      "selected_train": 10,
+      "selected_model_selection": 5,
+      "selected_replication": 5,
+      "selected_total": 20
+    }
+  },
+  "exclusion_provenance": [
+    {
+      "source": "G5 sealed holdout reservation (candidate side)",
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_HOLDOUT_RESERVATION.json",
+      "sha256": "2f91cd4ec5f39048eca4b81e43937921f5b444ca751dbefc13d5a1192085d44c",
+      "sequences": 316,
+      "role": "excluded_sealed_holdout"
+    },
+    {
+      "source": "G5 holdout exposure ledger + exposure classification (reference side)",
+      "path": "RHAN-ATLAS/14_VALIDATION/G5_HOLDOUT_EXPOSURE_LEDGER.json",
+      "sha256": "3ededb057aa8ffae7523236e8b9ea0c2bd4079a5b1c1025c71e08a4ff65c43f8",
+      "classification_path": "RHAN-ATLAS/14_VALIDATION/G5_SEQUENCE_EXPOSURE_CLASSIFICATION.json",
+      "classification_sha256": "088d206c3086e0045ea622c77cdba8a60cf1815f2bdfe3a1e183c3a2446105e6",
+      "sequences": 1019,
+      "categorised_in_classification": 1019,
+      "uncategorised_resolved_against_indexes": 0,
+      "role": "excluded_exposed_reference"
+    },
+    {
+      "source": "stage1c acquisition mapping (consumed population)",
+      "path": "research/stage1c_final_readiness_v1/final_acquisition_manifest.csv",
+      "sha256": "96d2f1a00a0cb049f9eecb5df4d865ef4892069d26bc6122f6b2fa49efe53bda",
+      "rows": 3866,
+      "role": "excluded_consumed"
+    },
+    {
+      "source": "stage1c acquisition mapping (consumed population)",
+      "path": "research/stage1c_authorization_closure_v1/physical_shard_mapping.csv",
+      "sha256": "02c4d856a1feb96a1a6bec81b2d830590f6d4d795c9972467a3f9c6054b27a3a",
+      "rows": 3866,
+      "role": "excluded_consumed"
+    },
+    {
+      "source": "acquisition manifest (materialisation evidence)",
+      "path": "data/co3d/candidate_acquisition.json",
+      "sha256": "362453bb1b5438c16f7d709e63be41ef5a33982d87dbb9fb82e7ec86949d51f4",
+      "sequences_materialised": 316,
+      "sequences_attempted_only": 0,
+      "role": "excluded_consumed"
+    },
+    {
+      "source": "acquisition manifest (materialisation evidence)",
+      "path": "data/co3d/reference_acquisition.json",
+      "sha256": "e0032017098b312dca3758e3c68709b2e6b3117ba1f2b0f43c9927d8bf79b263",
+      "sequences_materialised": 1019,
+      "sequences_attempted_only": 0,
+      "role": "excluded_consumed"
+    },
+    {
+      "source": "acquisition manifest (materialisation evidence)",
+      "path": "data/co3d/r4e_acquisition.json",
+      "sha256": "4ea57c07064febf6800a95177884d4c07f1568e69baa69f877b8691519f5953e",
+      "sequences_materialised": 0,
+      "sequences_attempted_only": 150,
+      "role": "attempted_only"
+    },
+    {
+      "source": "R4b/R4d/R4e reused population (forensic audit)",
+      "path": "RHAN_R4E_FORENSIC_AUDIT.json",
+      "sha256": "52370112d46abfe99c58e1ee31c9057f26b9c384cd36ca9b10d63864eda02080",
+      "tokens": 16,
+      "resolved_in_index": 16,
+      "role": "excluded_reused"
+    },
+    {
+      "source": "original R4e 150-sequence manifest",
+      "path": "RHAN_R4E_DATA_MANIFESTS.json",
+      "sha256": "4d7271b0de1d6298ea3dbdf6f11d8c038f49b3b5df47bbf750b9daf2e402d793",
+      "role": "preserved_selection (never materialised; not consumed)"
+    },
+    {
+      "source": "R4e-A reconciled proposal",
+      "path": "RHAN_R4E_DATA_MANIFESTS_RECONCILED.json",
+      "sha256": "074629fc7f8e16bd3ee6b07ba005416c5ed1a58904854b671a039cb2a21690b9",
+      "role": "design_reference"
+    }
+  ],
+  "statistical_power": {
+    "claim": "balanced design proposal, not proof of adequate statistical power",
+    "status": "PENDING: attainable precision / MDE to be estimated from development results before releasing the replication partition",
+    "planned_test": "paired sequence-level bootstrap LCB95 on the model-selection partition"
+  },
+  "unresolved": [
+    "content-level same-object / near-duplicate audit of the 200 selected sequences (needs materialised frames)",
+    "attainable precision and MDE for the compound criterion",
+    "replication partition remains sealed until the candidate is frozen"
+  ],
+  "boundaries": {
+    "holdout_plaintext_accessed": false,
+    "model_training_resumed": false,
+    "git_commits": false,
+    "replication_partition_released": false,
+    "replication_partition_materialised": false,
+    "detector_modified": false
+  },
+  "content_level_separation": {
+    "audit_file": "RHAN_R4E_B_CONTENT_DUPLICATE_AUDIT.json",
+    "method": "63-bit DCT pHash over 3 crop variants, band <=4 bits confirmed with ORB/RANSAC geometry (inliers>=15, ratio>=0.35); within-sequence frame pairs are the positive control",
+    "pairs_checked": 1050,
+    "confirm_pairs": 10,
+    "review_pairs": 48,
+    "detector_control": {
+      "pairs_flagged_within_sequence": 122,
+      "working": true
+    },
+    "per_category": {
+      "bowl": {
+        "selected_sequences": 15,
+        "geometry_confirmed_duplicate_sequences": 9,
+        "duplicate_groups": [
+          [
+            "model_selection:70_6037_13860",
+            "train:70_6014_13836",
+            "train:70_6039_13862",
+            "train:70_6098_13927"
+          ],
+          [
+            "train:70_6217_14093",
+            "train:70_6235_14112",
+            "train:70_6257_14134"
+          ],
+          [
+            "model_selection:70_5935_13752",
+            "train:69_5648_13035"
+          ]
+        ],
+        "effective_independent_sequences_upper_bound": 9
+      }
+    },
+    "verdict": "same-object separation is NOT complete in the inherited selection",
+    "inherited_contamination_note": "the geometry-confirmed bowl duplicates involve original train and original model-selection sequences; they cannot be removed without breaking the preservation requirement and are reported as an inherited design defect",
+    "criterion_correction": "ORB/RANSAC is a confirmation device for a pHash band hit, not a standalone duplicate detector; the first pass incorrectly rejected pHash-clear candidates with high ORB ratio"
+  },
+  "selection_repair": {
+    "repair_file": "RHAN_R4E_B_SELECTION_REPAIR.json",
+    "status": "COMPLETE",
+    "substitutions": [
+      {
+        "removed": {
+          "category": "bowl",
+          "sequence_id": "70_6023_13845",
+          "reason": "geometry-confirmed same-object duplicate",
+          "duplicates": [
+            {
+              "partition": "train",
+              "sequence_id": "70_6014_13836",
+              "orb_inliers": 52,
+              "orb_inlier_ratio": 0.8254
+            },
+            {
+              "partition": "model_selection",
+              "sequence_id": "70_6037_13860",
+              "orb_inliers": 95,
+              "orb_inlier_ratio": 0.7851
+            },
+            {
+              "partition": "train",
+              "sequence_id": "70_6098_13927",
+              "orb_inliers": 29,
+              "orb_inlier_ratio": 0.6744
+            }
+          ]
+        },
+        "added": {
+          "category": "bowl",
+          "sequence_id": "69_5482_12843",
+          "min_p_hash_hamming": 14,
+          "max_orb_inlier_ratio": 0.0,
+          "frames": [
+            {
+              "frame_id": "frame000001",
+              "sha256": "3670dfd7e683fb6765bb1e191dc21d889711e126d8592993a5b34b64296aef66"
+            },
+            {
+              "frame_id": "frame000030",
+              "sha256": "9c75a85ddd151f5701778ff63f632af8f43f15a35e29b430a646df4da2df48b1"
+            },
+            {
+              "frame_id": "frame000058",
+              "sha256": "f9710a0ed1f3486ec696a2ea1f3857a3d7e4f908e872c22359585a356070cfc9"
+            },
+            {
+              "frame_id": "frame000087",
+              "sha256": "1ca7b7a2f86698e1f12e139ec45a5350ff1ba55b93ac0b95d6bfc46339301bba"
+            },
+            {
+              "frame_id": "frame000116",
+              "sha256": "97890ad2342ed87ec43373663b1880a2b0d77bb1643033a469da15a178f02d8c"
+            },
+            {
+              "frame_id": "frame000145",
+              "sha256": "b9a3ecad3c11c6edad11ed6e413d50cf2dd42c367abd4143b1428e2d3b037091"
+            },
+            {
+              "frame_id": "frame000173",
+              "sha256": "2e7ad30fc5439f64cfb09348bf4d28ef1debd93a02d0cf08b313fb028fc2f0d1"
+            },
+            {
+              "frame_id": "frame000202",
+              "sha256": "7cab21ed47d37a296f592075261d2394ea1002226f082829b01332b2d410590d"
+            }
+          ],
+          "min_p_hash_hamming_verified": 14,
+          "max_orb_inlier_ratio_verified": 0.75,
+          "note": "pHash hamming 14/63 is outside the same-object band, so the ORB ratio measured on symmetric bowl silhouettes (0.75) is not a duplicate signal; the first pass rejected this candidate because it treated ORB as a standalone duplicate test, which was wrong and is corrected here",
+          "geometry_confirmation_applicable": false
+        }
+      }
+    ],
+    "criterion": "min pHash hamming over 3 crop variants > 8 and best ORB inlier ratio < 0.35 against every selected sequence",
+    "replication_policy": "the 50-sequence replication partition stays unmaterialised until the candidate is frozen; its content-level duplicate check is pre-registered to run at release and any flagged sequence is substituted by the pre-registered deterministic rule before evaluation"
+  },
+  "acquisition_completed": {
+    "status": "OK",
+    "totals": {
+      "selected_sequences": 150,
+      "processed_sequences": 150,
+      "selected_frames": 1200,
+      "downloaded_frames": 1120,
+      "verified_frames": 1200,
+      "materialised_frames": 1200,
+      "failed_frames": 0
+    },
+    "frames_per_sequence": 8,
+    "replication": {
+      "selected": 50,
+      "materialised": 0,
+      "sealed": true,
+      "output_tree_present": false
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "after": {
+    "accuracy_iou50": 0.011328125,
+    "brier": 0.011135317359570438,
+    "ece_10bin": 0.00018699836718269816,
+    "mean_confidence": 0.011141126632817301,
+    "nll": 0.059616001500629345
+  },
+  "before": {
+    "accuracy_iou50": 0.011328125,
+    "brier": 0.021555279820734564,
+    "ece_10bin": 0.10237554100635633,
+    "mean_confidence": 0.11370366600635633,
+    "nll": 0.1428494183664088
+  },
+  "calibration_frames": 80,
+  "label_construction": "one-to-one detection matching (IoU>=0.5) via frozen evaluator match_detections",
+  "positive_rate": 0.011328125,
+  "positives": 58,
+  "queries": 5120,
+  "schema": "rhan-atlas/g5-rhan-r3-calibration/v1",
+  "status": "CALIBRATED",
+  "temperature": 0.45552220545860117
+}

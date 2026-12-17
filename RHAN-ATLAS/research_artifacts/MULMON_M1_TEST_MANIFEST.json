@@ -1,0 +1,65 @@
+{
+  "benchmark": "MULMON M1 sequential visual evidence accumulation",
+  "source_repository": "https://github.com/NanboLi/MulMON",
+  "source_revision": "2175dcf5ec908d7ff4822b24eea3af1d70e7776a",
+  "checkpoint": "MulMON_REPRODUCTION/logs/mv_MulMON_log/saved_models/checkpoint-epoch2000.pth",
+  "checkpoint_sha256": "e472efb46b1c2377a6c5e60d899421a1a00ce9df5725128dfffbedf444d56ebd",
+  "dataset": "clevr_mv",
+  "dataset_test_file": "MulMON_REPRODUCTION/mulmon_datasets/clevr/clevr_mv/clevr_mv_test.json",
+  "dataset_test_scenes": 200,
+  "dataset_views_per_scene": 10,
+  "deterministic_selection": {
+    "scene_order": "natural dataset order, scenes 0..199",
+    "obs_pool_view_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "query_view_indices": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "observation_budgets": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "budget_construction": {
+      "sequential": "first k of obs_pool in listed order",
+      "last_view_only": "only obs_pool[k-1]",
+      "repeated": "obs_pool[0] repeated k times",
+      "reversed": "first k of obs_pool reversed",
+      "random_perm_k5": "seeded permutation of obs_pool (seed=12345)"
+    },
+    "query_views_identical_across_budgets": true,
+    "query_views_disjoint_from_observations": true
+  },
+  "metrics": {
+    "primary": [
+      "query-view reconstruction RMSE",
+      "query-view segmentation mIoU"
+    ],
+    "secondary": [
+      "observed-view reconstruction RMSE",
+      "observed-view segmentation mIoU"
+    ],
+    "segmentation_matching": "Hungarian-style IoU matching via utils.match_or_compute_segmentation_iou (threshold=1.0)"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "torch": "2.11.0+cu130",
+    "cuda": "available",
+    "gpu": "NVIDIA GeForce RTX 4060"
+  },
+  "compatibility_patches": [
+    "attrdict collections imports changed to collections.abc",
+    "visualisation.save_single_image converts float arrays to uint8 before imageio.imwrite"
+  ],
+  "bootstrap_resamples": 10000
+}

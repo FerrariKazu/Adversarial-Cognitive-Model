@@ -1,0 +1,21 @@
+{
+  "schema": "rhan-atlas/r4h1b-results/v1",
+  "task": "R4h1b banana-only sequential evidence experiment",
+  "status": "NOT_RUN",
+  "blocking_reason": "BLOCKED_BY_EXPOSURE",
+  "eligible_sequences": 0,
+  "evaluated_query_sequences": 0,
+  "candidates": 0,
+  "evidence_budgets": [1, 2, 4, 7],
+  "methods": ["A_single", "B_mean", "C_best_individual", "D_patch", "E_evidence_memory"],
+  "conditions": ["mask_assisted", "mask_free"],
+  "metrics": {},
+  "per_sequence_results": [],
+  "viewpoint_separation": {},
+  "temporal_separation": {},
+  "paired_differences": {},
+  "statistical_precision": {
+    "note": "No sequences available; precision cannot be estimated."
+  },
+  "reason": "All 100 annotated banana reference sequences are classified DEVELOPMENT_EXPLORATORY in the G5 exposure ledger and/or overlap previously exposed populations by first-token group identity. No independent evaluation population exists."
+}

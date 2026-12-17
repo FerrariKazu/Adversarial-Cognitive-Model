@@ -1,0 +1,140 @@
+{
+  "schema": "rhan-atlas/r4c-memory-ablations/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-01",
+  "backbone": "dinov2-vitb14",
+  "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+  "seed": 20261204,
+  "frames_train": 48,
+  "frames_val": 16,
+  "epochs": 4,
+  "train_losses": {
+    "residual_canvas": [
+      1.3523213888208072,
+      1.2862229645252228,
+      1.2532597084840138,
+      1.2375592092672985
+    ],
+    "gated_canvas": [
+      1.3425527513027191,
+      1.2553358748555183,
+      1.173771393795808,
+      1.1125532264510791
+    ],
+    "nocanvas_4g": [
+      1.3320755163828533,
+      1.2644910290837288,
+      1.209929530819257,
+      1.1863026544451714
+    ],
+    "nocanvas_1g": [
+      1.3390956123669941,
+      1.2771995688478153,
+      1.2291681493322055,
+      1.194040482242902
+    ]
+  },
+  "results": {
+    "residual_canvas": {
+      "1": {
+        "mse_mean": 2.7104968577623367,
+        "cosine_mean": 0.3190311286598444,
+        "observed_mse_mean": 2.710496887564659,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      },
+      "2": {
+        "mse_mean": 2.710148423910141,
+        "cosine_mean": 0.3193526715040207,
+        "observed_mse_mean": 2.7101483792066574,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      },
+      "4": {
+        "mse_mean": 2.710381895303726,
+        "cosine_mean": 0.31920764222741127,
+        "observed_mse_mean": 2.7103819400072098,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      }
+    },
+    "gated_canvas": {
+      "1": {
+        "mse_mean": 2.4470508694648743,
+        "cosine_mean": 0.42873986065387726,
+        "observed_mse_mean": 2.447051003575325,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      },
+      "2": {
+        "mse_mean": 2.438352957367897,
+        "cosine_mean": 0.4312372989952564,
+        "observed_mse_mean": 2.4383529722690582,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      },
+      "4": {
+        "mse_mean": 2.4471688121557236,
+        "cosine_mean": 0.4269906561821699,
+        "observed_mse_mean": 2.4471687227487564,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      }
+    },
+    "nocanvas": {
+      "1": {
+        "mse_mean": 2.6394958049058914,
+        "cosine_mean": 0.3531018774956465,
+        "observed_mse_mean": 2.6394956707954407,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      },
+      "2": {
+        "mse_mean": 2.636545106768608,
+        "cosine_mean": 0.35462696850299835,
+        "observed_mse_mean": 2.636545404791832,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      },
+      "4": {
+        "mse_mean": 2.6343467384576797,
+        "cosine_mean": 0.3554636985063553,
+        "observed_mse_mean": 2.6343466341495514,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      }
+    },
+    "nocanvas_1g": {
+      "1": {
+        "mse_mean": 2.5915961414575577,
+        "cosine_mean": 0.3632277138531208,
+        "observed_mse_mean": 2.591595932841301,
+        "unobserved_mse_mean": null,
+        "n_frames": 16
+      }
+    },
+    "direct_scatter_foveated_nearest": {
+      "1": {
+        "mse_mean": 3.0708987614715344,
+        "cosine_mean": 0.30814344378346714,
+        "observed_mse_mean": 3.0708987614715344,
+        "unobserved_mse_mean": null,
+        "coverage_mean": 1.0
+      },
+      "2": {
+        "mse_mean": 3.0004668174205262,
+        "cosine_mean": 0.31333410595013256,
+        "observed_mse_mean": 3.0004668174205262,
+        "unobserved_mse_mean": null,
+        "coverage_mean": 1.0
+      },
+      "4": {
+        "mse_mean": 2.9215571028599854,
+        "cosine_mean": 0.32600498794231225,
+        "observed_mse_mean": 2.9215571028599854,
+        "unobserved_mse_mean": null,
+        "coverage_mean": 1.0
+      }
+    }
+  }
+}

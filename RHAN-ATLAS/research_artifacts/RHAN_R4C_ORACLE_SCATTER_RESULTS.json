@@ -1,0 +1,105 @@
+{
+  "schema": "rhan-atlas/r4c-oracle-scatter/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-01",
+  "backbone": "dinov2-vitb14",
+  "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+  "seed": 20261204,
+  "frames_val": 16,
+  "standardization": "R4c train teachers (12 seqs)",
+  "unobserved_fill": "train per-position per-channel mean (no teacher target fill)",
+  "results": {
+    "nearest": {
+      "1": {
+        "mse_mean": 2.5311604267019265,
+        "cosine_mean": 0.4545174914932056,
+        "observed_mse_mean": 3.886616731795747,
+        "unobserved_mse_mean": 2.3169518040857113,
+        "coverage_mean": 0.13613951789627465
+      },
+      "2": {
+        "mse_mean": 2.696567925482051,
+        "cosine_mean": 0.4361133855763478,
+        "observed_mse_mean": 3.8407378239634786,
+        "unobserved_mse_mean": 2.330508165823014,
+        "coverage_mean": 0.24187363038714388
+      },
+      "4": {
+        "mse_mean": 2.8813973935069246,
+        "cosine_mean": 0.4182237349445531,
+        "observed_mse_mean": 3.6844015336011946,
+        "unobserved_mse_mean": 2.3426413547058615,
+        "coverage_mean": 0.4008856829802776
+      }
+    },
+    "area": {
+      "1": {
+        "mse_mean": 3.0708987614715344,
+        "cosine_mean": 0.30814344378346714,
+        "observed_mse_mean": 3.0708987614715344,
+        "unobserved_mse_mean": null,
+        "coverage_mean": 1.0
+      },
+      "2": {
+        "mse_mean": 3.0004668174205262,
+        "cosine_mean": 0.31333410595013256,
+        "observed_mse_mean": 3.0004668174205262,
+        "unobserved_mse_mean": null,
+        "coverage_mean": 1.0
+      },
+      "4": {
+        "mse_mean": 2.9215571028599854,
+        "cosine_mean": 0.32600498794231225,
+        "observed_mse_mean": 2.9215571028599854,
+        "unobserved_mse_mean": null,
+        "coverage_mean": 1.0
+      }
+    },
+    "confidence": {
+      "1": {
+        "mse_mean": 3.0812921350171933,
+        "cosine_mean": 0.3069840714719989,
+        "observed_mse_mean": 3.0812921350171925,
+        "unobserved_mse_mean": null,
+        "coverage_mean": 1.0
+      },
+      "2": {
+        "mse_mean": 3.010050986368191,
+        "cosine_mean": 0.31238893067301027,
+        "observed_mse_mean": 3.0100509863681912,
+        "unobserved_mse_mean": null,
+        "coverage_mean": 1.0
+      },
+      "4": {
+        "mse_mean": 2.9307931399919367,
+        "cosine_mean": 0.32505240902779686,
+        "observed_mse_mean": 2.9307931399919367,
+        "unobserved_mse_mean": null,
+        "coverage_mean": 1.0
+      }
+    },
+    "uniform_nearest": {
+      "1": {
+        "mse_mean": 2.219686015537487,
+        "cosine_mean": 0.5146655294567223,
+        "observed_mse_mean": 2.050363943982819,
+        "unobserved_mse_mean": 2.274368440595083,
+        "coverage_mean": 0.1496073776479182
+      },
+      "2": {
+        "mse_mean": 2.1606711186125303,
+        "cosine_mean": 0.538791295484508,
+        "observed_mse_mean": 1.9927216178665401,
+        "unobserved_mse_mean": 2.256422325925156,
+        "coverage_mean": 0.2629200146092038
+      },
+      "4": {
+        "mse_mean": 2.0889349026805135,
+        "cosine_mean": 0.5727227196056692,
+        "observed_mse_mean": 1.9179132800596024,
+        "unobserved_mse_mean": 2.2197483753568306,
+        "coverage_mean": 0.4419284149013879
+      }
+    }
+  }
+}

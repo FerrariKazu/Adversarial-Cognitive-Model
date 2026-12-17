@@ -1,0 +1,21 @@
+{
+  "m3b_repeated_marginal_rmse": 0.0032500945404171943,
+  "m3b_near_duplicate_marginal_rmse": 0.006160956881940365,
+  "m3b_novel_marginal_rmse": 0.007461480647325516,
+  "m3c_dev_repeated_marginal_rmse": 0.0038925819844007493,
+  "m3c_dev_near_duplicate_marginal_rmse": 0.007273840755224228,
+  "m3c_dev_novel_marginal_rmse": 0.00746905729174614,
+  "m3c_dev_familiar_marginal_rmse": 0.0038925819844007493,
+  "m3c_final_repeated_marginal_rmse": 0.004531042302648227,
+  "m3c_final_near_duplicate_marginal_rmse": 0.007799909839199649,
+  "m3c_final_novel_marginal_rmse": 0.009719285658664173,
+  "m3c_final_familiar_marginal_rmse": 0.004531042302648227,
+  "slot_analysis": {
+    "first_step_state_change_mean": 46.865887349446616,
+    "second_step_state_change_mean": 14.218530569076538,
+    "ratio": 3.296113274045191,
+    "m3b_first_step": 44.09,
+    "m3b_second_step": 13.07,
+    "m3b_ratio": 3.37
+  }
+}

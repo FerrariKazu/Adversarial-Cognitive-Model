@@ -1,0 +1,151 @@
+{
+  "entry_count": 29,
+  "frame_manifest_sha256": null,
+  "groups": {
+    "build_config": {
+      "count": 1,
+      "entries": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "86b7ce300fe1acd7c3e2492deff2f52687d2639ad00c7ba4553f0c543d0f619a"
+        }
+      ],
+      "root_sha256": "455a09f16ee22a3b0f70b6a1e73bf9fa0f6db2baf88bf320ac8d72b2132bb606"
+    },
+    "conformance_tests": {
+      "count": 12,
+      "entries": [
+        {
+          "path": "tests/test_rhan_atlas_g5_aggregation_reconciliation.py",
+          "sha256": "c6294d476821bff828e536dfcfd12ebd6d3abab2c12c7ea824ebc6c849dacbde"
+        },
+        {
+          "path": "tests/test_rhan_atlas_g5_approved_contract.py",
+          "sha256": "0fcda4e0d8fc450cd451893929e5df065f74ce90395ee3d0fa0a034f8ee9306e"
+        },
+        {
+          "path": "tests/test_rhan_atlas_g5_category_balanced_bootstrap.py",
+          "sha256": "aa9e08b2a3f5871f84a845f02e9080104cbbdecc80b6b320457413ee915910e9"
+        },
+        {
+          "path": "tests/test_rhan_atlas_g5_contract_remediation.py",
+          "sha256": "c9a23fce48cc7384157fd26f2df7331afa8cb0825de5ae87f1323405b075ff67"
+        },
+        {
+          "path": "tests/test_rhan_atlas_g5_query_emission.py",
+          "sha256": "baac8ceb13cf76684a7cdae87ac96b6b47b8b51089c81cc9501593ee3723f3c2"
+        },
+        {
+          "path": "tests/test_rhan_atlas_g5_query_provenance.py",
+          "sha256": "48ff9d3d21f6b999c77c00bfe664245b3d4acbbc8bc5eecb9143b586cf46c367"
+        },
+        {
+          "path": "tests/test_rhan_atlas_g5_tied_matching_oracle.py",
+          "sha256": "0c8134949e54df1fdb5b2c7add7e705487967be32975ac4427102f9015f46e75"
+        },
+        {
+          "path": "tests/test_rhan_atlas_g5_v2_evaluation.py",
+          "sha256": "2f26bb0eace78f5a4a3824f7968fe65d21d255fd943ed25c05b6402a95517c3c"
+        },
+        {
+          "path": "tests/test_rhan_atlas_g5_v2_independent_audit.py",
+          "sha256": "3fa3ecc6d49137126b1ce3061704f69a6370f20174e2f1c602d6df7b35a67663"
+        },
+        {
+          "path": "tests/test_rhan_atlas_g5_v2_semantics_reference.py",
+          "sha256": "5af308f787d1a5c1acce9bca076fa1f3d52a12311f8c2d62ecdd9f90f31458ef"
+        },
+        {
+          "path": "tests/test_rhan_atlas_oracle.py",
+          "sha256": "6217d92892dfdaafa74cf742335f196b2d55e79c1229fe1b09f145928a10674e"
+        },
+        {
+          "path": "tests/test_rhan_atlas_preregistration_v2.py",
+          "sha256": "abfea44cb2f6a03cf7193f4e021e14342e22ea2d9e0e6b90ff2095afc7a50b34"
+        }
+      ],
+      "root_sha256": "608737cedba2a6233f31a0cdc360bf1ed2b328f362c656430dba89ec17ef9165"
+    },
+    "dependency_lock": {
+      "count": 1,
+      "entries": [
+        {
+          "path": "RHAN-ATLAS/13_AUDIT_AND_REPRODUCIBILITY/G5_EVALUATOR_DEPENDENCY_LOCK.json",
+          "sha256": "8f4d1ee835505a2328ec3bd8760711bc0ecd42585c756b9ac9e30eebfb57ce9c"
+        }
+      ],
+      "root_sha256": "5e86f62807bbc438a74d61464032efe89a7fa3eab7171dd2bc70f1fbd5795b9f"
+    },
+    "evaluator_sources": {
+      "count": 15,
+      "entries": [
+        {
+          "path": "rhan_atlas/evaluation/acceptance.py",
+          "sha256": "29d3c5cc95213f097b683b6e4ace4ad54e85f7d0efc8ae076ccfcba5d1b548af"
+        },
+        {
+          "path": "rhan_atlas/evaluation/aggregation.py",
+          "sha256": "ba2347f9c305058d4493f57d2b1b660ed066b56b334cafee084f9ba21d289be3"
+        },
+        {
+          "path": "rhan_atlas/evaluation/ap_conventions.py",
+          "sha256": "4fde5a80c21070f11b548b2ac530d6c39ae663241f1da49273476c4fd1eed169"
+        },
+        {
+          "path": "rhan_atlas/evaluation/bootstrap.py",
+          "sha256": "4d038b527e9330a006685be1e3b8f85aafacae550c18cf3299fe20919b34a490"
+        },
+        {
+          "path": "rhan_atlas/evaluation/detection.py",
+          "sha256": "6b6130dff43d268dbb3a7f3b7c7604671151dcc951ba321c4c1ab114f573970a"
+        },
+        {
+          "path": "rhan_atlas/evaluation/detection_calibration.py",
+          "sha256": "dfc9b16beec47a6f8276990a5f9d16b6f5efff3b5b25c74dedab72e1aa744bba"
+        },
+        {
+          "path": "rhan_atlas/evaluation/evaluator_manifest.py",
+          "sha256": "75f9ff980d4fbce3dd886006cdc5850c204e9e2afaf992bd82f3a18486e69d08"
+        },
+        {
+          "path": "rhan_atlas/evaluation/g5_contract.py",
+          "sha256": "5352a338335a2f997d32ee5799f27b0cd09ad008ecb1d7c01ce66222f5d1e718"
+        },
+        {
+          "path": "rhan_atlas/evaluation/power.py",
+          "sha256": "c624aa67f8e17997a7615a59a972eda9cf72245f4f5d9c373fb071669eb346fa"
+        },
+        {
+          "path": "rhan_atlas/evaluation/preregistration.py",
+          "sha256": "715797246727dca79570f8ebe024ef50c69dc9dfb776cc124f351363580f3189"
+        },
+        {
+          "path": "rhan_atlas/evaluation/result_serialization.py",
+          "sha256": "ebab5d10cadd28342f55e0c1e4efc28af6329a140a611658721d53a57338e4ea"
+        },
+        {
+          "path": "rhan_atlas/inference/emission.py",
+          "sha256": "3ef391760da6dce6fcb21ef297d6510446bf2a88c4b7dabf017aef6c4cc3aac0"
+        },
+        {
+          "path": "rhan_atlas/inference/provenance.py",
+          "sha256": "2e2defc29a1874e97e999fdb3c5f17cb2ca0869e9992e36a30f8ca730e10cc73"
+        },
+        {
+          "path": "rhan_atlas/serialization/canonical.py",
+          "sha256": "f3cb9439d263ef472cc7731deb0eea1ee5a15b6caa3a78620d737be3636e3a82"
+        },
+        {
+          "path": "rhan_atlas/serialization/checkpoint.py",
+          "sha256": "e99b412067eaa163dfb5d0fc7178e0840e212fc9444d91002a52af543eabbed6"
+        }
+      ],
+      "root_sha256": "7fa35ca5bc7118d6f76291717bc7295ee6d69475bd6688d0e6f42213e4741178"
+    }
+  },
+  "manifest_root_sha256": "638458ca8462d04111b9316a02172923f2d5271247f3a9238806b1a094a5dc8c",
+  "root": ".",
+  "schema": "rhan-g5-evaluator-manifest/v1",
+  "status": "UNFROZEN",
+  "status_note": "UNFROZEN. The evaluator hash may only be recorded as frozen in a preregistration once the source and dependency set stop changing and the conformance suite passes on the final bytes."
+}

@@ -1,0 +1,73 @@
+{
+  "backbone": "dinov2-vitb14",
+  "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+  "canvas_dim": 128,
+  "canvas_grid": 8,
+  "date": "2026-12-01",
+  "device": "cuda",
+  "epochs": 8,
+  "frames_eval": 20,
+  "frames_train": 60,
+  "limitations": [
+    "Frozen backbone only; no LoRA/fine-tuning explored.",
+    "Random glimpse positions (no learned policy).",
+    "Reconstruction target is 8x8 tile-pooled features, not full 37x37.",
+    "Small model and few epochs; resource-conscious.",
+    "No detection metric; feature reconstruction only."
+  ],
+  "results": {
+    "glimpses_1": {
+      "cosine_mean": 0.4500756375491619,
+      "cosine_std": 0.09143149551839024,
+      "mse_mean": 1.4939648628234863,
+      "mse_std": 0.38780098119625356,
+      "n_frames": 20
+    },
+    "glimpses_2": {
+      "cosine_mean": 0.44873845875263213,
+      "cosine_std": 0.09114283326437854,
+      "mse_mean": 1.4973243296146392,
+      "mse_std": 0.38451338383766304,
+      "n_frames": 20
+    },
+    "glimpses_4": {
+      "cosine_mean": 0.4447843685746193,
+      "cosine_std": 0.08604000390871402,
+      "mse_mean": 1.5089857935905457,
+      "mse_std": 0.3775257044528569,
+      "n_frames": 20
+    },
+    "static_single_glimpse": {
+      "cosine_mean": 0.442602713406086,
+      "cosine_std": 0.0911772846575545,
+      "mse_mean": 1.5073766469955445,
+      "mse_std": 0.38447944906029025,
+      "n_frames": 20
+    },
+    "whole_frame_teacher": {
+      "cosine_mean": 1.0,
+      "mse_mean": 0.0,
+      "note": "upper bound: detector consumes full-frame tile features directly"
+    }
+  },
+  "runtime_seconds": 85.62,
+  "schema": "rhan-atlas/r4-feasibility-feature-reconstruction/v1",
+  "seed": 20261204,
+  "status": "PROTOTYPE",
+  "teacher_grid": 8,
+  "token_counts": {
+    "canvas_tokens": 64,
+    "glimpses_evaluated": [
+      1,
+      2,
+      4
+    ],
+    "per_glimpse_tokens": 256,
+    "teacher_tokens": 64
+  },
+  "train_losses_last": [
+    1.3560146987438202,
+    1.3322092533111571,
+    1.311642982562383
+  ]
+}

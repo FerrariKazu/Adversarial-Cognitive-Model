@@ -1,0 +1,60 @@
+{
+  "schema": "rhan-atlas/r4f-c-memory-diagnostics/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-02",
+  "E_retrieval_per_seed": {
+    "20261203": {
+      "top1_mean": 0.8598140522453496,
+      "topk_mean": 0.9555880251430326,
+      "random_mean": 0.44768610477055404,
+      "coverage_freq_mean": 1.0,
+      "location_only_mean": 0.9386654167974963,
+      "prov_valid_all": true,
+      "eviction_total": 0,
+      "memory_size_mean": 1024.0,
+      "n_frames": 368
+    },
+    "20261204": {
+      "top1_mean": 0.7949704120142359,
+      "topk_mean": 0.9602848955688058,
+      "random_mean": 0.44768610477055404,
+      "coverage_freq_mean": 1.0,
+      "location_only_mean": 0.9386654167974963,
+      "prov_valid_all": true,
+      "eviction_total": 0,
+      "memory_size_mean": 1024.0,
+      "n_frames": 368
+    },
+    "20261205": {
+      "top1_mean": 0.8460008710885001,
+      "topk_mean": 0.9528538686411518,
+      "random_mean": 0.44768610477055404,
+      "coverage_freq_mean": 1.0,
+      "location_only_mean": 0.9386654167974963,
+      "prov_valid_all": true,
+      "eviction_total": 0,
+      "memory_size_mean": 1024.0,
+      "n_frames": 368
+    }
+  },
+  "E_gates": {
+    "20261203": {
+      "mean": null,
+      "std": null,
+      "min": null,
+      "max": null
+    },
+    "20261204": {
+      "mean": null,
+      "std": null,
+      "min": null,
+      "max": null
+    },
+    "20261205": {
+      "mean": null,
+      "std": null,
+      "min": null,
+      "max": null
+    }
+  }
+}

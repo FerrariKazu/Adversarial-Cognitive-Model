@@ -1,0 +1,29 @@
+{
+  "schema": "rhan-atlas/r4e-model-selection/v1",
+  "status": "FORENSIC (REUSED R4b data; not independent replication)",
+  "candidate_selected": "gated_canvas (baseline, 4-epoch) as best learned (cos4 ~0.409 R4D mean); 12-epoch run cos4 0.494",
+  "selection_metric": "val cos@4 glimpses",
+  "candidates": [
+    {
+      "name": "direct_scatter",
+      "cos4": 0.571,
+      "type": "non-learned reference"
+    },
+    {
+      "name": "gated_canvas (R4D 4ep)",
+      "cos4": 0.409,
+      "type": "learned"
+    },
+    {
+      "name": "gated_canvas (R4E 12ep)",
+      "cos4": 0.4941207729279995,
+      "type": "learned"
+    },
+    {
+      "name": "coverage_gated (R4E 12ep)",
+      "cos4": 0.5015221517533064,
+      "type": "learned"
+    }
+  ],
+  "note": "No independent model-selection partition available (acquisition blocked). Selection performed on reused R4b val (forensic)."
+}

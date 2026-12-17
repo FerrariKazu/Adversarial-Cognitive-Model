@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhan.local/schemas/entity_state.schema.json",
+  "title": "EntityState",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entity_id",
+    "belief_version",
+    "birth_epoch",
+    "existence_probability",
+    "identity_alternatives",
+    "category_distribution",
+    "attributes",
+    "spatial_state",
+    "visibility",
+    "temporal_history_ref",
+    "provenance_refs",
+    "uncertainty"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "format": "uuid"},
+    "belief_version": {"type": "integer", "minimum": 0},
+    "birth_epoch": {"type": "integer", "minimum": 0},
+    "existence_probability": {"type": "number", "minimum": 0, "maximum": 1},
+    "identity_alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entity_id", "weight"],
+        "properties": {
+          "entity_id": {"type": "string", "format": "uuid"},
+          "weight": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "category_distribution": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {"type": "number"},
+          {"type": "string"},
+          {"type": "boolean"},
+          {"type": "null"},
+          {"type": "array", "items": {"type": ["number", "string", "boolean"]}}
+        ]
+      }
+    },
+    "spatial_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mean", "covariance", "sqrt_covariance"],
+      "properties": {
+        "mean": {"type": "array", "items": {"type": "number"}, "minItems": 8, "maxItems": 8},
+        "covariance": {
+          "type": "array",
+          "items": {"type": "array", "items": {"type": "number"}, "minItems": 8, "maxItems": 8},
+          "minItems": 8,
+          "maxItems": 8
+        },
+        "sqrt_covariance": {
+          "type": "array",
+          "items": {"type": "array", "items": {"type": "number"}, "minItems": 8, "maxItems": 8},
+          "minItems": 8,
+          "maxItems": 8
+        }
+      }
+    },
+    "visibility": {"enum": ["visible", "partial", "occluded", "outside_fov", "unknown"]},
+    "temporal_history_ref": {"type": ["string", "null"], "minLength": 1},
+    "provenance_refs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "model", "calibration", "dependence"],
+      "properties": {
+        "state": {"type": ["number", "null"], "minimum": 0},
+        "model": {"type": ["number", "null"], "minimum": 0},
+        "calibration": {"type": ["number", "null"], "minimum": 0},
+        "dependence": {"type": ["number", "null"], "minimum": 0}
+      }
+    }
+  }
+}

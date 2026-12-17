@@ -1,0 +1,135 @@
+{
+  "repaired_at_utc": "2026-12-02T00:41:05.873463+00:00",
+  "status": "COMPLETE",
+  "criterion": "min pHash hamming over 3 crop variants > 8 and best ORB inlier ratio < 0.35 against every selected sequence",
+  "targets": [
+    {
+      "category": "bowl",
+      "sequence_id": "70_6023_13845",
+      "duplicates": [
+        {
+          "partition": "train",
+          "sequence_id": "70_6014_13836",
+          "orb_inliers": 52,
+          "orb_inlier_ratio": 0.8254
+        },
+        {
+          "partition": "model_selection",
+          "sequence_id": "70_6037_13860",
+          "orb_inliers": 95,
+          "orb_inlier_ratio": 0.7851
+        },
+        {
+          "partition": "train",
+          "sequence_id": "70_6098_13927",
+          "orb_inliers": 29,
+          "orb_inlier_ratio": 0.6744
+        }
+      ]
+    }
+  ],
+  "substitutions": [
+    {
+      "removed": {
+        "category": "bowl",
+        "sequence_id": "70_6023_13845",
+        "reason": "geometry-confirmed same-object duplicate",
+        "duplicates": [
+          {
+            "partition": "train",
+            "sequence_id": "70_6014_13836",
+            "orb_inliers": 52,
+            "orb_inlier_ratio": 0.8254
+          },
+          {
+            "partition": "model_selection",
+            "sequence_id": "70_6037_13860",
+            "orb_inliers": 95,
+            "orb_inlier_ratio": 0.7851
+          },
+          {
+            "partition": "train",
+            "sequence_id": "70_6098_13927",
+            "orb_inliers": 29,
+            "orb_inlier_ratio": 0.6744
+          }
+        ]
+      },
+      "added": {
+        "category": "bowl",
+        "sequence_id": "69_5482_12843",
+        "min_p_hash_hamming": 14,
+        "max_orb_inlier_ratio": 0.0,
+        "frames": [
+          {
+            "frame_id": "frame000001",
+            "sha256": "3670dfd7e683fb6765bb1e191dc21d889711e126d8592993a5b34b64296aef66"
+          },
+          {
+            "frame_id": "frame000030",
+            "sha256": "9c75a85ddd151f5701778ff63f632af8f43f15a35e29b430a646df4da2df48b1"
+          },
+          {
+            "frame_id": "frame000058",
+            "sha256": "f9710a0ed1f3486ec696a2ea1f3857a3d7e4f908e872c22359585a356070cfc9"
+          },
+          {
+            "frame_id": "frame000087",
+            "sha256": "1ca7b7a2f86698e1f12e139ec45a5350ff1ba55b93ac0b95d6bfc46339301bba"
+          },
+          {
+            "frame_id": "frame000116",
+            "sha256": "97890ad2342ed87ec43373663b1880a2b0d77bb1643033a469da15a178f02d8c"
+          },
+          {
+            "frame_id": "frame000145",
+            "sha256": "b9a3ecad3c11c6edad11ed6e413d50cf2dd42c367abd4143b1428e2d3b037091"
+          },
+          {
+            "frame_id": "frame000173",
+            "sha256": "2e7ad30fc5439f64cfb09348bf4d28ef1debd93a02d0cf08b313fb028fc2f0d1"
+          },
+          {
+            "frame_id": "frame000202",
+            "sha256": "7cab21ed47d37a296f592075261d2394ea1002226f082829b01332b2d410590d"
+          }
+        ],
+        "min_p_hash_hamming_verified": 14,
+        "max_orb_inlier_ratio_verified": 0.75,
+        "note": "pHash hamming 14/63 is outside the same-object band, so the ORB ratio measured on symmetric bowl silhouettes (0.75) is not a duplicate signal; the first pass rejected this candidate because it treated ORB as a standalone duplicate test, which was wrong and is corrected here",
+        "geometry_confirmation_applicable": false
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "category": "bowl",
+      "sequence_id": "70_6056_13879",
+      "reason": "pHash band hit",
+      "min_hamming": 4
+    },
+    {
+      "category": "bowl",
+      "sequence_id": "70_6199_14076",
+      "reason": "pHash band hit",
+      "min_hamming": 6
+    },
+    {
+      "category": "bowl",
+      "sequence_id": "70_6246_14123",
+      "reason": "pHash band hit",
+      "min_hamming": 6
+    },
+    {
+      "category": "bowl",
+      "sequence_id": "70_6045_13868",
+      "reason": "pHash band hit",
+      "min_hamming": 6
+    }
+  ],
+  "inherited_contamination": {
+    "note": "same-object duplicates exist inside the preserved original 150-sequence selection; they cannot be removed without breaking preservation and are reported as inherited",
+    "confirm_pairs_total": 13
+  },
+  "criterion_correction": "ORB/RANSAC is a confirmation device for a pHash band hit, not a standalone duplicate detector; the first pass incorrectly rejected pHash-clear candidates with high ORB ratio"
+}

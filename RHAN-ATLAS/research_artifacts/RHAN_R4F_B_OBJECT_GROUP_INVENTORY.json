@@ -1,0 +1,463 @@
+{
+  "schema": "rhan-atlas/r4f-b-object-group-inventory/v1",
+  "generated_at_utc": "2026-12-02T16:43:44.206581+00:00",
+  "sources": {
+    "manifest": "RHAN_R4E_B_DATA_MANIFESTS.json",
+    "content_duplicate_audit": "RHAN_R4E_B_CONTENT_DUPLICATE_AUDIT.json",
+    "object_independence_audit": "RHAN_R4F_OBJECT_INDEPENDENCE_AUDIT.json",
+    "identity_schema_audit": "research/stage1_dataset_gate_v2/CO3D_IDENTITY_SCHEMA_AUDIT.md"
+  },
+  "physical_object_identifier_status": "CO3D v2 exposes no physical-instance identifier in FrameAnnotation or SequenceAnnotation. First-token (subset_id) is a grouping proxy, not proof of physical-object identity across subsets.",
+  "relationship_classes": [
+    "VERIFIED_SAME_OBJECT",
+    "STRONGLY_SUSPECTED_SAME_OBJECT",
+    "NO_DETECTED_RELATIONSHIP",
+    "UNKNOWN"
+  ],
+  "rules": {
+    "same_first_token": "STRONGLY_SUSPECTED_SAME_OBJECT (kept together; never split)",
+    "confirmed_duplicate": "VERIFIED_SAME_OBJECT (kept together; never split)",
+    "different_first_token": "UNKNOWN (not converted to independent)",
+    "unknown_not_independent": true
+  },
+  "per_category": {
+    "apple": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 14,
+      "verified_physical_object_sequences": 0,
+      "verified_physical_object_sequence_ids": [],
+      "strongly_suspected_object_groups": 4,
+      "strongly_suspected_sequences": 10,
+      "unknown_identity_sequences": 10,
+      "unknown_identity_sequence_ids_sample": [
+        "272_29080_57804",
+        "360_37857_72528",
+        "39_1814_5254",
+        "41_1977_6052",
+        "501_71936_139989",
+        "506_73013_142017",
+        "523_75442_147275",
+        "592_89260_179047",
+        "612_97760_196533",
+        "624_103390_207526"
+      ],
+      "review_sequences": 3,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "350"
+        ],
+        "train_vs_replication": [
+          "589",
+          "606"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 0,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 10,
+        "NO_DETECTED_RELATIONSHIP": 3,
+        "UNKNOWN": 10
+      },
+      "effective_independent_groups_upper_bound": 14,
+      "content_audit_effective_upper_bound": null
+    },
+    "banana": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 11,
+      "verified_physical_object_sequences": 0,
+      "verified_physical_object_sequence_ids": [],
+      "strongly_suspected_object_groups": 6,
+      "strongly_suspected_sequences": 15,
+      "unknown_identity_sequences": 5,
+      "unknown_identity_sequence_ids_sample": [
+        "49_2831_7772",
+        "581_86422_171721",
+        "586_87394_173021",
+        "601_92874_186074",
+        "618_100293_200696"
+      ],
+      "review_sequences": 0,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "436",
+          "589",
+          "612"
+        ],
+        "train_vs_replication": [
+          "434",
+          "436",
+          "577",
+          "612"
+        ],
+        "model_selection_vs_replication": [
+          "436",
+          "612"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 0,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 15,
+        "NO_DETECTED_RELATIONSHIP": 0,
+        "UNKNOWN": 5
+      },
+      "effective_independent_groups_upper_bound": 11,
+      "content_audit_effective_upper_bound": null
+    },
+    "bottle": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 12,
+      "verified_physical_object_sequences": 0,
+      "verified_physical_object_sequence_ids": [],
+      "strongly_suspected_object_groups": 4,
+      "strongly_suspected_sequences": 12,
+      "unknown_identity_sequences": 8,
+      "unknown_identity_sequence_ids_sample": [
+        "38_1708_5100",
+        "42_2091_6409",
+        "575_84372_166620",
+        "586_87365_172889",
+        "589_88310_175365",
+        "606_94814_190477",
+        "612_97512_195697",
+        "618_100641_201606"
+      ],
+      "review_sequences": 0,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "579",
+          "614"
+        ],
+        "train_vs_replication": [
+          "46",
+          "581"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 0,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 12,
+        "NO_DETECTED_RELATIONSHIP": 0,
+        "UNKNOWN": 8
+      },
+      "effective_independent_groups_upper_bound": 12,
+      "content_audit_effective_upper_bound": null
+    },
+    "bowl": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 2,
+      "verified_physical_object_sequences": 9,
+      "verified_physical_object_sequence_ids": [
+        "69_5648_13035",
+        "70_5935_13752",
+        "70_6014_13836",
+        "70_6037_13860",
+        "70_6039_13862",
+        "70_6098_13927",
+        "70_6217_14093",
+        "70_6235_14112",
+        "70_6257_14134"
+      ],
+      "strongly_suspected_object_groups": 2,
+      "strongly_suspected_sequences": 20,
+      "unknown_identity_sequences": 0,
+      "unknown_identity_sequence_ids_sample": [],
+      "review_sequences": 12,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "69",
+          "70"
+        ],
+        "train_vs_replication": [
+          "69",
+          "70"
+        ],
+        "model_selection_vs_replication": [
+          "69",
+          "70"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 9,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 20,
+        "NO_DETECTED_RELATIONSHIP": 12,
+        "UNKNOWN": 0
+      },
+      "effective_independent_groups_upper_bound": 2,
+      "content_audit_effective_upper_bound": null
+    },
+    "cake": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 16,
+      "verified_physical_object_sequences": 0,
+      "verified_physical_object_sequence_ids": [],
+      "strongly_suspected_object_groups": 3,
+      "strongly_suspected_sequences": 7,
+      "unknown_identity_sequences": 13,
+      "unknown_identity_sequence_ids_sample": [
+        "373_41511_82874",
+        "386_46180_92276",
+        "401_51901_101699",
+        "402_52402_102593",
+        "409_55532_107191",
+        "416_57378_110758",
+        "424_59174_115048",
+        "430_60638_118166",
+        "444_63795_125983",
+        "614_98737_198560"
+      ],
+      "review_sequences": 0,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "407",
+          "420"
+        ],
+        "train_vs_replication": [
+          "407",
+          "620"
+        ],
+        "model_selection_vs_replication": [
+          "407"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 0,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 7,
+        "NO_DETECTED_RELATIONSHIP": 0,
+        "UNKNOWN": 13
+      },
+      "effective_independent_groups_upper_bound": 16,
+      "content_audit_effective_upper_bound": null
+    },
+    "cup": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 13,
+      "verified_physical_object_sequences": 0,
+      "verified_physical_object_sequence_ids": [],
+      "strongly_suspected_object_groups": 5,
+      "strongly_suspected_sequences": 12,
+      "unknown_identity_sequences": 8,
+      "unknown_identity_sequence_ids_sample": [
+        "31_1364_4189",
+        "34_1440_4478",
+        "395_49304_97348",
+        "401_51947_101871",
+        "44_2241_6750",
+        "586_87455_173418",
+        "592_89339_179651",
+        "598_91943_182701"
+      ],
+      "review_sequences": 0,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "604",
+          "612"
+        ],
+        "train_vs_replication": [
+          "610",
+          "620"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 0,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 12,
+        "NO_DETECTED_RELATIONSHIP": 0,
+        "UNKNOWN": 8
+      },
+      "effective_independent_groups_upper_bound": 13,
+      "content_audit_effective_upper_bound": null
+    },
+    "donut": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 16,
+      "verified_physical_object_sequences": 0,
+      "verified_physical_object_sequence_ids": [],
+      "strongly_suspected_object_groups": 3,
+      "strongly_suspected_sequences": 7,
+      "unknown_identity_sequences": 13,
+      "unknown_identity_sequence_ids_sample": [
+        "368_39845_77797",
+        "372_41015_81652",
+        "378_44040_87789",
+        "379_44535_88765",
+        "385_45515_91098",
+        "392_47523_94521",
+        "407_55032_106554",
+        "409_55549_107308",
+        "410_55717_107376",
+        "426_59675_115603"
+      ],
+      "review_sequences": 2,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "374"
+        ],
+        "train_vs_replication": [
+          "369"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 0,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 7,
+        "NO_DETECTED_RELATIONSHIP": 2,
+        "UNKNOWN": 13
+      },
+      "effective_independent_groups_upper_bound": 16,
+      "content_audit_effective_upper_bound": null
+    },
+    "orange": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 18,
+      "verified_physical_object_sequences": 0,
+      "verified_physical_object_sequence_ids": [],
+      "strongly_suspected_object_groups": 2,
+      "strongly_suspected_sequences": 4,
+      "unknown_identity_sequences": 16,
+      "unknown_identity_sequence_ids_sample": [
+        "210_22204_46636",
+        "339_35112_63192",
+        "353_37447_70483",
+        "375_42408_84868",
+        "378_44175_88043",
+        "380_45047_90127",
+        "386_45914_91955",
+        "393_48226_95600",
+        "394_48522_95996",
+        "395_49045_97006"
+      ],
+      "review_sequences": 0,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "387"
+        ],
+        "train_vs_replication": [
+          "391"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 0,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 4,
+        "NO_DETECTED_RELATIONSHIP": 0,
+        "UNKNOWN": 16
+      },
+      "effective_independent_groups_upper_bound": 18,
+      "content_audit_effective_upper_bound": null
+    },
+    "sandwich": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 15,
+      "verified_physical_object_sequences": 0,
+      "verified_physical_object_sequence_ids": [],
+      "strongly_suspected_object_groups": 4,
+      "strongly_suspected_sequences": 9,
+      "unknown_identity_sequences": 11,
+      "unknown_identity_sequence_ids_sample": [
+        "370_40628_80600",
+        "379_44490_88730",
+        "386_46261_92281",
+        "387_46803_93134",
+        "392_47517_94509",
+        "400_51523_101473",
+        "403_53254_103869",
+        "404_53493_104290",
+        "414_56863_109906",
+        "563_81320_160856"
+      ],
+      "review_sequences": 0,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "369",
+          "378"
+        ],
+        "train_vs_replication": [
+          "369",
+          "426"
+        ],
+        "model_selection_vs_replication": [
+          "369",
+          "373"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 0,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 9,
+        "NO_DETECTED_RELATIONSHIP": 0,
+        "UNKNOWN": 11
+      },
+      "effective_independent_groups_upper_bound": 15,
+      "content_audit_effective_upper_bound": null
+    },
+    "vase": {
+      "sequence_count": 20,
+      "frame_count": 160,
+      "first_token_group_count": 17,
+      "verified_physical_object_sequences": 0,
+      "verified_physical_object_sequence_ids": [],
+      "strongly_suspected_object_groups": 2,
+      "strongly_suspected_sequences": 5,
+      "unknown_identity_sequences": 15,
+      "unknown_identity_sequence_ids_sample": [
+        "372_40978_81687",
+        "375_42812_85681",
+        "377_43826_87196",
+        "380_45166_90352",
+        "391_47091_93869",
+        "396_49447_97596",
+        "397_50133_98572",
+        "401_52213_102319",
+        "403_53053_103633",
+        "404_53740_104798"
+      ],
+      "review_sequences": 0,
+      "cross_partition_shared_first_tokens": {
+        "train_vs_model_selection": [
+          "398"
+        ],
+        "train_vs_replication": [
+          "398"
+        ],
+        "model_selection_vs_replication": [
+          "398"
+        ]
+      },
+      "cross_partition_compromised": true,
+      "classification": {
+        "VERIFIED_SAME_OBJECT": 0,
+        "STRONGLY_SUSPECTED_SAME_OBJECT": 5,
+        "NO_DETECTED_RELATIONSHIP": 0,
+        "UNKNOWN": 15
+      },
+      "effective_independent_groups_upper_bound": 17,
+      "content_audit_effective_upper_bound": null
+    }
+  },
+  "totals": {
+    "sequences": 200,
+    "frames": 1600,
+    "verified_physical_object_sequences": 9,
+    "strongly_suspected_sequences": 101,
+    "unknown_identity_sequences": 99,
+    "review_sequences": 17
+  },
+  "group_disjoint_terminology": "Where physical-object independence cannot be established, use 'subset_group_disjoint' rather than 'physical-object-disjoint'.",
+  "boundaries": {
+    "sealed_replication_images_opened": false,
+    "holdout_plaintext_accessed": false,
+    "git_commits": false
+  }
+}

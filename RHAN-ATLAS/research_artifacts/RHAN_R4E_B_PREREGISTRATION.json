@@ -1,0 +1,82 @@
+{
+  "schema": "rhan-atlas/r4e-b-preregistration/v1",
+  "registered_at_utc": "2026-12-02T00:00:00Z",
+  "status": "REGISTERED BEFORE EVALUATION",
+  "hypothesis": "Learned persistent memory accumulates complementary spatial evidence on genuinely new CO3D sequences: additional glimpses add useful new information while preserving previously acquired information.",
+  "estimand": {
+    "primary": "paired sequence-level difference in whole-grid MSE, 1 glimpse minus 4 glimpses",
+    "direction": "positive = four glimpses better",
+    "level": "model-selection partition, 50 sequences, 400 frames",
+    "inference": "paired bootstrap over sequences, 10,000 resamples, LCB95",
+    "secondary": [
+      "1/2/4-glimpse cosine similarity",
+      "observed-region MSE",
+      "previously observed-region MSE",
+      "newly observed-region MSE",
+      "unobserved-region MSE",
+      "coverage of observed grid cells"
+    ]
+  },
+  "arms": {
+    "A_direct_scatter": "geometric reference, no learned parameters",
+    "B_no_canvas": "learned decoder over pooled glimpse tokens, no persistent canvas",
+    "C_residual_canvas": "additive canvas write, no gate",
+    "D_gated_canvas": "existing gated write, gate = sigmoid(W[c; w])"
+  },
+  "matched_controls": [
+    "identical images",
+    "identical frozen DINOv2 ViT-B/14 teacher features",
+    "identical uniform-crop glimpse locations",
+    "identical zoom levels",
+    "identical spatial coordinates",
+    "identical reconstruction targets",
+    "identical evaluation masks",
+    "identical observation ordering",
+    "identical optimizer, learning rate, gradient clipping, batch size, epoch budget",
+    "standardization statistics computed from the training partition only"
+  ],
+  "excluded_from_comparison": [
+    "the previous coverage-gated implementation is not a separate architecture: it is not genuinely differentiated in code"
+  ],
+  "training": {
+    "seeds": [
+      20261203,
+      20261204,
+      20261205
+    ],
+    "epochs": 12,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "gradient_clip": 1.0,
+    "batch_size": 1,
+    "d_model": 128,
+    "grid_side": 37,
+    "standard_stopping": "fixed 12 epochs; no early stopping",
+    "replication_partition_use": "forbidden for training, stopping, selection and tuning"
+  },
+  "selection_criteria": {
+    "C1_accumulation": "mean across seeds: whole-grid MSE at 4 glimpses < whole-grid MSE at 1 glimpse, and the paired sequence-level LCB95 of (MSE1 - MSE4) > 0",
+    "C2_beats_no_canvas": "the candidate's whole-grid MSE at 4 glimpses is lower than the no-canvas decoder's in every seed",
+    "C3_preserves_previous": "previously-observed-region MSE at 4 glimpses <= 1.05 x the same metric at 1 glimpse",
+    "C4_consistent": "C1 holds in at least 2 of 3 seeds",
+    "C5_cosine_direction": "cosine at 4 glimpses >= cosine at 1 glimpse",
+    "not_sufficient": "absolute cosine similarity alone does not select a candidate",
+    "decision": "if all of C1..C5 hold, freeze the candidate and only then release the independent replication partition; otherwise report the failure and stop before replication",
+    "tie_break": "among passing candidates prefer the larger LCB95 margin of (MSE1 - MSE4), then the lower whole-grid MSE at 4 glimpses",
+    "no_manufactured_candidate": true
+  },
+  "power": {
+    "status": "to be estimated from model-selection results before releasing replication",
+    "planned": "minimum detectable effect and attainable precision at 50 sequences, from the paired per-sequence MSE differences and across-seed spread"
+  },
+  "boundaries": {
+    "detector_modified": false,
+    "g5_margin_or_alpha_changed": false,
+    "holdout_plaintext_accessed": false,
+    "h7_or_h8_executed": false,
+    "confirmatory_g5_run": false,
+    "canvas_integrated_into_r3c": false,
+    "git_commits": false,
+    "replication_released_before_freeze": false
+  }
+}

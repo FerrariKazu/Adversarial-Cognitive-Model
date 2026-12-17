@@ -1,0 +1,461 @@
+{
+  "schema": "rhan-atlas/r4e-b-model-selection/v1",
+  "status": "ACTUAL",
+  "generated_at_utc": "2026-12-02T15:12:09.275022+00:00",
+  "source": "RHAN_R4E_B_MODEL_COMPARISON.json",
+  "preregistered_criteria": {
+    "C1_accumulation": "mean across seeds: whole-grid MSE at 4 glimpses < whole-grid MSE at 1 glimpse, and the paired sequence-level LCB95 of (MSE1 - MSE4) > 0",
+    "C2_beats_no_canvas": "the candidate's whole-grid MSE at 4 glimpses is lower than the no-canvas decoder's in every seed",
+    "C3_preserves_previous": "previously-observed-region MSE at 4 glimpses <= 1.05 x the same metric at 1 glimpse",
+    "C4_consistent": "C1 holds in at least 2 of 3 seeds",
+    "C5_cosine_direction": "cosine at 4 glimpses >= cosine at 1 glimpse",
+    "not_sufficient": "absolute cosine similarity alone does not select a candidate",
+    "decision": "if all of C1..C5 hold, freeze the candidate and only then release the independent replication partition; otherwise report the failure and stop before replication",
+    "tie_break": "among passing candidates prefer the larger LCB95 margin of (MSE1 - MSE4), then the lower whole-grid MSE at 4 glimpses",
+    "no_manufactured_candidate": true
+  },
+  "evaluated_on": "model-selection partition, 50 sequences, 400 frames",
+  "paired_inference": {
+    "method": "paired sequence-level bootstrap over the 50 sequences",
+    "draws": 10000,
+    "seed": 20261207,
+    "positive_difference": "MSE(1 glimpse) - MSE(4 glimpses); positive means four glimpses are better"
+  },
+  "per_arm": {
+    "C_residual_canvas": {
+      "seeds": [
+        {
+          "seed": 20261203,
+          "cosine": {
+            "1": 0.47954973720014094,
+            "2": 0.4748436971381307,
+            "4": 0.4680490443855524
+          },
+          "mse": {
+            "1": 2.247860968708992,
+            "2": 2.2602471309900283,
+            "4": 2.2795127415657044
+          },
+          "observed_mse": {
+            "1": 2.269732620716095,
+            "2": 2.278014151155949,
+            "4": 2.2931381967663764
+          },
+          "previously_observed_mse": {
+            "1": NaN,
+            "4": 2.300919761955738
+          },
+          "newly_observed_mse": {
+            "1": 2.269732620716095,
+            "4": 2.255358879382794
+          },
+          "unobserved_mse": {
+            "1": 2.232754952632464,
+            "4": 2.2207135694722333
+          },
+          "coverage": {
+            "1": 0.4057888970051133,
+            "4": 0.8266344046749451
+          },
+          "accumulation": {
+            "n_sequences": 50,
+            "mean_difference": -0.03165177285671234,
+            "sd_difference": 0.03233161438351259,
+            "ci95_low": -0.04070999101549387,
+            "ci95_high": -0.022865704886615275,
+            "lcb95": -0.04070999101549387,
+            "positive_fraction": 0.14,
+            "attainable_precision_half_width_95": 0.008961866280697787,
+            "mde_80pct_power_approx": 0.01280266611528255
+          },
+          "preservation_difference": {
+            "n_sequences": 50,
+            "mean_difference": NaN,
+            "sd_difference": NaN,
+            "ci95_low": NaN,
+            "ci95_high": NaN,
+            "lcb95": NaN,
+            "positive_fraction": 0.0,
+            "attainable_precision_half_width_95": NaN,
+            "mde_80pct_power_approx": NaN
+          },
+          "gate_statistics": {
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        {
+          "seed": 20261204,
+          "cosine": {
+            "1": 0.4279885672032833,
+            "2": 0.4235119313001633,
+            "4": 0.41978944554924963
+          },
+          "mse": {
+            "1": 2.389363823235035,
+            "2": 2.402157652974129,
+            "4": 2.412163080871105
+          },
+          "observed_mse": {
+            "1": 2.3974557742476463,
+            "2": 2.406113185286522,
+            "4": 2.415807038843632
+          },
+          "previously_observed_mse": {
+            "1": NaN,
+            "4": 2.4209138861298563
+          },
+          "newly_observed_mse": {
+            "1": 2.3974557742476463,
+            "4": 2.3772497976219262
+          },
+          "unobserved_mse": {
+            "1": 2.383540703372641,
+            "4": 2.3912052106526165
+          },
+          "coverage": {
+            "1": 0.4057888970051133,
+            "4": 0.8266344046749451
+          },
+          "accumulation": {
+            "n_sequences": 50,
+            "mean_difference": -0.022799257636070252,
+            "sd_difference": 0.032583107211785305,
+            "ci95_low": -0.031735709607601165,
+            "ci95_high": -0.013815352767705921,
+            "lcb95": -0.031735709607601165,
+            "positive_fraction": 0.16,
+            "attainable_precision_half_width_95": 0.009031576536140022,
+            "mde_80pct_power_approx": 0.012902252194485746
+          },
+          "preservation_difference": {
+            "n_sequences": 50,
+            "mean_difference": NaN,
+            "sd_difference": NaN,
+            "ci95_low": NaN,
+            "ci95_high": NaN,
+            "lcb95": NaN,
+            "positive_fraction": 0.0,
+            "attainable_precision_half_width_95": NaN,
+            "mde_80pct_power_approx": NaN
+          },
+          "gate_statistics": {
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        {
+          "seed": 20261205,
+          "cosine": {
+            "1": 0.46487656205892564,
+            "2": 0.45933256413787604,
+            "4": 0.45167810130864383
+          },
+          "mse": {
+            "1": 2.290005214512348,
+            "2": 2.305498753488064,
+            "4": 2.325752862095833
+          },
+          "observed_mse": {
+            "1": 2.3182982006669044,
+            "2": 2.320375590622425,
+            "4": 2.3346722164750098
+          },
+          "previously_observed_mse": {
+            "1": NaN,
+            "4": 2.3430052971839905
+          },
+          "newly_observed_mse": {
+            "1": 2.3182982006669044,
+            "4": 2.291808547554435
+          },
+          "unobserved_mse": {
+            "1": 2.272963062092498,
+            "4": 2.303438747094737
+          },
+          "coverage": {
+            "1": 0.4057888970051133,
+            "4": 0.8266344046749451
+          },
+          "accumulation": {
+            "n_sequences": 50,
+            "mean_difference": -0.03574764758348465,
+            "sd_difference": 0.03296774662844002,
+            "ci95_low": -0.045072880782186985,
+            "ci95_high": -0.026845798432827,
+            "lcb95": -0.045072880782186985,
+            "positive_fraction": 0.1,
+            "attainable_precision_half_width_95": 0.009138193142952672,
+            "mde_80pct_power_approx": 0.01305456163278953
+          },
+          "preservation_difference": {
+            "n_sequences": 50,
+            "mean_difference": NaN,
+            "sd_difference": NaN,
+            "ci95_low": NaN,
+            "ci95_high": NaN,
+            "lcb95": NaN,
+            "positive_fraction": 0.0,
+            "attainable_precision_half_width_95": NaN,
+            "mde_80pct_power_approx": NaN
+          },
+          "gate_statistics": {
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        }
+      ],
+      "mean_lcb95_of_mse1_minus_mse4": -0.039172860468427335,
+      "positive_seeds": 0,
+      "mean_mse": {
+        "1": 2.3090766688187916,
+        "4": 2.339142894844214
+      },
+      "criteria": {
+        "C1_accumulation": false,
+        "C2_beats_no_canvas": false,
+        "C3_preserves_previous": false,
+        "C4_consistent": false,
+        "C5_cosine_direction": false
+      },
+      "beats_no_canvas_per_seed": [
+        false,
+        false,
+        false
+      ],
+      "direct_scatter_reference": {
+        "mse4": 2.1428738236427307,
+        "mse1": 2.3754846212267875,
+        "cosine4": 0.5162328200787306
+      },
+      "mse4_ratio_to_direct_scatter": 1.0915915202453872
+    },
+    "D_gated_canvas": {
+      "seeds": [
+        {
+          "seed": 20261203,
+          "cosine": {
+            "1": 0.5667540539056063,
+            "2": 0.5818383972346782,
+            "4": 0.5874876807630062
+          },
+          "mse": {
+            "1": 1.9896645909547805,
+            "2": 1.9404172915220261,
+            "4": 1.940616144835949
+          },
+          "observed_mse": {
+            "1": 1.9965641394257545,
+            "2": 1.9580393707752228,
+            "4": 1.9562603357434272
+          },
+          "previously_observed_mse": {
+            "1": NaN,
+            "4": 1.9616214460134507
+          },
+          "newly_observed_mse": {
+            "1": 1.9965641394257545,
+            "4": 1.9895033751215254
+          },
+          "unobserved_mse": {
+            "1": 1.9756285797108661,
+            "4": 1.8177254634598892
+          },
+          "coverage": {
+            "1": 0.4057888970051133,
+            "4": 0.8266344046749451
+          },
+          "accumulation": {
+            "n_sequences": 50,
+            "mean_difference": 0.049048446118831635,
+            "sd_difference": 0.05032767994412249,
+            "ci95_low": 0.03529913868010044,
+            "ci95_high": 0.06276838497817516,
+            "lcb95": 0.03529913868010044,
+            "positive_fraction": 0.8,
+            "attainable_precision_half_width_95": 0.013950121157791083,
+            "mde_80pct_power_approx": 0.01992874451113012
+          },
+          "preservation_difference": {
+            "n_sequences": 50,
+            "mean_difference": NaN,
+            "sd_difference": NaN,
+            "ci95_low": NaN,
+            "ci95_high": NaN,
+            "lcb95": NaN,
+            "positive_fraction": 0.0,
+            "attainable_precision_half_width_95": NaN,
+            "mde_80pct_power_approx": NaN
+          },
+          "gate_statistics": {
+            "mean": 0.11051350654834616,
+            "std": 0.06520427553742421,
+            "min": 0.005759342573583126,
+            "max": 0.28151801228523254
+          }
+        },
+        {
+          "seed": 20261204,
+          "cosine": {
+            "1": 0.5657576752454042,
+            "2": 0.5821667052060365,
+            "4": 0.5888445983082056
+          },
+          "mse": {
+            "1": 1.994411428272724,
+            "2": 1.9385778412222863,
+            "4": 1.9278440779447557
+          },
+          "observed_mse": {
+            "1": 1.9943823474645614,
+            "2": 1.9505294319987296,
+            "4": 1.9413942787051202
+          },
+          "previously_observed_mse": {
+            "1": NaN,
+            "4": 1.946809030175209
+          },
+          "newly_observed_mse": {
+            "1": 1.9943823474645614,
+            "4": 1.971069375892262
+          },
+          "unobserved_mse": {
+            "1": 1.9866489551879547,
+            "4": 1.812297702042593
+          },
+          "coverage": {
+            "1": 0.4057888970051133,
+            "4": 0.8266344046749451
+          },
+          "accumulation": {
+            "n_sequences": 50,
+            "mean_difference": 0.0665673503279686,
+            "sd_difference": 0.050888572713836296,
+            "ci95_low": 0.05270042416453361,
+            "ci95_high": 0.0801750229820609,
+            "lcb95": 0.05270042416453361,
+            "positive_fraction": 0.94,
+            "attainable_precision_half_width_95": 0.014105592701536473,
+            "mde_80pct_power_approx": 0.020150846716480677
+          },
+          "preservation_difference": {
+            "n_sequences": 50,
+            "mean_difference": NaN,
+            "sd_difference": NaN,
+            "ci95_low": NaN,
+            "ci95_high": NaN,
+            "lcb95": NaN,
+            "positive_fraction": 0.0,
+            "attainable_precision_half_width_95": NaN,
+            "mde_80pct_power_approx": NaN
+          },
+          "gate_statistics": {
+            "mean": 0.11247409378610818,
+            "std": 0.061887983798626305,
+            "min": 0.013906692154705524,
+            "max": 0.2778875231742859
+          }
+        },
+        {
+          "seed": 20261205,
+          "cosine": {
+            "1": 0.5627451045811176,
+            "2": 0.5779227067530155,
+            "4": 0.5840813522040844
+          },
+          "mse": {
+            "1": 2.006915107369423,
+            "2": 1.9555008488893508,
+            "4": 1.9475191321969032
+          },
+          "observed_mse": {
+            "1": 2.0143538561463354,
+            "2": 1.9706117278337478,
+            "4": 1.9598465177416802
+          },
+          "previously_observed_mse": {
+            "1": NaN,
+            "4": 1.9661501297354698
+          },
+          "newly_observed_mse": {
+            "1": 2.0143538561463354,
+            "4": 1.9797593315879067
+          },
+          "unobserved_mse": {
+            "1": 1.9914992156919542,
+            "4": 1.832463040533993
+          },
+          "coverage": {
+            "1": 0.4057888970051133,
+            "4": 0.8266344046749451
+          },
+          "accumulation": {
+            "n_sequences": 50,
+            "mean_difference": 0.05939597517251968,
+            "sd_difference": 0.053090551470490494,
+            "ci95_low": 0.044995154336094856,
+            "ci95_high": 0.07420102986693382,
+            "lcb95": 0.044995154336094856,
+            "positive_fraction": 0.9,
+            "attainable_precision_half_width_95": 0.014715950072993166,
+            "mde_80pct_power_approx": 0.02102278581856166
+          },
+          "preservation_difference": {
+            "n_sequences": 50,
+            "mean_difference": NaN,
+            "sd_difference": NaN,
+            "ci95_low": NaN,
+            "ci95_high": NaN,
+            "lcb95": NaN,
+            "positive_fraction": 0.0,
+            "attainable_precision_half_width_95": NaN,
+            "mde_80pct_power_approx": NaN
+          },
+          "gate_statistics": {
+            "mean": 0.10850324880764155,
+            "std": 0.06563190569278436,
+            "min": 0.012270161882042885,
+            "max": 0.29554107785224915
+          }
+        }
+      ],
+      "mean_lcb95_of_mse1_minus_mse4": 0.0443315723935763,
+      "positive_seeds": 3,
+      "mean_mse": {
+        "1": 1.996997042198976,
+        "4": 1.938659784992536
+      },
+      "criteria": {
+        "C1_accumulation": true,
+        "C2_beats_no_canvas": false,
+        "C3_preserves_previous": false,
+        "C4_consistent": true,
+        "C5_cosine_direction": true
+      },
+      "beats_no_canvas_per_seed": [
+        false,
+        false,
+        false
+      ],
+      "direct_scatter_reference": {
+        "mse4": 2.1428738236427307,
+        "mse1": 2.3754846212267875,
+        "cosine4": 0.5162328200787306
+      },
+      "mse4_ratio_to_direct_scatter": 0.9047008571400412
+    }
+  },
+  "decision": {
+    "passing_candidates": [],
+    "selected_candidate": null,
+    "tie_break": "larger LCB95 margin, then lower whole-grid MSE at 4 glimpses",
+    "interpretation": "no learned candidate demonstrates credible accumulation on the new model-selection data; reported as a failure and replication is not run",
+    "absolute_cosine_alone_used": false
+  }
+}

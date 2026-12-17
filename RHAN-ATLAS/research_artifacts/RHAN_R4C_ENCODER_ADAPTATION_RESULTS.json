@@ -1,0 +1,57 @@
+{
+  "schema": "rhan-atlas/r4c-encoder-adaptation/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-01",
+  "backbone": "dinov2-vitb14",
+  "backbone_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+  "seed": 20261204,
+  "results": {
+    "frozen": {
+      "train_loss_final": 0.0,
+      "train_cosine": 0.7128164507448673,
+      "val_cosine": 0.6654009446501732,
+      "val_cosine_std": 0.20291890528105017,
+      "train_val_gap": 0.04741550609469414,
+      "epochs": 2,
+      "n_train_frames": 8,
+      "runtime_seconds": 3.15,
+      "gpu_peak_gb": 0.734
+    },
+    "lora": {
+      "train_loss_final": 0.8247861946874764,
+      "train_cosine": 0.7503690458834171,
+      "val_cosine": 0.6775416471064091,
+      "val_cosine_std": 0.19119506424382376,
+      "train_val_gap": 0.07282739877700806,
+      "epochs": 2,
+      "n_train_frames": 8,
+      "runtime_seconds": 6.29,
+      "gpu_peak_gb": 1.488
+    },
+    "pos_adapt": {
+      "train_loss_final": 0.8317864686250687,
+      "train_cosine": 0.7596760764718056,
+      "val_cosine": 0.6407896429300308,
+      "val_cosine_std": 0.19534610351049292,
+      "train_val_gap": 0.11888643354177475,
+      "epochs": 2,
+      "n_train_frames": 8,
+      "runtime_seconds": 5.67,
+      "gpu_peak_gb": 1.21
+    }
+  },
+  "train_losses": {
+    "frozen": [
+      0.0,
+      0.0
+    ],
+    "lora": [
+      0.8869152541687981,
+      0.8247861946874764
+    ],
+    "pos_adapt": [
+      0.9166032788343728,
+      0.8317864686250687
+    ]
+  }
+}

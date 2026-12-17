@@ -1,0 +1,76 @@
+{
+ "schema": "rhan-atlas/r4g-resource-profile/v1",
+ "device": "NVIDIA GeForce RTX 4060",
+ "teacher_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+ "backbone_ms_per_518_image_fp16": 17.77,
+ "aggregator_ms_per_frame_4_views": 1.46,
+ "views_per_frame": 4,
+ "inference_ms_per_frame_no_cache": 72.54,
+ "r4f_c1_reference": {
+  "B_no_canvas_ms_per_frame": 44.6,
+  "E_evidence_memory_ms_per_frame": 141.7
+ },
+ "ratio_vs_B_no_canvas": 1.63,
+ "inference_overhead_target": 1.5,
+ "cache": {
+  "train_npz_bytes": 6127102999,
+  "train_npz_gb": 6.13
+ },
+ "parameters": {
+  "B2_semantic": 1184256,
+  "B3_instance": 1414016,
+  "B4_copypaste": 1414016
+ },
+ "peak_gpu_allocated_gb_profiled": 0.44,
+ "training": {
+  "B2_semantic/seed20261210": {
+   "train_seconds": 237.56,
+   "seconds_per_epoch": 39.59,
+   "parameters": 1184256
+  },
+  "B2_semantic/seed20261211": {
+   "train_seconds": 244.31,
+   "seconds_per_epoch": 40.72,
+   "parameters": 1184256
+  },
+  "B2_semantic/seed20261212": {
+   "train_seconds": 229.39,
+   "seconds_per_epoch": 38.23,
+   "parameters": 1184256
+  },
+  "B3_instance/seed20261210": {
+   "train_seconds": 235.58,
+   "seconds_per_epoch": 39.26,
+   "parameters": 1414016
+  },
+  "B3_instance/seed20261211": {
+   "train_seconds": 317.83,
+   "seconds_per_epoch": 52.97,
+   "parameters": 1414016
+  },
+  "B3_instance/seed20261212": {
+   "train_seconds": 288.44,
+   "seconds_per_epoch": 48.07,
+   "parameters": 1414016
+  },
+  "B4_copypaste/seed20261210": {
+   "train_seconds": 730.93,
+   "seconds_per_epoch": 121.82,
+   "parameters": 1414016
+  },
+  "B4_copypaste/seed20261211": {
+   "train_seconds": 667.69,
+   "seconds_per_epoch": 111.28,
+   "parameters": 1414016
+  },
+  "B4_copypaste/seed20261212": {
+   "train_seconds": 661.84,
+   "seconds_per_epoch": 110.31,
+   "parameters": 1414016
+  }
+ },
+ "notes": [
+  "Inference cost is measured without cached features (backbone runs for every view), which is the deployable path.",
+  "R4f-C1 B reference includes its full R4 pipeline per frame; comparison is indicative, not a matched benchmark."
+ ]
+}

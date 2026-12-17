@@ -1,0 +1,12 @@
+{
+  "schema": "rhan-atlas/r4e-frozen-candidate/v1",
+  "status": "FROZEN (forensic; not validated on independent replication)",
+  "architecture": "CanvasModel gated, D=128, uniform crops, scene PE (sinusoidal), scale embed",
+  "training": "12 epochs, Adam lr=1e-3, clip 1.0, seed 20261204",
+  "standardization": "per-position per-channel z-score from R4b train teachers",
+  "evaluation": "R4b val (forensic)",
+  "metrics": {
+    "cos4": 0.4941207729279995,
+    "obs_mse_4": 2.3641738146543503
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "trials": 2000,
+  "seed": 42,
+  "average_nees": 7.866329455368072,
+  "average_nees_normalised": 0.983291181921009,
+  "average_nees_interval": [
+    0.9782055698569995,
+    1.0220312162498524
+  ],
+  "average_nees_pass": true,
+  "coverage": 0.9475,
+  "coverage_interval": [
+    0.94,
+    0.9595
+  ],
+  "coverage_pass": true,
+  "nees_min": 0.5051738607516109,
+  "nees_max": 30.762463295245087
+}

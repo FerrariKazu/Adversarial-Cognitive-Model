@@ -1,0 +1,208 @@
+{
+  "candidate": "R3c_iou_soft_objectness",
+  "checkpoint": {
+    "content_hash": "e9fb543084e3f602a8858f093166337d47eb4068199ac0e8f4236026da444f6c",
+    "path": "checkpoints/rhan_head_r3c.pt",
+    "reload_equal": true
+  },
+  "dataset": {
+    "batch_size": 32,
+    "device": "cuda",
+    "epochs": 20,
+    "targets": 631,
+    "train_frames": 631
+  },
+  "date": "2026-12-01",
+  "head": {
+    "parameters": 504837,
+    "queries": 64
+  },
+  "schema": "rhan-atlas/g5-rhan-r3c-training-results/v1",
+  "status": "TRAINED",
+  "training": {
+    "final_loss": 0.24660016670823098,
+    "history": [
+      {
+        "epoch": 1,
+        "giou_loss": 0.7114211678504944,
+        "l1_loss": 0.12788030076771975,
+        "loss": 2.097286754846573,
+        "matched_queries": 631,
+        "objectness_loss": 0.03504289837437682,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 2,
+        "giou_loss": 0.5347477480769157,
+        "l1_loss": 0.05673382394015789,
+        "loss": 1.3603920698165894,
+        "matched_queries": 631,
+        "objectness_loss": 0.007227464718744159,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 3,
+        "giou_loss": 0.44942834228277206,
+        "l1_loss": 0.04606576878577471,
+        "loss": 1.136743611097336,
+        "matched_queries": 631,
+        "objectness_loss": 0.007558091124519706,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 4,
+        "giou_loss": 0.3887482970952988,
+        "l1_loss": 0.036320865899324414,
+        "loss": 0.9669675648212432,
+        "matched_queries": 631,
+        "objectness_loss": 0.007866642507724463,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 5,
+        "giou_loss": 0.3612948089838028,
+        "l1_loss": 0.03656832678243518,
+        "loss": 0.9124559819698334,
+        "matched_queries": 631,
+        "objectness_loss": 0.007024724688380957,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 6,
+        "giou_loss": 0.32410039827227594,
+        "l1_loss": 0.028617650829255582,
+        "loss": 0.797190934419632,
+        "matched_queries": 631,
+        "objectness_loss": 0.005901879444718361,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 7,
+        "giou_loss": 0.3129739359021187,
+        "l1_loss": 0.02989056333899498,
+        "loss": 0.7805516332387924,
+        "matched_queries": 631,
+        "objectness_loss": 0.005150944995693863,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 8,
+        "giou_loss": 0.263301807641983,
+        "l1_loss": 0.02416713275015354,
+        "loss": 0.6532380372285843,
+        "matched_queries": 631,
+        "objectness_loss": 0.00579875772818923,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 9,
+        "giou_loss": 0.24522801414132117,
+        "l1_loss": 0.021573105920106174,
+        "loss": 0.6041803479194641,
+        "matched_queries": 631,
+        "objectness_loss": 0.0058587886393070224,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 10,
+        "giou_loss": 0.23734489008784293,
+        "l1_loss": 0.019771649176254867,
+        "loss": 0.5794832304120063,
+        "matched_queries": 631,
+        "objectness_loss": 0.0059352021664381025,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 11,
+        "giou_loss": 0.20325054377317428,
+        "l1_loss": 0.017331715347245334,
+        "loss": 0.49942760169506073,
+        "matched_queries": 631,
+        "objectness_loss": 0.006267936807125807,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 12,
+        "giou_loss": 0.20174435302615165,
+        "l1_loss": 0.016715079359710217,
+        "loss": 0.49334020614624025,
+        "matched_queries": 631,
+        "objectness_loss": 0.006276100967079401,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 13,
+        "giou_loss": 0.1914592683315277,
+        "l1_loss": 0.015366405714303255,
+        "loss": 0.466053706407547,
+        "matched_queries": 631,
+        "objectness_loss": 0.006303138379007578,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 14,
+        "giou_loss": 0.18855430856347083,
+        "l1_loss": 0.015232533728703857,
+        "loss": 0.45958242267370225,
+        "matched_queries": 631,
+        "objectness_loss": 0.006311138742603362,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 15,
+        "giou_loss": 0.17378854379057884,
+        "l1_loss": 0.01410922440700233,
+        "loss": 0.4245548352599144,
+        "matched_queries": 631,
+        "objectness_loss": 0.0064316265750676395,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 16,
+        "giou_loss": 0.1446052111685276,
+        "l1_loss": 0.0117814511526376,
+        "loss": 0.3547993376851082,
+        "matched_queries": 631,
+        "objectness_loss": 0.006681661261245609,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 17,
+        "giou_loss": 0.13223110735416413,
+        "l1_loss": 0.010721782175824045,
+        "loss": 0.32485920637845994,
+        "matched_queries": 631,
+        "objectness_loss": 0.006788082560524345,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 18,
+        "giou_loss": 0.11304720044136048,
+        "l1_loss": 0.009284202358685434,
+        "loss": 0.2794412411749363,
+        "matched_queries": 631,
+        "objectness_loss": 0.0069258329924196,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 19,
+        "giou_loss": 0.10318148098886012,
+        "l1_loss": 0.008563823974691331,
+        "loss": 0.2561838373541832,
+        "matched_queries": 631,
+        "objectness_loss": 0.00700175769161433,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 20,
+        "giou_loss": 0.09938804060220718,
+        "l1_loss": 0.008157896273769439,
+        "loss": 0.24660016670823098,
+        "matched_queries": 631,
+        "objectness_loss": 0.007034605508670211,
+        "total_queries": 40384
+      }
+    ],
+    "seconds": 68.24
+  }
+}

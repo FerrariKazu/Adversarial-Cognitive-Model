@@ -1,0 +1,4053 @@
+{
+  "frame_manifest": {
+    "frame_count": 788,
+    "frames": [
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "101_11767_21644"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "101_11767_21644"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "101_11767_21644"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "101_11767_21644"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "101_11767_21644"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "101_11767_21644"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "101_11767_21644"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "101_11767_21644"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "101_11770_22027"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "101_11770_22027"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "101_11770_22027"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "101_11770_22027"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "101_11770_22027"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "101_11770_22027"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "101_11770_22027"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "101_11770_22027"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "108_12867_22800"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "108_12867_22800"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "108_12867_22800"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "108_12867_22800"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "108_12867_22800"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "108_12867_22800"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "108_12867_22800"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "108_12867_22800"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "108_12888_25679"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "108_12888_25679"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "108_12888_25679"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "108_12888_25679"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "108_12888_25679"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "108_12888_25679"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "108_12888_25679"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "108_12888_25679"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "108_12892_26679"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "108_12892_26679"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "108_12892_26679"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "108_12892_26679"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "108_12892_26679"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "108_12892_26679"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "108_12892_26679"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "108_12892_26679"
+      },
+      {
+        "frame_id": "frame000049",
+        "has_ground_truth": true,
+        "sequence_id": "110_13050_22740"
+      },
+      {
+        "frame_id": "frame000050",
+        "has_ground_truth": true,
+        "sequence_id": "110_13050_22740"
+      },
+      {
+        "frame_id": "frame000051",
+        "has_ground_truth": true,
+        "sequence_id": "110_13050_22740"
+      },
+      {
+        "frame_id": "frame000052",
+        "has_ground_truth": true,
+        "sequence_id": "110_13050_22740"
+      },
+      {
+        "frame_id": "frame000053",
+        "has_ground_truth": true,
+        "sequence_id": "110_13050_22740"
+      },
+      {
+        "frame_id": "frame000054",
+        "has_ground_truth": true,
+        "sequence_id": "110_13050_22740"
+      },
+      {
+        "frame_id": "frame000055",
+        "has_ground_truth": true,
+        "sequence_id": "110_13050_22740"
+      },
+      {
+        "frame_id": "frame000056",
+        "has_ground_truth": true,
+        "sequence_id": "110_13050_22740"
+      },
+      {
+        "frame_id": "frame000025",
+        "has_ground_truth": true,
+        "sequence_id": "110_13053_23637"
+      },
+      {
+        "frame_id": "frame000026",
+        "has_ground_truth": true,
+        "sequence_id": "110_13053_23637"
+      },
+      {
+        "frame_id": "frame000027",
+        "has_ground_truth": true,
+        "sequence_id": "110_13053_23637"
+      },
+      {
+        "frame_id": "frame000028",
+        "has_ground_truth": true,
+        "sequence_id": "110_13053_23637"
+      },
+      {
+        "frame_id": "frame000029",
+        "has_ground_truth": true,
+        "sequence_id": "110_13053_23637"
+      },
+      {
+        "frame_id": "frame000030",
+        "has_ground_truth": true,
+        "sequence_id": "110_13053_23637"
+      },
+      {
+        "frame_id": "frame000031",
+        "has_ground_truth": true,
+        "sequence_id": "110_13053_23637"
+      },
+      {
+        "frame_id": "frame000032",
+        "has_ground_truth": true,
+        "sequence_id": "110_13053_23637"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "110_13054_23182"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "110_13054_23182"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "110_13054_23182"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "110_13054_23182"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "110_13054_23182"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "110_13054_23182"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "110_13054_23182"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "110_13054_23182"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "110_13066_24812"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "110_13066_24812"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "110_13066_24812"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "110_13066_24812"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "110_13066_24812"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "110_13066_24812"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "110_13066_24812"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "110_13066_24812"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "110_13069_25642"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "110_13069_25642"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "110_13069_25642"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "110_13069_25642"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "110_13069_25642"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "110_13069_25642"
+      },
+      {
+        "frame_id": "frame000009",
+        "has_ground_truth": true,
+        "sequence_id": "110_13069_25642"
+      },
+      {
+        "frame_id": "frame000010",
+        "has_ground_truth": true,
+        "sequence_id": "110_13069_25642"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "110_13072_25709"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "110_13072_25709"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "110_13072_25709"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "110_13072_25709"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "110_13072_25709"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "110_13072_25709"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "110_13072_25709"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "110_13072_25709"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "113_13388_26258"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "113_13388_26258"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "113_13388_26258"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "113_13388_26258"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "113_13388_26258"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "113_13388_26258"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "113_13388_26258"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "113_13388_26258"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "118_13863_29037"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "118_13863_29037"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "118_13863_29037"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "118_13863_29037"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "118_13863_29037"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "118_13863_29037"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "118_13863_29037"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "118_13863_29037"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "120_14050_27574"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "120_14050_27574"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "120_14050_27574"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "120_14050_27574"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "120_14050_27574"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "120_14050_27574"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "120_14050_27574"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "120_14050_27574"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "120_14057_28179"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "120_14057_28179"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "120_14057_28179"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "120_14057_28179"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "120_14057_28179"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "120_14057_28179"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "120_14057_28179"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "120_14057_28179"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "120_14067_29180"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "120_14067_29180"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "120_14067_29180"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "120_14067_29180"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "120_14067_29180"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "120_14067_29180"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "120_14067_29180"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "120_14067_29180"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "129_14950_29917"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "129_14950_29917"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "129_14950_29917"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "129_14950_29917"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "129_14950_29917"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "129_14950_29917"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "129_14950_29917"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "129_14950_29917"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "129_14954_30336"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "129_14954_30336"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "129_14954_30336"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "129_14954_30336"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "129_14954_30336"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "129_14954_30336"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "129_14954_30336"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "129_14954_30336"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "12_103_464"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "12_103_464"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "12_103_464"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "12_103_464"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "12_103_464"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "12_103_464"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "12_103_464"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "12_103_464"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "12_106_602"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "12_106_602"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "12_106_602"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "12_106_602"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "12_106_602"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "12_106_602"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "12_106_602"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "12_106_602"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "12_109_707"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "12_109_707"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "12_109_707"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "12_109_707"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "12_109_707"
+      },
+      {
+        "frame_id": "frame000011",
+        "has_ground_truth": true,
+        "sequence_id": "12_109_707"
+      },
+      {
+        "frame_id": "frame000012",
+        "has_ground_truth": true,
+        "sequence_id": "12_109_707"
+      },
+      {
+        "frame_id": "frame000014",
+        "has_ground_truth": true,
+        "sequence_id": "12_109_707"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "12_79_237"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "12_79_237"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "12_79_237"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "12_79_237"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "12_79_237"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "12_79_237"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "12_79_237"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "12_79_237"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "12_87_404"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "12_87_404"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "12_87_404"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "12_87_404"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "12_87_404"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "12_87_404"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "12_87_404"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "12_87_404"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "132_15253_29804"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "132_15253_29804"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "132_15253_29804"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "132_15253_29804"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "132_15253_29804"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "132_15253_29804"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "132_15253_29804"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "132_15253_29804"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "138_15854_31100"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "138_15854_31100"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "138_15854_31100"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "138_15854_31100"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "138_15854_31100"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "138_15854_31100"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "138_15854_31100"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "138_15854_31100"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "149_16568_31914"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "149_16568_31914"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "149_16568_31914"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "149_16568_31914"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "149_16568_31914"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "149_16568_31914"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "149_16568_31914"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "149_16568_31914"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "149_16580_31753"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "149_16580_31753"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "149_16580_31753"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "149_16580_31753"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "149_16580_31753"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "149_16580_31753"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "149_16580_31753"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "149_16580_31753"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "14_158_900"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "14_158_900"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "14_158_900"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "14_158_900"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "14_158_900"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "14_158_900"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "14_158_900"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "14_158_900"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "14_164_1113"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "14_164_1113"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "14_164_1113"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "14_164_1113"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "14_164_1113"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "14_164_1113"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "14_164_1113"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "14_164_1113"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "14_169_943"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "14_169_943"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "14_169_943"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "14_169_943"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "14_169_943"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "14_169_943"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "14_169_943"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "14_169_943"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "14_171_1141"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "14_171_1141"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "14_171_1141"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "14_171_1141"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "14_171_1141"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "14_171_1141"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "14_171_1141"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "14_171_1141"
+      },
+      {
+        "frame_id": "frame000076",
+        "has_ground_truth": true,
+        "sequence_id": "14_182_1006"
+      },
+      {
+        "frame_id": "frame000077",
+        "has_ground_truth": true,
+        "sequence_id": "14_182_1006"
+      },
+      {
+        "frame_id": "frame000078",
+        "has_ground_truth": true,
+        "sequence_id": "14_182_1006"
+      },
+      {
+        "frame_id": "frame000079",
+        "has_ground_truth": true,
+        "sequence_id": "14_182_1006"
+      },
+      {
+        "frame_id": "frame000080",
+        "has_ground_truth": true,
+        "sequence_id": "14_182_1006"
+      },
+      {
+        "frame_id": "frame000081",
+        "has_ground_truth": true,
+        "sequence_id": "14_182_1006"
+      },
+      {
+        "frame_id": "frame000082",
+        "has_ground_truth": true,
+        "sequence_id": "14_182_1006"
+      },
+      {
+        "frame_id": "frame000083",
+        "has_ground_truth": true,
+        "sequence_id": "14_182_1006"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "151_16770_32143"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "151_16770_32143"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "151_16770_32143"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "151_16770_32143"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "151_16770_32143"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "151_16770_32143"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "151_16770_32143"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "151_16770_32143"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "151_16772_32273"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "151_16772_32273"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "151_16772_32273"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "151_16772_32273"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "151_16772_32273"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "151_16772_32273"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "151_16772_32273"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "151_16772_32273"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "164_17973_32722"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "164_17973_32722"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "164_17973_32722"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "164_17973_32722"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "164_17973_32722"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "164_17973_32722"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "164_17973_32722"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "164_17973_32722"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "164_17975_32694"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "164_17975_32694"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "164_17975_32694"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "164_17975_32694"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "164_17975_32694"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "164_17975_32694"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "164_17975_32694"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "164_17975_32694"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "169_18383_34308"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "169_18383_34308"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "169_18383_34308"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "169_18383_34308"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "169_18383_34308"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "169_18383_34308"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "169_18383_34308"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "169_18383_34308"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "171_18580_33862"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "171_18580_33862"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "171_18580_33862"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "171_18580_33862"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "171_18580_33862"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "171_18580_33862"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "171_18580_33862"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "171_18580_33862"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "171_18581_34012"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "171_18581_34012"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "171_18581_34012"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "171_18581_34012"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "171_18581_34012"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "171_18581_34012"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "171_18581_34012"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "171_18581_34012"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "171_18666_34366"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "171_18666_34366"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "171_18666_34366"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "171_18666_34366"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "171_18666_34366"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "171_18666_34366"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "171_18666_34366"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "187_20188_36731"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "187_20188_36731"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "187_20188_36731"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "187_20188_36731"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "187_20188_36731"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "187_20188_36731"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "187_20188_36731"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "187_20188_36731"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "189_20376_35616"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "189_20376_35616"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "189_20376_35616"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "189_20376_35616"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "189_20376_35616"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "189_20376_35616"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "189_20376_35616"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "189_20376_35616"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "189_20377_35618"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "189_20377_35618"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "189_20377_35618"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "189_20377_35618"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "189_20377_35618"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "189_20377_35618"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "189_20377_35618"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "189_20377_35618"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "189_20381_35632"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "189_20381_35632"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "189_20381_35632"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "189_20381_35632"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "189_20381_35632"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "189_20381_35632"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "189_20381_35632"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "189_20381_35632"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "189_20384_36754"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "189_20384_36754"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "189_20384_36754"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "189_20384_36754"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "189_20384_36754"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "189_20384_36754"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "189_20384_36754"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "189_20384_36754"
+      },
+      {
+        "frame_id": "frame000054",
+        "has_ground_truth": true,
+        "sequence_id": "189_20398_38586"
+      },
+      {
+        "frame_id": "frame000055",
+        "has_ground_truth": true,
+        "sequence_id": "189_20398_38586"
+      },
+      {
+        "frame_id": "frame000056",
+        "has_ground_truth": true,
+        "sequence_id": "189_20398_38586"
+      },
+      {
+        "frame_id": "frame000057",
+        "has_ground_truth": true,
+        "sequence_id": "189_20398_38586"
+      },
+      {
+        "frame_id": "frame000058",
+        "has_ground_truth": true,
+        "sequence_id": "189_20398_38586"
+      },
+      {
+        "frame_id": "frame000059",
+        "has_ground_truth": true,
+        "sequence_id": "189_20398_38586"
+      },
+      {
+        "frame_id": "frame000060",
+        "has_ground_truth": true,
+        "sequence_id": "189_20398_38586"
+      },
+      {
+        "frame_id": "frame000061",
+        "has_ground_truth": true,
+        "sequence_id": "189_20398_38586"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "198_21276_40259"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "198_21276_40259"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "198_21276_40259"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "198_21276_40259"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "198_21276_40259"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "198_21276_40259"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "198_21276_40259"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "198_21276_40259"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "198_21285_41285"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "198_21285_41285"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "198_21285_41285"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "198_21285_41285"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "198_21285_41285"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "198_21285_41285"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "198_21285_41285"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "198_21285_41285"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "198_21296_42378"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "198_21296_42378"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "198_21296_42378"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "198_21296_42378"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "198_21296_42378"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "198_21296_42378"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "198_21296_42378"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "198_21296_42378"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "198_21297_42498"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "198_21297_42498"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "198_21297_42498"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "198_21297_42498"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "198_21297_42498"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "198_21297_42498"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "198_21297_42498"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "198_21297_42498"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "198_21300_42574"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "198_21300_42574"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "198_21300_42574"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "198_21300_42574"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "198_21300_42574"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "198_21300_42574"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "198_21300_42574"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "198_21300_42574"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "198_21306_44492"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "198_21306_44492"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "198_21306_44492"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "198_21306_44492"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "198_21306_44492"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "198_21306_44492"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "198_21306_44492"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "198_21306_44492"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "201_21632_44332"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "201_21632_44332"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "201_21632_44332"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "201_21632_44332"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "201_21632_44332"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "201_21632_44332"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "201_21632_44332"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "201_21632_44332"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "201_21633_44333"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "201_21633_44333"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "201_21633_44333"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "201_21633_44333"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "201_21633_44333"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "201_21633_44333"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "201_21633_44333"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "201_21633_44333"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "20_699_1398"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "20_699_1398"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "20_699_1398"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "20_699_1398"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "20_699_1398"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "20_699_1398"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "20_699_1398"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "20_699_1398"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "20_700_1535"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "20_700_1535"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "20_700_1535"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "20_700_1535"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "20_700_1535"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "20_700_1535"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "20_700_1535"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "20_700_1535"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "20_782_1955"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "20_782_1955"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "20_782_1955"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "20_782_1955"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "20_782_1955"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "20_782_1955"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "20_782_1955"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "20_782_1955"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "213_22543_46310"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "213_22543_46310"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "213_22543_46310"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "213_22543_46310"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "213_22543_46310"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "213_22543_46310"
+      },
+      {
+        "frame_id": "frame000009",
+        "has_ground_truth": true,
+        "sequence_id": "213_22543_46310"
+      },
+      {
+        "frame_id": "frame000010",
+        "has_ground_truth": true,
+        "sequence_id": "213_22543_46310"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "219_23132_48844"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "219_23132_48844"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "219_23132_48844"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "219_23132_48844"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "219_23132_48844"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "219_23132_48844"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "219_23132_48844"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "219_23132_48844"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "220_23189_47106"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "220_23189_47106"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "220_23189_47106"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "220_23189_47106"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "220_23189_47106"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "220_23189_47106"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "220_23189_47106"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "220_23189_47106"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "220_23195_48760"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "220_23195_48760"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "220_23195_48760"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "220_23195_48760"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "220_23195_48760"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "220_23195_48760"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "220_23195_48760"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "220_23195_48760"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "239_25242_50951"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "239_25242_50951"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "239_25242_50951"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "239_25242_50951"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "239_25242_50951"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "239_25242_50951"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "239_25242_50951"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "239_25242_50951"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "247_26449_51174"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "247_26449_51174"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "247_26449_51174"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "247_26449_51174"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "247_26449_51174"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "247_26449_51174"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "247_26449_51174"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "247_26449_51174"
+      },
+      {
+        "frame_id": "frame000146",
+        "has_ground_truth": true,
+        "sequence_id": "253_27246_55459"
+      },
+      {
+        "frame_id": "frame000147",
+        "has_ground_truth": true,
+        "sequence_id": "253_27246_55459"
+      },
+      {
+        "frame_id": "frame000148",
+        "has_ground_truth": true,
+        "sequence_id": "253_27246_55459"
+      },
+      {
+        "frame_id": "frame000149",
+        "has_ground_truth": true,
+        "sequence_id": "253_27246_55459"
+      },
+      {
+        "frame_id": "frame000150",
+        "has_ground_truth": true,
+        "sequence_id": "253_27246_55459"
+      },
+      {
+        "frame_id": "frame000151",
+        "has_ground_truth": true,
+        "sequence_id": "253_27246_55459"
+      },
+      {
+        "frame_id": "frame000152",
+        "has_ground_truth": true,
+        "sequence_id": "253_27246_55459"
+      },
+      {
+        "frame_id": "frame000153",
+        "has_ground_truth": true,
+        "sequence_id": "253_27246_55459"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "257_27810_54679"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "257_27810_54679"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "257_27810_54679"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "257_27810_54679"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "257_27810_54679"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "257_27810_54679"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "257_27810_54679"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "257_27810_54679"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "28_1008_2886"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "28_1008_2886"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "28_1008_2886"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "28_1008_2886"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "28_1008_2886"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "28_1008_2886"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "28_1008_2886"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "28_1008_2886"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "28_961_2790"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "28_961_2790"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "28_961_2790"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "28_961_2790"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "28_961_2790"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "28_961_2790"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "28_961_2790"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "28_961_2790"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "290_30775_58779"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "290_30775_58779"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "290_30775_58779"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "290_30775_58779"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "290_30775_58779"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "290_30775_58779"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "290_30775_58779"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "290_30775_58779"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "341_35524_65315"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "341_35524_65315"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "341_35524_65315"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "341_35524_65315"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "341_35524_65315"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "341_35524_65315"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "341_35524_65315"
+      },
+      {
+        "frame_id": "frame000009",
+        "has_ground_truth": true,
+        "sequence_id": "341_35524_65315"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "346_36118_66582"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "346_36118_66582"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "346_36118_66582"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "346_36118_66582"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "346_36118_66582"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "346_36118_66582"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "346_36118_66582"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "346_36118_66582"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "34_1409_4467"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "34_1409_4467"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "34_1409_4467"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "34_1409_4467"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "34_1409_4467"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "34_1409_4467"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "34_1409_4467"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "34_1409_4467"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "34_1411_4529"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "34_1411_4529"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "34_1411_4529"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "34_1411_4529"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "34_1411_4529"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "34_1411_4529"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "34_1411_4529"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "34_1411_4529"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "34_1412_4313"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "34_1412_4313"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "34_1412_4313"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "34_1412_4313"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "34_1412_4313"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "34_1412_4313"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "34_1412_4313"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "34_1412_4313"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "34_1435_4403"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "34_1435_4403"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "34_1435_4403"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "34_1435_4403"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "34_1435_4403"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "34_1435_4403"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "34_1435_4403"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "34_1435_4403"
+      },
+      {
+        "frame_id": "frame000157",
+        "has_ground_truth": true,
+        "sequence_id": "34_1439_4477"
+      },
+      {
+        "frame_id": "frame000158",
+        "has_ground_truth": true,
+        "sequence_id": "34_1439_4477"
+      },
+      {
+        "frame_id": "frame000159",
+        "has_ground_truth": true,
+        "sequence_id": "34_1439_4477"
+      },
+      {
+        "frame_id": "frame000163",
+        "has_ground_truth": true,
+        "sequence_id": "34_1439_4477"
+      },
+      {
+        "frame_id": "frame000164",
+        "has_ground_truth": true,
+        "sequence_id": "34_1439_4477"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "34_1442_4480"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "34_1442_4480"
+      },
+      {
+        "frame_id": "frame000009",
+        "has_ground_truth": true,
+        "sequence_id": "34_1442_4480"
+      },
+      {
+        "frame_id": "frame000010",
+        "has_ground_truth": true,
+        "sequence_id": "34_1442_4480"
+      },
+      {
+        "frame_id": "frame000011",
+        "has_ground_truth": true,
+        "sequence_id": "34_1442_4480"
+      },
+      {
+        "frame_id": "frame000012",
+        "has_ground_truth": true,
+        "sequence_id": "34_1442_4480"
+      },
+      {
+        "frame_id": "frame000013",
+        "has_ground_truth": true,
+        "sequence_id": "34_1442_4480"
+      },
+      {
+        "frame_id": "frame000014",
+        "has_ground_truth": true,
+        "sequence_id": "34_1442_4480"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "34_1459_4595"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "34_1459_4595"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "34_1459_4595"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "34_1459_4595"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "34_1459_4595"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "34_1459_4595"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "34_1459_4595"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "34_1459_4595"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "350_36741_68634"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "350_36741_68634"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "350_36741_68634"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "350_36741_68634"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "350_36741_68634"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "350_36741_68634"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "350_36741_68634"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "350_36741_68634"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "350_36828_69031"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "350_36828_69031"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "350_36828_69031"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "350_36828_69031"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "350_36828_69031"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "350_36828_69031"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "350_36828_69031"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "350_36828_69031"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "360_37831_72258"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "360_37831_72258"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "360_37831_72258"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "360_37831_72258"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "360_37831_72258"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "360_37831_72258"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "360_37831_72258"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "360_37831_72258"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "366_39353_76420"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "366_39353_76420"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "366_39353_76420"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "366_39353_76420"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "366_39353_76420"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "366_39353_76420"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "366_39353_76420"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "366_39353_76420"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "41_1919_5464"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "41_1919_5464"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "41_1919_5464"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "41_1919_5464"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "41_1919_5464"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "41_1919_5464"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "41_1919_5464"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "41_1919_5464"
+      },
+      {
+        "frame_id": "frame000121",
+        "has_ground_truth": true,
+        "sequence_id": "41_1927_5471"
+      },
+      {
+        "frame_id": "frame000122",
+        "has_ground_truth": true,
+        "sequence_id": "41_1927_5471"
+      },
+      {
+        "frame_id": "frame000123",
+        "has_ground_truth": true,
+        "sequence_id": "41_1927_5471"
+      },
+      {
+        "frame_id": "frame000124",
+        "has_ground_truth": true,
+        "sequence_id": "41_1927_5471"
+      },
+      {
+        "frame_id": "frame000125",
+        "has_ground_truth": true,
+        "sequence_id": "41_1927_5471"
+      },
+      {
+        "frame_id": "frame000126",
+        "has_ground_truth": true,
+        "sequence_id": "41_1927_5471"
+      },
+      {
+        "frame_id": "frame000127",
+        "has_ground_truth": true,
+        "sequence_id": "41_1927_5471"
+      },
+      {
+        "frame_id": "frame000128",
+        "has_ground_truth": true,
+        "sequence_id": "41_1927_5471"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "41_1969_5873"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "41_1969_5873"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "41_1969_5873"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "41_1969_5873"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "41_1969_5873"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "41_1969_5873"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "41_1969_5873"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "41_1969_5873"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "41_1974_5995"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "41_1974_5995"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "41_1974_5995"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "41_1974_5995"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "41_1974_5995"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "41_1974_5995"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "41_1974_5995"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "41_1974_5995"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "434_61639_120940"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "434_61639_120940"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "434_61639_120940"
+      },
+      {
+        "frame_id": "frame000009",
+        "has_ground_truth": true,
+        "sequence_id": "434_61639_120940"
+      },
+      {
+        "frame_id": "frame000010",
+        "has_ground_truth": true,
+        "sequence_id": "434_61639_120940"
+      },
+      {
+        "frame_id": "frame000011",
+        "has_ground_truth": true,
+        "sequence_id": "434_61639_120940"
+      },
+      {
+        "frame_id": "frame000012",
+        "has_ground_truth": true,
+        "sequence_id": "434_61639_120940"
+      },
+      {
+        "frame_id": "frame000013",
+        "has_ground_truth": true,
+        "sequence_id": "434_61639_120940"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "434_61646_121026"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "434_61646_121026"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "434_61646_121026"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "434_61646_121026"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "434_61646_121026"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "434_61646_121026"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "434_61646_121026"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "434_61646_121026"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "434_61692_121540"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "434_61692_121540"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "434_61692_121540"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "434_61692_121540"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "434_61692_121540"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "434_61692_121540"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "434_61692_121540"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "434_61692_121540"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "434_61696_121541"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "434_61696_121541"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "434_61696_121541"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "434_61696_121541"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "434_61696_121541"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "434_61696_121541"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "434_61696_121541"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "434_61696_121541"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "66_4878_11834"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "66_4878_11834"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "66_4878_11834"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "66_4878_11834"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "66_4878_11834"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "66_4878_11834"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "66_4878_11834"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "66_4878_11834"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "66_4880_11878"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "66_4880_11878"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "66_4880_11878"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "66_4880_11878"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "66_4880_11878"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "66_4880_11878"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "66_4880_11878"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "66_4880_11878"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "66_4892_11828"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "66_4892_11828"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "66_4892_11828"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "66_4892_11828"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "66_4892_11828"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "66_4892_11828"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "66_4892_11828"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "66_4892_11828"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "66_4895_11832"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "66_4895_11832"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "66_4895_11832"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "66_4895_11832"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "66_4895_11832"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "66_4895_11832"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "66_4895_11832"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "66_4895_11832"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "69_5376_12833"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "69_5376_12833"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "69_5376_12833"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "69_5376_12833"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "69_5376_12833"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "69_5376_12833"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "69_5376_12833"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "69_5376_12833"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "69_5382_12746"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "69_5382_12746"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "69_5382_12746"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "69_5382_12746"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "69_5382_12746"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "69_5382_12746"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "69_5382_12746"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "69_5382_12746"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "69_5391_12675"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "69_5391_12675"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "69_5391_12675"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "69_5391_12675"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "69_5391_12675"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "69_5391_12675"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "69_5391_12675"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "69_5391_12675"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "69_5399_12678"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "69_5399_12678"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "69_5399_12678"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "69_5399_12678"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "69_5399_12678"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "69_5399_12678"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "69_5399_12678"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "69_5399_12678"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "69_5400_12679"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "69_5400_12679"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "69_5400_12679"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "69_5400_12679"
+      },
+      {
+        "frame_id": "frame000005",
+        "has_ground_truth": true,
+        "sequence_id": "69_5400_12679"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "69_5400_12679"
+      },
+      {
+        "frame_id": "frame000007",
+        "has_ground_truth": true,
+        "sequence_id": "69_5400_12679"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "69_5400_12679"
+      },
+      {
+        "frame_id": "frame000001",
+        "has_ground_truth": true,
+        "sequence_id": "69_5422_12723"
+      },
+      {
+        "frame_id": "frame000002",
+        "has_ground_truth": true,
+        "sequence_id": "69_5422_12723"
+      },
+      {
+        "frame_id": "frame000003",
+        "has_ground_truth": true,
+        "sequence_id": "69_5422_12723"
+      },
+      {
+        "frame_id": "frame000004",
+        "has_ground_truth": true,
+        "sequence_id": "69_5422_12723"
+      },
+      {
+        "frame_id": "frame000006",
+        "has_ground_truth": true,
+        "sequence_id": "69_5422_12723"
+      },
+      {
+        "frame_id": "frame000008",
+        "has_ground_truth": true,
+        "sequence_id": "69_5422_12723"
+      },
+      {
+        "frame_id": "frame000009",
+        "has_ground_truth": true,
+        "sequence_id": "69_5422_12723"
+      },
+      {
+        "frame_id": "frame000010",
+        "has_ground_truth": true,
+        "sequence_id": "69_5422_12723"
+      }
+    ],
+    "schema": "rhan-g5-frame-manifest/v1",
+    "sequence_categories": {
+      "101_11767_21644": "vase",
+      "101_11770_22027": "vase",
+      "108_12867_22800": "vase",
+      "108_12888_25679": "vase",
+      "108_12892_26679": "vase",
+      "110_13050_22740": "donut",
+      "110_13053_23637": "apple",
+      "110_13054_23182": "apple",
+      "110_13066_24812": "orange",
+      "110_13069_25642": "orange",
+      "110_13072_25709": "apple",
+      "113_13388_26258": "cake",
+      "118_13863_29037": "vase",
+      "120_14050_27574": "orange",
+      "120_14057_28179": "orange",
+      "120_14067_29180": "apple",
+      "129_14950_29917": "donut",
+      "129_14954_30336": "orange",
+      "12_103_464": "banana",
+      "12_106_602": "orange",
+      "12_109_707": "apple",
+      "12_79_237": "banana",
+      "12_87_404": "apple",
+      "132_15253_29804": "cake",
+      "138_15854_31100": "apple",
+      "149_16568_31914": "vase",
+      "149_16580_31753": "vase",
+      "14_158_900": "cup",
+      "14_164_1113": "cup",
+      "14_169_943": "cup",
+      "14_171_1141": "cup",
+      "14_182_1006": "cup",
+      "151_16770_32143": "apple",
+      "151_16772_32273": "apple",
+      "164_17973_32722": "cake",
+      "164_17975_32694": "cake",
+      "169_18383_34308": "vase",
+      "171_18580_33862": "sandwich",
+      "171_18581_34012": "orange",
+      "171_18666_34366": "orange",
+      "187_20188_36731": "vase",
+      "189_20376_35616": "donut",
+      "189_20377_35618": "orange",
+      "189_20381_35632": "sandwich",
+      "189_20384_36754": "sandwich",
+      "189_20398_38586": "orange",
+      "198_21276_40259": "sandwich",
+      "198_21285_41285": "sandwich",
+      "198_21296_42378": "donut",
+      "198_21297_42498": "sandwich",
+      "198_21300_42574": "sandwich",
+      "198_21306_44492": "apple",
+      "201_21632_44332": "cake",
+      "201_21633_44333": "cake",
+      "20_699_1398": "cup",
+      "20_700_1535": "cup",
+      "20_782_1955": "cup",
+      "213_22543_46310": "cake",
+      "219_23132_48844": "bottle",
+      "220_23189_47106": "donut",
+      "220_23195_48760": "donut",
+      "239_25242_50951": "donut",
+      "247_26449_51174": "bottle",
+      "253_27246_55459": "bottle",
+      "257_27810_54679": "cake",
+      "28_1008_2886": "cup",
+      "28_961_2790": "cup",
+      "290_30775_58779": "donut",
+      "341_35524_65315": "cake",
+      "346_36118_66582": "sandwich",
+      "34_1409_4467": "bottle",
+      "34_1411_4529": "bottle",
+      "34_1412_4313": "bottle",
+      "34_1435_4403": "bottle",
+      "34_1439_4477": "bottle",
+      "34_1442_4480": "bottle",
+      "34_1459_4595": "bottle",
+      "350_36741_68634": "donut",
+      "350_36828_69031": "cake",
+      "360_37831_72258": "sandwich",
+      "366_39353_76420": "donut",
+      "41_1919_5464": "banana",
+      "41_1927_5471": "banana",
+      "41_1969_5873": "banana",
+      "41_1974_5995": "banana",
+      "434_61639_120940": "banana",
+      "434_61646_121026": "banana",
+      "434_61692_121540": "banana",
+      "434_61696_121541": "banana",
+      "66_4878_11834": "bowl",
+      "66_4880_11878": "bowl",
+      "66_4892_11828": "bowl",
+      "66_4895_11832": "bowl",
+      "69_5376_12833": "bowl",
+      "69_5382_12746": "bowl",
+      "69_5391_12675": "bowl",
+      "69_5399_12678": "bowl",
+      "69_5400_12679": "bowl",
+      "69_5422_12723": "bowl"
+    }
+  },
+  "frame_manifest_sha256": "cb9eb309f38c48485fda14128cd94a5edf1d246493ee9871b4301585cf58a0f6",
+  "note": "A development frame population. It is never the confirmatory frame manifest.",
+  "schema": "rhan-atlas/g5-development-frame-manifest/v1",
+  "status": "DEVELOPMENT_ONLY"
+}

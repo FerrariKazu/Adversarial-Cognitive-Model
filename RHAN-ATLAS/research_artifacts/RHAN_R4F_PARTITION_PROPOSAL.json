@@ -1,0 +1,92 @@
+{
+  "schema": "rhan-atlas/r4f-partition-proposal/v1",
+  "generated_at_utc": "2026-12-02T16:10:19.398225+00:00",
+  "grouping_key": "first token of CO3D sequence_name (subset_id); conservative upper-bound on physical objects",
+  "grouping_caveat": "CO3D exposes no physical-instance id. First-token grouping is a conservative proxy: same token => strongly suspected same object; different tokens => unknown identity (not proven distinct).",
+  "required_slots_per_category": {
+    "train": 10,
+    "model_selection": 5,
+    "replication": 5,
+    "total": 20
+  },
+  "disjointness_rule": "No first-token may appear in more than one of train/model_selection/replication within a category. Additionally, no first-token may overlap the consumed stage1c population or the compromised R4e-B replication partition.",
+  "per_category": {
+    "apple": {
+      "distinct_first_tokens_in_current_manifest": 14,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 6,
+      "note": "distinct group count is an upper bound; acquisition must verify subset diversity."
+    },
+    "banana": {
+      "distinct_first_tokens_in_current_manifest": 11,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 9,
+      "note": "distinct group count is an upper bound; acquisition must verify subset diversity."
+    },
+    "bottle": {
+      "distinct_first_tokens_in_current_manifest": 12,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 8,
+      "note": "distinct group count is an upper bound; acquisition must verify subset diversity."
+    },
+    "bowl": {
+      "distinct_first_tokens_in_current_manifest": 2,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 18,
+      "note": "bowl has only 2 first-token groups in the current manifest; fresh acquisition with >=20 distinct subset ids required."
+    },
+    "cake": {
+      "distinct_first_tokens_in_current_manifest": 16,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 4,
+      "note": "distinct group count is an upper bound; acquisition must verify subset diversity."
+    },
+    "cup": {
+      "distinct_first_tokens_in_current_manifest": 13,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 7,
+      "note": "distinct group count is an upper bound; acquisition must verify subset diversity."
+    },
+    "donut": {
+      "distinct_first_tokens_in_current_manifest": 16,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 4,
+      "note": "distinct group count is an upper bound; acquisition must verify subset diversity."
+    },
+    "orange": {
+      "distinct_first_tokens_in_current_manifest": 18,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 2,
+      "note": "distinct group count is an upper bound; acquisition must verify subset diversity."
+    },
+    "sandwich": {
+      "distinct_first_tokens_in_current_manifest": 15,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 5,
+      "note": "distinct group count is an upper bound; acquisition must verify subset diversity."
+    },
+    "vase": {
+      "distinct_first_tokens_in_current_manifest": 17,
+      "required_distinct_groups": 20,
+      "sufficient_for_disjoint_20_slot_split": false,
+      "shortfall": 3,
+      "note": "distinct group count is an upper bound; acquisition must verify subset diversity."
+    }
+  },
+  "feasibility": {
+    "all_categories_sufficient_with_current_manifest": false,
+    "conclusion": "NOT FEASIBLE from current manifest alone: bowl (and possibly others) lack enough distinct first-token groups. Fresh acquisition required per Task F.",
+    "action_required": "Acquire fresh sequences ensuring >=20 distinct subset (first-token) groups per category, disjoint from consumed and training first tokens."
+  },
+  "replication_status": "SEALED - replacement population must be acquired; existing replication partition compromised",
+  "consumed_population_handling": "The consumed model-selection partition (50 seqs) is redesignated as additional training/development data, recorded explicitly; its first tokens must be excluded from fresh MS and replication."
+}

@@ -1,0 +1,185 @@
+{
+  "schema": "rhan-atlas/r4e-co3d-403-diagnostic/v1",
+  "generated_at_utc": "2026-12-01T23:15:37.777884+00:00",
+  "base_url": "https://dl.fbaipublicfiles.com/co3dv2_231130",
+  "tests": [
+    {
+      "label": "direct_frame_url_GET",
+      "url": "https://dl.fbaipublicfiles.com/co3dv2_231130/apple/589_88111_174224/images/frame000001.jpg",
+      "method": "GET",
+      "request_headers": {
+        "Accept": "*/*"
+      },
+      "http_status": 403,
+      "response_headers": {
+        "Content-Type": "application/xml",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "Date": "Tue, 01 Dec 2026 23:15:58 GMT",
+        "Server": "AmazonS3",
+        "X-Cache": "Error from cloudfront",
+        "Via": "1.1 9537ff64d23a4fa21458174c48462c1a.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "MRS53-P1",
+        "X-Amz-Cf-Id": "vQNH8YqiwFgljMv8Sy1EFHzITZB7ukus_ojN-hkbjYDIcQ9mkV69pg=="
+      },
+      "body_length": 111,
+      "body_preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
+      "elapsed_s": 0.714,
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "label": "small_archive_GET_head_range",
+      "url": "https://dl.fbaipublicfiles.com/co3dv2_231130/banana_001.zip",
+      "method": "GET",
+      "request_headers": {
+        "Range": "bytes=0-1023",
+        "Accept-Encoding": "identity"
+      },
+      "http_status": 206,
+      "response_headers": {
+        "Content-Type": "application/zip",
+        "Content-Length": "1024",
+        "Connection": "close",
+        "Accept-Ranges": "bytes",
+        "Date": "Tue, 01 Dec 2026 08:49:47 GMT",
+        "Server": "AmazonS3",
+        "Last-Modified": "Sun, 12 Feb 2023 16:33:46 GMT",
+        "ETag": "\"55dbf373881af69cbe665311629c5a20-2395\"",
+        "x-amz-version-id": "dO5iO.pu4gZOlR3iuAKborwEIMUAn6ge",
+        "x-amz-server-side-encryption": "AES256",
+        "x-amz-storage-class": "INTELLIGENT_TIERING",
+        "Content-Range": "bytes 0-1023/20087954472",
+        "X-Cache": "Hit from cloudfront",
+        "Via": "1.1 3889464930fc240ec6e67dcf9392dcc2.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "MXP63-P1",
+        "X-Amz-Cf-Id": "Ueb-0Elunvaz-9wStAebDD8ehhCpmTHrTcpqnT-BJE5VznSgbHi4Hw==",
+        "Age": "51971"
+      },
+      "body_length": 1024,
+      "body_preview": "PK\u0003\u0004\n\u0000\u0000\u0000\u0000\u0000u\u0083FV\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0007\u0000\u001c\u0000banana/UT\t\u0000\u0003\u00fd\u009a\u00e1c\u00fd\u009a\u00e1cux\u000b\u0000\u0001\u0004~@\u00a6F\u0004~@\u00a6FPK\u0003\u0004\n\u0000\u0000\u0000\u0000\u0000yX\u00f1T\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0014\u0000\u001c\u0000banana/51_3088_8554/UT\t\u0000\u0003\u0005O\u00d4b\u0005O\u00d4bux\u000b\u0000\u0001\u0004~@\u00a6F\u0004\u0081\u00e0\u00a5FPK\u0003\u0004\n\u0000\u0000\u0000\u0000\u0000yX\u00f1T\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 \u0000\u001c\u0000banana/51_3088_8554/depth_masks/UT\t\u0000\u0003\u0005O\u00d4b\u0005O\u00d4bux\u000b\u0000\u0001\u0004~@\u00a6F\u0004\u0081\u00e0\u00a5FPK\u0003\u0004\n\u0000\u0000\u0000\u0000\u0000V\u001dyU:\u00f5\u00152Y\u0003\u0000\u0000Y\u0003\u0000\u0000/\u0000\u001c\u0000banana/51_3088_8554/depth_masks/frame000001.pngUT\t\u0000\u00034\u00aa\u0080cN\u00c8\u00d7cux\u000b\u0000\u0001\u0004~@\u00a6F\u0004~@\u00a6F\u0089PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0001_\u0000\u0000\u0001\u00d5\u0001\u0000\u0000\u0000\u0000~\u00e5\u00c5\u0092\u0000\u0000\u0003 IDATx\u009c\u00ed\u00d8MH\u0014a\u001c\u0006\u00f0\u00e7\u00dd\u00dd\u00d6\u00adtw\u00b6\u00d4V\u00b0\u009c>L\t\u00a2\u000f2\u0085>\u001c\u00b0\u0083\u0014E\u0007\u008fE[]\f\"\f!\u00b2\u00a0^\u00acS\u009d:D\u001d\u00fa\u00a0\u008fC\u0010\u00b4y\t)\u00a9]\b\u00b4\u00f2P d_\u00ec\u001e\u00a2\u008c$61Z\u0093v;()\u00af\u00c3\u00cc\u00bcP\u00d4\u00e1\u00f9\u009dfx\u009f}\u00f6\u000f3;\u00ef\u00b0\u0000\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011yc8-\u00fa\u0094s\u00a1",
+      "elapsed_s": 0.26,
+      "ok": true
+    },
+    {
+      "label": "official_archive_byte_range_GET",
+      "url": "https://dl.fbaipublicfiles.com/co3dv2_231130/apple_005.zip",
+      "method": "GET",
+      "request_headers": {
+        "Range": "bytes=2043571260-2043574669",
+        "Accept-Encoding": "identity"
+      },
+      "http_status": 206,
+      "response_headers": {
+        "Content-Type": "application/zip",
+        "Content-Length": "3410",
+        "Connection": "close",
+        "Accept-Ranges": "bytes",
+        "Date": "Tue, 01 Dec 2026 06:36:37 GMT",
+        "Server": "AmazonS3",
+        "Last-Modified": "Sun, 12 Feb 2023 16:32:12 GMT",
+        "ETag": "\"0628f5eca91ec77df4aa45dac379dc82-2394\"",
+        "x-amz-version-id": "1pnQin7sQP0qlpK8Zvh0lknXi5zq6wM5",
+        "x-amz-server-side-encryption": "AES256",
+        "x-amz-storage-class": "INTELLIGENT_TIERING",
+        "Content-Range": "bytes 2043571260-2043574669/20076168921",
+        "X-Cache": "Hit from cloudfront",
+        "Via": "1.1 29a1940c04afce9e8c36ba2e45af1728.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "MRS53-P1",
+        "X-Amz-Cf-Id": "Q7deCisYcsI4mdukH0Ne-2GNTlQ60oBAj7xeVrMBHO2D-GgGvEeA9g==",
+        "Age": "59962"
+      },
+      "body_length": 3410,
+      "body_preview": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000\u00c5Y\u00f1T\u007f\u0016\u00d0J4\u000b\u0000\u0000\u00da\u000b\u0000\u0000-\u0000\u001c\u0000apple/589_88111_174224/images/frame000001.jpgUT\t\u0000\u0003rQ\u00d4bp\u00c1\u00d7cux\u000b\u0000\u0001\u0004~@\u00a6F\u0004\u0081\u00e0\u00a5F\u009d\u00d4y8\u00db\u00d9\u001a\u0007\u00f0_v\"(B\u0085\u00d8\u0095\u0084\u008e\u008a\u0004\u0089Z\u0082\u0096P\u0082HUU\u00a7\u0088\u0091Pc\u00ec\u00d5t\u00da\u0011\u00ba\u00a6\u0091R\u0014\u0019%\u00aaI\u009a\u00e9T\u0097\u00a1eZO\u00abH\u00caP[tA\u00dbT4\u00aa\u009b\u001a\u00cb\u00cc\u00d5\u00ce\u00f4\u00ea<w\u00f9\u00e7\u00feq\u00ef\u00fd\u009e?\u00cf{\u00de\u00e7\u00fd<\u00e7<\u00e7\u00d3\u00a3Oj`]xHX\b\u0000\u0002\u0001\u0000hm\u0001\u009f&\u0081`@\u0007\u000eG\u00c0a:\b\u0004BWW\u0007\u0089B\u00eb\u00a3\u00f4\u00f4P\u0018c\u0013C\u00b4\u0095\u0085\u008d\u00b5\u0095\u0005\u0016k\u00eb\u00e8\u00e6lk\u00bf\u00d1\u0001\u008b\u00c5y\u00e37\u00ba\u0013H$\u0092\u008d3\u00c5\u008f\u00ec\u00e1\u00ebF$y|n\u0002\u00d2\u00d5\u00d5E\u00e9\u00a1\u00cc\u00f5\u00f5\u00cd=\u00ec\u00b0v\u001e\u00ffs>\u00dd\u0001\u008ct\u00d6&*\u0087\u0080\u00ec\u0001\u00b0\u0011\bb\u0004\u00fa\u00d4\u0003\u00d8\u00ac\u00cd\t\u0003\u00fd\u0015\u00e0\u001f\u0001\u0081!P\u0018\u001c\u00a1\u00a3\u008b\u00d4[+h[\u0007\u0080A\u0010\b\u0018\n\u0081\u00c1\u00a0\u00d0\u00b5\u00dd\u0083k\u00fb\u0000\u00d4\bflG\b\u0084\u009b\u00c4$#\u00ecs\u00d0\u001e\u00bc\u008a&\u001d\u0087\u00a0\u00ab]\u00a6\u008c\u0091\u00f7\u008e\u00c4\u0094\u00dc\u0012]\u00a4\u00d9zs\u008c\u00c5\u0006'g\u001c\u00de\u0085\u00e4\u00e9\u00e5M\u00a6\u00f8\u0004o\u00d9\u001a\u0012J\u000b\u000b\u008fen\u008f\u00db\u0011\u00bf3\u0081\u0095\u00faU\u001a\u009b\u0093\u009e\u0091\u0097_P\u00b8\u00afh?\u00b7\u00f4\u00f0\u0091\u00a3\u00c7\u008e\u009f\u00e0\u009f\u00ae\u00ac\u00aa>SS[':\u00d7|^\"\u0095]\u0090\u00ffp\u00ed\u00a7\u00d6\u00b6\u00eb7\u00da;~\u00be\u00db\u00dd\u00d3\u00abP\u00de\u00eb\u00eb\u001f\u001dS\u008d?x\u00f8\u00e8\u00f1\u00c4\u00f3",
+      "elapsed_s": 0.249,
+      "ok": true
+    },
+    {
+      "label": "direct_frame_url_HEAD",
+      "url": "https://dl.fbaipublicfiles.com/co3dv2_231130/apple/589_88111_174224/images/frame000001.jpg",
+      "method": "HEAD",
+      "request_headers": {},
+      "http_status": 403,
+      "response_headers": {
+        "Content-Type": "application/xml",
+        "Connection": "close",
+        "Server": "AmazonS3",
+        "Date": "Tue, 01 Dec 2026 23:15:59 GMT",
+        "X-Cache": "Error from cloudfront",
+        "Via": "1.1 54539657e1cb0d581a1136c9b6cc01a6.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "MXP63-P1",
+        "X-Amz-Cf-Id": "1WKg3gdeqWA6Vu7ZSr9GIONM5HZW7anDGzVh39nBiOAqGzrDhODa1A=="
+      },
+      "body_length": 0,
+      "body_preview": "",
+      "elapsed_s": 0.708,
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "label": "base_url_GET",
+      "url": "https://dl.fbaipublicfiles.com/co3dv2_231130/",
+      "method": "GET",
+      "request_headers": {},
+      "http_status": 403,
+      "response_headers": {
+        "Content-Type": "application/xml",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "Date": "Tue, 01 Dec 2026 23:16:00 GMT",
+        "Server": "AmazonS3",
+        "X-Cache": "Error from cloudfront",
+        "Via": "1.1 57f8df56d17da4233b9f940b147a5018.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "MXP63-P1",
+        "X-Amz-Cf-Id": "v9yiK0asIAbt9_M9v4sV8koZ0bvq9pdYPRBLH6QbSszvoGo2uzWkeg=="
+      },
+      "body_length": 111,
+      "body_preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
+      "elapsed_s": 0.699,
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "dns": {
+    "hostname": "dl.fbaipublicfiles.com",
+    "ips": [
+      "18.66.196.36",
+      "18.66.196.77",
+      "18.66.196.80",
+      "18.66.196.87",
+      "2600:9000:2246:5e00:13:6e38:acc0:93a1",
+      "2600:9000:2246:7a00:13:6e38:acc0:93a1",
+      "2600:9000:2246:8000:13:6e38:acc0:93a1",
+      "2600:9000:2246:a200:13:6e38:acc0:93a1",
+      "2600:9000:2246:b800:13:6e38:acc0:93a1",
+      "2600:9000:2246:ca00:13:6e38:acc0:93a1",
+      "2600:9000:2246:d200:13:6e38:acc0:93a1",
+      "2600:9000:2246:f400:13:6e38:acc0:93a1"
+    ],
+    "ok": true
+  },
+  "tls": {
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_128_GCM_SHA256",
+    "subject": "((('countryName', 'US'),), (('stateOrProvinceName', 'California'),), (('localityName', 'Menlo Park'),), (('organizationName', 'Meta Platforms, Inc.'),), (('commonName', '*.fbaipublicfiles.com'),))",
+    "issuer": "((('countryName', 'US'),), (('organizationName', 'DigiCert Inc'),), (('commonName', 'DigiCert Global G2 TLS RSA SHA256 2020 CA1'),))",
+    "ok": true
+  },
+  "local_metadata": {
+    "dir": "/home/ferrarikazu/Adversarial Cognitive Model/research/stage1d_m2_expanded_pilot_execution_v1/metadata",
+    "exists": true,
+    "file_count": 31,
+    "sample": [
+      "annotation_metadata_manifest.json",
+      "apple_000.zip",
+      "apple_fewview_membership.json",
+      "apple_frames.json.gz",
+      "banana_fewview_membership.json",
+      "banana_frames.json.gz",
+      "bottle_000.zip",
+      "bottle_fewview_membership.json",
+      "bottle_frames.json.gz",
+      "bowl_000.zip"
+    ]
+  }
+}

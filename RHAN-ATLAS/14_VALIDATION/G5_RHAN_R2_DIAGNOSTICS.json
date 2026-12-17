@@ -1,0 +1,78 @@
+{
+  "checkpoint_original": "checkpoints/rhan_head_trained.pt",
+  "checkpoint_r2": "checkpoints/rhan_head_r2.pt",
+  "checkpoint_r2_hash": "11df1f6283f3af98405e09c6de4286112a8717a9166bdcd7e7e3c910314111a7",
+  "comparison": {
+    "distinct_boxes_per_frame_r2": 64.0,
+    "mean_best_iou_original": 0.35681045984849336,
+    "mean_best_iou_r2": 0.7879845401644707,
+    "recall_top1_original": 0.15,
+    "recall_top1_r2": 0.25
+  },
+  "original_defective": {
+    "box_distribution": {
+      "aspect_ratio_mean": 1.115755105536516,
+      "cx_mean": 0.4752558469772339,
+      "cx_std": 0.0,
+      "cy_mean": 0.40031710267066956,
+      "cy_std": 0.0,
+      "h_mean": 0.3925175070762634,
+      "h_std": 0.0,
+      "w_mean": 0.4379534125328064,
+      "w_std": 0.0
+    },
+    "distinct_boxes_per_frame_mean": 1.0,
+    "distinct_boxes_per_frame_min": 1,
+    "fraction_queries_iou_ge_0.5": 0.15,
+    "frames_evaluated": 200,
+    "mean_best_iou": 0.35681045984849336,
+    "mean_top1_iou": 0.35681045984849336,
+    "median_best_iou": 0.36339181661605835,
+    "query_box_std_mean": 1.9371509552001953e-07,
+    "recall_at_iou50_top1": 0.15,
+    "recall_at_iou50_topk": {
+      "top1": 0.15,
+      "top10": 0.15,
+      "top5": 0.15,
+      "top64": 0.15
+    },
+    "score_iou_spearman": null,
+    "score_mean": 0.1457391083240509,
+    "score_std": 0.0,
+    "score_std_per_frame_mean": 1.4901161193847656e-08
+  },
+  "r2": {
+    "box_distribution": {
+      "aspect_ratio_mean": 1.225934743975209,
+      "cx_mean": 0.5056234205816872,
+      "cx_std": 0.10500789895279268,
+      "cy_mean": 0.3938129777622453,
+      "cy_std": 0.12542142570459922,
+      "h_mean": 0.38941809831769203,
+      "h_std": 0.18182962232146044,
+      "w_mean": 0.38652823599259134,
+      "w_std": 0.20563644764935482
+    },
+    "distinct_boxes_per_frame_mean": 64.0,
+    "distinct_boxes_per_frame_min": 64,
+    "fraction_queries_iou_ge_0.5": 0.579140625,
+    "frames_evaluated": 200,
+    "mean_best_iou": 0.7879845401644707,
+    "mean_top1_iou": 0.39256616912782194,
+    "median_best_iou": 0.826116293668747,
+    "query_box_std_mean": 0.05392065087333322,
+    "recall_at_iou50_top1": 0.25,
+    "recall_at_iou50_topk": {
+      "top1": 0.25,
+      "top10": 0.9,
+      "top5": 0.795,
+      "top64": 0.965
+    },
+    "score_iou_spearman": 0.19875080071175547,
+    "score_mean": 0.12127543453447288,
+    "score_std": 0.016283737163163475,
+    "score_std_per_frame_mean": 0.009584828889928758
+  },
+  "schema": "rhan-atlas/g5-rhan-r2-diagnostics/v1",
+  "status": "ACTUAL"
+}

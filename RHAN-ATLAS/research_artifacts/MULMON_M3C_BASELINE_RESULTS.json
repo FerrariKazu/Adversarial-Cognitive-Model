@@ -1,0 +1,11 @@
+{
+  "dataset": "CLEVR-Aug (released)",
+  "n_dev_scenes": 50,
+  "n_final_scenes": 450,
+  "baseline_prior_rmse_dev": 0.07810709714889526,
+  "baseline_prior_rmse_final": 0.08618564947611755,
+  "baseline_prior_miou_dev": 0.5315675610303878,
+  "baseline_prior_miou_final": 0.5184896705547969,
+  "familiar_clean_rmse_final": 0.08165460717346933,
+  "novel_clean_rmse_final": 0.07646636381745338
+}

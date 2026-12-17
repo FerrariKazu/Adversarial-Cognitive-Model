@@ -1,0 +1,54 @@
+{
+  "schema": "rhan-atlas/r4f-b-readiness-assessment/v1",
+  "generated_at_utc": "2026-12-02T18:30:00+00:00",
+  "verdict": "READY_FOR_R4F_C",
+  "summary": "Population identity, group-disjoint separation, sealed replacement replication, acquisition/integrity verification, versioned criteria with reduced contradiction claim, hardware qualification, and implementation tests all pass. Bowl subset-group limitation documented; experiment may proceed under subset_group_disjoint terminology.",
+  "conditions": {
+    "1_population_identities_documented": true,
+    "2_train_and_ms_separated": true,
+    "3_replication_reserved_and_sealed": true,
+    "4_acquisition_and_integrity_complete": true,
+    "5_criteria_finalized_and_versioned": true,
+    "6_reduced_contradiction_claim_explicit": true,
+    "7_hardware_limits_satisfied": true,
+    "8_implementation_tests_passing": true
+  },
+  "evidence": {
+    "object_group_inventory": "RHAN_R4F_B_OBJECT_GROUP_INVENTORY.json",
+    "identity_audit_report": "RHAN_R4F_B_IDENTITY_AUDIT_REPORT.md",
+    "data_manifests": "RHAN_R4F_B_DATA_MANIFESTS.json",
+    "partition_audit": "RHAN_R4F_B_PARTITION_AUDIT.json",
+    "population_feasibility_report": "RHAN_R4F_B_POPULATION_FEASIBILITY_REPORT.md",
+    "acquisition_receipt": "RHAN_R4F_B_ACQUISITION_RECEIPT.json",
+    "data_integrity_audit": "RHAN_R4F_B_DATA_INTEGRITY_AUDIT.json",
+    "scope_amendment": "RHAN_R4F_B_SCOPE_AMENDMENT.md",
+    "evaluation_criteria": "RHAN_R4F_B_EVALUATION_CRITERIA.json",
+    "resource_benchmark": "RHAN_R4F_B_RESOURCE_BENCHMARK.json",
+    "resource_benchmark_report": "RHAN_R4F_B_RESOURCE_BENCHMARK_REPORT.md",
+    "tests": "17 passed (tests/test_r4f_evidence_memory.py 12, tests/test_r4e_b_gate.py 5)"
+  },
+  "populations": {
+    "development": {"sequences": 150, "materialised": true},
+    "model_selection": {"sequences": 46, "materialised": true, "frames_verified": 368},
+    "replication": {"sequences": 45, "materialised": 0, "sealed": true}
+  },
+  "documented_limitations": [
+    "bowl has only 3 real subset groups (69, 70, 602); 2 consumed by development, 1 available for fresh MS, 0 for replication. Bowl independence claims downgraded to subset_group_disjoint not established.",
+    "Physical-object independence not established for any category; use subset_group_disjoint terminology.",
+    "C6 genuine contradiction understanding NOT ASSESSED (non-gating, deferred)."
+  ],
+  "boundaries": {
+    "r3c_modified": false,
+    "adr016_modified": false,
+    "option_b_modified": false,
+    "s02_or_s09_modified": false,
+    "g5_margin_or_alpha_changed": false,
+    "historical_r4_modified": false,
+    "detector_modified": false,
+    "holdout_plaintext_accessed": false,
+    "h7_or_h8_executed": false,
+    "confirmatory_g5_run": false,
+    "git_commits": false,
+    "sealed_replication_opened": false
+  }
+}

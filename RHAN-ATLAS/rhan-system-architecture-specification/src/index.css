@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  background: #020617;
+}
+
+body {
+  margin: 0;
+  background: #020617;
+  color: #cbd5e1;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light reading theme */
+html.theme-light {
+  background: #f8fafc;
+}
+
+html.theme-light body {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+html.theme-light .bg-slate-950,
+html.theme-light .bg-slate-950\/90,
+html.theme-light .bg-slate-950\/80,
+html.theme-light .bg-slate-950\/70,
+html.theme-light .bg-slate-950\/60,
+html.theme-light .bg-slate-950\/50 {
+  background-color: #ffffff !important;
+}
+
+html.theme-light .bg-slate-900,
+html.theme-light .bg-slate-900\/90,
+html.theme-light .bg-slate-900\/80,
+html.theme-light .bg-slate-900\/60,
+html.theme-light .bg-slate-900\/50,
+html.theme-light .bg-slate-900\/40,
+html.theme-light .bg-slate-900\/30 {
+  background-color: #f1f5f9 !important;
+}
+
+html.theme-light .bg-slate-800,
+html.theme-light .bg-slate-800\/80 {
+  background-color: #e2e8f0 !important;
+}
+
+html.theme-light .border-slate-900,
+html.theme-light .border-slate-800,
+html.theme-light .border-slate-800\/80,
+html.theme-light .border-slate-800\/70,
+html.theme-light .border-slate-800\/60,
+html.theme-light .border-slate-800\/50,
+html.theme-light .border-slate-700 {
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-light .text-white,
+html.theme-light .text-slate-100,
+html.theme-light .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html.theme-light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.theme-light .text-slate-400,
+html.theme-light .text-slate-500,
+html.theme-light .text-slate-600 {
+  color: #475569 !important;
+}
+
+html.theme-light .text-cyan-200,
+html.theme-light .text-cyan-300,
+html.theme-light .text-cyan-400 {
+  color: #0e7490 !important;
+}
+
+html.theme-light .text-sky-300 {
+  color: #0369a1 !important;
+}
+
+html.theme-light .text-violet-300 {
+  color: #6d28d9 !important;
+}
+
+html.theme-light .text-emerald-300 {
+  color: #047857 !important;
+}
+
+html.theme-light .text-amber-300,
+html.theme-light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html.theme-light .text-rose-300 {
+  color: #be123c !important;
+}
+
+html.theme-light .katex {
+  color: #0f172a;
+}
+
+.katex {
+  font-size: 1.04em;
+  color: #e2e8f0;
+}
+
+.math-inline {
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: bottom;
+}
+
+.math-display {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+code,
+figcaption a {
+  overflow-wrap: anywhere;
+}
+
+p,
+li,
+dd,
+dt,
+blockquote,
+figcaption,
+summary {
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.6rem 0;
+  margin: 1.1rem 0;
+}
+
+.katex-display > .katex {
+  white-space: nowrap;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  header,
+  aside,
+  footer,
+  nav.border-t {
+    display: none !important;
+  }
+
+  main {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  figure,
+  pre,
+  table,
+  blockquote {
+    break-inside: avoid;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .katex {
+    color: #111827 !important;
+  }
+}

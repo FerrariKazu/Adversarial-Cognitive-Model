@@ -1,0 +1,422 @@
+{
+  "schema": "rhan-atlas/r4f-c1-reconciliation/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-03",
+  "task": "R4f-C1 forensic closure",
+  "task_A_preserve_verify": {
+    "checkpoint_count": 9,
+    "all_checkpoint_hashes_match": true,
+    "checkpoint_verification": [
+      {
+        "arm": "B_no_canvas",
+        "seed": 20261203,
+        "checkpoint": "checkpoints/r4f_c/B_no_canvas__seed20261203.pt",
+        "inventory_sha256": "7562320f83c0e10d3ded243bbbb2999c33a31bd06cbbfe21addc2e17cd63d84a",
+        "actual_sha256": "7562320f83c0e10d3ded243bbbb2999c33a31bd06cbbfe21addc2e17cd63d84a",
+        "match": true
+      },
+      {
+        "arm": "B_no_canvas",
+        "seed": 20261204,
+        "checkpoint": "checkpoints/r4f_c/B_no_canvas__seed20261204.pt",
+        "inventory_sha256": "a072f6c0decd2ceb683fd9147808e1e77f7529d7f476c6d8a2c91eddff33ed5f",
+        "actual_sha256": "a072f6c0decd2ceb683fd9147808e1e77f7529d7f476c6d8a2c91eddff33ed5f",
+        "match": true
+      },
+      {
+        "arm": "B_no_canvas",
+        "seed": 20261205,
+        "checkpoint": "checkpoints/r4f_c/B_no_canvas__seed20261205.pt",
+        "inventory_sha256": "e561230c0e1b5561868bbd3a3405723e950b6791b1d84acd311f527c15c43893",
+        "actual_sha256": "e561230c0e1b5561868bbd3a3405723e950b6791b1d84acd311f527c15c43893",
+        "match": true
+      },
+      {
+        "arm": "D_gated_canvas",
+        "seed": 20261203,
+        "checkpoint": "checkpoints/r4f_c/D_gated_canvas__seed20261203.pt",
+        "inventory_sha256": "006e000b5d3ac85a7daf00beb94e3ef8df095250fc60060a13204fde680ee8bb",
+        "actual_sha256": "006e000b5d3ac85a7daf00beb94e3ef8df095250fc60060a13204fde680ee8bb",
+        "match": true
+      },
+      {
+        "arm": "D_gated_canvas",
+        "seed": 20261204,
+        "checkpoint": "checkpoints/r4f_c/D_gated_canvas__seed20261204.pt",
+        "inventory_sha256": "99f5557e0c593c1d80769a33df78cc3f82037f0d95f16dbc917f6f9a3996ed92",
+        "actual_sha256": "99f5557e0c593c1d80769a33df78cc3f82037f0d95f16dbc917f6f9a3996ed92",
+        "match": true
+      },
+      {
+        "arm": "D_gated_canvas",
+        "seed": 20261205,
+        "checkpoint": "checkpoints/r4f_c/D_gated_canvas__seed20261205.pt",
+        "inventory_sha256": "8c60db286376be79e221b026bd7305742f8c7064a0dcfa5bdc140ac597491068",
+        "actual_sha256": "8c60db286376be79e221b026bd7305742f8c7064a0dcfa5bdc140ac597491068",
+        "match": true
+      },
+      {
+        "arm": "E_evidence_memory",
+        "seed": 20261203,
+        "checkpoint": "checkpoints/r4f_c/E_evidence_memory__seed20261203.pt",
+        "inventory_sha256": "d3849ce33f96e5d1dbd485a60329b4eca781d2ce6c244fca170701fe20934605",
+        "actual_sha256": "d3849ce33f96e5d1dbd485a60329b4eca781d2ce6c244fca170701fe20934605",
+        "match": true
+      },
+      {
+        "arm": "E_evidence_memory",
+        "seed": 20261204,
+        "checkpoint": "checkpoints/r4f_c/E_evidence_memory__seed20261204.pt",
+        "inventory_sha256": "638610c36687eb6a866c0f812e99f67d75a0264c508cc5d7d71a894ce515bad6",
+        "actual_sha256": "638610c36687eb6a866c0f812e99f67d75a0264c508cc5d7d71a894ce515bad6",
+        "match": true
+      },
+      {
+        "arm": "E_evidence_memory",
+        "seed": 20261205,
+        "checkpoint": "checkpoints/r4f_c/E_evidence_memory__seed20261205.pt",
+        "inventory_sha256": "f2ea9ea97829d95976575a8678618b4d28dbbf0d6fd36d72b18639da76214663",
+        "actual_sha256": "f2ea9ea97829d95976575a8678618b4d28dbbf0d6fd36d72b18639da76214663",
+        "match": true
+      }
+    ],
+    "evidence_memory_model_keys_match_current_implementation": true,
+    "no_debug_attributes": true,
+    "tests": {
+      "files": [
+        "tests/test_r4f_evidence_memory.py",
+        "tests/test_r4e_b_gate.py"
+      ],
+      "reported": "17/17 pass"
+    }
+  },
+  "task_B_population_reconciliation": {
+    "reported_discrepancy": {
+      "model_comparison_metadata_reported_model_selection_sequences": 92,
+      "per_sequence_mappings_unique_sequence_ids": 46,
+      "frames": 368,
+      "records_per_sequence": 8
+    },
+    "resolution": {
+      "root_cause": "Model-comparison metadata computed model_selection_sequences = len(keys)//N_GLIMPSES (368//4=92), conflating 4 glimpses with 8 frames per sequence. The per-sequence mapping correctly contains 46 unique sequence IDs.",
+      "development_population": {
+        "source": "R4e-B train (100 seqs) + model_selection (50 seqs)",
+        "unique_training_sequence_ids": 150,
+        "training_frames": 1200,
+        "frames_per_sequence": [
+          8
+        ],
+        "unique_frame_id_strings": 93
+      },
+      "fresh_model_selection_population": {
+        "unique_sequence_ids": 46,
+        "frames": 368,
+        "frames_per_sequence": [
+          8
+        ]
+      },
+      "training_curves_metadata": {
+        "reported_train_sequences": 150,
+        "reported_train_frames": 1200,
+        "reported_frames_per_sequence": 4,
+        "actual_unique_training_sequence_ids": 150,
+        "actual_training_frames": 1200,
+        "actual_frames_per_sequence": 8,
+        "discrepancy": "frames_per_sequence metadata reported 4 (N_GLIMPSES) but actual frames per sequence is 8; 150*8=1200 frames, consistent with train_frames=1200. Metadata conflates glimpses with frames."
+      },
+      "exposure_impact": "Discrepancy is confined to metadata/reporting; training processed 1200 frames across 150 sequences and evaluation processed 368 frames across 46 sequences as cached. No evidence of altered training/evaluation exposure."
+    }
+  },
+  "task_C_performance_reproduction": {
+    "aggregate_recompute_maxdiff": {
+      "A_direct_scatter": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      },
+      "B_no_canvas__seed20261203": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      },
+      "B_no_canvas__seed20261204": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      },
+      "B_no_canvas__seed20261205": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      },
+      "D_gated_canvas__seed20261203": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      },
+      "D_gated_canvas__seed20261204": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      },
+      "D_gated_canvas__seed20261205": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      },
+      "E_evidence_memory__seed20261203": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      },
+      "E_evidence_memory__seed20261204": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      },
+      "E_evidence_memory__seed20261205": {
+        "n_sequences": 46,
+        "aggregate_maxdiff": 0.0
+      }
+    },
+    "all_aggregates_reproduce_exactly": true,
+    "B_vs_E_MSE": {
+      "20261203": {
+        "B_mse4": 1.849310520550479,
+        "E_mse4": 1.8722821001125418,
+        "E_less_than_B": false
+      },
+      "20261204": {
+        "B_mse4": 1.859141988274844,
+        "E_mse4": 1.8629277435981708,
+        "E_less_than_B": false
+      },
+      "20261205": {
+        "B_mse4": 1.841794163312601,
+        "E_mse4": 1.847592961529027,
+        "E_less_than_B": false
+      }
+    },
+    "E_loses_to_B_at_4_glimpses_all_seeds": true,
+    "C1_group_bootstrap": {
+      "A_direct_scatter": {
+        "lcb95": 0.21258572041988372,
+        "mean_difference": 0.22569047789210858,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      },
+      "B_no_canvas__seed20261203": {
+        "lcb95": 0.14078962602045225,
+        "mean_difference": 0.16183146899161133,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      },
+      "B_no_canvas__seed20261204": {
+        "lcb95": 0.1312813402517982,
+        "mean_difference": 0.1531958916912908,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      },
+      "B_no_canvas__seed20261205": {
+        "lcb95": 0.15851302708134704,
+        "mean_difference": 0.18073643582022708,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      },
+      "D_gated_canvas__seed20261203": {
+        "lcb95": 0.05639172879088184,
+        "mean_difference": 0.07033223917950755,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      },
+      "D_gated_canvas__seed20261204": {
+        "lcb95": 0.06461482755029979,
+        "mean_difference": 0.08019239811793617,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      },
+      "D_gated_canvas__seed20261205": {
+        "lcb95": 0.04712311579319446,
+        "mean_difference": 0.060480071474676544,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      },
+      "E_evidence_memory__seed20261203": {
+        "lcb95": 0.15097618077922126,
+        "mean_difference": 0.17331724613904953,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      },
+      "E_evidence_memory__seed20261204": {
+        "lcb95": 0.14041238082167895,
+        "mean_difference": 0.16188890227805014,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      },
+      "E_evidence_memory__seed20261205": {
+        "lcb95": 0.16014556990045567,
+        "mean_difference": 0.18315917674614035,
+        "positive_fraction": 1.0,
+        "n_groups": 46,
+        "pass_lcb95_gt_0": true
+      }
+    },
+    "C3_first_glimpse_retention": {
+      "A_direct_scatter": {
+        "mse_firstfootprint_1": 2.3978272391402204,
+        "mse_firstfootprint_4": 2.215002673799577,
+        "ratio": 0.923754071037162
+      },
+      "B_no_canvas__seed20261203": {
+        "mse_firstfootprint_1": 1.9799747010288031,
+        "mse_firstfootprint_4": 1.8910707526880761,
+        "ratio": 0.955098442270736
+      },
+      "B_no_canvas__seed20261204": {
+        "mse_firstfootprint_1": 1.9842923001750656,
+        "mse_firstfootprint_4": 1.8968416993384776,
+        "ratio": 0.955928569178607
+      },
+      "B_no_canvas__seed20261205": {
+        "mse_firstfootprint_1": 1.9741477603497712,
+        "mse_firstfootprint_4": 1.8778368542375772,
+        "ratio": 0.9512139323881561
+      },
+      "D_gated_canvas__seed20261203": {
+        "mse_firstfootprint_1": 2.0674292561800582,
+        "mse_firstfootprint_4": 2.0382837202885877,
+        "ratio": 0.9859025232402283
+      },
+      "D_gated_canvas__seed20261204": {
+        "mse_firstfootprint_1": 2.0962307679912318,
+        "mse_firstfootprint_4": 2.0462748903943146,
+        "ratio": 0.9761687127392045
+      },
+      "D_gated_canvas__seed20261205": {
+        "mse_firstfootprint_1": 2.0649401927771778,
+        "mse_firstfootprint_4": 2.0445839156923085,
+        "ratio": 0.9901419531877619
+      },
+      "E_evidence_memory__seed20261203": {
+        "mse_firstfootprint_1": 2.0137282473885496,
+        "mse_firstfootprint_4": 1.9147752121738766,
+        "ratio": 0.9508607800764588
+      },
+      "E_evidence_memory__seed20261204": {
+        "mse_firstfootprint_1": 1.9938351132947465,
+        "mse_firstfootprint_4": 1.902839432268039,
+        "ratio": 0.9543614813381734
+      },
+      "E_evidence_memory__seed20261205": {
+        "mse_firstfootprint_1": 1.9785053885501365,
+        "mse_firstfootprint_4": 1.8811909967790479,
+        "ratio": 0.9508141891681168
+      }
+    },
+    "C5_provenance": {
+      "prov_valid_all": true,
+      "eviction_total": 0,
+      "memory_size_mean": 1024.0
+    },
+    "C7_consistency": {
+      "C1_holds_all_seeds": true,
+      "group_bootstrap_lcb95_gt_0_all": true
+    },
+    "C8_runtime_minutes": [
+      {
+        "arm": "B_no_canvas",
+        "seed": 20261203,
+        "train_frames": 1200,
+        "epochs": 12,
+        "training_minutes": 14.28,
+        "loss_first": 0.8174850980937481,
+        "loss_last": 0.7541996873915195
+      },
+      {
+        "arm": "B_no_canvas",
+        "seed": 20261204,
+        "train_frames": 1200,
+        "epochs": 12,
+        "training_minutes": 14.92,
+        "loss_first": 0.987381554543972,
+        "loss_last": 0.7694362698992093
+      },
+      {
+        "arm": "B_no_canvas",
+        "seed": 20261205,
+        "train_frames": 1200,
+        "epochs": 12,
+        "training_minutes": 21.2,
+        "loss_first": 0.979850616902113,
+        "loss_last": 0.7639751062293847
+      },
+      {
+        "arm": "D_gated_canvas",
+        "seed": 20261203,
+        "train_frames": 1200,
+        "epochs": 12,
+        "training_minutes": 16.11,
+        "loss_first": 0.969444968899091,
+        "loss_last": 0.7878192273527383
+      },
+      {
+        "arm": "D_gated_canvas",
+        "seed": 20261204,
+        "train_frames": 1200,
+        "epochs": 12,
+        "training_minutes": 16.23,
+        "loss_first": 0.9758404258390267,
+        "loss_last": 0.7941406939427058
+      },
+      {
+        "arm": "D_gated_canvas",
+        "seed": 20261205,
+        "train_frames": 1200,
+        "epochs": 12,
+        "training_minutes": 18.27,
+        "loss_first": 0.9743396590153376,
+        "loss_last": 0.7826428990066051
+      },
+      {
+        "arm": "E_evidence_memory",
+        "seed": 20261203,
+        "train_frames": 1200,
+        "epochs": 12,
+        "training_minutes": 35.52,
+        "loss_first": 0.9786163780093193,
+        "loss_last": 0.7605148684978486
+      },
+      {
+        "arm": "E_evidence_memory",
+        "seed": 20261204,
+        "train_frames": 1200,
+        "epochs": 12,
+        "training_minutes": 35.35,
+        "loss_first": 0.98798989067475,
+        "loss_last": 0.7735451309382916
+      },
+      {
+        "arm": "E_evidence_memory",
+        "seed": 20261205,
+        "train_frames": 1200,
+        "epochs": 12,
+        "training_minutes": 33.31,
+        "loss_first": 0.9797654550274213,
+        "loss_last": 0.7610489441206058
+      }
+    ]
+  },
+  "task_D_retrieval_validity": "see RHAN_R4F_C1_RETRIEVAL_VALIDITY_AUDIT.json",
+  "task_E_resource_profile": "see RHAN_R4F_C1_RESOURCE_PROFILE.json",
+  "task_F_scientific_conclusion": {
+    "NO_CANDIDATE_preserved": true,
+    "replication_opened": false,
+    "claims": {
+      "evidence_retention": "Supported: C3 ratios <1.05 for all arms; E ratio ~0.95.",
+      "multi_glimpse_reconstruction_improvement": "Supported: C1 LCB95>0 in all seeds for A/B/D/E.",
+      "learned_retrieval_beyond_geometric_heuristics": "Not supported as preregistered: learned top-1 0.834 < coverage-frequency 1.0; location-only 0.939 also high. Coverage-frequency baseline is oracle-like.",
+      "added_value_over_no_canvas": "Not supported: E MSE4 > B MSE4 in all 3 seeds.",
+      "practical_resource_feasibility": "Not supported for E/B(D): training exceeds 15 min/run (E 33-36 min; B seed 20261205 21.2 min; D 16-18 min)."
+    }
+  }
+}

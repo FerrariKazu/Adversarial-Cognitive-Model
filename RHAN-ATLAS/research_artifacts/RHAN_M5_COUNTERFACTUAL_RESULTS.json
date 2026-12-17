@@ -1,0 +1,215 @@
+{
+  "status": "COMPLETED",
+  "offline_measurements_used_online": false,
+  "query_gt_accessed_online": false,
+  "oracle_separated": true,
+  "equal_update_comparison": "All policies process exactly k observations per scene (equal updates).",
+  "equal_compute_note": "Multi-axis adds assessment + scheduling overhead; recurrent updates equal to budget. Selection overhead measured in unit tests (sub-ms).",
+  "statistical_tests": {
+    "1": {
+      "original_mulmon": {
+        "mean_diff_other_minus_multi_axis": -0.0036825328533138546,
+        "ci95_lower": -0.004246176847693872,
+        "ci95_upper": -0.0031299295417052146,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      },
+      "chronological": {
+        "mean_diff_other_minus_multi_axis": -0.0034203868055221985,
+        "ci95_lower": -0.003997254328878255,
+        "ci95_upper": -0.0028469060576159734,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      },
+      "uniform": {
+        "mean_diff_other_minus_multi_axis": -0.0032098269660253914,
+        "ci95_lower": -0.003797770076032196,
+        "ci95_upper": -0.0026293006275153285,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      },
+      "max_viewpoint_diversity": {
+        "mean_diff_other_minus_multi_axis": -0.0034112754600996876,
+        "ci95_lower": -0.00398353259915448,
+        "ci95_upper": -0.0028452308114846146,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      },
+      "quality_only": {
+        "mean_diff_other_minus_multi_axis": -0.00015112825346236326,
+        "ci95_lower": -0.0006252269650220263,
+        "ci95_upper": 0.00034287038829405696,
+        "p_value_one_sided": 0.2698,
+        "multi_axis_better": false
+      },
+      "random": {
+        "mean_diff_other_minus_multi_axis": -0.0025970235314904428,
+        "ci95_lower": -0.003275673715777847,
+        "ci95_upper": -0.0019317787380090782,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      },
+      "oracle": {
+        "mean_diff_other_minus_multi_axis": -0.0049430393290763,
+        "ci95_lower": -0.005560762178228826,
+        "ci95_upper": -0.004337079739008023,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      }
+    },
+    "2": {
+      "original_mulmon": {
+        "mean_diff_other_minus_multi_axis": 0.0003772813902825725,
+        "ci95_lower": 6.584525070324236e-05,
+        "ci95_upper": 0.0006859883481674657,
+        "p_value_one_sided": 0.0082,
+        "multi_axis_better": true
+      },
+      "chronological": {
+        "mean_diff_other_minus_multi_axis": 0.000193296129606208,
+        "ci95_lower": -0.00012103385006894871,
+        "ci95_upper": 0.0005075365690780536,
+        "p_value_one_sided": 0.1214,
+        "multi_axis_better": true
+      },
+      "uniform": {
+        "mean_diff_other_minus_multi_axis": -0.0012784833582688351,
+        "ci95_lower": -0.001580636486677187,
+        "ci95_upper": -0.0009783761178580475,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      },
+      "max_viewpoint_diversity": {
+        "mean_diff_other_minus_multi_axis": -0.0018542710615664113,
+        "ci95_lower": -0.0021513577543047007,
+        "ci95_upper": -0.0015581893394416085,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      },
+      "quality_only": {
+        "mean_diff_other_minus_multi_axis": -1.7769482670998085e-05,
+        "ci95_lower": -0.00023048022609888292,
+        "ci95_upper": 0.0001920598209360424,
+        "p_value_one_sided": 0.4287,
+        "multi_axis_better": false
+      },
+      "random": {
+        "mean_diff_other_minus_multi_axis": -0.001274667991971483,
+        "ci95_lower": -0.0015584318666737908,
+        "ci95_upper": -0.0009910013401234637,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      },
+      "oracle": {
+        "mean_diff_other_minus_multi_axis": -0.001992639944869645,
+        "ci95_lower": -0.0023001819172379923,
+        "ci95_upper": -0.0016968251166066953,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      }
+    },
+    "3": {
+      "original_mulmon": {
+        "mean_diff_other_minus_multi_axis": -4.444018158377433e-05,
+        "ci95_lower": -0.00021575407790286197,
+        "ci95_upper": 0.000124925463175287,
+        "p_value_one_sided": 0.3002,
+        "multi_axis_better": false
+      },
+      "chronological": {
+        "mean_diff_other_minus_multi_axis": -8.1248049225126e-06,
+        "ci95_lower": -0.00017565597513956682,
+        "ci95_upper": 0.00016215562649375296,
+        "p_value_one_sided": 0.4553,
+        "multi_axis_better": false
+      },
+      "uniform": {
+        "mean_diff_other_minus_multi_axis": -0.0003280470717926415,
+        "ci95_lower": -0.0004996600595055794,
+        "ci95_upper": -0.000159001288441371,
+        "p_value_one_sided": 0.0001,
+        "multi_axis_better": false
+      },
+      "max_viewpoint_diversity": {
+        "mean_diff_other_minus_multi_axis": -0.00031169419538001626,
+        "ci95_lower": -0.00047920676879584787,
+        "ci95_upper": -0.0001439310156037005,
+        "p_value_one_sided": 0.0005,
+        "multi_axis_better": false
+      },
+      "quality_only": {
+        "mean_diff_other_minus_multi_axis": 1.9667023906902393e-06,
+        "ci95_lower": -0.00015650071773906144,
+        "ci95_upper": 0.00016303353809884614,
+        "p_value_one_sided": 0.5012,
+        "multi_axis_better": true
+      },
+      "random": {
+        "mean_diff_other_minus_multi_axis": -4.101917147636413e-06,
+        "ci95_lower": -0.00017078018557204275,
+        "ci95_upper": 0.00016186484230720265,
+        "p_value_one_sided": 0.4779,
+        "multi_axis_better": false
+      },
+      "oracle": {
+        "mean_diff_other_minus_multi_axis": -0.0004902324962372682,
+        "ci95_lower": -0.0006503483162698697,
+        "ci95_upper": -0.00032789153332004754,
+        "p_value_one_sided": 0.0,
+        "multi_axis_better": false
+      }
+    },
+    "5": {
+      "original_mulmon": {
+        "mean_diff_other_minus_multi_axis": -1.6935800715368623e-05,
+        "ci95_lower": -0.00014900345545338124,
+        "ci95_upper": 0.00012819892878891247,
+        "p_value_one_sided": 0.4018,
+        "multi_axis_better": false
+      },
+      "chronological": {
+        "mean_diff_other_minus_multi_axis": -4.5666060581499215e-05,
+        "ci95_lower": -0.00018390655118439878,
+        "ci95_upper": 9.910002997031014e-05,
+        "p_value_one_sided": 0.2692,
+        "multi_axis_better": false
+      },
+      "uniform": {
+        "mean_diff_other_minus_multi_axis": -1.8823124012168572e-05,
+        "ci95_lower": -0.00014155765596245016,
+        "ci95_upper": 0.0001079877745360136,
+        "p_value_one_sided": 0.3869,
+        "multi_axis_better": false
+      },
+      "max_viewpoint_diversity": {
+        "mean_diff_other_minus_multi_axis": -7.094689169708563e-05,
+        "ci95_lower": -0.00019599910141253956,
+        "ci95_upper": 5.5498056950009544e-05,
+        "p_value_one_sided": 0.1338,
+        "multi_axis_better": false
+      },
+      "quality_only": {
+        "mean_diff_other_minus_multi_axis": -6.324740088715846e-05,
+        "ci95_lower": -0.00018396349072608413,
+        "ci95_upper": 7.244887704751924e-05,
+        "p_value_one_sided": 0.1743,
+        "multi_axis_better": false
+      },
+      "random": {
+        "mean_diff_other_minus_multi_axis": 2.159851090032227e-05,
+        "ci95_lower": -0.00010461342216906499,
+        "ci95_upper": 0.00015316644797519762,
+        "p_value_one_sided": 0.366,
+        "multi_axis_better": true
+      },
+      "oracle": {
+        "mean_diff_other_minus_multi_axis": -3.603808581829071e-05,
+        "ci95_lower": -0.00017195485247185034,
+        "ci95_upper": 9.939120265142031e-05,
+        "p_value_one_sided": 0.3075,
+        "multi_axis_better": false
+      }
+    }
+  },
+  "bootstrap_resamples": 10000
+}

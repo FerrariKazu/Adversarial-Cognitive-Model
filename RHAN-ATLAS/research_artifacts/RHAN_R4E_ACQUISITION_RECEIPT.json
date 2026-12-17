@@ -1,0 +1,60 @@
+{
+  "schema": "rhan-atlas/r4e-acquisition-receipt/v1",
+  "status": "GATE: official source verified accessible; r4e selected data NOT yet acquired",
+  "date": "2026-12-02",
+  "selected": {
+    "train_sequences": 100,
+    "model_selection_sequences": 25,
+    "replication_sequences": 25,
+    "total_sequences": 150,
+    "frames_per_sequence": 8,
+    "total_frames_selected": 1200,
+    "source_manifest": "RHAN_R4E_DATA_MANIFESTS.json"
+  },
+  "downloaded": {
+    "r4e_selected_sequences": 0,
+    "r4e_selected_frames": 0,
+    "note": "No r4e-selected images downloaded. Prior acquisition attempt (data/co3d/r4e_acquisition.json) recorded FETCH_ERR for all 1200 frames due to incorrect client mechanism (direct frame URLs)."
+  },
+  "verified": {
+    "r4e_selected_sequences": 0,
+    "r4e_selected_frames": 0,
+    "checksums_verified": 0
+  },
+  "materialized": {
+    "r4e_selected_sequences": 0,
+    "r4e_selected_frames": 0,
+    "output_dir": "data/co3d/r4e_dev (empty)"
+  },
+  "official_source_check": {
+    "host": "dl.fbaipublicfiles.com",
+    "base_url": "https://dl.fbaipublicfiles.com/co3dv2_231130",
+    "mechanism": "zip archive byte-range requests via local CD indexes (research/stage1c_acquisition_v1)",
+    "dns_ok": true,
+    "tls_ok": true,
+    "direct_frame_url_status": 403,
+    "archive_byte_range_status": 206,
+    "checksum_verified_sample": true,
+    "conclusion": "Official source can deliver required data via the official archive/byte-range mechanism. The prior 403 was a client implementation problem (direct frame URLs), not host denial.",
+    "diagnostic_file": "RHAN_CO3D_403_DIAGNOSTIC.json"
+  },
+  "proof_of_mechanism_from_other_tracks": {
+    "candidate_acquisition": "data/co3d/candidate_acquisition.json: 316 sequences, 2040 frames, complete, via byte-range archives",
+    "reference_acquisition": "data/co3d/reference_acquisition.json: present"
+  },
+  "next_steps_to_materialize": [
+    "Map the 150 (or 200 under Option B) selected sequences to their CD archive chunks (all 150 already present in CD indexes).",
+    "Download only required archive byte ranges.",
+    "Verify SHA-256/CRC32 per frame.",
+    "Materialize frames, masks, camera metadata.",
+    "Verify sequence/frame counts and category representation.",
+    "Check same-object separation and near-duplicate contamination.",
+    "Preserve provenance and content hashes.",
+    "Keep independent replication partition untouched until candidate frozen."
+  ],
+  "boundaries": {
+    "model_training_resumed": false,
+    "holdout_plaintext_accessed": false,
+    "git_commits": false
+  }
+}

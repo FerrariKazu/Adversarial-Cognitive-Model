@@ -1,0 +1,129 @@
+{
+  "constraints": {
+    "comparator_decision": "not made; ADR-016 prior-only remains primary",
+    "holdout": "none",
+    "training": "none; prototype baseline uses train-partition boxes only"
+  },
+  "contrasts": {
+    "patch_fixed_minus_prior_ap50": 0.0,
+    "patch_flexible_minus_fixed_ap50": 0.027057926323487424,
+    "prototype_flexible_minus_patch_flexible_ap50": 0.1306760909040747
+  },
+  "date": "2026-11-29",
+  "interpretation": {
+    "credible_visual_baseline_available": false,
+    "energy_signal_improves_with_flexible_boxes": false,
+    "fixed_tile_grid_cannot_reach_iou50": true,
+    "patch_energy_is_a_localisation_reference": false,
+    "recommendation": "PATCH_ENERGY_INADEQUATE_RECOMMEND_STRONGER_64_QUERY_DETECTOR"
+  },
+  "methods": {
+    "dino_prototype_dense64": {
+      "ap50_ci95": [
+        0.09518804742304628,
+        0.2312582710740662
+      ],
+      "frames": 160,
+      "mean_ap50": 0.1577340172275621,
+      "mean_best_iou": 0.5607156974265407,
+      "median_ap50": 0.06982392228293868,
+      "per_category": {
+        "apple": 0.117003367003367,
+        "banana": 0.3125,
+        "bottle": 0.3568154761904762,
+        "bowl": 0.01804570527974783,
+        "cake": 0.00543705277686971,
+        "cup": 0.2978021978021978,
+        "donut": 0.1744072605353093,
+        "orange": 0.1597222222222222,
+        "sandwich": 0.016129032258064516,
+        "vase": 0.11947785820736641
+      },
+      "sequences": 40,
+      "top1_hit_rate_iou50": 0.1125
+    },
+    "patch_energy_dense64": {
+      "ap50_ci95": [
+        0.007647644174643443,
+        0.05575305332726959
+      ],
+      "frames": 160,
+      "mean_ap50": 0.027057926323487424,
+      "mean_best_iou": 0.443052652289155,
+      "median_ap50": 0.0,
+      "per_category": {
+        "apple": 0.14369618649818297,
+        "banana": 0.0,
+        "bottle": 0.004484730369455593,
+        "bowl": 0.009972557091051652,
+        "cake": 0.005290552453717308,
+        "cup": 0.004132231404958678,
+        "donut": 0.04,
+        "orange": 0.04226629181339326,
+        "sandwich": 0.0,
+        "vase": 0.02073671360411479
+      },
+      "sequences": 40,
+      "top1_hit_rate_iou50": 0.01875
+    },
+    "patch_energy_fixed": {
+      "ap50_ci95": [
+        0.0,
+        0.0
+      ],
+      "frames": 160,
+      "mean_ap50": 0.0,
+      "mean_best_iou": 0.1333709112782349,
+      "median_ap50": 0.0,
+      "per_category": {
+        "apple": 0.0,
+        "banana": 0.0,
+        "bottle": 0.0,
+        "bowl": 0.0,
+        "cake": 0.0,
+        "cup": 0.0,
+        "donut": 0.0,
+        "orange": 0.0,
+        "sandwich": 0.0,
+        "vase": 0.0
+      },
+      "sequences": 40,
+      "top1_hit_rate_iou50": 0.0
+    },
+    "prior_only": {
+      "ap50_ci95": [
+        0.0,
+        0.0
+      ],
+      "frames": 160,
+      "mean_ap50": 0.0,
+      "mean_best_iou": 0.1333709112782349,
+      "median_ap50": 0.0,
+      "per_category": {
+        "apple": 0.0,
+        "banana": 0.0,
+        "bottle": 0.0,
+        "bowl": 0.0,
+        "cake": 0.0,
+        "cup": 0.0,
+        "donut": 0.0,
+        "orange": 0.0,
+        "sandwich": 0.0,
+        "vase": 0.0
+      },
+      "sequences": 40,
+      "top1_hit_rate_iou50": 0.0
+    }
+  },
+  "population": {
+    "categories": 10,
+    "categories_without_train_prototype_excluded": [],
+    "frames": 160,
+    "partition": "validation only",
+    "prototype_partition": "train only",
+    "queries_per_frame": 64,
+    "sequences": 40
+  },
+  "schema": "rhan-atlas/g5-comparator-dev-benchmark/v1",
+  "status": "NON_NORMATIVE_DEVELOPMENT_BENCHMARK"
+}

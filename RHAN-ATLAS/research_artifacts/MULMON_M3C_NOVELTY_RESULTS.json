@@ -1,0 +1,62 @@
+{
+  "novelty_by_view_type_dev": {
+    "familiar": {
+      "n": 50,
+      "cam_sep_mean": 0.0,
+      "image_mse_mean": 0.0,
+      "patch_diff_mean": 0.0,
+      "mask_iou_mean": 1.0,
+      "mask_diff_mean": 0.0,
+      "marginal_rmse_improvement_mean": 0.0038925819844007493
+    },
+    "novel": {
+      "n": 50,
+      "cam_sep_mean": 1.9021111726760864,
+      "image_mse_mean": 0.017011409290134907,
+      "patch_diff_mean": 0.07241295173764228,
+      "mask_iou_mean": 0.091192137989953,
+      "mask_diff_mean": 0.03556082583963871,
+      "marginal_rmse_improvement_mean": 0.00746905729174614
+    }
+  },
+  "novelty_by_view_type_final": {
+    "familiar": {
+      "n": 450,
+      "cam_sep_mean": 0.0,
+      "image_mse_mean": 0.0,
+      "patch_diff_mean": 0.0,
+      "mask_iou_mean": 1.0,
+      "mask_diff_mean": 0.0,
+      "marginal_rmse_improvement_mean": 0.004531042302648227
+    },
+    "novel": {
+      "n": 450,
+      "cam_sep_mean": 1.9021111726760864,
+      "image_mse_mean": 0.018019565381109715,
+      "patch_diff_mean": 0.07449016842577193,
+      "mask_iou_mean": 0.09676747782055906,
+      "mask_diff_mean": 0.03773150726945864,
+      "marginal_rmse_improvement_mean": 0.009719285658664173
+    }
+  },
+  "computation_vs_information_dev": {
+    "baseline_prior_rmse": 0.07810709714889526,
+    "familiar_clean_rmse": 0.07421451516449451,
+    "novel_clean_rmse": 0.07063803985714913,
+    "repeated_control_rmse": 0.07421451516449451,
+    "near_duplicate_rmse": 0.07083325639367104,
+    "familiar_clean_marginal_rmse": 0.0038925819844007493,
+    "novel_clean_marginal_rmse": 0.00746905729174614,
+    "repeated_marginal_rmse": 0.0038925819844007493
+  },
+  "computation_vs_information_final": {
+    "baseline_prior_rmse": 0.08618564947611755,
+    "familiar_clean_rmse": 0.08165460717346933,
+    "novel_clean_rmse": 0.07646636381745338,
+    "repeated_control_rmse": 0.08165460717346933,
+    "near_duplicate_rmse": 0.0783857396369179,
+    "familiar_clean_marginal_rmse": 0.004531042302648227,
+    "novel_clean_marginal_rmse": 0.009719285658664173,
+    "repeated_marginal_rmse": 0.004531042302648227
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "factor_id": "00000000-0000-4000-8000-000000000004",
+  "group_id": "group-1",
+  "schema_version": "1.0",
+  "proposition": "category",
+  "scope": {
+    "entities": [
+      "00000000-0000-4000-8000-000000000010"
+    ],
+    "epoch": 0
+  },
+  "state_vocabulary": [
+    "cat",
+    "dog"
+  ],
+  "log_likelihoods": [
+    -0.1,
+    -0.2
+  ],
+  "calibration_version": "cal-1",
+  "quality": {
+    "score": 0.8,
+    "source": "measured"
+  },
+  "reliability": 0.9,
+  "informativeness": 0.5,
+  "source_observation": "00000000-0000-4000-8000-000000000001",
+  "acquisition_id": "00000000-0000-4000-8000-000000000003",
+  "dependence_class": "independent",
+  "neutral": true,
+  "certificate": null,
+  "producer_version": "p-1"
+}

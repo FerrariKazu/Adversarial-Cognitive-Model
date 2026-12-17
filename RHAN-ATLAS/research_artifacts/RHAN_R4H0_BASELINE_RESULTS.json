@@ -1,0 +1,7272 @@
+{
+  "schema": "rhan-atlas/r4h0-baseline-results/v1",
+  "data_partition": "train (development only)",
+  "embedding": "B0_frozen DINOv2 mask-weighted mean (multi-view global_full+global_obj)",
+  "candidate_rule": "same category; all sequences with >=8 cached frames",
+  "evidence_budgets": [
+    1,
+    2,
+    4,
+    7
+  ],
+  "methods": [
+    "A_single",
+    "B_mean",
+    "C_best_individual",
+    "D_max_similarity",
+    "E_patch",
+    "F_evidence_memory"
+  ],
+  "budgets": {
+    "1": {
+      "budget": 1,
+      "queries": 96,
+      "methods": {
+        "A_single": {
+          "map": 0.975,
+          "recall_at_1": 0.9583333333333334,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9458333333333334,
+          "map_ci95_high": 0.9947916666666666,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.9099999999999999,
+              "recall_at_1": 0.9,
+              "recall_at_5": 0.9
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "B_mean": {
+          "map": 0.975,
+          "recall_at_1": 0.9583333333333334,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9458333333333334,
+          "map_ci95_high": 0.9947916666666666,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.9099999999999999,
+              "recall_at_1": 0.9,
+              "recall_at_5": 0.9
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "C_best_individual": {
+          "map": 0.975,
+          "recall_at_1": 0.9583333333333334,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9458333333333334,
+          "map_ci95_high": 0.9947916666666666,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.9099999999999999,
+              "recall_at_1": 0.9,
+              "recall_at_5": 0.9
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "D_max_similarity": {
+          "map": 0.975,
+          "recall_at_1": 0.9583333333333334,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9458333333333334,
+          "map_ci95_high": 0.9947916666666666,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.9099999999999999,
+              "recall_at_1": 0.9,
+              "recall_at_5": 0.9
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "E_patch": {
+          "map": 0.9355158730158731,
+          "recall_at_1": 0.8958333333333334,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.8947172619047619,
+          "map_ci95_high": 0.9713541666666666,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.925,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.655952380952381,
+              "recall_at_1": 0.5,
+              "recall_at_5": 0.9
+            },
+            "cake": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 0.9444444444444444,
+              "recall_at_1": 0.8888888888888888,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 0.9444444444444444,
+              "recall_at_1": 0.8888888888888888,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "F_evidence_memory": {
+          "map": 0.975,
+          "recall_at_1": 0.9583333333333334,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9458333333333334,
+          "map_ci95_high": 0.9947916666666666,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.9099999999999999,
+              "recall_at_1": 0.9,
+              "recall_at_5": 0.9
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        }
+      },
+      "query_groups": [
+        "272_29080_57804",
+        "350_36623_66857",
+        "350_36672_68063",
+        "353_37447_70483",
+        "360_37857_72528",
+        "369_40220_78811",
+        "369_40265_78962",
+        "369_40282_79373",
+        "370_40628_80600",
+        "372_40978_81687",
+        "372_41015_81652",
+        "373_41511_82874",
+        "374_41902_83675",
+        "375_42408_84868",
+        "378_44216_88152",
+        "380_45047_90127",
+        "385_45515_91098",
+        "386_46180_92276",
+        "387_46837_93181",
+        "38_1708_5100",
+        "391_47120_93795",
+        "392_47517_94509",
+        "392_47523_94521",
+        "395_49045_97006",
+        "396_49447_97596",
+        "397_50133_98572",
+        "398_50562_99253",
+        "39_1756_5203",
+        "400_51523_101473",
+        "401_51901_101699",
+        "403_53254_103869",
+        "404_53740_104798",
+        "407_54920_106132",
+        "409_55549_107308",
+        "414_56863_109906",
+        "41_1977_6052",
+        "420_58336_112942",
+        "426_59675_115603",
+        "426_59692_115671",
+        "42_2091_6409",
+        "430_60638_118166",
+        "434_61741_121724",
+        "436_62198_122772",
+        "438_62665_123997",
+        "438_62726_124765",
+        "44_2241_6750",
+        "46_2487_7392",
+        "46_2529_7456",
+        "46_2559_7500",
+        "501_72018_140085",
+        "523_75442_147275",
+        "563_81320_160856",
+        "575_84372_166620",
+        "577_85143_168651",
+        "579_85898_170152",
+        "581_86126_170482",
+        "581_86259_171237",
+        "581_86305_171336",
+        "586_87394_173021",
+        "586_87455_173418",
+        "589_88097_174219",
+        "589_88108_174221",
+        "589_88111_174224",
+        "589_88437_176469",
+        "598_91943_182701",
+        "601_92874_186074",
+        "604_93935_187661",
+        "604_94061_188196",
+        "606_94860_190637",
+        "610_97170_195041",
+        "612_97512_195697",
+        "612_97580_195864",
+        "612_97760_196533",
+        "614_98352_197395",
+        "614_98647_198444",
+        "614_98710_198518",
+        "618_100293_200696",
+        "618_100648_201522",
+        "620_101033_202210",
+        "620_101103_202699",
+        "620_101242_203021",
+        "620_101629_204007",
+        "622_102057_204677",
+        "624_103390_207526",
+        "624_103398_207541",
+        "69_5648_13035",
+        "69_5665_13054",
+        "69_5698_13110",
+        "70_5918_13733",
+        "70_6014_13836",
+        "70_6039_13862",
+        "70_6098_13927",
+        "70_6217_14093",
+        "70_6235_14112",
+        "70_6257_14134",
+        "94_10360_18830"
+      ],
+      "per_query_ranks": [
+        {
+          "query_sequence": "272_29080_57804",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "350_36623_66857",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "350_36672_68063",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "353_37447_70483",
+          "category": "orange",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "360_37857_72528",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 10,
+            "B_mean": 10,
+            "C_best_individual": 10,
+            "D_max_similarity": 10,
+            "E_patch": 1,
+            "F_evidence_memory": 10
+          }
+        },
+        {
+          "query_sequence": "369_40220_78811",
+          "category": "donut",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40265_78962",
+          "category": "donut",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40282_79373",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "370_40628_80600",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "372_40978_81687",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "372_41015_81652",
+          "category": "donut",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "373_41511_82874",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "374_41902_83675",
+          "category": "donut",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "375_42408_84868",
+          "category": "orange",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "378_44216_88152",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "380_45047_90127",
+          "category": "orange",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "385_45515_91098",
+          "category": "donut",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "386_46180_92276",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "387_46837_93181",
+          "category": "orange",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "38_1708_5100",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "391_47120_93795",
+          "category": "orange",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "392_47517_94509",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "392_47523_94521",
+          "category": "donut",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "395_49045_97006",
+          "category": "orange",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "396_49447_97596",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "397_50133_98572",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "398_50562_99253",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "39_1756_5203",
+          "category": "orange",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "400_51523_101473",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "401_51901_101699",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "403_53254_103869",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "404_53740_104798",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "407_54920_106132",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "409_55549_107308",
+          "category": "donut",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "414_56863_109906",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "41_1977_6052",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "420_58336_112942",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 2,
+            "C_best_individual": 2,
+            "D_max_similarity": 2,
+            "E_patch": 1,
+            "F_evidence_memory": 2
+          }
+        },
+        {
+          "query_sequence": "426_59675_115603",
+          "category": "donut",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "426_59692_115671",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "42_2091_6409",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "430_60638_118166",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "434_61741_121724",
+          "category": "banana",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "436_62198_122772",
+          "category": "banana",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "438_62665_123997",
+          "category": "banana",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "438_62726_124765",
+          "category": "banana",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "44_2241_6750",
+          "category": "cup",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2487_7392",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2529_7456",
+          "category": "cup",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2559_7500",
+          "category": "cup",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "501_72018_140085",
+          "category": "orange",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "523_75442_147275",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "563_81320_160856",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "575_84372_166620",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 2,
+            "C_best_individual": 2,
+            "D_max_similarity": 2,
+            "E_patch": 1,
+            "F_evidence_memory": 2
+          }
+        },
+        {
+          "query_sequence": "577_85143_168651",
+          "category": "banana",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "579_85898_170152",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86126_170482",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86259_171237",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86305_171336",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "586_87394_173021",
+          "category": "banana",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "586_87455_173418",
+          "category": "cup",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88097_174219",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88108_174221",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88111_174224",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88437_176469",
+          "category": "banana",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "598_91943_182701",
+          "category": "cup",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "601_92874_186074",
+          "category": "banana",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "604_93935_187661",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "604_94061_188196",
+          "category": "cup",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "606_94860_190637",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "610_97170_195041",
+          "category": "cup",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97512_195697",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97580_195864",
+          "category": "cup",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97760_196533",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98352_197395",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98647_198444",
+          "category": "donut",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98710_198518",
+          "category": "bottle",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "618_100293_200696",
+          "category": "banana",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "618_100648_201522",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101033_202210",
+          "category": "cup",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101103_202699",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101242_203021",
+          "category": "sandwich",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101629_204007",
+          "category": "orange",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "622_102057_204677",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "624_103390_207526",
+          "category": "apple",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 4,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "624_103398_207541",
+          "category": "cake",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5648_13035",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5665_13054",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5698_13110",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_5918_13733",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6014_13836",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 3,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6039_13862",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 2,
+            "C_best_individual": 2,
+            "D_max_similarity": 2,
+            "E_patch": 2,
+            "F_evidence_memory": 2
+          }
+        },
+        {
+          "query_sequence": "70_6098_13927",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 7,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6217_14093",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 3,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6235_14112",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6257_14134",
+          "category": "bowl",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 4,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "94_10360_18830",
+          "category": "vase",
+          "budget": 1,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        }
+      ]
+    },
+    "2": {
+      "budget": 2,
+      "queries": 96,
+      "methods": {
+        "A_single": {
+          "map": 0.975,
+          "recall_at_1": 0.9583333333333334,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9458333333333334,
+          "map_ci95_high": 0.9947916666666666,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.9099999999999999,
+              "recall_at_1": 0.9,
+              "recall_at_5": 0.9
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "B_mean": {
+          "map": 0.9854166666666666,
+          "recall_at_1": 0.9791666666666666,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9614583333333334,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.9099999999999999,
+              "recall_at_1": 0.9,
+              "recall_at_5": 0.9
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "C_best_individual": {
+          "map": 0.9947916666666666,
+          "recall_at_1": 0.9895833333333334,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.984375,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "D_max_similarity": {
+          "map": 0.9947916666666666,
+          "recall_at_1": 0.9895833333333334,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.984375,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "E_patch": {
+          "map": 0.9381200396825399,
+          "recall_at_1": 0.90625,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.8968253968253969,
+          "map_ci95_high": 0.9739676339285713,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.925,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.655952380952381,
+              "recall_at_1": 0.5,
+              "recall_at_5": 0.9
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 0.9444444444444444,
+              "recall_at_1": 0.8888888888888888,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 0.9444444444444444,
+              "recall_at_1": 0.8888888888888888,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 0.925,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "F_evidence_memory": {
+          "map": 0.9947916666666666,
+          "recall_at_1": 0.9895833333333334,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.984375,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        }
+      },
+      "paired_vs_A": {
+        "B_mean_vs_A": {
+          "mean_diff": 0.010416666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.026041666666666668
+        },
+        "C_best_individual_vs_A": {
+          "mean_diff": 0.019791666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.04479166666666667
+        },
+        "D_max_similarity_vs_A": {
+          "mean_diff": 0.019791666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.04479166666666667
+        },
+        "E_patch_vs_A": {
+          "mean_diff": -0.03687996031746032,
+          "ci95_low": -0.0835813492063492,
+          "ci95_high": 0.008159722222222223
+        },
+        "F_evidence_memory_vs_A": {
+          "mean_diff": 0.019791666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.04479166666666667
+        }
+      },
+      "query_groups": [
+        "272_29080_57804",
+        "350_36623_66857",
+        "350_36672_68063",
+        "353_37447_70483",
+        "360_37857_72528",
+        "369_40220_78811",
+        "369_40265_78962",
+        "369_40282_79373",
+        "370_40628_80600",
+        "372_40978_81687",
+        "372_41015_81652",
+        "373_41511_82874",
+        "374_41902_83675",
+        "375_42408_84868",
+        "378_44216_88152",
+        "380_45047_90127",
+        "385_45515_91098",
+        "386_46180_92276",
+        "387_46837_93181",
+        "38_1708_5100",
+        "391_47120_93795",
+        "392_47517_94509",
+        "392_47523_94521",
+        "395_49045_97006",
+        "396_49447_97596",
+        "397_50133_98572",
+        "398_50562_99253",
+        "39_1756_5203",
+        "400_51523_101473",
+        "401_51901_101699",
+        "403_53254_103869",
+        "404_53740_104798",
+        "407_54920_106132",
+        "409_55549_107308",
+        "414_56863_109906",
+        "41_1977_6052",
+        "420_58336_112942",
+        "426_59675_115603",
+        "426_59692_115671",
+        "42_2091_6409",
+        "430_60638_118166",
+        "434_61741_121724",
+        "436_62198_122772",
+        "438_62665_123997",
+        "438_62726_124765",
+        "44_2241_6750",
+        "46_2487_7392",
+        "46_2529_7456",
+        "46_2559_7500",
+        "501_72018_140085",
+        "523_75442_147275",
+        "563_81320_160856",
+        "575_84372_166620",
+        "577_85143_168651",
+        "579_85898_170152",
+        "581_86126_170482",
+        "581_86259_171237",
+        "581_86305_171336",
+        "586_87394_173021",
+        "586_87455_173418",
+        "589_88097_174219",
+        "589_88108_174221",
+        "589_88111_174224",
+        "589_88437_176469",
+        "598_91943_182701",
+        "601_92874_186074",
+        "604_93935_187661",
+        "604_94061_188196",
+        "606_94860_190637",
+        "610_97170_195041",
+        "612_97512_195697",
+        "612_97580_195864",
+        "612_97760_196533",
+        "614_98352_197395",
+        "614_98647_198444",
+        "614_98710_198518",
+        "618_100293_200696",
+        "618_100648_201522",
+        "620_101033_202210",
+        "620_101103_202699",
+        "620_101242_203021",
+        "620_101629_204007",
+        "622_102057_204677",
+        "624_103390_207526",
+        "624_103398_207541",
+        "69_5648_13035",
+        "69_5665_13054",
+        "69_5698_13110",
+        "70_5918_13733",
+        "70_6014_13836",
+        "70_6039_13862",
+        "70_6098_13927",
+        "70_6217_14093",
+        "70_6235_14112",
+        "70_6257_14134",
+        "94_10360_18830"
+      ],
+      "per_query_ranks": [
+        {
+          "query_sequence": "272_29080_57804",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "350_36623_66857",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "350_36672_68063",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "353_37447_70483",
+          "category": "orange",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "360_37857_72528",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 10,
+            "B_mean": 10,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40220_78811",
+          "category": "donut",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40265_78962",
+          "category": "donut",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40282_79373",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "370_40628_80600",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "372_40978_81687",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "372_41015_81652",
+          "category": "donut",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "373_41511_82874",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "374_41902_83675",
+          "category": "donut",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "375_42408_84868",
+          "category": "orange",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "378_44216_88152",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "380_45047_90127",
+          "category": "orange",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "385_45515_91098",
+          "category": "donut",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "386_46180_92276",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "387_46837_93181",
+          "category": "orange",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "38_1708_5100",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "391_47120_93795",
+          "category": "orange",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "392_47517_94509",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "392_47523_94521",
+          "category": "donut",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "395_49045_97006",
+          "category": "orange",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "396_49447_97596",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 4,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "397_50133_98572",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "398_50562_99253",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "39_1756_5203",
+          "category": "orange",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "400_51523_101473",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "401_51901_101699",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "403_53254_103869",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "404_53740_104798",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "407_54920_106132",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "409_55549_107308",
+          "category": "donut",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "414_56863_109906",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "41_1977_6052",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "420_58336_112942",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "426_59675_115603",
+          "category": "donut",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "426_59692_115671",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "42_2091_6409",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "430_60638_118166",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "434_61741_121724",
+          "category": "banana",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "436_62198_122772",
+          "category": "banana",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "438_62665_123997",
+          "category": "banana",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "438_62726_124765",
+          "category": "banana",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "44_2241_6750",
+          "category": "cup",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2487_7392",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2529_7456",
+          "category": "cup",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2559_7500",
+          "category": "cup",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "501_72018_140085",
+          "category": "orange",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "523_75442_147275",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "563_81320_160856",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "575_84372_166620",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 2,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "577_85143_168651",
+          "category": "banana",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "579_85898_170152",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86126_170482",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86259_171237",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86305_171336",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "586_87394_173021",
+          "category": "banana",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "586_87455_173418",
+          "category": "cup",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88097_174219",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88108_174221",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88111_174224",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88437_176469",
+          "category": "banana",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "598_91943_182701",
+          "category": "cup",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "601_92874_186074",
+          "category": "banana",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "604_93935_187661",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "604_94061_188196",
+          "category": "cup",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "606_94860_190637",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "610_97170_195041",
+          "category": "cup",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97512_195697",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97580_195864",
+          "category": "cup",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97760_196533",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98352_197395",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98647_198444",
+          "category": "donut",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98710_198518",
+          "category": "bottle",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "618_100293_200696",
+          "category": "banana",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "618_100648_201522",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101033_202210",
+          "category": "cup",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101103_202699",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101242_203021",
+          "category": "sandwich",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101629_204007",
+          "category": "orange",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "622_102057_204677",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "624_103390_207526",
+          "category": "apple",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 4,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "624_103398_207541",
+          "category": "cake",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5648_13035",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5665_13054",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5698_13110",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_5918_13733",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6014_13836",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 3,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6039_13862",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 1,
+            "C_best_individual": 2,
+            "D_max_similarity": 2,
+            "E_patch": 2,
+            "F_evidence_memory": 2
+          }
+        },
+        {
+          "query_sequence": "70_6098_13927",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 7,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6217_14093",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 3,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6235_14112",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6257_14134",
+          "category": "bowl",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 4,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "94_10360_18830",
+          "category": "vase",
+          "budget": 2,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        }
+      ]
+    },
+    "4": {
+      "budget": 4,
+      "queries": 96,
+      "methods": {
+        "A_single": {
+          "map": 0.975,
+          "recall_at_1": 0.9583333333333334,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9458333333333334,
+          "map_ci95_high": 0.9947916666666666,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.9099999999999999,
+              "recall_at_1": 0.9,
+              "recall_at_5": 0.9
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "B_mean": {
+          "map": 0.9878472222222223,
+          "recall_at_1": 0.9791666666666666,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.96875,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.9333333333333332,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "C_best_individual": {
+          "map": 0.9947916666666666,
+          "recall_at_1": 0.9895833333333334,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.984375,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "D_max_similarity": {
+          "map": 0.9947916666666666,
+          "recall_at_1": 0.9895833333333334,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.984375,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "E_patch": {
+          "map": 0.9485367063492065,
+          "recall_at_1": 0.9166666666666666,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9113312251984128,
+          "map_ci95_high": 0.9809027777777777,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.6059523809523809,
+              "recall_at_1": 0.4,
+              "recall_at_5": 0.9
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 0.9444444444444444,
+              "recall_at_1": 0.8888888888888888,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 0.9444444444444444,
+              "recall_at_1": 0.8888888888888888,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "F_evidence_memory": {
+          "map": 0.9947916666666666,
+          "recall_at_1": 0.9895833333333334,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.984375,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        }
+      },
+      "paired_vs_A": {
+        "B_mean_vs_A": {
+          "mean_diff": 0.01284722222222222,
+          "ci95_low": -0.01041666666666667,
+          "ci95_high": 0.03680555555555556
+        },
+        "C_best_individual_vs_A": {
+          "mean_diff": 0.019791666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.04479166666666667
+        },
+        "D_max_similarity_vs_A": {
+          "mean_diff": 0.019791666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.04479166666666667
+        },
+        "E_patch_vs_A": {
+          "mean_diff": -0.02646329365079365,
+          "ci95_low": -0.06845238095238095,
+          "ci95_high": 0.015029761904761902
+        },
+        "F_evidence_memory_vs_A": {
+          "mean_diff": 0.019791666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.04479166666666667
+        }
+      },
+      "query_groups": [
+        "272_29080_57804",
+        "350_36623_66857",
+        "350_36672_68063",
+        "353_37447_70483",
+        "360_37857_72528",
+        "369_40220_78811",
+        "369_40265_78962",
+        "369_40282_79373",
+        "370_40628_80600",
+        "372_40978_81687",
+        "372_41015_81652",
+        "373_41511_82874",
+        "374_41902_83675",
+        "375_42408_84868",
+        "378_44216_88152",
+        "380_45047_90127",
+        "385_45515_91098",
+        "386_46180_92276",
+        "387_46837_93181",
+        "38_1708_5100",
+        "391_47120_93795",
+        "392_47517_94509",
+        "392_47523_94521",
+        "395_49045_97006",
+        "396_49447_97596",
+        "397_50133_98572",
+        "398_50562_99253",
+        "39_1756_5203",
+        "400_51523_101473",
+        "401_51901_101699",
+        "403_53254_103869",
+        "404_53740_104798",
+        "407_54920_106132",
+        "409_55549_107308",
+        "414_56863_109906",
+        "41_1977_6052",
+        "420_58336_112942",
+        "426_59675_115603",
+        "426_59692_115671",
+        "42_2091_6409",
+        "430_60638_118166",
+        "434_61741_121724",
+        "436_62198_122772",
+        "438_62665_123997",
+        "438_62726_124765",
+        "44_2241_6750",
+        "46_2487_7392",
+        "46_2529_7456",
+        "46_2559_7500",
+        "501_72018_140085",
+        "523_75442_147275",
+        "563_81320_160856",
+        "575_84372_166620",
+        "577_85143_168651",
+        "579_85898_170152",
+        "581_86126_170482",
+        "581_86259_171237",
+        "581_86305_171336",
+        "586_87394_173021",
+        "586_87455_173418",
+        "589_88097_174219",
+        "589_88108_174221",
+        "589_88111_174224",
+        "589_88437_176469",
+        "598_91943_182701",
+        "601_92874_186074",
+        "604_93935_187661",
+        "604_94061_188196",
+        "606_94860_190637",
+        "610_97170_195041",
+        "612_97512_195697",
+        "612_97580_195864",
+        "612_97760_196533",
+        "614_98352_197395",
+        "614_98647_198444",
+        "614_98710_198518",
+        "618_100293_200696",
+        "618_100648_201522",
+        "620_101033_202210",
+        "620_101103_202699",
+        "620_101242_203021",
+        "620_101629_204007",
+        "622_102057_204677",
+        "624_103390_207526",
+        "624_103398_207541",
+        "69_5648_13035",
+        "69_5665_13054",
+        "69_5698_13110",
+        "70_5918_13733",
+        "70_6014_13836",
+        "70_6039_13862",
+        "70_6098_13927",
+        "70_6217_14093",
+        "70_6235_14112",
+        "70_6257_14134",
+        "94_10360_18830"
+      ],
+      "per_query_ranks": [
+        {
+          "query_sequence": "272_29080_57804",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "350_36623_66857",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "350_36672_68063",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "353_37447_70483",
+          "category": "orange",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "360_37857_72528",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 10,
+            "B_mean": 2,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40220_78811",
+          "category": "donut",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40265_78962",
+          "category": "donut",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40282_79373",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "370_40628_80600",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "372_40978_81687",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "372_41015_81652",
+          "category": "donut",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "373_41511_82874",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "374_41902_83675",
+          "category": "donut",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "375_42408_84868",
+          "category": "orange",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "378_44216_88152",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "380_45047_90127",
+          "category": "orange",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "385_45515_91098",
+          "category": "donut",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "386_46180_92276",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "387_46837_93181",
+          "category": "orange",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "38_1708_5100",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "391_47120_93795",
+          "category": "orange",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "392_47517_94509",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "392_47523_94521",
+          "category": "donut",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "395_49045_97006",
+          "category": "orange",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "396_49447_97596",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "397_50133_98572",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "398_50562_99253",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "39_1756_5203",
+          "category": "orange",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "400_51523_101473",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "401_51901_101699",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "403_53254_103869",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "404_53740_104798",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "407_54920_106132",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "409_55549_107308",
+          "category": "donut",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "414_56863_109906",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "41_1977_6052",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "420_58336_112942",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "426_59675_115603",
+          "category": "donut",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "426_59692_115671",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "42_2091_6409",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "430_60638_118166",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "434_61741_121724",
+          "category": "banana",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "436_62198_122772",
+          "category": "banana",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "438_62665_123997",
+          "category": "banana",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "438_62726_124765",
+          "category": "banana",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "44_2241_6750",
+          "category": "cup",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2487_7392",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2529_7456",
+          "category": "cup",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2559_7500",
+          "category": "cup",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "501_72018_140085",
+          "category": "orange",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "523_75442_147275",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "563_81320_160856",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "575_84372_166620",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "577_85143_168651",
+          "category": "banana",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "579_85898_170152",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86126_170482",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86259_171237",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86305_171336",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "586_87394_173021",
+          "category": "banana",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "586_87455_173418",
+          "category": "cup",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88097_174219",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88108_174221",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88111_174224",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88437_176469",
+          "category": "banana",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "598_91943_182701",
+          "category": "cup",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "601_92874_186074",
+          "category": "banana",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "604_93935_187661",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "604_94061_188196",
+          "category": "cup",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "606_94860_190637",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "610_97170_195041",
+          "category": "cup",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97512_195697",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97580_195864",
+          "category": "cup",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97760_196533",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98352_197395",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98647_198444",
+          "category": "donut",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98710_198518",
+          "category": "bottle",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "618_100293_200696",
+          "category": "banana",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "618_100648_201522",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101033_202210",
+          "category": "cup",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101103_202699",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101242_203021",
+          "category": "sandwich",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101629_204007",
+          "category": "orange",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "622_102057_204677",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "624_103390_207526",
+          "category": "apple",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "624_103398_207541",
+          "category": "cake",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5648_13035",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5665_13054",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5698_13110",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_5918_13733",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6014_13836",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 3,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 3,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6039_13862",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 1,
+            "C_best_individual": 2,
+            "D_max_similarity": 2,
+            "E_patch": 2,
+            "F_evidence_memory": 2
+          }
+        },
+        {
+          "query_sequence": "70_6098_13927",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 7,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6217_14093",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 3,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6235_14112",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6257_14134",
+          "category": "bowl",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 4,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "94_10360_18830",
+          "category": "vase",
+          "budget": 4,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        }
+      ]
+    },
+    "7": {
+      "budget": 7,
+      "queries": 96,
+      "methods": {
+        "A_single": {
+          "map": 0.975,
+          "recall_at_1": 0.9583333333333334,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9458333333333334,
+          "map_ci95_high": 0.9947916666666666,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 0.9099999999999999,
+              "recall_at_1": 0.9,
+              "recall_at_5": 0.9
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "B_mean": {
+          "map": 1.0,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 1.0,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "C_best_individual": {
+          "map": 0.9947916666666666,
+          "recall_at_1": 0.9895833333333334,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.984375,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "D_max_similarity": {
+          "map": 0.9947916666666666,
+          "recall_at_1": 0.9895833333333334,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.984375,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "E_patch": {
+          "map": 0.9580853174603176,
+          "recall_at_1": 0.9375,
+          "recall_at_5": 0.9895833333333334,
+          "map_ci95_low": 0.9219990079365079,
+          "map_ci95_high": 0.9878472222222222,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 0.9444444444444444,
+              "recall_at_1": 0.8888888888888888,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.6476190476190476,
+              "recall_at_1": 0.5,
+              "recall_at_5": 0.9
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        },
+        "F_evidence_memory": {
+          "map": 0.9947916666666666,
+          "recall_at_1": 0.9895833333333334,
+          "recall_at_5": 1.0,
+          "map_ci95_low": 0.984375,
+          "map_ci95_high": 1.0,
+          "n_sequences": 96,
+          "per_category": {
+            "apple": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "banana": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bottle": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "bowl": {
+              "queries": 10,
+              "map": 0.95,
+              "recall_at_1": 0.9,
+              "recall_at_5": 1.0
+            },
+            "cake": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "cup": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "donut": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "orange": {
+              "queries": 9,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "sandwich": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            },
+            "vase": {
+              "queries": 10,
+              "map": 1.0,
+              "recall_at_1": 1.0,
+              "recall_at_5": 1.0
+            }
+          }
+        }
+      },
+      "paired_vs_A": {
+        "B_mean_vs_A": {
+          "mean_diff": 0.024999999999999998,
+          "ci95_low": 0.005208333333333333,
+          "ci95_high": 0.05416666666666666
+        },
+        "C_best_individual_vs_A": {
+          "mean_diff": 0.019791666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.04479166666666667
+        },
+        "D_max_similarity_vs_A": {
+          "mean_diff": 0.019791666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.04479166666666667
+        },
+        "E_patch_vs_A": {
+          "mean_diff": -0.016914682539682542,
+          "ci95_low": -0.05717075892857142,
+          "ci95_high": 0.02205295138888882
+        },
+        "F_evidence_memory_vs_A": {
+          "mean_diff": 0.019791666666666666,
+          "ci95_low": 0.0,
+          "ci95_high": 0.04479166666666667
+        }
+      },
+      "query_groups": [
+        "272_29080_57804",
+        "350_36623_66857",
+        "350_36672_68063",
+        "353_37447_70483",
+        "360_37857_72528",
+        "369_40220_78811",
+        "369_40265_78962",
+        "369_40282_79373",
+        "370_40628_80600",
+        "372_40978_81687",
+        "372_41015_81652",
+        "373_41511_82874",
+        "374_41902_83675",
+        "375_42408_84868",
+        "378_44216_88152",
+        "380_45047_90127",
+        "385_45515_91098",
+        "386_46180_92276",
+        "387_46837_93181",
+        "38_1708_5100",
+        "391_47120_93795",
+        "392_47517_94509",
+        "392_47523_94521",
+        "395_49045_97006",
+        "396_49447_97596",
+        "397_50133_98572",
+        "398_50562_99253",
+        "39_1756_5203",
+        "400_51523_101473",
+        "401_51901_101699",
+        "403_53254_103869",
+        "404_53740_104798",
+        "407_54920_106132",
+        "409_55549_107308",
+        "414_56863_109906",
+        "41_1977_6052",
+        "420_58336_112942",
+        "426_59675_115603",
+        "426_59692_115671",
+        "42_2091_6409",
+        "430_60638_118166",
+        "434_61741_121724",
+        "436_62198_122772",
+        "438_62665_123997",
+        "438_62726_124765",
+        "44_2241_6750",
+        "46_2487_7392",
+        "46_2529_7456",
+        "46_2559_7500",
+        "501_72018_140085",
+        "523_75442_147275",
+        "563_81320_160856",
+        "575_84372_166620",
+        "577_85143_168651",
+        "579_85898_170152",
+        "581_86126_170482",
+        "581_86259_171237",
+        "581_86305_171336",
+        "586_87394_173021",
+        "586_87455_173418",
+        "589_88097_174219",
+        "589_88108_174221",
+        "589_88111_174224",
+        "589_88437_176469",
+        "598_91943_182701",
+        "601_92874_186074",
+        "604_93935_187661",
+        "604_94061_188196",
+        "606_94860_190637",
+        "610_97170_195041",
+        "612_97512_195697",
+        "612_97580_195864",
+        "612_97760_196533",
+        "614_98352_197395",
+        "614_98647_198444",
+        "614_98710_198518",
+        "618_100293_200696",
+        "618_100648_201522",
+        "620_101033_202210",
+        "620_101103_202699",
+        "620_101242_203021",
+        "620_101629_204007",
+        "622_102057_204677",
+        "624_103390_207526",
+        "624_103398_207541",
+        "69_5648_13035",
+        "69_5665_13054",
+        "69_5698_13110",
+        "70_5918_13733",
+        "70_6014_13836",
+        "70_6039_13862",
+        "70_6098_13927",
+        "70_6217_14093",
+        "70_6235_14112",
+        "70_6257_14134",
+        "94_10360_18830"
+      ],
+      "per_query_ranks": [
+        {
+          "query_sequence": "272_29080_57804",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "350_36623_66857",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "350_36672_68063",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "353_37447_70483",
+          "category": "orange",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "360_37857_72528",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 10,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40220_78811",
+          "category": "donut",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40265_78962",
+          "category": "donut",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "369_40282_79373",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "370_40628_80600",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "372_40978_81687",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "372_41015_81652",
+          "category": "donut",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "373_41511_82874",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "374_41902_83675",
+          "category": "donut",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "375_42408_84868",
+          "category": "orange",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "378_44216_88152",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "380_45047_90127",
+          "category": "orange",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "385_45515_91098",
+          "category": "donut",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "386_46180_92276",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "387_46837_93181",
+          "category": "orange",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "38_1708_5100",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "391_47120_93795",
+          "category": "orange",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "392_47517_94509",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "392_47523_94521",
+          "category": "donut",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "395_49045_97006",
+          "category": "orange",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "396_49447_97596",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "397_50133_98572",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "398_50562_99253",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "39_1756_5203",
+          "category": "orange",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "400_51523_101473",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "401_51901_101699",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "403_53254_103869",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "404_53740_104798",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "407_54920_106132",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "409_55549_107308",
+          "category": "donut",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "414_56863_109906",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "41_1977_6052",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "420_58336_112942",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "426_59675_115603",
+          "category": "donut",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "426_59692_115671",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "42_2091_6409",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "430_60638_118166",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "434_61741_121724",
+          "category": "banana",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "436_62198_122772",
+          "category": "banana",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "438_62665_123997",
+          "category": "banana",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "438_62726_124765",
+          "category": "banana",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "44_2241_6750",
+          "category": "cup",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2487_7392",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2529_7456",
+          "category": "cup",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "46_2559_7500",
+          "category": "cup",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "501_72018_140085",
+          "category": "orange",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "523_75442_147275",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "563_81320_160856",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "575_84372_166620",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "577_85143_168651",
+          "category": "banana",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "579_85898_170152",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86126_170482",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86259_171237",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "581_86305_171336",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "586_87394_173021",
+          "category": "banana",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "586_87455_173418",
+          "category": "cup",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88097_174219",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88108_174221",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88111_174224",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "589_88437_176469",
+          "category": "banana",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "598_91943_182701",
+          "category": "cup",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "601_92874_186074",
+          "category": "banana",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "604_93935_187661",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "604_94061_188196",
+          "category": "cup",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "606_94860_190637",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "610_97170_195041",
+          "category": "cup",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97512_195697",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97580_195864",
+          "category": "cup",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "612_97760_196533",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98352_197395",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98647_198444",
+          "category": "donut",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "614_98710_198518",
+          "category": "bottle",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "618_100293_200696",
+          "category": "banana",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "618_100648_201522",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101033_202210",
+          "category": "cup",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101103_202699",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101242_203021",
+          "category": "sandwich",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "620_101629_204007",
+          "category": "orange",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "622_102057_204677",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "624_103390_207526",
+          "category": "apple",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "624_103398_207541",
+          "category": "cake",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5648_13035",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 2,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5665_13054",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "69_5698_13110",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_5918_13733",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6014_13836",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 4,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6039_13862",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 2,
+            "B_mean": 1,
+            "C_best_individual": 2,
+            "D_max_similarity": 2,
+            "E_patch": 3,
+            "F_evidence_memory": 2
+          }
+        },
+        {
+          "query_sequence": "70_6098_13927",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 7,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6217_14093",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 4,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6235_14112",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "70_6257_14134",
+          "category": "bowl",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        },
+        {
+          "query_sequence": "94_10360_18830",
+          "category": "vase",
+          "budget": 7,
+          "ranks": {
+            "A_single": 1,
+            "B_mean": 1,
+            "C_best_individual": 1,
+            "D_max_similarity": 1,
+            "E_patch": 1,
+            "F_evidence_memory": 1
+          }
+        }
+      ]
+    }
+  },
+  "evidence_diagnostics": {
+    "num_sequences": 96,
+    "median_frame_span": 201.0,
+    "mean_novelty": 0.058471803464705034,
+    "median_novelty": 0.04131501913070679,
+    "mean_redundancy": 0.9120328488449255,
+    "median_redundancy": 0.9303700029850006,
+    "query_patch_coverage_fraction_gt_0.5": 0.9968238789337565,
+    "query_patch_mean_max_cosine": 0.9039477898428837
+  },
+  "banana_viewpoint": {
+    "banana_sequences": 9,
+    "min_angle_deg": 2.8736066643562217,
+    "median_angle_deg": 56.43876608681999,
+    "max_angle_deg": 96.00128147049196,
+    "fraction_pairs_below_10deg": 0.03278688524590164
+  },
+  "incremental_summary": {
+    "A_single": {
+      "map_by_budget": {
+        "1": 0.975,
+        "2": 0.975,
+        "4": 0.975,
+        "7": 0.975
+      },
+      "improvement_7_vs_1": 0.0
+    },
+    "B_mean": {
+      "map_by_budget": {
+        "1": 0.975,
+        "2": 0.9854166666666666,
+        "4": 0.9878472222222223,
+        "7": 1.0
+      },
+      "improvement_7_vs_1": 0.025000000000000022
+    },
+    "C_best_individual": {
+      "map_by_budget": {
+        "1": 0.975,
+        "2": 0.9947916666666666,
+        "4": 0.9947916666666666,
+        "7": 0.9947916666666666
+      },
+      "improvement_7_vs_1": 0.019791666666666652
+    },
+    "D_max_similarity": {
+      "map_by_budget": {
+        "1": 0.975,
+        "2": 0.9947916666666666,
+        "4": 0.9947916666666666,
+        "7": 0.9947916666666666
+      },
+      "improvement_7_vs_1": 0.019791666666666652
+    },
+    "E_patch": {
+      "map_by_budget": {
+        "1": 0.9355158730158731,
+        "2": 0.9381200396825399,
+        "4": 0.9485367063492065,
+        "7": 0.9580853174603176
+      },
+      "improvement_7_vs_1": 0.02256944444444442
+    },
+    "F_evidence_memory": {
+      "map_by_budget": {
+        "1": 0.975,
+        "2": 0.9947916666666666,
+        "4": 0.9947916666666666,
+        "7": 0.9947916666666666
+      },
+      "improvement_7_vs_1": 0.019791666666666652
+    }
+  }
+}

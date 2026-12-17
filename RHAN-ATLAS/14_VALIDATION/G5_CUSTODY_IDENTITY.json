@@ -1,0 +1,23 @@
+{
+  "schema": "rhan-atlas/g5-custody-identity/v1",
+  "owner": {
+    "name": "FerrariKazu",
+    "role": "project_owner"
+  },
+  "custodian": null,
+  "custodian_status": "Youssef",
+  "custodian_role": "independent_local_custodian",
+  "requirements": [
+    "the custodian is a named person, not a label, agent, or vault",
+    "the custodian is independent of the owner",
+    "the owner may never be recorded as custodian",
+    "the archive passphrase is held only by the custodian, off this machine"
+  ],
+  "correction": {
+    "corrects": "G5_HOLDOUT_ACCESS_LOG.md H-1 entry naming FerrariKazu (agent-supervised-vault) as custodian; G5_HOLDOUT_RESERVATION_DRAFT.json custodian field",
+    "reason": "the project owner was recorded as custodian, and 'agent-supervised-vault' is not a person; neither may hold the archive passphrase",
+    "recorded_at_utc": "2026-11-29T06:40:00Z",
+    "action": "custodian reset to null; H-1 executed-reservation artifact is not produced while the field is null"
+  },
+  "recorded_at_utc": "2026-11-29T06:40:00Z"
+}

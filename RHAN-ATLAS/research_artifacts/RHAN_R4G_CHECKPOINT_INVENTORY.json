@@ -1,0 +1,96 @@
+{
+ "schema": "rhan-atlas/r4g-checkpoint-inventory/v1",
+ "checkpoints": [
+  {
+   "path": "checkpoints/r4g/B2_semantic__seed20261210.pt",
+   "sha256": "20d2d5d09549426a5e41cfcefb10453310af092c38eaec8d198c8967c7052de5",
+   "variant": "B2_semantic",
+   "seed": 20261210,
+   "bytes": 5010069,
+   "parameters": 1184256,
+   "train_seconds": 237.56
+  },
+  {
+   "path": "checkpoints/r4g/B2_semantic__seed20261211.pt",
+   "sha256": "b3df4eecf40b81ce4698d17ee249f3fdc4d3f279654e59a224c82b320ee13273",
+   "variant": "B2_semantic",
+   "seed": 20261211,
+   "bytes": 5010069,
+   "parameters": 1184256,
+   "train_seconds": 244.31
+  },
+  {
+   "path": "checkpoints/r4g/B2_semantic__seed20261212.pt",
+   "sha256": "9564ea33d8dd6fcd8ca2824e74d5d277b10846edda66638d90235aa99c6886c6",
+   "variant": "B2_semantic",
+   "seed": 20261212,
+   "bytes": 5010069,
+   "parameters": 1184256,
+   "train_seconds": 229.39
+  },
+  {
+   "path": "checkpoints/r4g/B3_instance__seed20261210.pt",
+   "sha256": "5a2c2b05ae0204b80919c7b47aafb3f84990294527361d8133808505cc7d8b54",
+   "variant": "B3_instance",
+   "seed": 20261210,
+   "bytes": 5930769,
+   "parameters": 1414016,
+   "train_seconds": 235.58
+  },
+  {
+   "path": "checkpoints/r4g/B3_instance__seed20261211.pt",
+   "sha256": "5a11277e3306076285ad6754f6355fe663b35069ff3597ef99134fdb6ad44e6b",
+   "variant": "B3_instance",
+   "seed": 20261211,
+   "bytes": 5930769,
+   "parameters": 1414016,
+   "train_seconds": 317.83
+  },
+  {
+   "path": "checkpoints/r4g/B3_instance__seed20261212.pt",
+   "sha256": "8fa4aafbe47d4c8a36a7943a0a0472ca5555ee94a45c7cb7136c040332223419",
+   "variant": "B3_instance",
+   "seed": 20261212,
+   "bytes": 5930769,
+   "parameters": 1414016,
+   "train_seconds": 288.44
+  },
+  {
+   "path": "checkpoints/r4g/B4_copypaste__seed20261210.pt",
+   "sha256": "eef9912a407de46b245458187cfcc26ca813223c9ac70a0f03925c5ea0aea3d1",
+   "variant": "B4_copypaste",
+   "seed": 20261210,
+   "bytes": 5930677,
+   "parameters": 1414016,
+   "train_seconds": 730.93
+  },
+  {
+   "path": "checkpoints/r4g/B4_copypaste__seed20261211.pt",
+   "sha256": "e8208267f2c4bf90cd497afdcdea2ad82b44b8c02ede2f4e330a708c47b1d7d7",
+   "variant": "B4_copypaste",
+   "seed": 20261211,
+   "bytes": 5930677,
+   "parameters": 1414016,
+   "train_seconds": 667.69
+  },
+  {
+   "path": "checkpoints/r4g/B4_copypaste__seed20261212.pt",
+   "sha256": "d7487f16dc805af003fef1a2e11739783b7ea4c428689d9930a76e4bc168a755",
+   "variant": "B4_copypaste",
+   "seed": 20261212,
+   "bytes": 5930677,
+   "parameters": 1414016,
+   "train_seconds": 661.84
+  }
+ ],
+ "frozen": {
+  "B0_frozen": "no checkpoint (frozen DINOv2 + mask pooling)",
+  "B1_no_canvas": "checkpoints/r4f_c/B_no_canvas__seed*.pt (historical R4f-C checkpoints, unmodified)",
+  "dinov2": {
+   "path": "checkpoints/dinov2_vitb14_pretrain.pth",
+   "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73"
+  }
+ },
+ "count": 9,
+ "all_present": true
+}

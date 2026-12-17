@@ -1,0 +1,1161 @@
+{
+ "schema": "rhan-atlas/r4g-category-results/v1",
+ "variants": {
+  "B0_frozen": {
+   "seed20261210__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9229431994251941
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9458661038309405
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9866105769230769
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.972972972972973,
+     "map": 0.9100791246800845
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9981910946196659
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9995535714285715
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 1.0,
+     "map": 0.9829913676067522
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.981300604157747
+    }
+   },
+   "seed20261210__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9497065671065725
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.972972972972973,
+     "map": 0.885503142320392
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9672699746544102
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9531840367726037
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.96943157321457
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.9428571428571428,
+     "map": 0.8319792249780295
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.981700997706775
+    }
+   }
+  },
+  "B1_no_canvas": {
+   "seed20261203__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9990433673469388
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9782760889903749
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9532930934174587
+    },
+    "bowl": {
+     "queries": 8,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9828233869305297
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9481980717695002
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9790487749153716
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9686816018805183
+    },
+    "sandwich": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9695954045954046
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9920743145743145
+    }
+   },
+   "seed20261204__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9985969387755101
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9815380849309421
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9710160948437345
+    },
+    "bowl": {
+     "queries": 8,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9857976844583988
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9266952086778767
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9862217830569417
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9647809495010126
+    },
+    "sandwich": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9673632617382619
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9938095238095238
+    }
+   },
+   "seed20261205__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9995535714285715
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9804927909392195
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.951612947672628
+    },
+    "bowl": {
+     "queries": 8,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9872804774590488
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9462409415980844
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.973689205140098
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9626150269573726
+    },
+    "sandwich": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.9622148585541443
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9923760763046477
+    }
+   }
+  },
+  "B2_semantic": {
+   "seed20261210__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.875,
+     "map": 0.6779874715862079
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 0.775,
+     "map": 0.6100432535149072
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.85,
+     "map": 0.7150703888883614
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.8985221227185513
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.8108108108108109,
+     "map": 0.72444721080147
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8551400917535501
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9404279651980261
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 0.9230769230769231,
+     "map": 0.7898699674219075
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8559513834660066
+    }
+   },
+   "seed20261210__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.8131056444872258
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.8918918918918919,
+     "map": 0.751275825451545
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8915219523364065
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.9,
+     "map": 0.8251044381667368
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.8375246895735595
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9435437928135411
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.8165651453981704
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.8,
+     "map": 0.686931287542198
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.7055911914921184
+    }
+   },
+   "seed20261211__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.7661538557845498
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 0.8,
+     "map": 0.6958309587545626
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.9,
+     "map": 0.6943244829369443
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8875939436866211
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.8918918918918919,
+     "map": 0.7554616442959466
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8920817504711461
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.8979150634409031
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 0.9230769230769231,
+     "map": 0.8164078845849452
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9199314482105001
+    }
+   },
+   "seed20261211__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.8057175449486269
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.8918918918918919,
+     "map": 0.7413348268973234
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.8667844695859911
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.9,
+     "map": 0.7899053981922146
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8592267593811087
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9583798851068167
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.8186604866967405
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.7714285714285715,
+     "map": 0.6641317023777191
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.766585370236568
+    }
+   },
+   "seed20261212__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.85,
+     "map": 0.649979910342681
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 0.8,
+     "map": 0.6103470551439699
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.825,
+     "map": 0.5861855733150604
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9332887621093764
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.8648648648648649,
+     "map": 0.7548964266455751
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.8191799925959311
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8661116690759947
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 0.9487179487179487,
+     "map": 0.7455796666691886
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.837869381274643
+    }
+   },
+   "seed20261212__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.9,
+     "map": 0.743688437912758
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.8918918918918919,
+     "map": 0.7510412642303188
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9146882860855854
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.9,
+     "map": 0.8130487842296388
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.7936331084087296
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9354960141695298
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8523105161574811
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.7714285714285715,
+     "map": 0.6829929820469058
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.7266788534172207
+    }
+   }
+  },
+  "B3_instance": {
+   "seed20261210__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.825,
+     "map": 0.6506433277990087
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 0.725,
+     "map": 0.574942126025778
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.6905437385953912
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.8480818554448677
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.918918918918919,
+     "map": 0.7514918504818336
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8358571983427698
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9332163745451559
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 0.9743589743589743,
+     "map": 0.8653399411531003
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.8616358297176019
+    }
+   },
+   "seed20261210__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8139133419785416
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.8378378378378378,
+     "map": 0.6919682331966799
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.8531114771379864
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.9,
+     "map": 0.7746257572328066
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.825,
+     "map": 0.7072882014107993
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9288514657654563
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.8062302142097586
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.7714285714285715,
+     "map": 0.7115169045105554
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.7684919006286142
+    }
+   },
+   "seed20261211__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.7766970628784715
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 0.8,
+     "map": 0.5804446972027806
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.825,
+     "map": 0.6833248276405195
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9304814530707388
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.8648648648648649,
+     "map": 0.7411890403540161
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.808544515541173
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.8726897411941579
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 0.9743589743589743,
+     "map": 0.8908630070919571
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9010937328807763
+    }
+   },
+   "seed20261211__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.9,
+     "map": 0.7836054676008505
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.7837837837837838,
+     "map": 0.6145995925868236
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.8470068846504795
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.7999632068815072
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.8082458241108235
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9669300997844423
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.8064668338545673
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.8,
+     "map": 0.6651931653590564
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.790033705599182
+    }
+   },
+   "seed20261212__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.6840043668441996
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 0.8,
+     "map": 0.6085762866650268
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.825,
+     "map": 0.6517027505653695
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9085988713667283
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.8648648648648649,
+     "map": 0.7504381973457125
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.8240028626737719
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9246194084540351
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 0.9743589743589743,
+     "map": 0.8944704067090102
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8077862986876528
+    }
+   },
+   "seed20261212__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.9,
+     "map": 0.7283856834242034
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.8918918918918919,
+     "map": 0.7259762885809723
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8984312559522643
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.8276906781589926
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.796015188010636
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9491050867776873
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8997047024863308
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.7714285714285715,
+     "map": 0.6900123192036703
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 0.85,
+     "map": 0.6952318034016669
+    }
+   }
+  },
+  "B4_copypaste": {
+   "seed20261210__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9548388863121005
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.7869232572047367
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.875,
+     "map": 0.8006896494554688
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9671765288283144
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.9459459459459459,
+     "map": 0.8554687075720835
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9669558913308911
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9606375589740251
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 0.9743589743589743,
+     "map": 0.9605912368732882
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9381217793061281
+    }
+   },
+   "seed20261210__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.8209123604475902
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.8918918918918919,
+     "map": 0.7672182804647096
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9976488095238096
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8795281632792739
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.85,
+     "map": 0.6972960064255789
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9930853174603176
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8705722023371125
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.9428571428571428,
+     "map": 0.8176559252995749
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9027246849554549
+    }
+   },
+   "seed20261211__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9006992902759527
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.7659118790867657
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.842946489999451
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.969282223233116
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.972972972972973,
+     "map": 0.8883330431263119
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9769188252223966
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9540731457174125
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 0.9743589743589743,
+     "map": 0.9736621166108345
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9352933761538733
+    }
+   },
+   "seed20261211__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.8134557821843291
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.972972972972973,
+     "map": 0.8521538668876771
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9704667664486063
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.8219259016455631
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9989285714285714
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.8883735158618699
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.8571428571428571,
+     "map": 0.7796593378310849
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9467009656426673
+    }
+   },
+   "seed20261212__dev_ms": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9143424554983323
+    },
+    "banana": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.7389174111763321
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 0.925,
+     "map": 0.7950713609697411
+    },
+    "bowl": {
+     "queries": 4,
+     "recall_at_1": 1.0,
+     "map": 1.0
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 0.975,
+     "map": 0.9624968189132936
+    },
+    "cup": {
+     "queries": 37,
+     "recall_at_1": 0.918918918918919,
+     "map": 0.8424111767151352
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9892939996511426
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.866596482005604
+    },
+    "sandwich": {
+     "queries": 39,
+     "recall_at_1": 0.9743589743589743,
+     "map": 0.9578841982242562
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9733770198055911
+    }
+   },
+   "seed20261212__independent": {
+    "apple": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9004871176769583
+    },
+    "banana": {
+     "queries": 37,
+     "recall_at_1": 0.972972972972973,
+     "map": 0.8556723986776499
+    },
+    "bottle": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9770273080094508
+    },
+    "cake": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9383754920571725
+    },
+    "cup": {
+     "queries": 40,
+     "recall_at_1": 0.9,
+     "map": 0.7241097140311463
+    },
+    "donut": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.9853702844774274
+    },
+    "orange": {
+     "queries": 40,
+     "recall_at_1": 0.95,
+     "map": 0.797978088047248
+    },
+    "sandwich": {
+     "queries": 35,
+     "recall_at_1": 0.9428571428571428,
+     "map": 0.6880518917200731
+    },
+    "vase": {
+     "queries": 40,
+     "recall_at_1": 1.0,
+     "map": 0.896948118622986
+    }
+   }
+  }
+ }
+}

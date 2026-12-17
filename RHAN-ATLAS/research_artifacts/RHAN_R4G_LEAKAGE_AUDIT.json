@@ -1,0 +1,67 @@
+{
+ "schema": "rhan-atlas/r4g-leakage-audit/v1",
+ "sequence_level": true,
+ "checks": {
+  "train_vs_dev_select": {
+   "sequence_overlap": [],
+   "group_token_overlap": [
+    "apple:350",
+    "banana:436",
+    "banana:589",
+    "banana:612",
+    "bottle:579",
+    "bottle:614",
+    "bowl:69",
+    "bowl:70",
+    "cake:407",
+    "cake:420",
+    "cup:604",
+    "cup:612",
+    "donut:374",
+    "orange:387",
+    "sandwich:369",
+    "sandwich:378",
+    "vase:398"
+   ],
+   "pass": false
+  },
+  "train_vs_dev_ms": {
+   "sequence_overlap": [],
+   "group_token_overlap": [],
+   "pass": true
+  },
+  "train_vs_independent": {
+   "sequence_overlap": [],
+   "group_token_overlap": [],
+   "pass": true
+  },
+  "dev_select_vs_dev_ms": {
+   "sequence_overlap": [],
+   "group_token_overlap": [],
+   "pass": true
+  },
+  "dev_select_vs_independent": {
+   "sequence_overlap": [],
+   "group_token_overlap": [],
+   "pass": true
+  },
+  "dev_ms_vs_independent": {
+   "sequence_overlap": [],
+   "group_token_overlap": [],
+   "pass": true
+  }
+ },
+ "sealed": {
+  "r4f_c1_replication": "not accessed",
+  "g5_holdout": "not accessed"
+ },
+ "independent_selection_rule": "unused CO3D groups, group-disjoint from every prior R4 manifest and holdout lists",
+ "physical_instance_note": "CO3D sequences are single-object captures; group tokens (first sequence token) identify the capture subset. Group disjointness plus sequence disjointness is the strongest available leakage control. Physical instance identity is not independently annotated.",
+ "evaluation_relevant_checks": [
+  "train_vs_dev_ms",
+  "train_vs_independent",
+  "dev_ms_vs_independent"
+ ],
+ "pass": true,
+ "dev_select_caveat": "train and dev_select share 17 first-token groups (the R4e-B development population was group-disjoint only for its evaluation partitions). dev_select was not used for checkpoint or hyperparameter selection in R4g, so no evaluation population is affected; the overlap is reported rather than hidden."
+}

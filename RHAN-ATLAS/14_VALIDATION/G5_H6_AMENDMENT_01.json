@@ -1,0 +1,52 @@
+{
+  "schema": "rhan-atlas/g5-h6-amendment/v1",
+  "amendment_id": "G5-H6-AMENDMENT-01",
+  "status": "SIGNED",
+  "scope": "Evaluator reproducibility manifest amendment: DEFAULT_RESAMPLES raised from 1000 to 10000 in rhan_atlas/evaluation/bootstrap.py and the default n_resamples in rhan_atlas/evaluation/result_serialization.py, per owner Decision 1.2 (2026-12-05).",
+  "change": {
+    "files": [
+      "rhan_atlas/evaluation/bootstrap.py",
+      "rhan_atlas/evaluation/result_serialization.py"
+    ],
+    "field": "DEFAULT_RESAMPLES / default n_resamples",
+    "before": 1000,
+    "after": 10000,
+    "justification": "Confirmatory bootstrap replicate count raised from 1,000 to 10,000 per owner Decision 1.2; confirmatory=True now enforces 10,000. Development runs may use fewer.",
+    "additional": "Confirmatory error message and tests updated to require 10,000 reps; determinism verified (seed 20261205, bit-identical bounds and replicate arrays across two runs)."
+  },
+  "unchanged": [
+    "all existing numerical thresholds",
+    "G5 primary endpoint (AP50) and +0.10 margin",
+    "frozen manifests and historical G4 results",
+    "conformance test suite membership",
+    "evaluator manifest entry set (29 entries)"
+  ],
+  "manifest": {
+    "file": "RHAN-ATLAS/14_VALIDATION/G5_EVALUATOR_MANIFEST.json",
+    "manifest_root_sha256": "638458ca8462d04111b9316a02172923f2d5271247f3a9238806b1a094a5dc8c",
+    "entry_count": 29,
+    "bootstrap_py_sha256": "4d038b527e9330a006685be1e3b8f85aafacae550c18cf3299fe20919b34a490",
+    "result_serialization_py_sha256": "ebab5d10cadd28342f55e0c1e4efc28af6329a140a611658721d53a57338e4ea",
+    "status_before": "UNFROZEN (amendment pending)",
+    "status_after": "FROZEN (amendment signed 2026-12-05)"
+  },
+  "owner": {
+    "name": "Youssef Mekky",
+    "role": "Project Owner",
+    "approval": "Mekky provided",
+    "signature": "Mekky provided",
+    "date": "2026-12-05"
+  },
+  "custodian": {
+    "name": "Youssef Mekky",
+    "role": "Independent custodian",
+    "acceptance": "Mekky provided",
+    "signature": "Mekky provided",
+    "date": "2026-12-05"
+  },
+  "approvals_recorded": {
+    "owner": true,
+    "independent_custodian": true
+  },
+  "text": "Amendment ID: G5-H6-AMENDMENT-01. Scope: evaluator reproducibility manifest amendment raising DEFAULT_RESAMPLES from 1000 to 10000 in rhan_atlas/evaluation/bootstrap.py and the default n_resamples in rhan_atlas/evaluation/result_serialization.py, per owner Decision 1.2 (2026-12-05). Justification: confirmatory bootstrap replicate count raised to 10,000. Determinism verified (seed 20261205). All numerical thresholds, the G5 primary endpoint and +0.10 margin, frozen manifests, historical G4 results, conformance test suite membership, and the evaluator manifest entry set (29 entries) remain unchanged. Manifest root 638458ca8462d04111b9316a02172923f2d5271247f3a9238806b1a094a5dc8c. Owner: Youssef Mekky. Signature: Mekky provided. Date: 2026-12-05. Custodian: Youssef Mekky. Acceptance: Mekky provided. Date: 2026-12-05."
+}

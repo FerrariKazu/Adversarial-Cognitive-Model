@@ -1,0 +1,305 @@
+{
+  "schema": "rhan-atlas/r4f-b-resource-benchmark/v1",
+  "generated_at_utc": "2026-12-02T16:52:25.067225+00:00",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "vram_total_gb": 8.585,
+    "torch": "2.11.0+cu130",
+    "cuda_available": true
+  },
+  "limits": {
+    "peak_vram_gb": 7.5,
+    "host_ram_process_gb": 7.0,
+    "training_minutes_per_run": 15.0,
+    "eval_minutes": 10.0,
+    "throughput_frames_per_sec_min": 1.0,
+    "memory_records": 1024,
+    "memory_dim": 128
+  },
+  "frames_benchmarked": 12,
+  "warmup": 2,
+  "results": {
+    "EvidenceMemoryModel": {
+      "g1": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 1,
+          "seconds": 0.06013345718383789,
+          "throughput_fps": 199.55613001451127,
+          "peak_vram_gb": 0.060478464,
+          "peak_rss_gb": 1.17501952,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 1,
+          "seconds": 0.1616044044494629,
+          "throughput_fps": 74.25540189254343,
+          "peak_vram_gb": 0.164379648,
+          "peak_rss_gb": 1.478320128,
+          "train_mode": true
+        }
+      },
+      "g2": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 2,
+          "seconds": 0.09145784378051758,
+          "throughput_fps": 131.20799161631066,
+          "peak_vram_gb": 0.0729344,
+          "peak_rss_gb": 1.48107264,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 2,
+          "seconds": 0.24386858940124512,
+          "throughput_fps": 49.20682909374606,
+          "peak_vram_gb": 0.171569152,
+          "peak_rss_gb": 1.481334784,
+          "train_mode": true
+        }
+      },
+      "g3": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 3,
+          "seconds": 0.12518715858459473,
+          "throughput_fps": 95.85647709937476,
+          "peak_vram_gb": 0.07571456,
+          "peak_rss_gb": 1.482514432,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 3,
+          "seconds": 0.35672736167907715,
+          "throughput_fps": 33.63913534279315,
+          "peak_vram_gb": 0.177893888,
+          "peak_rss_gb": 1.482907648,
+          "train_mode": true
+        }
+      },
+      "g4": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 4,
+          "seconds": 0.15314078330993652,
+          "throughput_fps": 78.35927008231113,
+          "peak_vram_gb": 0.08070912,
+          "peak_rss_gb": 1.483563008,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 4,
+          "seconds": 0.4591250419616699,
+          "throughput_fps": 26.13667063057262,
+          "peak_vram_gb": 0.184485376,
+          "peak_rss_gb": 1.484611584,
+          "train_mode": true
+        }
+      }
+    },
+    "NoCanvasModel": {
+      "g1": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 1,
+          "seconds": 0.024318218231201172,
+          "throughput_fps": 493.4572050432361,
+          "peak_vram_gb": 0.06898688,
+          "peak_rss_gb": 1.484611584,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 1,
+          "seconds": 0.05891013145446777,
+          "throughput_fps": 203.7001056308102,
+          "peak_vram_gb": 0.164015104,
+          "peak_rss_gb": 1.484742656,
+          "train_mode": true
+        }
+      },
+      "g2": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 2,
+          "seconds": 0.031330108642578125,
+          "throughput_fps": 383.0181419700475,
+          "peak_vram_gb": 0.071007232,
+          "peak_rss_gb": 1.484742656,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 2,
+          "seconds": 0.06847643852233887,
+          "throughput_fps": 175.2427588079844,
+          "peak_vram_gb": 0.171290624,
+          "peak_rss_gb": 1.484742656,
+          "train_mode": true
+        }
+      },
+      "g3": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 3,
+          "seconds": 0.04050493240356445,
+          "throughput_fps": 296.2602154335158,
+          "peak_vram_gb": 0.071303168,
+          "peak_rss_gb": 1.484742656,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 3,
+          "seconds": 0.08020997047424316,
+          "throughput_fps": 149.60733595898046,
+          "peak_vram_gb": 0.176841728,
+          "peak_rss_gb": 1.484742656,
+          "train_mode": true
+        }
+      },
+      "g4": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 4,
+          "seconds": 0.049590110778808594,
+          "throughput_fps": 241.98373045635492,
+          "peak_vram_gb": 0.074828288,
+          "peak_rss_gb": 1.484742656,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 4,
+          "seconds": 0.09556293487548828,
+          "throughput_fps": 125.57169801906093,
+          "peak_vram_gb": 0.1842688,
+          "peak_rss_gb": 1.484742656,
+          "train_mode": true
+        }
+      }
+    },
+    "GatedCanvasModel": {
+      "g1": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 1,
+          "seconds": 0.02272629737854004,
+          "throughput_fps": 528.0226602742313,
+          "peak_vram_gb": 0.040347136,
+          "peak_rss_gb": 1.489985536,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 1,
+          "seconds": 0.05719637870788574,
+          "throughput_fps": 209.80349230301084,
+          "peak_vram_gb": 0.07010816,
+          "peak_rss_gb": 1.50007808,
+          "train_mode": true
+        }
+      },
+      "g2": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 2,
+          "seconds": 0.04173731803894043,
+          "throughput_fps": 287.51248436241497,
+          "peak_vram_gb": 0.042888704,
+          "peak_rss_gb": 1.50007808,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 2,
+          "seconds": 0.1327674388885498,
+          "throughput_fps": 90.38360685765183,
+          "peak_vram_gb": 0.092447744,
+          "peak_rss_gb": 1.50007808,
+          "train_mode": true
+        }
+      },
+      "g3": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 3,
+          "seconds": 0.07115316390991211,
+          "throughput_fps": 168.6502657168323,
+          "peak_vram_gb": 0.042888704,
+          "peak_rss_gb": 1.50007808,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 3,
+          "seconds": 0.14730501174926758,
+          "throughput_fps": 81.4636233859142,
+          "peak_vram_gb": 0.114787328,
+          "peak_rss_gb": 1.500209152,
+          "train_mode": true
+        }
+      },
+      "g4": {
+        "eval": {
+          "frames": 12,
+          "glimpses": 4,
+          "seconds": 0.0939321517944336,
+          "throughput_fps": 127.75178435453576,
+          "peak_vram_gb": 0.042888704,
+          "peak_rss_gb": 1.500340224,
+          "train_mode": false
+        },
+        "train": {
+          "frames": 12,
+          "glimpses": 4,
+          "seconds": 0.22387146949768066,
+          "throughput_fps": 53.602185338423936,
+          "peak_vram_gb": 0.137126912,
+          "peak_rss_gb": 1.500340224,
+          "train_mode": true
+        }
+      }
+    },
+    "DirectScatter": {
+      "skipped": "geometric reference, no learned parameters; no VRAM model"
+    }
+  },
+  "slot_allocation": {
+    "capacity_records": 1024,
+    "tokens_per_glimpse": 256,
+    "records_at_1_glimpse": 256,
+    "records_at_2_glimpses": 512,
+    "records_at_3_glimpses": 768,
+    "records_at_4_glimpses": 1024,
+    "overflow_at_4_glimpses": 0,
+    "eviction_within_scope": false
+  },
+  "projections": {
+    "evidence_memory_model_g4": {
+      "train_throughput_fps": 26.13667063057262,
+      "train_frames_total": 800,
+      "train_epochs": 12,
+      "projected_train_minutes": 6.121667226155599,
+      "eval_throughput_fps": 78.35927008231113,
+      "eval_frames": 368,
+      "projected_eval_minutes": 0.07827195591396756
+    }
+  },
+  "limit_checks": {
+    "peak_vram_under_7_5gb": true,
+    "host_ram_under_7gb": true,
+    "train_under_15min": true,
+    "eval_under_10min": true,
+    "throughput_over_1fps": true
+  },
+  "boundaries": {
+    "fresh_ms_results_used_for_tuning": false,
+    "replication_used": false
+  },
+  "all_limits_satisfied": true
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "rhan-atlas/r4g-retrieval-validity/v1",
+ "primary_endpoint": "within-category cross-frame sequence-level same-instance retrieval",
+ "same_frame_excluded": true,
+ "query_gallery_frame_overlap": 0,
+ "sampling_unit": "sequence",
+ "instance_identity": "CO3D sequence (single foreground object); sequence-level identity, not independently annotated physical identity",
+ "oracle_baselines": [],
+ "uses_correctness_masks": false,
+ "uses_evaluation_labels_for_training": false,
+ "coverage_frequency_baseline_present": false,
+ "b1_representation": "R4f B_no_canvas glimpse-token mean; trained for reconstruction, not retrieval",
+ "populations": {
+  "dev_ms": {
+   "sequences": 46,
+   "frames": 368,
+   "status": "already exposed before R4g"
+  },
+  "independent": {
+   "sequences": 45,
+   "frames": 360,
+   "status": "first use in R4g"
+  }
+ },
+ "notes": [
+  "All gallery entries come from frames different from the query frame.",
+  "B1 is unavailable on the independent population because no matched R4f glimpse cache exists there.",
+  "Confidence intervals resample sequences, never frames."
+ ]
+}

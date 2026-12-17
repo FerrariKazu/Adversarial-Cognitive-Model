@@ -1,0 +1,2408 @@
+{
+  "schema": "rhan-atlas/r4h1b-population-audit/v1",
+  "task": "R4h1b banana-only independent population audit",
+  "population_source": "CO3D v2 reference acquisition (banana category) with official extracted annotations",
+  "sequences_audited": 100,
+  "eligible_sequences": 0,
+  "excluded_sequences": 100,
+  "eligibility_rate": 0.0,
+  "group_summary": {
+    "reference_banana_groups": [
+      "12",
+      "39",
+      "41",
+      "434",
+      "436",
+      "438",
+      "45",
+      "47",
+      "49",
+      "51",
+      "575",
+      "577",
+      "581",
+      "586",
+      "589"
+    ],
+    "reference_banana_group_count": 15,
+    "groups_overlapping_exposed_populations": [
+      "12",
+      "39",
+      "41",
+      "434",
+      "436",
+      "438",
+      "45",
+      "49",
+      "51",
+      "575",
+      "577",
+      "581",
+      "586",
+      "589"
+    ],
+    "groups_not_found_in_exposed_populations": [
+      "47"
+    ]
+  },
+  "exposure_sources_checked": [
+    {
+      "source": "R4g partitions",
+      "exact_sequences": 241,
+      "banana_groups": 21
+    },
+    {
+      "source": "R4g independent selection",
+      "exact_sequences": 45,
+      "banana_groups": 5
+    },
+    {
+      "source": "R4g independent acquisition",
+      "exact_sequences": 45,
+      "banana_groups": 5
+    },
+    {
+      "source": "R4e manifest",
+      "exact_sequences": 150,
+      "banana_groups": 10
+    },
+    {
+      "source": "R4f-B manifest",
+      "exact_sequences": 91,
+      "banana_groups": 10
+    },
+    {
+      "source": "stage-1C consumed mapping",
+      "exact_sequences": 499,
+      "banana_groups": 7
+    },
+    {
+      "source": "G5 holdout reservation",
+      "exact_sequences": 316,
+      "banana_groups": 14
+    },
+    {
+      "source": "G5 exposure ledger",
+      "exact_sequences": 1019,
+      "banana_groups": 0
+    },
+    {
+      "source": "G5 exposure classification",
+      "exact_sequences": 1019,
+      "banana_groups": 0
+    },
+    {
+      "source": "acquisition candidate_acquisition.json",
+      "exact_sequences": 316,
+      "banana_groups": 0
+    },
+    {
+      "source": "acquisition reference_acquisition.json",
+      "exact_sequences": 1019,
+      "banana_groups": 0
+    }
+  ],
+  "exclusion_reason_counts": {
+    "exact_sequence_in_exposure_or_consumption_ledger": 100,
+    "first_token_group_overlaps_previously_exposed_population": 95
+  },
+  "known_overlapping_sequence": "69_5482_12843 (R4g dev_select overlap; not in banana reference but reported for completeness)",
+  "conclusion": "No banana reference sequence is eligible for an independent evaluation population: all 100 are classified DEVELOPMENT_EXPLORATORY in the G5 exposure ledger, and group-level overlap removes all but the group-47 sequences, which are still exact-exposed.",
+  "sequences": [
+    {
+      "sequence_id": "12_103_464",
+      "category": "banana",
+      "group_token": "12",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "12_79_237",
+      "category": "banana",
+      "group_token": "12",
+      "annotated_frame_count": 196,
+      "usable_frame_count": 196,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "12_93_387",
+      "category": "banana",
+      "group_token": "12",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "39_1811_5341",
+      "category": "banana",
+      "group_token": "39",
+      "annotated_frame_count": 199,
+      "usable_frame_count": 199,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "41_1919_5464",
+      "category": "banana",
+      "group_token": "41",
+      "annotated_frame_count": 190,
+      "usable_frame_count": 190,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "41_1922_5519",
+      "category": "banana",
+      "group_token": "41",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "41_1923_5410",
+      "category": "banana",
+      "group_token": "41",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "41_1925_5792",
+      "category": "banana",
+      "group_token": "41",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "41_1927_5471",
+      "category": "banana",
+      "group_token": "41",
+      "annotated_frame_count": 63,
+      "usable_frame_count": 63,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "41_1936_5590",
+      "category": "banana",
+      "group_token": "41",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "41_1947_5724",
+      "category": "banana",
+      "group_token": "41",
+      "annotated_frame_count": 199,
+      "usable_frame_count": 199,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "41_1969_5873",
+      "category": "banana",
+      "group_token": "41",
+      "annotated_frame_count": 199,
+      "usable_frame_count": 199,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "41_1974_5995",
+      "category": "banana",
+      "group_token": "41",
+      "annotated_frame_count": 200,
+      "usable_frame_count": 200,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61617_120791",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61619_120775",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61621_120777",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61623_120793",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61624_120796",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61625_120799",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61626_120837",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61627_120838",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61629_120846",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61630_120847",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61632_120901",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61633_120912",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61636_120936",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61637_120937",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61638_120938",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61639_120940",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 183,
+      "usable_frame_count": 183,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61640_120941",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61646_121026",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 196,
+      "usable_frame_count": 196,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61649_121028",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61650_121013",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61655_121094",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61662_121123",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 201,
+      "usable_frame_count": 201,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61679_121336",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61691_121500",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61692_121540",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 200,
+      "usable_frame_count": 200,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61696_121541",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 201,
+      "usable_frame_count": 201,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61742_121725",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "434_61744_121772",
+      "category": "banana",
+      "group_token": "434",
+      "annotated_frame_count": 199,
+      "usable_frame_count": 199,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62149_122338",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 175,
+      "usable_frame_count": 175,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62179_122644",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62182_122658",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 8,
+      "usable_frame_count": 8,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62195_122767",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62209_122931",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 170,
+      "usable_frame_count": 170,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62218_122978",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 4,
+      "usable_frame_count": 4,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62260_123130",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62271_123296",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 4,
+      "usable_frame_count": 4,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62291_123569",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "436_62298_123587",
+      "category": "banana",
+      "group_token": "436",
+      "annotated_frame_count": 8,
+      "usable_frame_count": 8,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "438_62623_123812",
+      "category": "banana",
+      "group_token": "438",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "438_62625_123838",
+      "category": "banana",
+      "group_token": "438",
+      "annotated_frame_count": 3,
+      "usable_frame_count": 3,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "438_62636_123879",
+      "category": "banana",
+      "group_token": "438",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "438_62642_123886",
+      "category": "banana",
+      "group_token": "438",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "438_62657_123929",
+      "category": "banana",
+      "group_token": "438",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "438_62658_123930",
+      "category": "banana",
+      "group_token": "438",
+      "annotated_frame_count": 10,
+      "usable_frame_count": 10,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "438_62668_124003",
+      "category": "banana",
+      "group_token": "438",
+      "annotated_frame_count": 4,
+      "usable_frame_count": 4,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "438_62671_124069",
+      "category": "banana",
+      "group_token": "438",
+      "annotated_frame_count": 7,
+      "usable_frame_count": 7,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "438_62713_124716",
+      "category": "banana",
+      "group_token": "438",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "45_2361_6986",
+      "category": "banana",
+      "group_token": "45",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "45_2392_6849",
+      "category": "banana",
+      "group_token": "45",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "45_2394_6861",
+      "category": "banana",
+      "group_token": "45",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "47_2639_7273",
+      "category": "banana",
+      "group_token": "47",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "47_2641_7275",
+      "category": "banana",
+      "group_token": "47",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "47_2647_7281",
+      "category": "banana",
+      "group_token": "47",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "47_2650_7284",
+      "category": "banana",
+      "group_token": "47",
+      "annotated_frame_count": 199,
+      "usable_frame_count": 199,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "47_2652_7286",
+      "category": "banana",
+      "group_token": "47",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "49_2823_7692",
+      "category": "banana",
+      "group_token": "49",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "49_2856_7813",
+      "category": "banana",
+      "group_token": "49",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "49_2867_7841",
+      "category": "banana",
+      "group_token": "49",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "49_2881_7869",
+      "category": "banana",
+      "group_token": "49",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "49_2884_7874",
+      "category": "banana",
+      "group_token": "49",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "51_3035_8561",
+      "category": "banana",
+      "group_token": "51",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "51_3053_8494",
+      "category": "banana",
+      "group_token": "51",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "51_3069_8526",
+      "category": "banana",
+      "group_token": "51",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "51_3070_8527",
+      "category": "banana",
+      "group_token": "51",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "51_3082_8547",
+      "category": "banana",
+      "group_token": "51",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "51_3084_8549",
+      "category": "banana",
+      "group_token": "51",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "51_3090_8557",
+      "category": "banana",
+      "group_token": "51",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "575_84347_166535",
+      "category": "banana",
+      "group_token": "575",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "575_84349_166506",
+      "category": "banana",
+      "group_token": "575",
+      "annotated_frame_count": 155,
+      "usable_frame_count": 155,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "575_84486_166869",
+      "category": "banana",
+      "group_token": "575",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "575_84571_167070",
+      "category": "banana",
+      "group_token": "575",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "575_84591_167143",
+      "category": "banana",
+      "group_token": "575",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "575_84598_167130",
+      "category": "banana",
+      "group_token": "575",
+      "annotated_frame_count": 5,
+      "usable_frame_count": 5,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "575_84730_167630",
+      "category": "banana",
+      "group_token": "575",
+      "annotated_frame_count": 201,
+      "usable_frame_count": 201,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "575_84792_167778",
+      "category": "banana",
+      "group_token": "575",
+      "annotated_frame_count": 9,
+      "usable_frame_count": 9,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1c"
+      ],
+      "exposure_groups": [
+        "stage1c"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "575_84796_167783",
+      "category": "banana",
+      "group_token": "575",
+      "annotated_frame_count": 132,
+      "usable_frame_count": 132,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "577_84994_168031",
+      "category": "banana",
+      "group_token": "577",
+      "annotated_frame_count": 201,
+      "usable_frame_count": 201,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "577_85104_168423",
+      "category": "banana",
+      "group_token": "577",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "581_86140_170564",
+      "category": "banana",
+      "group_token": "581",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "581_86223_170818",
+      "category": "banana",
+      "group_token": "581",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "581_86374_171569",
+      "category": "banana",
+      "group_token": "581",
+      "annotated_frame_count": 197,
+      "usable_frame_count": 197,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "581_86455_171783",
+      "category": "banana",
+      "group_token": "581",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "581_86463_171875",
+      "category": "banana",
+      "group_token": "581",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "586_87528_173921",
+      "category": "banana",
+      "group_token": "586",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "589_88369_176018",
+      "category": "banana",
+      "group_token": "589",
+      "annotated_frame_count": 200,
+      "usable_frame_count": 200,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "589_88442_176566",
+      "category": "banana",
+      "group_token": "589",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    },
+    {
+      "sequence_id": "589_88472_176736",
+      "category": "banana",
+      "group_token": "589",
+      "annotated_frame_count": 202,
+      "usable_frame_count": 202,
+      "mask_available": true,
+      "timestamp_available": true,
+      "camera_pose_available": true,
+      "exposure_classification": "DEVELOPMENT_EXPLORATORY",
+      "exposure_sources": [
+        "stage1d_pilot"
+      ],
+      "exposure_groups": [
+        "stage1d_pilot"
+      ],
+      "excluded": true,
+      "exclusion_reasons": [
+        "exact_sequence_in_exposure_or_consumption_ledger",
+        "first_token_group_overlaps_previously_exposed_population"
+      ],
+      "eligible": false
+    }
+  ]
+}

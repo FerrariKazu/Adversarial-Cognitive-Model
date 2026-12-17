@@ -1,0 +1,196 @@
+{
+  "schema": "rhan-atlas/r4g-forensic-audit/v1",
+  "generated_for": "RHAN-ATLAS R4g (final decision NO_CANDIDATE)",
+  "boundaries": {
+    "training_performed": false,
+    "checkpoint_tuning_performed": false,
+    "new_co3d_data_acquired": false,
+    "sealed_r4f_c1_replication_accessed": false,
+    "g5_holdout_accessed": false,
+    "r4g_independent_population_reopened_for_new_evaluation": false,
+    "historical_artifacts_modified": false,
+    "canonical_architecture_documents_modified": false,
+    "git_commits_made": false
+  },
+  "data_flow": {
+    "image_to_cached_features": [
+      "JPEG image + CO3D soft mask PNG (object pixels >127)",
+      "scripts/r4g_data.py:build_views creates 4 crops (global_full, global_obj, local_tight, local_part)",
+      "Each crop resized to 518x518; mask thresholded at 127",
+      "patch_stats computes 37x37 coverage and visible patches at 0.25 coverage",
+      "valid if visible_patches>=8 and object_fraction>=0.05",
+      "Frozen DINOv2 ViT-B/14 checkpoint SHA256 0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "Layer index 11, 518px, 37x37x768, saved as float16 npz"
+    ],
+    "cached_features_to_representation": [
+      "scripts/r4g_experiment.py:embed_partition calls model.agg or MaskPool over 4 views",
+      "B0: MaskPool mask-weighted mean + L2 normalize",
+      "B2/B3/B4: ObjectAggregator projection, mask-weighted query, mask-restricted MHA, residual MLP, out_norm, L2 normalize",
+      "B1: mean of R4f glimpse_proj tokens, no R4g aggregator"
+    ],
+    "representation_to_retrieval": [
+      "frame_representation means valid selected views then L2 normalizes",
+      "multi-view condition: views (0,1); single-view condition: query uses view 0 only, gallery still uses (0,1)",
+      "within-category gallery; same frame_id excluded; query frame excluded",
+      "positives: same sequence_id in gallery",
+      "mAP and R@1/R@5 per query; query-weighted mean"
+    ]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "area": "data",
+      "claim": "Independent population is group-disjoint and sequence-disjoint from train/dev_select/dev_ms.",
+      "status": "Experimentally demonstrated",
+      "evidence": ["RHAN_R4G_LEAKAGE_AUDIT.json", "tests/test_r4g_object_centric.py:test_partitions_are_sequence_disjoint", "tests/test_r4g_object_centric.py:test_group_tokens_are_disjoint_between_train_and_independent"],
+      "confidence": "high"
+    },
+    {
+      "id": "F2",
+      "area": "data",
+      "claim": "train and dev_select share 17 first-token groups; dev_select was not used for selection in R4g.",
+      "status": "Experimentally demonstrated",
+      "evidence": ["RHAN_R4G_LEAKAGE_AUDIT.json:train_vs_dev_select", "scripts/r4g_experiment.py uses fixed 6 epochs with no checkpoint selection"],
+      "confidence": "high"
+    },
+    {
+      "id": "F3",
+      "area": "features",
+      "claim": "Frozen DINOv2 grid is 37x37x768 at 518px with verified checkpoint hash.",
+      "status": "Functionally verified and experimentally used",
+      "evidence": ["scripts/r4g_data.py:verify_geometry", "RHAN_R4G_RESOURCE_PROFILE.json:teacher_sha256"],
+      "confidence": "high"
+    },
+    {
+      "id": "F4",
+      "area": "evaluation",
+      "claim": "Primary endpoint is within-category cross-frame sequence-level same-instance retrieval.",
+      "status": "Implemented and reported",
+      "evidence": ["scripts/r4g_experiment.py:evaluate_retrieval", "RHAN_R4G_RESULTS.json"],
+      "confidence": "high"
+    },
+    {
+      "id": "F5",
+      "area": "evaluation",
+      "claim": "The query frame is excluded from its gallery, but same frame_id strings are also excluded across sequences.",
+      "status": "Implementation discrepancy identified",
+      "evidence": ["scripts/r4g_experiment.py:evaluate_retrieval same_frame = data['frame'] == data['frame'][qi]"],
+      "impact": "Gallery removes same-numbered frames from other sequences in addition to the query row. Effect likely small but nonzero; original results remain historical evidence.",
+      "confidence": "high"
+    },
+    {
+      "id": "F6",
+      "area": "evaluation",
+      "claim": "Single-view condition is a query-side ablation: query uses global_full only while gallery remains multi-view.",
+      "status": "Implementation discrepancy relative to naming",
+      "evidence": ["scripts/r4g_experiment.py:evaluate_all single = evaluate_retrieval(emb, (0,1), query_views=(0,))"],
+      "confidence": "high"
+    },
+    {
+      "id": "F7",
+      "area": "statistics",
+      "claim": "Bootstrap resamples sequences, not frames, and is deterministic/reproducible.",
+      "status": "Functionally verified and reproduced",
+      "evidence": ["scripts/r4g_experiment.py:bootstrap_ci", "reproduced B0 independent and paired B4-B0 CIs"],
+      "confidence": "high"
+    },
+    {
+      "id": "F8",
+      "area": "collapse",
+      "claim": "B2/B3 collapse to effective rank about 5 of 256; B4 reaches about 20.",
+      "status": "Experimentally demonstrated",
+      "evidence": ["RHAN_R4G_RESULTS.json collapse", "recomputed collapse_diagnostics from embeddings"],
+      "confidence": "high"
+    },
+    {
+      "id": "F9",
+      "area": "collapse",
+      "claim": "mean_pairwise_cosine in collapse_diagnostics is computed after centering and is therefore near -1/(N-1), not an independent collapse indicator.",
+      "status": "Implementation caveat identified",
+      "evidence": ["scripts/r4g_models.py:collapse_diagnostics", "recomputed values near -0.0027"],
+      "confidence": "high"
+    },
+    {
+      "id": "F10",
+      "area": "information",
+      "claim": "Unique-evidence probe (local_part query against multi-view gallery) drops from 0.914 for B0 to 0.721/0.712/0.827 for B2/B3/B4.",
+      "status": "Experimentally demonstrated",
+      "evidence": ["RHAN_R4G_RESULTS.json local_part_query", "RHAN_R4G_RESULTS.md"],
+      "confidence": "high"
+    },
+    {
+      "id": "F11",
+      "area": "semantic",
+      "claim": "Semantic balanced accuracy passes 0.868 for B2/B3 but fails for B4.",
+      "status": "Experimentally demonstrated",
+      "evidence": ["RHAN_R4G_RESULTS.json semantic_probe", "mean over seeds: B2 0.9275, B3 0.9179, B4 0.8345"],
+      "confidence": "high"
+    },
+    {
+      "id": "F12",
+      "area": "resources",
+      "claim": "Training under 15 minutes all variants; inference 1.63x exceeds 1.5x; peak GPU/RAM not fully measured.",
+      "status": "Partially verified",
+      "evidence": ["RHAN_R4G_RESOURCE_PROFILE.json", "peak_gpu_allocated_gb_profiled=0.44 for aggregator only"],
+      "confidence": "medium"
+    }
+  ],
+  "variant_gate_outcomes": {
+    "B0_frozen": {
+      "role": "frozen baseline",
+      "independent_advantage_vs_B0": "not applicable",
+      "semantic_probe": "PASS baseline (0.9184)",
+      "unique_evidence": "PASS baseline (0.9141)",
+      "no_collapse": "PASS (rank 34.10)",
+      "multi_view_gt_single": "not applicable",
+      "engineering": "not candidate"
+    },
+    "B1_no_canvas": {
+      "role": "existing no-canvas comparator",
+      "independent_result": "absent",
+      "dev_ms_map": 0.9747,
+      "effective_rank": 37.55,
+      "semantic_probe": "not evaluated",
+      "unique_evidence": "not evaluated",
+      "verdict": "cannot be independent-population candidate"
+    },
+    "B2_semantic": {
+      "independent_map_mean": 0.8081,
+      "paired_delta_vs_B0": -0.1429,
+      "independent_advantage_vs_B0": "FAIL",
+      "semantic_probe": "PASS (0.9275 >= 0.8684)",
+      "unique_evidence": "FAIL (0.7211 < 0.9041)",
+      "no_collapse": "FAIL (rank 5.40 <= 8)",
+      "multi_view_gt_single": "FAIL (0/3 seeds CI>0)",
+      "engineering": "FAIL (inference 1.63x; training PASS)"
+    },
+    "B3_instance": {
+      "independent_map_mean": 0.7931,
+      "paired_delta_vs_B0": -0.1579,
+      "independent_advantage_vs_B0": "FAIL",
+      "semantic_probe": "PASS (0.9179 >= 0.8684)",
+      "unique_evidence": "FAIL (0.7117 < 0.9041)",
+      "no_collapse": "FAIL (rank 5.22 <= 8)",
+      "multi_view_gt_single": "FAIL (0/3 seeds CI>0)",
+      "engineering": "FAIL (inference 1.63x; training PASS)"
+    },
+    "B4_copypaste": {
+      "independent_map_mean": 0.8754,
+      "paired_delta_vs_B0": -0.0755,
+      "independent_advantage_vs_B0": "FAIL",
+      "semantic_probe": "FAIL (0.8345 < 0.8684)",
+      "unique_evidence": "FAIL (0.8271 < 0.9041)",
+      "no_collapse": "PASS (rank 20.16 > 8)",
+      "multi_view_gt_single": "FAIL (2/3 seeds CI>0)",
+      "engineering": "FAIL (inference 1.63x; training PASS)"
+    }
+  },
+  "unresolved_questions": [
+    "Whether the frame_id collision exclusion materially changes reported mAP.",
+    "Whether temporal viewpoint variation among 8 frames is sufficient for a nontrivial integration endpoint.",
+    "Whether full training/inference peak GPU and system RAM satisfy proposed gates.",
+    "Whether R4h-style accumulation can beat frozen features while preserving evidence.",
+    "Whether the frozen-backbone adaptation can reproduce jointly trained LeJEPA behavior."
+  ],
+  "final_decision": "NO_CANDIDATE"
+}

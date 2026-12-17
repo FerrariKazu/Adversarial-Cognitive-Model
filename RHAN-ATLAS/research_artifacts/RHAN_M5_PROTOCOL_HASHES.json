@@ -1,0 +1,20 @@
+{
+  "computation_version": "m5_v1.0",
+  "checkpoint_sha256": "6790843ebc98a93d5865fe59471a0032f57ffc9411ca7417e8b43b24c1883c01",
+  "rng_seeds": [
+    0,
+    999,
+    20260403
+  ],
+  "budgets": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "bootstrap_resamples": 10000,
+  "protocol_frozen": true,
+  "reason": "Original M5 benchmark executed on recovered GQN-Jaco data.",
+  "manifest_hash": "870de6359907daa91dca6a8e47cef96a61ee4d9343ac4322e2681f79547bfa2b",
+  "n_final_scenes": 980
+}

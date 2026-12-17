@@ -1,0 +1,222 @@
+{
+ "schema": "rhan-atlas/r4g-initial-inventory/v1",
+ "generated_at_utc": "2026-12-03T03:17:53Z",
+ "repository": {
+  "branch": "rhan-exp",
+  "head": "92dc07ca5a14993d859e70ef0afd55b3624b8e35",
+  "head_subject": "Add Stage 0B authorization-gate correction and tests",
+  "dirty_entries": 346,
+  "historical_artifacts_preserved": [
+   "RHAN_R4B_*",
+   "RHAN_R4C_*",
+   "RHAN_R4D_*",
+   "RHAN_R4F_*",
+   "checkpoints/r4f_c/*",
+   "data/r4e_b_cache/*",
+   "data/r4f_c_cache/*"
+  ]
+ },
+ "environment": {
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "torch": "2.9.1+cu128",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "gpu_total_gb": 8.59,
+  "system_ram_gb": 8.3,
+  "disk_free_gb": 809.1
+ },
+ "entry_points": {
+  "existing_r4b": "scripts/r4b_native_reconstruction.py",
+  "existing_r4c": "scripts/r4c_mechanism_isolation.py",
+  "existing_r4d": "scripts/r4d_uniform_matched.py",
+  "existing_r4f_train_eval": "scripts/r4f_c_matched_experiment.py",
+  "existing_r4f_models": "scripts/r4f_models.py",
+  "existing_data_audit": "scripts/r4e_b_data_audit.py",
+  "existing_manifest_builder": "scripts/r4f_b_build_manifests.py",
+  "existing_tests": "tests/test_r4f_evidence_memory.py, tests/test_r4e_b_gate.py",
+  "r4g_acquire": "scripts/r4g_acquire.py",
+  "r4g_data": "scripts/r4g_data.py",
+  "r4g_models": "scripts/r4g_models.py",
+  "r4g_experiment": "scripts/r4g_experiment.py",
+  "r4g_inventory": "scripts/r4g_inventory.py"
+ },
+ "checkpoints": {
+  "checkpoints/dinov2_vitb14_pretrain.pth": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+  "checkpoints/r4f_c/B_no_canvas__seed20261203.pt": "7562320f83c0e10d3ded243bbbb2999c33a31bd06cbbfe21addc2e17cd63d84a",
+  "checkpoints/r4f_c/B_no_canvas__seed20261204.pt": "a072f6c0decd2ceb683fd9147808e1e77f7529d7f476c6d8a2c91eddff33ed5f",
+  "checkpoints/r4f_c/B_no_canvas__seed20261205.pt": "e561230c0e1b5561868bbd3a3405723e950b6791b1d84acd311f527c15c43893",
+  "checkpoints/r4f_c/D_gated_canvas__seed20261203.pt": "006e000b5d3ac85a7daf00beb94e3ef8df095250fc60060a13204fde680ee8bb",
+  "checkpoints/r4f_c/D_gated_canvas__seed20261204.pt": "99f5557e0c593c1d80769a33df78cc3f82037f0d95f16dbc917f6f9a3996ed92",
+  "checkpoints/r4f_c/D_gated_canvas__seed20261205.pt": "8c60db286376be79e221b026bd7305742f8c7064a0dcfa5bdc140ac597491068",
+  "checkpoints/r4f_c/E_evidence_memory__seed20261203.pt": "d3849ce33f96e5d1dbd485a60329b4eca781d2ce6c244fca170701fe20934605",
+  "checkpoints/r4f_c/E_evidence_memory__seed20261204.pt": "638610c36687eb6a866c0f812e99f67d75a0264c508cc5d7d71a894ce515bad6",
+  "checkpoints/r4f_c/E_evidence_memory__seed20261205.pt": "f2ea9ea97829d95976575a8678618b4d28dbbf0d6fd36d72b18639da76214663",
+  "checkpoints/r4g/B2_semantic__seed20261210.pt": "20d2d5d09549426a5e41cfcefb10453310af092c38eaec8d198c8967c7052de5",
+  "checkpoints/r4g/B2_semantic__seed20261211.pt": "b3df4eecf40b81ce4698d17ee249f3fdc4d3f279654e59a224c82b320ee13273",
+  "checkpoints/r4g/B2_semantic__seed20261212.pt": "9564ea33d8dd6fcd8ca2824e74d5d277b10846edda66638d90235aa99c6886c6",
+  "checkpoints/r4g/B3_instance__seed20261210.pt": "5a2c2b05ae0204b80919c7b47aafb3f84990294527361d8133808505cc7d8b54",
+  "checkpoints/r4g/B3_instance__seed20261211.pt": "5a11277e3306076285ad6754f6355fe663b35069ff3597ef99134fdb6ad44e6b",
+  "checkpoints/r4g/B3_instance__seed20261212.pt": "8fa4aafbe47d4c8a36a7943a0a0472ca5555ee94a45c7cb7136c040332223419",
+  "checkpoints/r4g/B4_copypaste__seed20261210.pt": "eef9912a407de46b245458187cfcc26ca813223c9ac70a0f03925c5ea0aea3d1",
+  "checkpoints/r4g/B4_copypaste__seed20261211.pt": "e8208267f2c4bf90cd497afdcdea2ad82b44b8c02ede2f4e330a708c47b1d7d7",
+  "checkpoints/r4g/B4_copypaste__seed20261212.pt": "d7487f16dc805af003fef1a2e11739783b7ea4c428689d9930a76e4bc168a755"
+ },
+ "populations": {
+  "train": {
+   "sequences": 100,
+   "frames": 800,
+   "per_category": {
+    "apple": 80,
+    "banana": 80,
+    "bottle": 80,
+    "bowl": 80,
+    "cake": 80,
+    "cup": 80,
+    "donut": 80,
+    "orange": 80,
+    "sandwich": 80,
+    "vase": 80
+   },
+   "masks_available": 792,
+   "images_available": 800
+  },
+  "dev_select": {
+   "sequences": 50,
+   "frames": 400,
+   "per_category": {
+    "apple": 40,
+    "banana": 40,
+    "bottle": 40,
+    "bowl": 40,
+    "cake": 40,
+    "cup": 40,
+    "donut": 40,
+    "orange": 40,
+    "sandwich": 40,
+    "vase": 40
+   },
+   "masks_available": 400,
+   "images_available": 400
+  },
+  "dev_ms": {
+   "sequences": 46,
+   "frames": 368,
+   "per_category": {
+    "apple": 40,
+    "banana": 40,
+    "bottle": 40,
+    "bowl": 8,
+    "cake": 40,
+    "cup": 40,
+    "donut": 40,
+    "orange": 40,
+    "sandwich": 40,
+    "vase": 40
+   },
+   "masks_available": 368,
+   "images_available": 368
+  },
+  "independent": {
+   "sequences": 45,
+   "frames": 360,
+   "per_category": {
+    "apple": 40,
+    "banana": 40,
+    "bottle": 40,
+    "cake": 40,
+    "cup": 40,
+    "donut": 40,
+    "orange": 40,
+    "sandwich": 40,
+    "vase": 40
+   },
+   "masks_available": 360,
+   "images_available": 360
+  }
+ },
+ "masks": {
+  "existing": {
+   "development": {
+    "sequences": 99,
+    "masks": 792,
+    "frames_expected": 792,
+    "complete_sequences": 99
+   },
+   "dev_model_selection": {
+    "sequences": 96,
+    "masks": 768,
+    "frames_expected": 768,
+    "complete_sequences": 96
+   }
+  },
+  "independent": {
+   "selected_sequences": 45,
+   "selected_frames": 360,
+   "per_category": {
+    "apple": 5,
+    "banana": 5,
+    "bottle": 5,
+    "cake": 5,
+    "cup": 5,
+    "donut": 5,
+    "orange": 5,
+    "sandwich": 5,
+    "vase": 5
+   },
+   "masks_on_disk": 360,
+   "images_on_disk": 360
+  }
+ },
+ "feature_caches": {
+  "r4f_c": {
+   "train": 800,
+   "model_selection": 400,
+   "fresh_ms": 368
+  },
+  "r4e_b": {
+   "train": 800,
+   "model_selection": 400
+  },
+  "r4g": {
+   "train": 787,
+   "dev_select": 389,
+   "dev_ms": 360,
+   "independent": 352
+  }
+ },
+ "split_exposure": {
+  "training": "R4e-B train (100 seqs) + R4e-B model_selection (50 seqs): already exposed, training only",
+  "development_model_selection": "R4f-B model_selection (46 seqs): already exposed; used for checkpoint selection only",
+  "independent": "R4g independent (45 seqs from unused CO3D groups): never used by any prior R4 track; sealed until candidate freeze",
+  "sealed_replication": "R4f-C1 replication - not accessed",
+  "g5_holdout": "not accessed"
+ },
+ "reusable_components": [
+  "rhan_atlas.perception.encoder.load_dinov2_vitb14 (hash-verified ViT-B/14)",
+  "r4e_b_matched_experiment preprocessing/teacher helpers",
+  "r4f_models EvidenceMemoryModel (historical comparator)",
+  "r4e_b_data_audit build_inventory/build_exclusions (CO3D CD indexes + exclusions)",
+  "CO3D official byte-range acquisition"
+ ],
+ "missing_components": [
+  "No materialised object masks existed before R4g (R4b/R4c/R4d/R4f used crop footprints only)",
+  "No instance-panoptic multi-object annotations in CO3D (one foreground object per sequence)",
+  "No retrieval endpoint or semantic probe in prior R4 tracks"
+ ],
+ "runtime_constraints": {
+  "gpu_vram_gb": 8,
+  "system_ram_gb": 8.3,
+  "training_target_minutes": 15,
+  "inference_overhead_target": 1.5,
+  "r4f_c1_reference": {
+   "B_ms_per_frame": 44.6,
+   "E_ms_per_frame": 141.7,
+   "E_train_minutes": [
+    33.31,
+    35.35,
+    35.52
+   ]
+  }
+ }
+}

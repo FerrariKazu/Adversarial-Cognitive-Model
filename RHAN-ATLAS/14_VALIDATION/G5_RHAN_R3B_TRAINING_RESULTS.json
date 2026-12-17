@@ -1,0 +1,163 @@
+{
+  "candidate": "R3b_r2_recipe_heldout",
+  "checkpoint": {
+    "content_hash": "94bea8e4376808c7ab994ea33f0deb5b89c7d4847312c75958043dcb999e472f",
+    "path": "checkpoints/rhan_head_r3b.pt",
+    "reload_equal": true
+  },
+  "dataset": {
+    "batch_size": 32,
+    "device": "cuda",
+    "epochs": 15,
+    "targets": 631,
+    "train_frames": 631
+  },
+  "date": "2026-12-01",
+  "head": {
+    "parameters": 504837,
+    "queries": 64
+  },
+  "schema": "rhan-atlas/g5-rhan-r3b-training-results/v1",
+  "status": "TRAINED",
+  "training": {
+    "final_loss": 0.580444659292698,
+    "history": [
+      {
+        "epoch": 1,
+        "giou_loss": 0.6866736873984337,
+        "l1_loss": 0.09215670488774777,
+        "loss": 1.8862370014190675,
+        "matched_queries": 631,
+        "objectness_loss": 0.05210611689835787,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 2,
+        "giou_loss": 0.4332355812191963,
+        "l1_loss": 0.048205114901065826,
+        "loss": 1.1320073872804641,
+        "matched_queries": 631,
+        "objectness_loss": 0.024510650616139173,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 3,
+        "giou_loss": 0.4006684049963951,
+        "l1_loss": 0.04109200378879905,
+        "loss": 1.0260305374860763,
+        "matched_queries": 631,
+        "objectness_loss": 0.019233718514442444,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 4,
+        "giou_loss": 0.33236764222383497,
+        "l1_loss": 0.031013292167335747,
+        "loss": 0.8331817656755447,
+        "matched_queries": 631,
+        "objectness_loss": 0.013380024489015341,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 5,
+        "giou_loss": 0.3783225670456886,
+        "l1_loss": 0.03435162715613842,
+        "loss": 0.9372157841920853,
+        "matched_queries": 631,
+        "objectness_loss": 0.00881250211969018,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 6,
+        "giou_loss": 0.38341379165649414,
+        "l1_loss": 0.036058174911886454,
+        "loss": 0.9551642090082169,
+        "matched_queries": 631,
+        "objectness_loss": 0.008045756700448691,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 7,
+        "giou_loss": 0.3223188281059265,
+        "l1_loss": 0.029707030672580004,
+        "loss": 0.8011349886655807,
+        "matched_queries": 631,
+        "objectness_loss": 0.007962169079110026,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 8,
+        "giou_loss": 0.2953963577747345,
+        "l1_loss": 0.025765455886721612,
+        "loss": 0.7276617765426636,
+        "matched_queries": 631,
+        "objectness_loss": 0.008041782490909099,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 9,
+        "giou_loss": 0.2936810187995434,
+        "l1_loss": 0.025497558154165746,
+        "loss": 0.7227458685636521,
+        "matched_queries": 631,
+        "objectness_loss": 0.007896043662913143,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 10,
+        "giou_loss": 0.25898377075791357,
+        "l1_loss": 0.021963672153651713,
+        "loss": 0.6355846375226974,
+        "matched_queries": 631,
+        "objectness_loss": 0.007798736542463302,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 11,
+        "giou_loss": 0.26071910858154296,
+        "l1_loss": 0.021451402828097342,
+        "loss": 0.6365464746952056,
+        "matched_queries": 631,
+        "objectness_loss": 0.007851249538362026,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 12,
+        "giou_loss": 0.23021641373634338,
+        "l1_loss": 0.018913271417841316,
+        "loss": 0.5628166779875755,
+        "matched_queries": 631,
+        "objectness_loss": 0.007817495753988624,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 13,
+        "giou_loss": 0.22804012298583984,
+        "l1_loss": 0.01958689852617681,
+        "loss": 0.5617879778146744,
+        "matched_queries": 631,
+        "objectness_loss": 0.007773235789500177,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 14,
+        "giou_loss": 0.24047071635723113,
+        "l1_loss": 0.01959830946289003,
+        "loss": 0.5866680115461349,
+        "matched_queries": 631,
+        "objectness_loss": 0.007735023484565317,
+        "total_queries": 40384
+      },
+      {
+        "epoch": 15,
+        "giou_loss": 0.2388705961406231,
+        "l1_loss": 0.018987152772024275,
+        "loss": 0.580444659292698,
+        "matched_queries": 631,
+        "objectness_loss": 0.0077676993096247315,
+        "total_queries": 40384
+      }
+    ],
+    "seconds": 47.09
+  }
+}

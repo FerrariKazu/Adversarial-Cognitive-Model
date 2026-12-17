@@ -1,0 +1,124 @@
+{
+  "schema": "rhan-atlas/r4f-b-partition-audit/v1",
+  "generated_at_utc": "2026-12-02T16:44:31.544480+00:00",
+  "populations": [
+    "development",
+    "model_selection",
+    "replication"
+  ],
+  "grouping_key": "first token of CO3D sequence_name (subset_id)",
+  "disjointness": {
+    "ms_vs_development_overlap_groups": [],
+    "replication_vs_development_overlap_groups": [],
+    "ms_vs_replication_overlap_groups": [],
+    "all_disjoint": true
+  },
+  "per_category": {
+    "apple": {
+      "available_new_groups": 81,
+      "ms_groups": 5,
+      "replication_groups": 5,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 0,
+      "shortfall_replication": 0
+    },
+    "banana": {
+      "available_new_groups": 21,
+      "ms_groups": 5,
+      "replication_groups": 5,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 0,
+      "shortfall_replication": 0
+    },
+    "bottle": {
+      "available_new_groups": 19,
+      "ms_groups": 5,
+      "replication_groups": 5,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 0,
+      "shortfall_replication": 0
+    },
+    "bowl": {
+      "available_new_groups": 1,
+      "ms_groups": 1,
+      "replication_groups": 0,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 4,
+      "shortfall_replication": 5
+    },
+    "cake": {
+      "available_new_groups": 65,
+      "ms_groups": 5,
+      "replication_groups": 5,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 0,
+      "shortfall_replication": 0
+    },
+    "cup": {
+      "available_new_groups": 35,
+      "ms_groups": 5,
+      "replication_groups": 5,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 0,
+      "shortfall_replication": 0
+    },
+    "donut": {
+      "available_new_groups": 43,
+      "ms_groups": 5,
+      "replication_groups": 5,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 0,
+      "shortfall_replication": 0
+    },
+    "orange": {
+      "available_new_groups": 86,
+      "ms_groups": 5,
+      "replication_groups": 5,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 0,
+      "shortfall_replication": 0
+    },
+    "sandwich": {
+      "available_new_groups": 57,
+      "ms_groups": 5,
+      "replication_groups": 5,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 0,
+      "shortfall_replication": 0
+    },
+    "vase": {
+      "available_new_groups": 95,
+      "ms_groups": 5,
+      "replication_groups": 5,
+      "ms_target": 5,
+      "replication_target": 5,
+      "shortfall_ms": 0,
+      "shortfall_replication": 0
+    }
+  },
+  "sequence_counts": {
+    "development": 150,
+    "model_selection": 46,
+    "replication": 45
+  },
+  "bowl_limitation": {
+    "available_new_groups": 1,
+    "ms_groups": 1,
+    "replication_groups": 0,
+    "note": "bowl has only 3 real subset groups in CO3D (69, 70, 602); 2 consumed by development, 1 available. Cannot support 5+5 group-disjoint fresh populations. Documented alternative: bowl limited to available group(s); independence claims for bowl downgraded to subset_group_disjoint not established."
+  },
+  "boundaries": {
+    "holdout_plaintext_accessed": false,
+    "replication_materialised": false,
+    "git_commits": false
+  }
+}

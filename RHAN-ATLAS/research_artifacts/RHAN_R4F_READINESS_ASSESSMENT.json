@@ -1,0 +1,68 @@
+{
+  "schema": "rhan-atlas/r4f-readiness-assessment/v1",
+  "generated_at_utc": "2026-12-02T16:20:00+00:00",
+  "verdict": "NOT READY",
+  "summary": "Preflight deliverables A-E are complete, but full experiment readiness requires fresh physically-disjoint population acquisition and replication replacement, which have not been performed.",
+  "completed": {
+    "task_a_identity_validation": true,
+    "task_b_architecture_spec_v2": true,
+    "task_c_auxiliary_supervision_spec": true,
+    "task_d_evaluation_criteria_v2": true,
+    "task_e_implementation_tests": true
+  },
+  "blockers": [
+    {
+      "id": "B1",
+      "description": "Fresh model-selection population with disjoint first-token groups not acquired (bowl has only 2 distinct subset ids in current manifest).",
+      "required": ">=20 distinct subset ids per category, disjoint from consumed and training tokens."
+    },
+    {
+      "id": "B2",
+      "description": "Replacement replication population not acquired; existing replication partition compromised by first-token overlap in every category.",
+      "required": "Acquire and verify a disjoint replication population; keep sealed until candidate freeze."
+    },
+    {
+      "id": "B3",
+      "description": "Consumed model-selection partition redesignation as development data must be recorded in the acquisition receipt.",
+      "required": "Acquisition receipt update."
+    },
+    {
+      "id": "B4",
+      "description": "C6 genuine contradiction handling not assessed; NOT ASSESSED recorded, does not pass full contradiction-preservation claim.",
+      "required": "Define and test genuine conflicting evidence or accept reduced claim."
+    },
+    {
+      "id": "B5",
+      "description": "Resource limits (C8) specified but not yet measured on actual target hardware during training.",
+      "required": "Measure peak VRAM, runtime, throughput during the experiment."
+    }
+  ],
+  "passed_gates": [
+    "Implementation tests 12/12 pass",
+    "Architecture spec V2 written",
+    "Evaluation criteria V2 written",
+    "Object identity validation written",
+    "Partition proposal written"
+  ],
+  "next_actions": [
+    "Acquire fresh model-selection population with disjoint subset ids.",
+    "Acquire replacement replication population.",
+    "Update acquisition receipts and verify integrity.",
+    "Run matched experiment (A/B/D/E x 3 seeds) and apply V2 criteria.",
+    "Freeze candidate only if all C1-C8 hold; then evaluate on replication."
+  ],
+  "boundaries": {
+    "r3c_modified": false,
+    "adr016_modified": false,
+    "option_b_modified": false,
+    "s02_or_s09_modified": false,
+    "g5_margin_or_alpha_changed": false,
+    "historical_r4_modified": false,
+    "detector_modified": false,
+    "holdout_plaintext_accessed": false,
+    "h7_or_h8_executed": false,
+    "confirmatory_g5_run": false,
+    "git_commits": false,
+    "sealed_replication_opened": false
+  }
+}

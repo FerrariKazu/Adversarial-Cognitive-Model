@@ -1,0 +1,70 @@
+{
+  "blockers": [
+    "B-02/B-03/B-04: no annotation acquisition authorization, no masks locally",
+    "D-10: no head-training authorization",
+    "D-14: no authorized confirmatory source"
+  ],
+  "endpoint": "paired per-sequence delta of category-balanced AP50 (candidate - comparator)",
+  "generated_at_utc": "2026-11-27T19:22:23.739676+00:00",
+  "model_version": "g5-paired-normal-approx-v1",
+  "rejected_inputs": [
+    {
+      "input": "Forge 1 percentage-point estimate (~1,300 sequences)",
+      "reason": "REPORTED/UNVERIFIED; not a power calculation (ADR-014, D-09)"
+    },
+    {
+      "input": "Stage 1D McNemar discordance table",
+      "reason": "paired binary input; AP50 differences are continuous and require the sd of paired differences"
+    },
+    {
+      "input": "any value derived from the confirmatory holdout",
+      "reason": "holdout must remain unopened; using it for planning destroys its confirmatory status"
+    }
+  ],
+  "required_inputs": {
+    "alpha": {
+      "status": "owner_decision_S-10",
+      "value": null
+    },
+    "design_effect": {
+      "status": "owner_decision_S-10",
+      "value": null
+    },
+    "expected_effect_delta_ap50": {
+      "source": "permitted development data only",
+      "status": "pilot_required",
+      "value": null
+    },
+    "expected_exclusion_rate": {
+      "status": "owner_decision_S-10",
+      "value": null
+    },
+    "margin_m": {
+      "status": "approved_D-02_not_frozen",
+      "value": 0.1
+    },
+    "per_category_sequence_counts": {
+      "status": "requires_authorized_manifests",
+      "value": null
+    },
+    "power": {
+      "status": "owner_decision_S-10",
+      "value": null
+    },
+    "sampling_unit": {
+      "status": "fixed",
+      "value": "source sequence"
+    },
+    "sd_paired_delta_ap50": {
+      "source": "permitted development data only",
+      "status": "pilot_required",
+      "value": null
+    },
+    "sidedness": {
+      "status": "owner_decision_S-09_S-10",
+      "value": null
+    }
+  },
+  "schema": "rhan-g5-power-inputs/v1",
+  "status": "SKELETON - NO PILOT, NO VALUES ASSUMED"
+}

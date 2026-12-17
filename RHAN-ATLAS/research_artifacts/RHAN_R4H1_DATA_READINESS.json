@@ -1,0 +1,39 @@
+{
+  "schema": "rhan-atlas/r4h1-data-readiness/v1",
+  "reference_sequences": 1019,
+  "category_distribution": {
+    "apple": 109,
+    "banana": 100,
+    "bottle": 110,
+    "bowl": 100,
+    "cake": 100,
+    "cup": 100,
+    "donut": 100,
+    "orange": 100,
+    "sandwich": 100,
+    "vase": 100
+  },
+  "frames_per_sequence": {
+    "min": 3,
+    "max": 204,
+    "median": 202,
+    "sequences_with_at_least_8": 946
+  },
+  "protected_population_overlap": {
+    "candidate_g5_holdout": 0,
+    "r4g_partitions": 1,
+    "overlapping_sequence": "69_5482_12843",
+    "overlap_partition": "dev_select"
+  },
+  "mask_availability": {
+    "materialized_masks": 0,
+    "banana_sequences_with_official_annotation": 100,
+    "banana_sequences_with_at_least_8_annotated_frames": 94,
+    "other_categories_with_official_annotation": 0
+  },
+  "camera_metadata_availability": {
+    "banana_sequences_with_viewpoint_metadata": 100,
+    "other_categories_with_viewpoint_metadata": 0
+  },
+  "conclusion": "The reference acquisition is large and disjoint from the sealed candidate holdout, but official masks and camera metadata are recoverable only for banana from existing archives. A 10-category independent benchmark is blocked by data."
+}

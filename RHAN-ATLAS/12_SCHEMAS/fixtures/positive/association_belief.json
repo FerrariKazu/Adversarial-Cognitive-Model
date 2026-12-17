@@ -1,0 +1,36 @@
+{
+  "belief_version": 0,
+  "epoch": 0,
+  "hypotheses": [
+    {
+      "assignment_id": "a-1",
+      "assignment": {
+        "detection_to_entity": {
+          "d-1": "00000000-0000-4000-8000-000000000010"
+        },
+        "births": [],
+        "clutter": [],
+        "missed_entities": []
+      },
+      "log_weight": -1.0,
+      "rank": 0,
+      "tail_bound": 0.01
+    }
+  ],
+  "inference_status": {
+    "state": "COMPLETE",
+    "reason": null,
+    "assignment_tail_bound": 0.01,
+    "ess": 300.0,
+    "n_particles": 512,
+    "resampled": false,
+    "diversity_status": "OK",
+    "budget": {
+      "assignments_evaluated": 100,
+      "search_nodes_expanded": 10,
+      "computations_used": 0,
+      "requests_used": 0
+    }
+  },
+  "tail_bound": 0.01
+}

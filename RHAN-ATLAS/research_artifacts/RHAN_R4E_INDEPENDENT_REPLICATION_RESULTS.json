@@ -1,0 +1,6 @@
+{
+  "schema": "rhan-atlas/r4e-independent-replication/v1",
+  "status": "NOT RUN",
+  "reason": "New development data acquisition blocked (HTTP 403 on CO3D image archives). No independent replication sequences materialized.",
+  "required_before_claims": "Acquire ~150 new sequences (100 train / 25 model-selection / 25 replication) from CO3D and rerun frozen candidate once."
+}

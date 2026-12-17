@@ -1,0 +1,6 @@
+{
+  "recovery_smoke_test_scenes": "unrecorded (2 scenes)",
+  "dataloader_smoke_test_scenes": "unrecorded",
+  "conservative_exclusion": "scenes 0..19",
+  "final_evaluation_excludes_exposed": true
+}

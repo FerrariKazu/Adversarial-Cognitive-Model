@@ -1,0 +1,147 @@
+{
+  "routes": {
+    "desktop:/": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Reliable Adaptive Visual Perception \u2014 Engineering Blueprint",
+      "mermaid_svgs": 1,
+      "katex_nodes": 0,
+      "sidebar_buttons": 189,
+      "h_overflow": 0,
+      "search_hits_for_posterior_proposal": 99
+    },
+    "desktop:/fl-rbpf-spec": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "FL-RBPF Specification",
+      "mermaid_svgs": 8,
+      "katex_nodes": 23,
+      "sidebar_buttons": 189,
+      "source_links": 8,
+      "h_overflow": 0
+    },
+    "desktop:/architecture-atlas": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Architecture Atlas",
+      "mermaid_svgs": 14,
+      "katex_nodes": 8,
+      "sidebar_buttons": 189,
+      "source_links": 9,
+      "h_overflow": 0
+    },
+    "desktop:/doc/20": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Executive Architecture",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 194,
+      "h_overflow": 0
+    },
+    "desktop:/doc/44": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Importance Weighting",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 198,
+      "h_overflow": 0
+    },
+    "desktop:/doc/53": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Belief Revision",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 195,
+      "h_overflow": 0
+    },
+    "desktop:/manifest": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "MANIFEST.sha256",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 189,
+      "h_overflow": 0,
+      "verify_chip": "182 / 183 doc pages verified"
+    },
+    "desktop:/diagrams": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Diagram gallery",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 189,
+      "h_overflow": 0
+    },
+    "mobile:/": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Reliable Adaptive Visual Perception \u2014 Engineering Blueprint",
+      "mermaid_svgs": 1,
+      "katex_nodes": 0,
+      "sidebar_buttons": 189,
+      "h_overflow": 589,
+      "search_hits_for_posterior_proposal": 99
+    },
+    "mobile:/fl-rbpf-spec": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "FL-RBPF Specification",
+      "mermaid_svgs": 8,
+      "katex_nodes": 23,
+      "sidebar_buttons": 189,
+      "source_links": 8,
+      "h_overflow": 67
+    },
+    "mobile:/architecture-atlas": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Architecture Atlas",
+      "mermaid_svgs": 14,
+      "katex_nodes": 8,
+      "sidebar_buttons": 189,
+      "source_links": 9,
+      "h_overflow": 10
+    },
+    "mobile:/doc/20": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Executive Architecture",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 194,
+      "h_overflow": 95
+    },
+    "mobile:/doc/44": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Importance Weighting",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 198,
+      "h_overflow": 109
+    },
+    "mobile:/doc/53": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Belief Revision",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 195,
+      "h_overflow": 66
+    },
+    "mobile:/manifest": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "MANIFEST.sha256",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 189,
+      "h_overflow": 0,
+      "verify_chip": "182 / 183 doc pages verified"
+    },
+    "mobile:/diagrams": {
+      "title": "RHAN \u2014 Complete Vision Architecture Dossier",
+      "h1": "Diagram gallery",
+      "mermaid_svgs": 6,
+      "katex_nodes": 0,
+      "sidebar_buttons": 189,
+      "h_overflow": 0
+    }
+  },
+  "search": {
+    "query": "posterior proposal",
+    "hits": 99
+  },
+  "manifest_verify": "182 / 183 doc pages verified",
+  "console_errors": [],
+  "viewport": {}
+}

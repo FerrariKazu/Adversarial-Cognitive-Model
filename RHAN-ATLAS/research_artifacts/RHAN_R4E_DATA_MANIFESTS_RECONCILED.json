@@ -1,0 +1,768 @@
+{
+  "schema": "rhan-atlas/r4e-data-manifests-reconciled/v1",
+  "status": "RECONCILED PROPOSAL (original manifest preserved; no sequences altered)",
+  "date": "2026-12-02",
+  "original_manifest_preserved": "RHAN_R4E_DATA_MANIFESTS.json (unchanged)",
+  "original_selection": {
+    "schema": "rhan-atlas/r4e-data-manifests/v1",
+    "seed": 20261202,
+    "categories": [
+      "apple",
+      "banana",
+      "bottle",
+      "bowl",
+      "cake",
+      "cup",
+      "donut",
+      "orange",
+      "sandwich",
+      "vase"
+    ],
+    "train_sequences": [
+      {
+        "category": "apple",
+        "sequence_id": "589_88111_174224"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "350_36672_68063"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "41_1977_6052"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "624_103390_207526"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "523_75442_147275"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "272_29080_57804"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "606_94860_190637"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "612_97760_196533"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "350_36623_66857"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "360_37857_72528"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "577_85143_168651"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "589_88437_176469"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "436_62198_122772"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "612_97766_196580"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "438_62665_123997"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "434_61741_121724"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "601_92874_186074"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "618_100293_200696"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "438_62726_124765"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "586_87394_173021"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "581_86305_171336"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "612_97512_195697"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "575_84372_166620"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "42_2091_6409"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "614_98710_198518"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "581_86259_171237"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "581_86126_170482"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "579_85898_170152"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "46_2487_7392"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "38_1708_5100"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "69_5698_13110"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6098_13927"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6257_14134"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6235_14112"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "69_5648_13035"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6217_14093"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "69_5665_13054"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_5918_13733"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6039_13862"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6014_13836"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "401_51901_101699"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "622_102057_204677"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "618_100648_201522"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "373_41511_82874"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "620_101103_202699"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "407_54920_106132"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "386_46180_92276"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "624_103398_207541"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "430_60638_118166"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "420_58336_112942"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "620_101033_202210"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "46_2529_7456"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "44_2241_6750"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "610_97170_195041"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "586_87455_173418"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "592_89339_179651"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "612_97580_195864"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "46_2559_7500"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "604_94061_188196"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "598_91943_182701"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "426_59675_115603"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "372_41015_81652"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "428_60173_117157"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "392_47523_94521"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "409_55549_107308"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "614_98647_198444"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "374_41902_83675"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "369_40220_78811"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "385_45515_91098"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "369_40265_78962"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "501_72018_140085"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "391_47120_93795"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "380_45047_90127"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "387_46837_93181"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "39_1756_5203"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "620_101629_204007"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "339_35112_63192"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "395_49045_97006"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "375_42408_84868"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "353_37447_70483"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "370_40628_80600"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "403_53254_103869"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "563_81320_160856"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "392_47517_94509"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "414_56863_109906"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "426_59692_115671"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "620_101242_203021"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "378_44216_88152"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "369_40282_79373"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "400_51523_101473"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "396_49447_97596"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "589_88108_174221"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "397_50133_98572"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "589_88097_174219"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "404_53740_104798"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "614_98352_197395"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "398_50562_99253"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "604_93935_187661"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "94_10360_18830"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "372_40978_81687"
+      }
+    ],
+    "model_selection_sequences": [
+      {
+        "category": "apple",
+        "sequence_id": "210_22197_44976"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "506_73013_142017"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "350_36691_68250"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "581_86422_171721"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "589_88559_177355"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "436_62174_122632"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "614_98712_198526"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "579_85869_170127"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "579_85957_170333"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_5935_13752"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "69_5583_12959"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_6037_13860"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "614_98737_198560"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "444_63795_125983"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "420_58304_112833"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "604_93840_187254"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "612_97531_195748"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "368_39845_77797"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "391_47032_93657"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "45_2376_6842"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "394_48522_95996"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "386_46261_92281"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "387_46803_93134"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "566_81811_162396"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "398_50735_99550"
+      }
+    ],
+    "replication_sequences": [
+      {
+        "category": "apple",
+        "sequence_id": "589_88417_176250"
+      },
+      {
+        "category": "apple",
+        "sequence_id": "39_1814_5254"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "434_61659_121070"
+      },
+      {
+        "category": "banana",
+        "sequence_id": "436_62141_122330"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "589_88310_175365"
+      },
+      {
+        "category": "bottle",
+        "sequence_id": "46_2527_7458"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_5755_13237"
+      },
+      {
+        "category": "bowl",
+        "sequence_id": "70_5796_13368"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "402_52402_102593"
+      },
+      {
+        "category": "cake",
+        "sequence_id": "407_55096_106827"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "620_101040_202348"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "401_51947_101871"
+      },
+      {
+        "category": "cup",
+        "sequence_id": "610_96953_194322"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "407_55032_106554"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "369_40269_79095"
+      },
+      {
+        "category": "donut",
+        "sequence_id": "410_55717_107376"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "210_22204_46636"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "378_44175_88043"
+      },
+      {
+        "category": "orange",
+        "sequence_id": "391_46890_93282"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "404_53493_104290"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "369_40233_78847"
+      },
+      {
+        "category": "sandwich",
+        "sequence_id": "373_41363_82597"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "403_53053_103633"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "375_42812_85681"
+      },
+      {
+        "category": "vase",
+        "sequence_id": "398_50614_99292"
+      }
+    ]
+  },
+  "original_partition_counts": {
+    "train": {
+      "apple": 10,
+      "banana": 10,
+      "bottle": 10,
+      "bowl": 10,
+      "cake": 10,
+      "cup": 10,
+      "donut": 10,
+      "orange": 10,
+      "sandwich": 10,
+      "vase": 10
+    },
+    "model_selection": {
+      "apple": 3,
+      "banana": 3,
+      "bottle": 3,
+      "bowl": 3,
+      "cake": 3,
+      "cup": 2,
+      "donut": 2,
+      "orange": 2,
+      "sandwich": 2,
+      "vase": 2
+    },
+    "replication": {
+      "apple": 2,
+      "banana": 2,
+      "bottle": 2,
+      "bowl": 2,
+      "cake": 2,
+      "cup": 3,
+      "donut": 3,
+      "orange": 3,
+      "sandwich": 3,
+      "vase": 3
+    }
+  },
+  "original_totals": {
+    "train": 100,
+    "model_selection": 25,
+    "replication": 25,
+    "total": 150
+  },
+  "co3d_availability": {
+    "source": "research/stage1c_acquisition_v1 CD indexes (official archive mechanism)",
+    "sequences_per_category": {
+      "apple": 921,
+      "banana": 677,
+      "bottle": 852,
+      "bowl": 707,
+      "cake": 484,
+      "cup": 605,
+      "donut": 278,
+      "orange": 923,
+      "sandwich": 396,
+      "vase": 1083
+    },
+    "total_indexed_sequences": 6926,
+    "note": "Indexed sequences include consumed/holdout/exposed sets; eligibility filtering (g5_development, candidate, reference, holdout sealed, R3/R4 consumed) must be applied before selection. Availability is therefore an upper bound."
+  },
+  "option_comparison": {
+    "option_A_150": {
+      "train": 100,
+      "model_selection": 25,
+      "replication": 25,
+      "total": 150,
+      "per_category_train": 10,
+      "per_category_eval_min": 2,
+      "per_category_eval_max": 3,
+      "adequacy": "Train balanced (10/cat). Evaluation partitions have only 2-3 seqs/category, inadequate for per-category claims and underpowered for pooled LCB95 thresholds. Replication partition too small for independent confirmation."
+    },
+    "option_B_200": {
+      "train": 100,
+      "model_selection": 50,
+      "replication": 50,
+      "total": 200,
+      "per_category_train": 10,
+      "per_category_model_selection": 5,
+      "per_category_replication": 5,
+      "adequacy": "Evaluation partitions reach 5 seqs/category, enabling per-category and pooled claims with adequate power. Recommended."
+    }
+  },
+  "reconciled_proposal": {
+    "recommended_option": "Option B (200 sequences)",
+    "train_sequences": 100,
+    "model_selection_sequences": 50,
+    "independent_replication_sequences": 50,
+    "total": 200,
+    "per_category": {
+      "train": {
+        "apple": 10,
+        "banana": 10,
+        "bottle": 10,
+        "bowl": 10,
+        "cake": 10,
+        "cup": 10,
+        "donut": 10,
+        "orange": 10,
+        "sandwich": 10,
+        "vase": 10
+      },
+      "model_selection": {
+        "apple": 5,
+        "banana": 5,
+        "bottle": 5,
+        "bowl": 5,
+        "cake": 5,
+        "cup": 5,
+        "donut": 5,
+        "orange": 5,
+        "sandwich": 5,
+        "vase": 5
+      },
+      "replication": {
+        "apple": 5,
+        "banana": 5,
+        "bottle": 5,
+        "bowl": 5,
+        "cake": 5,
+        "cup": 5,
+        "donut": 5,
+        "orange": 5,
+        "sandwich": 5,
+        "vase": 5
+      }
+    },
+    "selection_rules": [
+      "Preserve the original 100 training sequences unchanged.",
+      "Retain original 25 model-selection and 25 replication sequences; add 25 to each partition from the eligible pool.",
+      "Eligibility: exclude g5_development, candidate, reference, holdout-sealed, and R3/R4 consumed sequence IDs; exclude same-object duplicates and near-duplicates.",
+      "Maintain balanced 5/category in each evaluation partition.",
+      "Keep independent replication partition untouched until candidate frozen."
+    ],
+    "sequence_ids_for_added_25_plus_25": "NOT SELECTED in this reconciled proposal; requires eligibility/dedup audit against consumed and holdout sets. Counts and rules specified; selection to be executed under Task D acquisition gate."
+  },
+  "evaluation_adequacy_assessment": {
+    "option_A": "Inadequate for per-category claims and underpowered for pooled LCB95 thresholds in evaluation partitions.",
+    "option_B": "Adequate (5/category) for per-category and pooled claims, assuming eligibility audit passes."
+  }
+}

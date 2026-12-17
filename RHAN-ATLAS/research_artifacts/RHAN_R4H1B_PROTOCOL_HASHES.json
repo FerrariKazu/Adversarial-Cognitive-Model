@@ -1,0 +1,10 @@
+{
+  "schema": "rhan-atlas/r4h1b-protocol-hashes/v1",
+  "hashes": {
+    "scripts/r4h1b_population_audit.py": "71a874f88514aa8e98286485944b169a14ba2a3cf6a15c36348de454a0a65079",
+    "scripts/r4h1b_build_episodes.py": "39fca7cf9cace7b4ac7588507d134a7d16a892e326d16e2398363a100185ae94",
+    "scripts/r4h0_evidence_memory.py": "d35e7f032cd9b3d089839658473d1aefdbcfddc71e0fd8a496fa2d95e783ce8f",
+    "RHAN_R4H1B_POPULATION_AUDIT.json": "a1b2ef6b9e9c902d83d9211fe2a408e39470960f5cdbe22b7ca9fc975b40990b",
+    "RHAN_R4H1B_EPISODE_MANIFEST.json": "163597c3e10be8214ec52b83bda71f031efe1162b262f49a9c7da2f320991dc2"
+  }
+}

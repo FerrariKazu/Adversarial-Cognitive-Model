@@ -1,0 +1,61 @@
+{
+  "schema": "rhan-atlas/g5-custody-transfer/v1",
+  "date_utc": "2026-12-01",
+  "status": "COMPLETED",
+  "custodian": "Youssef Mekky",
+  "owner": "FerrariKazu",
+  "archive": {
+    "path": "~/youssef_custody/h4_archive.tar.gz.gpg",
+    "sha256": "2a2a61a24e45d8ac4c9d84fb52a757d9e2ff081ddf4ade9bbeec244efc9c9477",
+    "size_bytes": 131505850,
+    "hash_verified_against_receipt": true,
+    "role": "transferred custody copy (Youssef-held)"
+  },
+  "original_receipt_preserved": {
+    "receipt_sha256": "8411e6c0ad011f8f69d2a704b9566ade0f333a41c8b24f25c56c16f5d15e0c1d",
+    "archive_sha256": "cede2cfb5b3410aa8913212b473818080213cf8505e6f6b9b97cb6ad54ebb797",
+    "archive_size_bytes": 131506013,
+    "status": "superseded_by_transferred_custody_copy",
+    "preserved_in": "RHAN-ATLAS/14_VALIDATION/G5_EXECUTION_REPORT_2026-11-29.md (H-4 addendum); original file overwritten during custodian re-staging, provenance retained here"
+  },
+  "receipt_sha256": "494bb97f422ea064bd5709356f371a57271d1d13bc224f45037cf374a6e93c0a",
+  "h3_seal_sha256": "209b95dc8f5745890a52b73c53c5fcc3a3a7ac3d63fabcd9805b615213e6b8fb",
+  "passphrase": {
+    "recorded_in_this_artifact": false,
+    "holder_during_handoff": "Youssef Mekky only (entered interactively via gpg --symmetric; never written to disk)",
+    "intended_holder_after_handoff": "Youssef Mekky only",
+    "owner_exposure": "none"
+  },
+  "challenge_response": {
+    "method": "direct_custodian_encryption_and_recovery_verification",
+    "files_recovered": 1836,
+    "hash_mismatches": 0,
+    "encryption_verified": true,
+    "note": "Original /tmp/h4_custody/passphrase.txt was deleted before custodian saved it; archive was re-staged from G5_NEAR_DUPLICATE_AUDIT_AMENDMENT_01.json, encrypted interactively by Youssef Mekky, and verified via full decrypt + h4_custody_receipt.py (1836/1836 files, 0 mismatches)."
+  },
+  "owner_local_passphrase_file": {
+    "path": "/tmp/h4_custody/passphrase.txt",
+    "exists": false,
+    "removal_condition": "Removed prior to final interactive re-encryption; no passphrase file created on re-encryption.",
+    "removed": true
+  },
+  "handoff_steps": [
+    "1. Staged 1,836 audited candidate images from G5_NEAR_DUPLICATE_AUDIT_AMENDMENT_01.json.",
+    "2. Youssef Mekky encrypted the archive interactively with gpg AES-256 into ~/youssef_custody/h4_archive.tar.gz.gpg.",
+    "3. Verified full decryption & recovery (289 sequences, 1,836 frames, 0 hash mismatches).",
+    "4. Re-issued G5_H4_CUSTODY_RECEIPT.json (receipt_sha256: 494bb97f422ea064bd5709356f371a57271d1d13bc224f45037cf374a6e93c0a).",
+    "5. Recorded custodian countersignature."
+  ],
+  "countersignature": {
+    "custodian": "Youssef Mekky",
+    "timestamp_utc": "2026-12-01T08:20:07Z",
+    "archive_sha256": "2a2a61a24e45d8ac4c9d84fb52a757d9e2ff081ddf4ade9bbeec244efc9c9477",
+    "receipt_sha256": "494bb97f422ea064bd5709356f371a57271d1d13bc224f45037cf374a6e93c0a",
+    "files_recovered": 1836,
+    "hash_mismatches": 0,
+    "status": "COUNTERSIGNED_AND_VERIFIED"
+  },
+  "erasure_guarantee": "not_claimed",
+  "no_access_log_append": true,
+  "notes": "Custody handoff complete. Youssef Mekky holds ~/youssef_custody/h4_archive.tar.gz.gpg and its off-machine passphrase. No SSD secure-erasure guarantee is claimed for deleted /tmp staging."
+}

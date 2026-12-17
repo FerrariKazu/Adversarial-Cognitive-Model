@@ -1,0 +1,76 @@
+{
+  "schema": "rhan-atlas/g5-rhan-r2-development-evaluation/v1",
+  "status": "ACTUAL",
+  "date": "2026-12-01",
+  "note": "Fresh pilot evaluation executed on 100 reserved sequences (99 usable; one sandwich sequence had no usable mask). Training-partition diagnostics and calibration metrics are ACTUAL. No tuning performed on pilot.",
+  "corrected_model": "checkpoints/rhan_head_r2.pt",
+  "corrected_model_sha256": "11df1f6283f3af98405e09c6de4286112a8717a9166bdcd7e7e3c910314111a7",
+  "pilot_manifest": "G5_RHAN_R2_NEW_PILOT_MANIFEST.json",
+  "pilot_manifest_sha256": "a4d8ad54c4b66c5b5b12f7fc16e740a763b98b557479de6b2c03bf1705a8a9a8",
+  "pilot_acquisition": "G5_RHAN_R2_PILOT_ACQUISITION.json",
+  "pilot_features": "G5_RHAN_R2_PILOT_FEATURES_MANIFEST.json",
+  "pilot_evaluation": "G5_RHAN_R2_FRESH_PILOT_EVAL.json",
+  "training_diagnostics": {
+    "source": "G5_RHAN_R2_DIAGNOSTICS.json",
+    "mean_best_iou_train": 0.7879845401644707,
+    "recall_top1_iou50_train": 0.25,
+    "recall_top5_iou50_train": 0.795,
+    "recall_top10_iou50_train": 0.9,
+    "recall_top64_iou50_train": 0.965,
+    "distinct_boxes_per_frame": 64.0,
+    "score_iou_spearman_train": 0.19875080071175547
+  },
+  "fresh_pilot": {
+    "sequences_manifest": 100,
+    "sequences_usable": 99,
+    "frames_acquired": 781,
+    "empty_masks": 19,
+    "short_sequences": [
+      {"sequence": "602_93499_186856", "category": "bowl", "frames": 5},
+      {"sequence": "69_5428_12734", "category": "bowl", "frames": 5},
+      {"sequence": "339_35200_63937", "category": "donut", "frames": 7},
+      {"sequence": "210_22218_46653", "category": "sandwich", "frames": 6},
+      {"sequence": "101_11757_21046", "category": "vase", "frames": 6}
+    ],
+    "unusable_sequence": {"sequence": "308_32489_61634", "category": "sandwich", "reason": "all 8 masks empty"}
+  },
+  "fresh_pilot_metrics": {
+    "rhan_macro_ap50": 0.16549527092048716,
+    "prior_only_macro_ap50": 0.0004985119047619047,
+    "dino_prototype_macro_ap50": 0.1439821433518433,
+    "rhan_mean_best_iou": 0.6475272269516458,
+    "rhan_top1_hit_rate": 0.0998719590268886,
+    "rhan_recall_at_iou50": {"top1": 0.0998719590268886, "top5": 0.45454545454545453, "top10": 0.6427656850192062, "top64": 0.8284250960307298},
+    "rhan_distinct_boxes_per_frame": 64.0,
+    "rhan_score_iou_spearman": 0.305549297307439,
+    "calibration_nll": 0.06591303729146358,
+    "calibration_brier": 0.012692765104424642,
+    "calibration_ece": 0.0008965874083276086
+  },
+  "calibration": {
+    "source": "G5_RHAN_R2_CALIBRATION_RESULTS.json",
+    "temperature": 0.4464559204976645,
+    "nll_before": 0.15385491018081762,
+    "nll_after": 0.06453189132069578,
+    "brier_before": 0.024336758737433038,
+    "brier_after": 0.012436264847999099,
+    "ece_before": 0.10959228921045898,
+    "ece_after": 0.00041074175879160686
+  },
+  "paired_bootstrap": {
+    "delta1_point": 0.16499675901572525,
+    "delta1_LCB95": 0.1364202836907844,
+    "delta2_point": 0.02151312756864386,
+    "delta2_LCB95": -0.015641688252620512
+  },
+  "option_B": {
+    "LCB95_delta1_gt_0.10": true,
+    "LCB95_delta2_gt_0.10": false,
+    "option_B_pass": false
+  },
+  "comparators": {
+    "prior_only": "frozen ADR-016 prior-only detector",
+    "dino_prototype": "frozen DINOv2 prototype flexible detector (train prototypes from original dev train only)"
+  }
+}
+PY

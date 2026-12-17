@@ -1,0 +1,32 @@
+{
+  "source_repository": "https://github.com/NanboLi/MulMON",
+  "source_revision": "2175dcf5ec908d7ff4822b24eea3af1d70e7776a",
+  "pretrained_checkpoint_sha256": "e472efb46b1c2377a6c5e60d899421a1a00ce9df5725128dfffbedf444d56ebd",
+  "dataset": "clevr_mv",
+  "dataset_test_scenes": 1500,
+  "dataset_train_scenes": 1500,
+  "environment": {
+    "python": "3.10",
+    "torch": "2.11.0+cu130",
+    "cuda": "available",
+    "gpu": "NVIDIA GeForce RTX 4060"
+  },
+  "compatibility_patches": [
+    "attrdict collections imports changed to collections.abc",
+    "visualisation.save_single_image converts float arrays to uint8 before imageio.imwrite"
+  ],
+  "training_smoke": {
+    "epochs": 1,
+    "steps_per_epoch": 2,
+    "batch_size": 2,
+    "status": "completed",
+    "output_dir": "MulMON_REPRODUCTION/logs_train_test/mv_MulMON_log"
+  },
+  "source_hashes": {
+    "models/mulmon.py": "f5c813443192988c5f94a2b66d0a59dc34dd9e959278671f57783f402ec0c3f0",
+    "models/modules.py": "2ef57aa77ca846fa67adedf255cb739a521ddd1fb86ab45b89226290b0c3b3af",
+    "eval.py": "f9b680ed1366bea98a332771096d85c75c8a143ce5a596dd340435600a736ac0",
+    "train.py": "80ec8aa3d6c11c5158a5ff1ca78648786f1065cfe2821aa76d954a4fb27dc3a9"
+  },
+  "decision": "PARTIALLY_REPRODUCED"
+}
