@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2720" height="1520" viewBox="0 0 2720 1520" role="img" aria-labelledby="title desc">
+<title id="title">RHAN COMPLETE V1.3 architecture, version 2</title>
+<desc id="desc">Perception as measured-evidence search: observe, represent, measure, record, integrate, resolve, decide, and seek more evidence.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1C1C1C"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F4E79"/></marker>
+  <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B3FA0"/></marker>
+  <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  <pattern id="hatch" width="14" height="14" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#EADCF7"/><line x1="0" y1="0" x2="0" y2="14" stroke="#C6AEDF" stroke-width="5"/></pattern>
+</defs>
+<rect x="0" y="0" width="2720" height="1520" fill="#FFFFFF"/>
+<text x="80" y="84" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="46" font-weight="bold" fill="#1C1C1C" text-anchor="start">RHAN COMPLETE V1.3</text>
+<text x="80" y="120" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#333333" text-anchor="start">Perception as measured-evidence search</text>
+<text x="2640" y="78" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#555555" text-anchor="end">development scope · sealed TEST never opened · no gate has passed</text>
+<line x1="80" y1="140" x2="2640" y2="140" stroke="#1C1C1C" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="650" y="175" width="620" height="124" rx="10" fill="#F8DEDE" stroke="#1C1C1C" stroke-width="2.4"/>
+<rect x="655" y="185" width="7" height="104" rx="3" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="0"/>
+<rect x="1202" y="187" width="52" height="25" rx="12.5" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"/>
+<text x="1228.0" y="203.82" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1C1C1C" text-anchor="middle">S0</text>
+<text x="680" y="226" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#1C1C1C" text-anchor="start">OBSERVE</text>
+<text x="680" y="252" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">input contract</text>
+<text x="680" y="281" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="normal" fill="#333333" text-anchor="start">multi-view images · camera pose · no labels</text>
+<rect x="650" y="339" width="620" height="124" rx="10" fill="#DCEDD8" stroke="#1C1C1C" stroke-width="2.4"/>
+<rect x="655" y="349" width="7" height="104" rx="3" fill="#2E7D4F" stroke="#2E7D4F" stroke-width="0"/>
+<rect x="1180" y="351" width="74" height="25" rx="12.5" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"/>
+<text x="1217.0" y="367.82" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1C1C1C" text-anchor="middle">S0–S2</text>
+<text x="680" y="390" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#1C1C1C" text-anchor="start">REPRESENT</text>
+<text x="1250" y="390" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#2E7D4F" text-anchor="end">+3.1 points</text>
+<text x="680" y="416" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">6 · Object-Grounded Scenes</text>
+<text x="680" y="445" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="normal" fill="#333333" text-anchor="start">frozen DINOv2 · mask head · slots · tracker</text>
+<text x="1250" y="445" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#444444" text-anchor="end">G2</text>
+<rect x="650" y="503" width="620" height="124" rx="10" fill="#F3EFC6" stroke="#1C1C1C" stroke-width="2.4"/>
+<rect x="655" y="513" width="7" height="104" rx="3" fill="#9A6400" stroke="#9A6400" stroke-width="0"/>
+<rect x="1202" y="515" width="52" height="25" rx="12.5" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"/>
+<text x="1228.0" y="531.82" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1C1C1C" text-anchor="middle">S3</text>
+<text x="680" y="554" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#1C1C1C" text-anchor="start">MEASURE</text>
+<text x="1250" y="554" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#9A6400" text-anchor="end">partial</text>
+<text x="680" y="580" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">1 · Calibrated Perception</text>
+<text x="680" y="609" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="normal" fill="#333333" text-anchor="start">calibration · ensemble · evidential · shift</text>
+<text x="1250" y="609" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#444444" text-anchor="end">G1 G3</text>
+<rect x="650" y="667" width="620" height="124" rx="10" fill="#E4E1EC" stroke="#1C1C1C" stroke-width="2.4"/>
+<rect x="655" y="677" width="7" height="104" rx="3" fill="#4A6572" stroke="#4A6572" stroke-width="0"/>
+<rect x="1202" y="679" width="52" height="25" rx="12.5" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"/>
+<text x="1228.0" y="695.82" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1C1C1C" text-anchor="middle">W3</text>
+<text x="680" y="718" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#1C1C1C" text-anchor="start">RECORD</text>
+<text x="1250" y="718" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#4A6572" text-anchor="end">built</text>
+<text x="680" y="744" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">2 · Evidence Ledger</text>
+<text x="680" y="773" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="normal" fill="#333333" text-anchor="start">OBSERVED only · SHA-256 · hash chain</text>
+<text x="1250" y="773" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#444444" text-anchor="end">no gate</text>
+<rect x="650" y="831" width="620" height="124" rx="10" fill="#CFE6F7" stroke="#1C1C1C" stroke-width="2.4"/>
+<rect x="655" y="841" width="7" height="104" rx="3" fill="#A33A3A" stroke="#A33A3A" stroke-width="0"/>
+<rect x="1202" y="843" width="52" height="25" rx="12.5" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"/>
+<text x="1228.0" y="859.82" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1C1C1C" text-anchor="middle">S4</text>
+<text x="680" y="882" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#1C1C1C" text-anchor="start">INTEGRATE</text>
+<text x="1250" y="882" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#A33A3A" text-anchor="end">not demonstrated</text>
+<text x="680" y="908" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">3 · Evidence Integration</text>
+<text x="680" y="937" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="normal" fill="#333333" text-anchor="start">dedupe · dependence · long-only · E = Σ a·s</text>
+<text x="1250" y="937" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#444444" text-anchor="end">G4</text>
+<rect x="650" y="995" width="620" height="124" rx="10" fill="#FBE3C4" stroke="#1C1C1C" stroke-width="2.4"/>
+<rect x="655" y="1005" width="7" height="104" rx="3" fill="#A33A3A" stroke="#A33A3A" stroke-width="0"/>
+<rect x="1202" y="1007" width="52" height="25" rx="12.5" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"/>
+<text x="1228.0" y="1023.82" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1C1C1C" text-anchor="middle">S4</text>
+<text x="680" y="1046" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#1C1C1C" text-anchor="start">RESOLVE</text>
+<text x="1250" y="1046" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#A33A3A" text-anchor="end">rule unresolved</text>
+<text x="680" y="1072" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">4 · Conflict and Revision</text>
+<text x="680" y="1101" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="normal" fill="#333333" text-anchor="start">contradiction types · detection AUROC 0.962</text>
+<text x="1250" y="1101" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#444444" text-anchor="end">G5</text>
+<rect x="650" y="1159" width="620" height="124" rx="10" fill="#D6EDEB" stroke="#1C1C1C" stroke-width="2.4"/>
+<rect x="655" y="1169" width="7" height="104" rx="3" fill="#8A8A8A" stroke="#8A8A8A" stroke-width="0"/>
+<rect x="1202" y="1171" width="52" height="25" rx="12.5" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"/>
+<text x="1228.0" y="1187.82" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1C1C1C" text-anchor="middle">W3</text>
+<text x="680" y="1210" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#1C1C1C" text-anchor="start">DECIDE</text>
+<text x="680" y="1236" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">decision protocol</text>
+<text x="680" y="1265" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="normal" fill="#333333" text-anchor="start">ACCEPT · RETAIN · REVISE · REQUEST_EVIDENCE · ABSTAIN</text>
+<line x1="960.0" y1="302" x2="960.0" y2="334" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="960.0" y1="466" x2="960.0" y2="498" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="960.0" y1="630" x2="960.0" y2="662" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="960.0" y1="794" x2="960.0" y2="826" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="960.0" y1="958" x2="960.0" y2="990" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="960.0" y1="1122" x2="960.0" y2="1154" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="960.0" y1="1286" x2="960.0" y2="1333" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="650" y="1338" width="620" height="74" rx="10" fill="#DDF2E4" stroke="#2E7D4F" stroke-width="2.2"/>
+<text x="960.0" y="1366" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1E3B2A" text-anchor="middle">DECISION</text>
+<text x="960.0" y="1392" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#1E3B2A" text-anchor="middle">ACCEPT · RETAIN · REVISE · REQUEST_EVIDENCE · ABSTAIN</text>
+<text x="1256" y="1352" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#2E7D4F" text-anchor="end">G10</text>
+<rect x="80" y="175" width="470" height="585" rx="12" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2.0"/>
+<text x="102" y="212" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#1C1C1C" text-anchor="start">KEY</text>
+<rect x="100" y="248" width="90" height="44" rx="6" fill="#CFE6F7" stroke="#1C1C1C" stroke-width="2.2"/>
+<line x1="200" y1="270" x2="248" y2="270" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="270" y="276" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1C1C1C" text-anchor="start">observed, implemented</text>
+<line x1="100" y1="350" x2="248" y2="350" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#arrow-purple)"/>
+<text x="270" y="356" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1C1C1C" text-anchor="start">predicted / proposal</text>
+<rect x="100" y="408" width="90" height="44" rx="6" fill="url(#hatch)" stroke="#6B3FA0" stroke-width="2.2"/>
+<text x="270" y="436" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1C1C1C" text-anchor="start">simulator only</text>
+<line x1="100" y1="510" x2="248" y2="510" stroke="#1F4E79" stroke-width="6.0" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<text x="270" y="516" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1C1C1C" text-anchor="start">feedback control</text>
+<rect x="100" y="568" width="90" height="44" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2.2" stroke-dasharray="8 5"/>
+<text x="270" y="596" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1C1C1C" text-anchor="start">not implemented</text>
+<rect x="100" y="646" width="14" height="44" rx="3" fill="#9A6400" stroke="#9A6400" stroke-width="0"/>
+<rect x="130" y="646" width="14" height="44" rx="3" fill="#4A6572" stroke="#4A6572" stroke-width="0"/>
+<rect x="160" y="646" width="14" height="44" rx="3" fill="#A33A3A" stroke="#A33A3A" stroke-width="0"/>
+<rect x="190" y="646" width="14" height="44" rx="3" fill="#2E7D4F" stroke="#2E7D4F" stroke-width="0"/>
+<rect x="220" y="646" width="14" height="44" rx="3" fill="#6B3FA0" stroke="#6B3FA0" stroke-width="0"/>
+<text x="270" y="674" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#1C1C1C" text-anchor="start">status bar</text>
+<text x="102" y="810" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#444444" text-anchor="start">The loop carries no evidence.</text>
+<text x="102" y="834" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#444444" text-anchor="start">Only OBSERVED records enter the ledger.</text>
+<rect x="80" y="1010" width="470" height="273" rx="12" fill="#CFE6F7" stroke="#1C1C1C" stroke-width="2.4"/>
+<rect x="460" y="1020" width="70" height="25" rx="12.5" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"/>
+<text x="495.0" y="1036.82" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1C1C1C" text-anchor="middle">S7–S8</text>
+<text x="102" y="1052" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1C1C1C" text-anchor="start">EVIDENCE-SEEKING</text>
+<text x="530" y="1076" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#9A6400" text-anchor="end">partial · G7 G8 G9</text>
+<text x="102" y="1076" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#333333" text-anchor="start">5 · Evidence-Seeking</text>
+<rect x="100" y="1092" width="430" height="48" rx="6" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1.4"/>
+<text x="114" y="1122" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">assess need</text>
+<text x="516" y="1122" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="end">stop or request</text>
+<rect x="100" y="1148" width="430" height="48" rx="6" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1.4"/>
+<text x="114" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">plan next view</text>
+<text x="516" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="end">info gain per cost</text>
+<rect x="100" y="1204" width="430" height="48" rx="6" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1.4"/>
+<text x="114" y="1234" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="bold" fill="#1C1C1C" text-anchor="start">guarded controller</text>
+<text x="516" y="1234" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="end">validator · fallback</text>
+<text x="102" y="1268" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#333333" text-anchor="start">cheaper at similar accuracy · S7 and S9 disagree</text>
+<line x1="646" y1="1221" x2="558" y2="1221" stroke="#1F4E79" stroke-width="5.0" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<path d="M554,1064 L610,1064 L610,237 L646,237" fill="none" stroke="#1F4E79" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<text x="596" y="700" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#1F4E79" text-anchor="middle" transform="rotate(-90 596 700)">new observed view</text>
+<rect x="1370" y="175" width="1270" height="425" rx="12" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2.0"/>
+<text x="1394" y="210" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1C1C1C" text-anchor="start">7 · Change and Prediction  (W4)</text>
+<text x="2618" y="210" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#6B3FA0" text-anchor="end">simulator only · G5 G6</text>
+<rect x="1400" y="252" width="380" height="130" rx="10" fill="#CFE6F7" stroke="#1C1C1C" stroke-width="2.4"/>
+<text x="1422" y="292" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#1C1C1C" text-anchor="start">Observed history</text>
+<text x="1422" y="320" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#333333" text-anchor="start">last views · poses</text>
+<text x="1422" y="346" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#4A6572" text-anchor="start">OBSERVED</text>
+<rect x="1805" y="252" width="380" height="130" rx="10" fill="#FBE3C4" stroke="#1C1C1C" stroke-width="2.4"/>
+<text x="1827" y="292" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#1C1C1C" text-anchor="start">Passive model</text>
+<text x="1827" y="320" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#333333" text-anchor="start">S5 · feature residual</text>
+<text x="1827" y="346" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#333333" text-anchor="start">decoder-free</text>
+<rect x="2210" y="252" width="380" height="130" rx="10" fill="#EADCF7" stroke="#6B3FA0" stroke-width="2.2" stroke-dasharray="9 6"/>
+<text x="2232" y="292" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#6B3FA0" text-anchor="start">Predicted future</text>
+<text x="2232" y="320" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#6B3FA0" text-anchor="start">PREDICTED · never evidence</text>
+<text x="2232" y="346" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" fill="#333333" text-anchor="start">no pixels</text>
+<line x1="1783" y1="317.0" x2="1801" y2="317.0" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="2188" y1="317.0" x2="2206" y2="317.0" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#arrow-purple)"/>
+<rect x="1400" y="410" width="380" height="120" rx="10" fill="url(#hatch)" stroke="#6B3FA0" stroke-width="2.2" stroke-dasharray="9 6"/>
+<text x="1422" y="450" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#6B3FA0" text-anchor="start">Simulated episodes</text>
+<text x="1422" y="478" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#333333" text-anchor="start">controlled view world</text>
+<text x="1422" y="504" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#6B3FA0" text-anchor="start">SIMULATED</text>
+<rect x="1805" y="410" width="380" height="120" rx="10" fill="url(#hatch)" stroke="#6B3FA0" stroke-width="2.2" stroke-dasharray="9 6"/>
+<text x="1827" y="450" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#6B3FA0" text-anchor="start">Action model</text>
+<text x="1827" y="478" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#333333" text-anchor="start">S6 · action-conditioned</text>
+<text x="1827" y="504" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#6B3FA0" text-anchor="start">simulator only · B-006</text>
+<line x1="1783" y1="470.0" x2="1801" y2="470.0" stroke="#6B3FA0" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#arrow-purple)"/>
+<rect x="1370" y="660" width="1270" height="290" rx="12" fill="#FCFCFC" stroke="#777777" stroke-width="2.2" stroke-dasharray="12 8"/>
+<text x="1394" y="696" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#444444" text-anchor="start">HORIZON 8–10</text>
+<text x="2618" y="696" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#666666" text-anchor="end">conceptual extension only</text>
+<text x="1394" y="722" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#666666" text-anchor="start">not yet general capabilities</text>
+<rect x="1400" y="745" width="380" height="165" rx="10" fill="url(#hatch)" stroke="#6B3FA0" stroke-width="2.2" stroke-dasharray="10 7"/>
+<text x="1422" y="787" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#6B3FA0" text-anchor="start">8 · Causal What-If</text>
+<text x="1422" y="817" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#333333" text-anchor="start">closed SCMs · Bayesian</text>
+<rect x="1422" y="845" width="172" height="30" rx="15.0" fill="#EADCF7" stroke="#6B3FA0" stroke-width="1.5"/>
+<text x="1508.0" y="864.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#6B3FA0" text-anchor="middle">simulation only · G9</text>
+<rect x="1815" y="745" width="380" height="165" rx="10" fill="#FFFFFF" stroke="#999999" stroke-width="2.2" stroke-dasharray="10 7"/>
+<text x="1837" y="787" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#333333" text-anchor="start">9 · Cross-Modal Evidence</text>
+<text x="1837" y="817" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#333333" text-anchor="start">vision only today</text>
+<rect x="1837" y="845" width="172" height="30" rx="15.0" fill="#F0F0F0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1923.0" y="864.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#666666" text-anchor="middle">not implemented</text>
+<rect x="2230" y="745" width="380" height="165" rx="10" fill="#FFFFFF" stroke="#999999" stroke-width="2.2" stroke-dasharray="10 7"/>
+<text x="2252" y="787" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#333333" text-anchor="start">10 · Lifelong Refinement</text>
+<text x="2252" y="817" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#333333" text-anchor="start">no continual learning</text>
+<rect x="2252" y="845" width="172" height="30" rx="15.0" fill="#F0F0F0" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="2338.0" y="864.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#666666" text-anchor="middle">not implemented</text>
+<rect x="1370" y="1010" width="1270" height="273" rx="12" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="2.0"/>
+<text x="1394" y="1046" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#1C1C1C" text-anchor="start">PROVENANCE</text>
+<text x="2618" y="1046" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#555555" text-anchor="end">ledger admits OBSERVED only</text>
+<line x1="1398" y1="1092" x2="1482" y2="1092" stroke="#1C1C1C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1506" y="1098" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#222222" text-anchor="start">OBSERVED → ledger</text>
+<line x1="1398" y1="1154" x2="1482" y2="1154" stroke="#6B3FA0" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#arrow-purple)"/>
+<text x="1506" y="1160" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#6B3FA0" text-anchor="start">PREDICTED → refused</text>
+<rect x="1398" y="1198" width="84" height="36" rx="6" fill="url(#hatch)" stroke="#6B3FA0" stroke-width="2.0"/>
+<text x="1506" y="1222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#222222" text-anchor="start">SIMULATED → closed space</text>
+<text x="1360.0" y="1478" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#1C1C1C" text-anchor="middle">Figure 2.  RHAN COMPLETE V1.3 — perception as measured-evidence search.</text>
+<text x="1360.0" y="1504" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#666666" text-anchor="middle">W0–W7 subsystems · S0–S9 stages · 1–10 ambitions · gates G1–G10</text>
+</svg>

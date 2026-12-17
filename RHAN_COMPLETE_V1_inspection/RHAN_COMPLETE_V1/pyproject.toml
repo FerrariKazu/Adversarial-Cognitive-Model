@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rhan"
-version = "1.0.0"
-description = "RHAN COMPLETE v1: modular visual-intelligence research system"
+version = "2.0.0"
+description = "RHAN COMPLETE v2: modular visual-intelligence research system"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6", "pillow>=9", "torch>=2.1"]
 

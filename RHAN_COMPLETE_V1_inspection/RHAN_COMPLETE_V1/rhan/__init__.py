@@ -1,4 +1,4 @@
-"""RHAN COMPLETE v1 — modular visual-intelligence research system.
+"""RHAN COMPLETE v2 — modular visual-intelligence research system.
 
 Subsystems (see ARCHITECTURE.md):
   W0 encoders/perception  W1 objects  W2 reliability  W3 evidence+belief+ledger

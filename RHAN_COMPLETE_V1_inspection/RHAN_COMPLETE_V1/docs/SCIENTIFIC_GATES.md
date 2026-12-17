@@ -1,4 +1,4 @@
-# Scientific gates G0–G10
+# Scientific gates G0–G10 (+ G11, a V2 extension gate)
 
 A gate is a decision rule written as data *before* the measurement it judges. This build ships the gate machinery, the development-scope measurements and the procedure for
 freezing thresholds. **It ships no thresholds and no gate has passed.** Nothing here may be read as a result.
@@ -36,6 +36,7 @@ freezing thresholds. **It ships no thresholds and no gate has passed.** Nothing 
 | G8 | W6 reasoning controller | non-inferiority NLL excess vs the deterministic controller (≤, preregistered margin) | proposals never evidence; deterministic fallback on failure; fails closed; no proprietary runtime dependency | B-010 |
 | G9 | W7 causal engine (simulated) | calibration of wrong identifications, \|z\| (≤); out-of-closed-space detection rate (≥); in-space identification rate (≥) | observations cannot separate equivalent hypotheses; outcomes only from executors; a real system needs approval; audit log replays; claims scoped to the closed space | B-011, B-006 |
 | G10 | integrated system | paired NLL vs the best conventional baseline at equal views (≤); selective risk at the preregistered coverage (≤) | end-to-end reproducible; provenance chain complete; **Stage 1B conformance** | B-001, B-009 |
+| G11 | V2 extension (stage S10): open-set rejection of unseen parts | share of held-out novel-category rows still ACCEPTED with the added rule (≤); paired drop versus the V1 rule (≥); paired known-class coverage loss (≤); accepted-and-wrong share among accepted known rows (≤) | threshold chosen without the evaluation novelty (leave-class-out inside TRAIN/CALIB); novel categories absent from every split; scorers fitted on TRAIN, reference on CALIB; deterministic; an unfamiliar verdict is never evidence | none (thresholds PROPOSED, `configs/prereg/gate_thresholds_v3_ext.json`, not yet approved) |
 
 Gates G6 and G9 judge components whose open blockers mean they cannot pass in this build regardless of numbers. G10's `stage1b_conformance` is never evaluated here (the Stage 1B specification
 was not available), so **G10 cannot pass in this build**.
@@ -77,3 +78,10 @@ down outside the run directory: a hash kept next to its data catches accidents, 
 A PASS is a statement about one frozen criterion on one sealed partition of one dataset: it does not transfer to other data, other encoders or other budgets. A gate with an open blocker is not a failed
 gate, it is a gate that cannot yet be asked. Whether a criterion is the *right* one for a research claim is a scientific judgement the tool cannot make; the freezing procedure only guarantees that the
 judgement was made before the number was seen.
+
+
+## G11 (V2 extension)
+G11 is a development-scope gate for the open-set rule added in V2 (D-060). Its thresholds are **proposed by the implementer and are not approved**; they bind only when
+`scripts/freeze_thresholds.py --addendum configs/prereg/gate_thresholds_v3_ext.json <run>` (an existing run whose S10 has not started) or as part of a new run's freeze. The
+addendum is refused when S10 has already run. G11 judges the added rule against the V1 acceptance rule on held-out categories of the same dataset; it says nothing about parts from
+another domain. Like G6, G9 and G10, passing G11 would not make the system validated: no sealed-test evaluator is wired for G1-G9 or G11.

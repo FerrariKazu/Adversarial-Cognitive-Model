@@ -40,6 +40,11 @@ STAGE_NAMES: Dict[str, str] = {
     "S5": "S5_world_passive", "S6": "S6_world_action", "S7": "S7_active_perception", "S8": "S8_controller", "S9": "S9_integrated",
 }
 STAGE_ORDER: Tuple[str, ...] = tuple(STAGE_NAMES)
+# Extension stages (V2): adoption experiments and the open-set gate.  They are NOT part of ``run_all`` (the core S0-S9 pipeline is unchanged and its
+# identity hashes are unchanged); run them with ``--stages S10`` once their upstream stages are DONE.
+EXT_STAGE_NAMES: Dict[str, str] = {"S10": "S10_open_set", "S11": "S11_upsampling", "S12": "S12_looped_world", "S13": "S13_encoder_bench"}
+ALL_STAGE_NAMES: Dict[str, str] = {**STAGE_NAMES, **EXT_STAGE_NAMES}
+ALL_STAGE_ORDER: Tuple[str, ...] = tuple(ALL_STAGE_NAMES)
 MANIFEST_VERSION = 1
 
 
@@ -91,7 +96,7 @@ class RunLayout:
 
     # ---------------------------------------------------------------- paths
     def stage_dir(self, stage_id: str) -> Path:
-        return self.root / "stages" / STAGE_NAMES[stage_id]
+        return self.root / "stages" / ALL_STAGE_NAMES[stage_id]
 
     def manifest_path(self, stage_id: str) -> Path:
         return self.stage_dir(stage_id) / "manifest.json"

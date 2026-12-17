@@ -259,7 +259,7 @@ def test_a_bare_off_still_means_off():
 
 
 @pytest.mark.parametrize("bad", [("stages.S5.train.max_steps=lots", "max_steps"), ("stages.S5.train.max_stepz=10", "max_stepz"), ("stages.S5.d_model=1e-3", "d_model"),
-                                 ("data.num_gpus=two", "num_gpus"), ("stages.S10.x=1", "S10")])
+                                 ("data.num_gpus=two", "num_gpus"), ("stages.S10.x=1", "OpenSetConfig"), ("stages.S99.x=1", "S99")])
 def test_a_wrong_override_is_an_error_at_load_time_not_at_hour_four(bad):
     base = RunConfig.from_file(CONFIGS / "integrated" / "kaggle_t4x2.yaml").to_dict()
     with pytest.raises(ConfigError, match=bad[1]):

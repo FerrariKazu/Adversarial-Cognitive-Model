@@ -20,7 +20,7 @@ from ..core.log import JsonlLogger
 from ..storage.base import ArtifactStore
 from ..training.session import EXIT_DONE, EXIT_FAILED, EXIT_PAUSED, SessionManager
 from .configs import RunConfig
-from .context import (STAGE_NAMES, STAGE_ORDER, RunLayout, StageContext, StageOutcome, StageStatus, hash_outputs, to_jsonable, verify_outputs,
+from .context import (ALL_STAGE_NAMES, ALL_STAGE_ORDER, STAGE_NAMES, STAGE_ORDER, RunLayout, StageContext, StageOutcome, StageStatus, hash_outputs, to_jsonable, verify_outputs,
                       versions)
 from .registry import STAGES
 
@@ -66,7 +66,7 @@ class PipelineRunner:
 
     def _archive(self, stage_id: str) -> Path:
         src = self.layout.stage_dir(stage_id)
-        dst = self.layout.root / "stages" / "_superseded" / f"{STAGE_NAMES[stage_id]}-{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}"
+        dst = self.layout.root / "stages" / "_superseded" / f"{ALL_STAGE_NAMES[stage_id]}-{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}"
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(src), str(dst))
         return dst
@@ -164,8 +164,10 @@ class PipelineRunner:
     # ---------------------------------------------------------------------------------------------------- status / verification
     def status_table(self) -> List[Dict[str, Any]]:
         rows = []
-        for sid in STAGE_ORDER:
+        for sid in ALL_STAGE_ORDER:
             m = self.layout.load_manifest(sid)
+            if sid not in STAGE_NAMES and m is None:
+                continue                                              # extension stages are listed only once they have been run
             rows.append({"stage": sid, "title": STAGES[sid].title, "status": self.layout.status(sid).value,
                          "scope": None if m is None else m.get("scope"), "resumed": None if m is None else m.get("resumed"),
                          "reason": None if m is None else (m.get("blocked_reason") or m.get("error") or ""),
@@ -176,7 +178,7 @@ class PipelineRunner:
         """Recompute every output hash, re-check input digests and config hashes.  Pure read-only audit of the run directory."""
         issues: List[str] = []
         checked = 0
-        for sid in STAGE_ORDER:
+        for sid in ALL_STAGE_ORDER:
             m = self.layout.load_manifest(sid)
             if m is None:
                 continue

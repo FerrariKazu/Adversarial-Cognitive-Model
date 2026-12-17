@@ -75,8 +75,10 @@ def verdict(comp: Dict[str, Any], prereg: Dict[str, Any], exploratory: bool) -> 
 
 def run_g8(run_dir: str | Path, run_cfg: RunConfig, models: Sequence[Dict[str, str]], *, tag: str = "scale", n_episodes: Optional[int] = None,
            margin_nll: Optional[float] = None, margin_acc: Optional[float] = None, device: str = "cuda", dtype: str = "float16", local_files_only: bool = False,
-           prereg_path: Optional[str | Path] = None) -> Dict[str, Any]:
-    """``models``: dicts with ``id`` (hub id or local path), ``revision`` (pinned commit) and optionally ``name``."""
+           prereg_path: Optional[str | Path] = None, prompt_version: str = "v1", max_new_tokens: int = 160,
+           enable_thinking: Optional[bool] = None) -> Dict[str, Any]:
+    """``models``: dicts with ``id`` (hub id or local path), ``revision`` (pinned commit) and optionally ``name``, ``prompt_version``, ``max_new_tokens``,
+    ``enable_thinking`` (per-model values override the run-wide ones)."""
     layout = RunLayout(run_dir)
     prereg = load_prereg(prereg_path)
     nll = prereg["margins"]["nll"] if margin_nll is None else margin_nll
@@ -101,7 +103,9 @@ def run_g8(run_dir: str | Path, run_cfg: RunConfig, models: Sequence[Dict[str, s
         else:
             cfg = base.with_overrides(model="local_lm", local_model_path=m["id"], local_model_revision=m["revision"], n_episodes=int(ne),
                                       margin_nll=float(nll), margin_acc=float(acc), margin_spend=spend, positive_control_rate=pc_rate, local_device=device, local_dtype=dtype,
-                                      local_files_only=local_files_only)                         # type: ignore[assignment]
+                                      local_files_only=local_files_only, prompt_version=m.get("prompt_version", prompt_version),
+                                      max_new_tokens=int(m.get("max_new_tokens", max_new_tokens)),
+                                      enable_thinking=m.get("enable_thinking", enable_thinking))   # type: ignore[assignment]
         out = out_root / name
         ctx = EvalContext(layout, "S8", cfg, run_cfg.data_config(), run_cfg.seed, scope, JsonlLogger(out / "log.jsonl", echo=False, name=f"rhan.g8.{name}"), None, None,
                           run_cfg.name, out)

@@ -61,7 +61,11 @@ class GuardedController:
             chosen, used, fail_closed = (fb, True, False) if ok else (Proposal("none", None, "fallback invalid: fail closed", None, "guard"), True, True)
         d = ControllerDecision(chosen, used, reason, primary_p, inp.content_hash(), fail_closed)
         if self.log is not None:
-            self.log.append_event("controller_decision", {
+            b, bud = inp.belief, inp.budget
+            state = {"decision": b.decision, "n_eff": round(b.n_eff, 6), "step": bud.step, "remaining_cost": round(bud.remaining_cost, 6),
+                     "remaining_steps": bud.remaining_steps, "n_candidates": len(inp.candidates),
+                     "top_class": b.top[0][0] if b.top else None, "p_top": round(b.top[0][1], 6) if b.top else None}
+            self.log.append_event("controller_decision", {"state": state, "prompt_version": getattr(self.primary, "prompt_version", None),
                 "input_hash": d.input_hash, "episode": inp.episode_key[:48], "chosen": {"kind": chosen.kind, "target": chosen.target, "source": chosen.source},
                 "primary": None if primary_p is None else {"kind": primary_p.kind, "target": primary_p.target, "source": primary_p.source,
                                                            "trace": dict(primary_p.trace)},

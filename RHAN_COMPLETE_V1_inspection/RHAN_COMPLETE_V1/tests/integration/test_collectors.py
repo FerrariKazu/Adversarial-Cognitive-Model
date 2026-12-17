@@ -41,18 +41,18 @@ def spec_with(gid, thresholds, min_clusters=2):
 def test_inputs_exist_for_every_gate_and_name_the_stage_that_supplied_each_number(smoke_run):
     layout = RunLayout(smoke_run.dir)
     inputs = collect_gate_inputs(layout)
-    assert list(inputs) == list(default_gate_specs()) == [f"G{i}" for i in range(11)]
+    assert list(inputs) == list(default_gate_specs()) == [f"G{i}" for i in range(12)]
     s0 = layout.load_manifest("S0")
     want_id = f"{s0['data_hash']}/{s0['metrics']['partition_hash']}"
     for gid, gi in inputs.items():
         assert gi.data_id == want_id, "every gate is tied to the same data and the same partition"
         for name, st in gi.sources.items():
-            assert st.split("+")[0].split(":")[0] in {"S0", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S0 audit / preflight"}, (gid, name, st)
+            assert st.split("+")[0].split(":")[0] in {"S0", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S0 audit / preflight"}, (gid, name, st)
         for name in gi.metrics:
             assert gi.sources[name] in METRIC_SOURCES[gid]
         assert gi.n_clusters == min((c.n_clusters for c in gi.metrics.values() if c.n_clusters > 0), default=0)
         json.dumps(gi.to_dict(), allow_nan=False)                                       # reports embed this: it must be strict JSON
-    assert {g for g, gi in inputs.items() if not gi.metrics} == {"G0", "G1"}               # G0 is invariants only; G1's one metric is not measurable here
+    assert {g for g, gi in inputs.items() if not gi.metrics} == {"G0", "G1", "G11"}  # G0: invariants only; G1: not measurable here; G11: extension stage S10 not run in the core smoke run
 
 
 def test_g1_is_not_evaluated_on_a_stand_in_encoder(smoke_run):
@@ -137,7 +137,7 @@ def test_spec_template_proposes_no_threshold_and_cannot_be_loaded_as_is(smoke_ru
         assert set(entry["thresholds"]) == {c.metric for c in specs[gid].criteria}
         for metric, crit in entry["criteria"].items():
             dm = crit["dev_measurement"]
-            assert (dm is None) == (gid == "G1"), (gid, metric)                              # the dev measurement is shown beside every criterion it exists for
+            assert (dm is None) == (gid in ("G1", "G11")), (gid, metric)                              # the dev measurement is shown beside every criterion it exists for
             if dm:
                 assert dm["lo"] <= dm["hi"]
     path = tmp_path / "template.json"
@@ -191,7 +191,7 @@ def test_mechanics_only_specs_pass_in_smoke_scope_but_are_never_evidence(smoke_r
     reports, _ = evaluate_run(RunLayout(smoke_run.dir), mechanics_specs(), now=NOW)
     assert {g: r.status.value for g, r in reports.items()} == {
         "G0": "PASS", "G1": "BLOCKED", "G2": "PASS", "G3": "BLOCKED", "G4": "PASS", "G5": "PASS", "G6": "PASS", "G7": "PASS", "G8": "PASS", "G9": "PASS",
-        "G10": "BLOCKED"}
+        "G10": "BLOCKED", "G11": "BLOCKED"}
     assert not any(r.counts_as_evidence for r in reports.values()) and {r.scope for r in reports.values()} == {"smoke"}
     assert "certificate_scope_is_final_test" in " ".join(reports["G3"].reasons)                # G3 needs a final-test certificate: not producible in smoke
     assert "stage1b_conformance" in " ".join(reports["G10"].reasons)                           # and G10 needs the unavailable Stage 1B specification
@@ -279,14 +279,14 @@ def test_written_reports_are_complete_strict_json_and_deterministic(smoke_copy):
     summary = write_reports(layout, reports, inputs, specs)
     d = layout.gates_dir
     first = {p.name: p.read_bytes() for p in d.iterdir()}
-    assert set(first) == {f"G{i}.json" for i in range(11)} | {"GATES.md", "SUMMARY.json"}
+    assert set(first) == {f"G{i}.json" for i in range(12)} | {"GATES.md", "SUMMARY.json"}
     for gid, r in reports.items():
         body = json.loads(first[f"{gid}.json"], parse_constant=lambda c: pytest.fail(f"non-strict JSON constant {c} in {gid}.json"))
         assert body["report_digest"] == r.digest() == summary["digests"][gid]
         assert body["report"]["status"] == r.status.value and body["spec"]["gate_id"] == gid and body["inputs"]["gate_id"] == gid
         assert body["report"]["counts_as_evidence"] is False
     md = first["GATES.md"].decode()
-    assert "counts_as_evidence = False" in md and all(b in md for b in BLOCKERS) and all(f"| G{i} |" in md for i in range(11))
+    assert "counts_as_evidence = False" in md and all(b in md for b in BLOCKERS) and all(f"| G{i} |" in md for i in range(12))
     reports2, inputs2 = evaluate_run(layout, specs, now=NOW)
     write_reports(layout, reports2, inputs2, specs)
     assert {p.name: p.read_bytes() for p in d.iterdir()} == first, "same run, same specs, same clock: byte-identical reports"

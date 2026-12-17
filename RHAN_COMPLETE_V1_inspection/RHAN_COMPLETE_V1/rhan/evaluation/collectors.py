@@ -28,11 +28,11 @@ from .stats import CI
 
 # gate -> stages whose ``metrics["gates"][gate]`` supply its criteria (several stages: first one that has the metric wins, in this order)
 METRIC_SOURCES: Dict[str, Tuple[str, ...]] = {
-    "G2": ("S2",), "G3": ("S3",), "G4": ("S4",), "G5": ("S4",), "G6": ("S5",), "G7": ("S7",), "G8": ("S8",), "G9": ("S9",), "G10": ("S9",)}
+    "G2": ("S2",), "G3": ("S3",), "G4": ("S4",), "G5": ("S4",), "G6": ("S5",), "G7": ("S7",), "G8": ("S8",), "G9": ("S9",), "G10": ("S9",), "G11": ("S10",)}
 # gate -> stages whose ``invariants`` are merged (AND over the stages that report a key)
 INVARIANT_SOURCES: Dict[str, Tuple[str, ...]] = {
     "G0": ("S0",), "G2": ("S2",), "G3": ("S3",), "G4": ("S4",), "G5": ("S4",), "G6": ("S5", "S6"), "G7": ("S7",), "G8": ("S8",), "G9": ("S9",),
-    "G10": ("S9",)}
+    "G10": ("S9",), "G11": ("S10",)}
 # a G0 invariant that another stage measures under its own name
 INVARIANT_ALIASES: Dict[str, Tuple[str, str, str]] = {"G0:no_oracle_masks_in_production": ("G0", "S2", "gt_masks_absent_from_production")}
 GATE_NOTES: Dict[str, str] = {

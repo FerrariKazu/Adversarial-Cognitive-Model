@@ -33,7 +33,7 @@ def run(s, m, inv=None, n=40, scope="development", token=None, blockers=()):
 # ------------------------------------------------------------------------------------------------------ shipped specs
 def test_eleven_gates_ship_without_a_single_threshold():
     specs = default_gate_specs()
-    assert list(specs) == [f"G{i}" for i in range(11)]
+    assert list(specs) == [f"G{i}" for i in range(12)]
     for g in specs.values():
         assert all(c.threshold is None for c in g.criteria) and g.min_clusters is None and g.derivation == "UNSPECIFIED"
         assert g.invariants and g.comparison and g.title

@@ -1,4 +1,4 @@
-# Running RHAN COMPLETE v1 on Kaggle (2 × T4, sessions of about 5 hours)
+# Running RHAN COMPLETE v2 on Kaggle (2 × T4, sessions of about 5 hours)
 
 This directory holds four small command-line wrappers. The code behind them is `rhan/kaggle/` (it is not called `kaggle/` as a package on purpose: a top-level
 package of that name would shadow Kaggle's own client library, decision D-023). The twelve notebooks in `notebooks/` call the same code, so everything below can be done

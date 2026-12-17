@@ -1,4 +1,4 @@
-# RHAN COMPLETE v1
+# RHAN COMPLETE v2
 
 A modular research system for **multi-view visual intelligence**: a frozen image encoder, an object-centric representation, per-observation reliability, evidence integration with an
 auditable ledger, a decoder-free predictive world model, active perception (which view to take next), a reasoning controller that can only propose, and a causal experiment engine for

@@ -348,9 +348,6 @@ def run_s0(ctx: StageContext) -> StageOutcome:
         if seq_overlap:
             pass  # handled below as a hard block
         elif overlap:
-            # A handful of image files can be byte-identical across categories in CO3D even though their
-            # sequences are disjoint.  That is a real (if tiny) leakage, so drop those frames from the
-            # held-out set rather than silently keeping them (or weakening the audit).
             drop = set(vd.image_ids) & set(vd_ood.image_ids)
             before = len(vd_ood)
             vd_ood = _drop_viewdata_by_image(vd_ood, drop)

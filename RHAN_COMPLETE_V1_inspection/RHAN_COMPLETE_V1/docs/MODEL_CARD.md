@@ -1,4 +1,4 @@
-# Model card — RHAN COMPLETE v1
+# Model card — RHAN COMPLETE v2
 
 **Read this first: this build contains code and a procedure, not a trained model.** No component has been trained on real data, so there are no weights to describe, no performance to report
 and nothing that is validated. This card says what the system is, what it is for, how it would be trained and judged, and what it must not be used for. It will need to be rewritten from measured
@@ -8,7 +8,7 @@ results after a real run; the sections that depend on such results are marked **
 
 | | |
 |---|---|
-| Name / version | RHAN COMPLETE v1 (`rhan` 1.0.0) |
+| Name / version | RHAN COMPLETE v2 (`rhan` 1.0.0) |
 | Kind | A modular visual-intelligence research system: a frozen image encoder plus small trained heads (object representation, reliability, a world model) and non-neural components (evidence integration, belief, planning, a guarded controller, a causal experiment engine) |
 | Inputs | Several images of one object from different viewpoints (with optional camera poses), or their cached frozen features |
 | Outputs | A class belief over a closed label set with an effective-evidence count and a decision (ACCEPT / RETAIN / REVISE / REQUEST_EVIDENCE / ABSTAIN); optionally a recommended next view; predicted (never observed) features for unseen views; every output labelled with its provenance |

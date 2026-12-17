@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RHAN replay</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="stage"></div>
+<div id="badge">REPLAY <span id="scope"></span></div>
+<header id="titlebar"><b id="title"></b><span id="sub"></span></header>
+<aside id="left">
+  <h3>Belief</h3><div id="bars"></div>
+  <h3>Spend</h3><div id="spend"><div id="spendfill"></div><span id="spendtxt"></span></div>
+  <h3>Decision now</h3><div id="decision"></div><div id="reasons"></div>
+  <h3>In words</h3><div id="words"></div>
+  <div id="geonote"></div>
+</aside>
+<aside id="right">
+  <h3>Evidence ledger <small>(hash chain)</small></h3>
+  <div id="ticker"></div>
+  <div id="verifyrow"><button id="verify">Verify chain in this browser</button><button id="tamper">Tamper with one entry</button><button id="reset">Restore</button></div>
+  <div id="verifyout"></div>
+  <details id="about"><summary>What is this page?</summary><ul id="authority"></ul><ul id="limits"></ul></details>
+</aside>
+<footer id="controls">
+  <button id="play">&#9654;</button><input id="slider" type="range" min="0" max="0" value="0"><span id="stepno"></span>
+  <label>speed <select id="speed"><option value="2400">slow</option><option value="1500" selected>normal</option><option value="700">fast</option></select></label>
+</footer>
+<div id="flash"></div>
+<div id="final"></div>
+<script src="three.min.js"></script><script src="replay_data.js"></script><script src="app.js"></script>
+</body></html>

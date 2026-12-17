@@ -133,7 +133,13 @@ class BaseConfig:
         return asdict(self)
 
     def identity_dict(self) -> Dict[str, Any]:
-        return strip_runtime(self.to_dict())
+        d = strip_runtime(self.to_dict())
+        # Fields added after a run was started and left at their default do not change that run's identity (a V1 run stays resumable by V2 code).
+        for name in getattr(type(self), "OMIT_IF_DEFAULT", ()):
+            f = next(f for f in fields(self) if f.name == name)
+            if name in d and getattr(self, name) == f.default:
+                d.pop(name)
+        return d
 
     def identity_hash(self) -> str:
         return sha256_obj({"type": type(self).__name__, "cfg": self.identity_dict()})[:16]

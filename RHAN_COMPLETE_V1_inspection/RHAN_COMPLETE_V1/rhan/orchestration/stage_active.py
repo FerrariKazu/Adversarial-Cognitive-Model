@@ -41,6 +41,7 @@ from ..active_perception import (Budget, ClassConditionalObsModel, ConfidenceSto
                                  compare_policies, fit_trust_prior, run_episode, terminal_decision)
 from ..active_perception.types import EpisodeResult
 from ..belief.engine import DecisionConfig
+from ..controller.report import summarize_audit
 from ..controller import (ControllerPolicy, DeterministicController, GuardedController, HFCausalLMAdapter, Proposal, ProposalValidator, RuleBasedModel,
                           ScriptedModel, TextPromptController, build_controller_input, gate_power, noninferiority_gate)
 from ..core.errors import DependencyUnavailable, IntegrityError, LeakageError, ProvenanceError, StageBlocked
@@ -647,7 +648,7 @@ def _primary_model(cfg: ControllerConfig, notes: List[str]) -> Tuple[Any, str, O
             raise StageBlocked("model=local_lm needs local_model_path and a pinned local_model_revision (BLOCKERS B-010: no real open model has been exercised)")
         try:
             model = HFCausalLMAdapter(cfg.local_model_path, cfg.local_model_revision, device=cfg.local_device, dtype=cfg.local_dtype or None,
-                                      local_files_only=cfg.local_files_only)
+                                      local_files_only=cfg.local_files_only, enable_thinking=cfg.enable_thinking)
         except DependencyUnavailable as e:
             raise StageBlocked(f"a real open-weights model needs the optional 'transformers' dependency: {e}")
         return model, f"local_lm:{cfg.local_model_path}@{cfg.local_model_revision[:12]}", model.fingerprint()
@@ -694,7 +695,13 @@ def run_s8(ctx: StageContext) -> StageOutcome:
                 print(f"[S8 {model_label}] episode {len(made[kind])}/{len(st.eval_keys)}, {int(time.time() - t_start)} s elapsed; "
                       f"progress is also in {audit_path} (one line per controller decision)", flush=True)
             ranker = GreedyIGPolicy(st.obs, st.dep, st.icfg, 12, ctx.seed)
-            guard = GuardedController(None if kind == "deterministic" else TextPromptController(models[kind]), log=log if kind == "challenger" else None)
+            if kind == "deterministic":
+                primary_ctl = None
+            elif kind == "challenger":
+                primary_ctl = TextPromptController(models[kind], max_new_tokens=cfg.max_new_tokens, prompt_version=cfg.prompt_version)
+            else:                                                            # controls read the DATA block only; their prompt/token settings are fixed (V1) on purpose
+                primary_ctl = TextPromptController(models[kind])
+            guard = GuardedController(primary_ctl, log=log if kind == "challenger" else None)
             p = ControllerPolicy(guard, st.class_names, ranker=ranker, decision_cfg=st.dcfg, name=kind)
             made[kind].append(p)
             return p
@@ -761,6 +768,7 @@ def run_s8(ctx: StageContext) -> StageOutcome:
         "paired_challenger_minus_deterministic": {"spent": spend, "n_acq": n_acq}, "report": rep.to_dict(), "table": rep.table(),
         "fallback": {"decisions": len(hist), "fallback_used": fallbacks, "reasons": reasons},
         "audit_log": {"events": len(log), "chain_verified": audit_ok, "head": log.head},
+        "behaviour": summarize_audit(audit_path),            # what the challenger actually did: stop-proposal rate, ignored-ACCEPT rate, cut-off replies (D-050)
         "margins": {"margin_nll": cfg.margin_nll, "margin_acc": cfg.margin_acc, "margin_spend": cfg.margin_spend, "status": margins_status},
         "harness": harness, "safety": safety,
         "limits": ["equal BUDGET, not equal spend: a controller that stops earlier or later spends differently (see paired spend)",

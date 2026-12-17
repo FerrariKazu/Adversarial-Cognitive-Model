@@ -99,7 +99,7 @@ def build() -> dict:
 
     n["00_environment_preflight"] = [
         md("# 00 · Environment preflight", "",
-           "Checks that this machine can run RHAN COMPLETE v1 **before** any time is spent: Python and packages, the GPUs (an NCCL all-reduce and an fp16 matmul on the target",
+           "Checks that this machine can run RHAN COMPLETE v2 **before** any time is spent: Python and packages, the GPUs (an NCCL all-reduce and an fp16 matmul on the target",
            "machine, not just a device count), RAM, disk, the Kaggle output limit, the attached inputs, whether an earlier session's run is attached, the encoder pin and the data paths.", "",
            "It changes nothing except a small write probe in the working directory.  **Profile `smoke`** runs anywhere (CPU, minutes) and exercises the machinery end to end; it has no scientific weight.",
            "**Profile `kaggle`** is the real configuration: fill in the three values in the first cell."),

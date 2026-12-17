@@ -34,7 +34,7 @@ from ..evaluation.gates import GateStatus
 from ..storage.local import LocalStore
 from ..training.session import EXIT_DONE, EXIT_FAILED, EXIT_PAUSED, SessionManager
 from .configs import RunConfig
-from .context import STAGE_ORDER, RunLayout, StageStatus, to_jsonable
+from .context import ALL_STAGE_ORDER, STAGE_ORDER, RunLayout, StageStatus, to_jsonable
 from .export import build_export, verify_target
 from .preaudit import preaudit
 from .preflight import run_preflight
@@ -185,9 +185,9 @@ def _stage_selection(args: argparse.Namespace) -> Optional[List[str]]:
     ids = None
     if getattr(args, "stages", None) is not None:                                       # an EMPTY --stages is an error, not "everything"
         ids = [s.strip() for s in args.stages.split(",") if s.strip()]
-        bad = [s for s in ids if s not in STAGE_ORDER]
+        bad = [s for s in ids if s not in ALL_STAGE_ORDER]
         if bad or not ids:
-            raise ConfigError(f"unknown stage id(s) {bad or [args.stages]}; known: {list(STAGE_ORDER)}")
+            raise ConfigError(f"unknown stage id(s) {bad or [args.stages]}; known: {list(ALL_STAGE_ORDER)}")
     if getattr(args, "upto", None) and args.upto not in STAGE_ORDER:
         raise ConfigError(f"--upto {args.upto!r} is not a stage; known: {list(STAGE_ORDER)}")
     if ids and getattr(args, "upto", None):
@@ -314,7 +314,7 @@ def _common(p: argparse.ArgumentParser, config: bool = True) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="rhan", description="RHAN COMPLETE v1 orchestrator (see the module docstring for exit codes)")
+    ap = argparse.ArgumentParser(prog="rhan", description="RHAN COMPLETE v2 orchestrator (see the module docstring for exit codes)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("preflight", help="check the environment before a run"); _common(p)

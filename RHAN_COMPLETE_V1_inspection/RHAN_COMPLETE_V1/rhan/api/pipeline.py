@@ -19,6 +19,8 @@ on the machine that holds the weights); ``observe`` takes the resulting vector. 
 """
 from __future__ import annotations
 
+import dataclasses
+
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -176,6 +178,7 @@ class RHANSystem:
         self.controller_factory, self.planner, self.fingerprint_, self.limitations, self.seed = controller_factory, planner, fingerprint, list(limitations), seed
         self.annotator = None if world is None else WorldModelAnnotator(world, self.head_logits, history=world_history)
         self.input_dim = int(head.cfg.in_dim) if hasattr(head.cfg, "in_dim") else None
+        self.open_set = None            # optional rhan.reliability.openset.OpenSetDetector (D-060); None = V1 behaviour, decisions bit-identical
 
     # ------------------------------------------------------------------ construction
     @classmethod
@@ -239,6 +242,15 @@ class RHANSystem:
                    fingerprint=fp, limitations=limits, seed=int(run.get("seed", 0) if seed is None else seed))
 
     # ------------------------------------------------------------------ helpers
+    def attach_open_set(self, detector: Any) -> "RHANSystem":
+        """Attach an open-set detector (an ``OpenSetDetector`` or the directory S10 saved it in, ``<run>/S10_open_set/detector``).  From then on every ``Session`` records a
+        per-view verdict and ``decide()`` turns a standing conclusion into ABSTAIN when the part looks unfamiliar.  ``None`` detaches it (V1 behaviour)."""
+        if detector is not None and not hasattr(detector, "verdicts"):
+            from ..reliability.openset import OpenSetDetector
+            detector = OpenSetDetector.load(detector)
+        self.open_set = detector
+        return self
+
     def head_logits(self, x: np.ndarray) -> np.ndarray:
         return self.head.logits_np(np.asarray(x, np.float32))
 
@@ -284,6 +296,9 @@ class Session:
         self.proposals: List[Dict[str, Any]] = []           # INFERRED audit
         self.forecasts: List[Dict[str, Any]] = []           # PREDICTED audit
         self._policy: Optional[ControllerPolicy] = None
+        self.open_set_audit: List[Dict[str, Any]] = []      # INFERRED audit of per-view open-set verdicts (never evidence, never in the ledger)
+        self.step_log: List[Dict[str, Any]] = []            # what the replay recorder needs per acquisition (camera geometry, cost, running spend); audit only
+        self.candidate_log: List[Dict[str, Any]] = []       # the candidates offered at each plan() call and the proposal made (INFERRED audit only)
 
     # ------------------------------------------------------------------ evidence
     def observe(self, features: np.ndarray, *, frame_id: int, camera: Optional[CameraView] = None, image_id: Optional[str] = None, visibility: float = 1.0,
@@ -308,9 +323,15 @@ class Session:
         rec = self.system.factory.make(logits[0], self.id, int(frame_id), iid, camera=camera, visibility=vis, quality=q, box=box, **desc).canonical()
         self._feat[rec.meta.image_sha256] = x
         self.snapshot = self.engine.add_evidence(rec, image_bytes=image_bytes, budget_remaining=int(budget_remaining))
+        if self.system.open_set is not None:
+            v = self.system.open_set.verdicts(x[None], logits)[0]
+            self.open_set_audit.append({"frame_id": int(frame_id), "state": v.state, "score": v.score, "fired": list(v.fired)})
         pose = camera_pose_features(camera).astype(np.float32) if camera is not None else np.zeros(7, np.float32)
         self._acq.append(_Acquired(x, pose, vis, q, int(frame_id), int(cid)))
         self.spent += float(cost)
+        self.step_log.append({"k": len(self._acq) - 1, "frame_id": int(frame_id), "cid": int(cid), "cost": float(cost), "spent": float(self.spent), "visibility": vis, "quality": q,
+                              "camera": None if camera is None else {"center": [float(v) for v in camera.center()], "axis": [float(v) for v in camera.axis()]},
+                              "snapshot_index": int(self.snapshot.index)})
         return self.snapshot
 
     def observe_image(self, image: Any, perceiver: Perceiver, *, frame_id: int, camera: Optional[CameraView] = None, **kw: Any) -> BeliefSnapshot:
@@ -338,8 +359,25 @@ class Session:
     def decide(self) -> SessionDecision:
         s = self._need_evidence()
         names = self.system.classes.names
-        return SessionDecision(s.decision, None if s.accepted_class is None else names[s.accepted_class], names[s.top_class], float(s.p_top), float(s.n_eff),
-                               float(s.log_margin), tuple(s.decision_reasons), s.reliability.value, tuple(s.evidence_ids), s.ledger_head, s.belief_hash)
+        d = SessionDecision(s.decision, None if s.accepted_class is None else names[s.accepted_class], names[s.top_class], float(s.p_top), float(s.n_eff),
+                            float(s.log_margin), tuple(s.decision_reasons), s.reliability.value, tuple(s.evidence_ids), s.ledger_head, s.belief_hash)
+        return self._apply_open_set(d)
+
+    def open_set_unfamiliar(self) -> bool:
+        """Sequence-level open-set verdict: True when at least ``seq_fraction`` of the views so far were flagged UNFAMILIAR (False when no detector is attached)."""
+        det = self.system.open_set
+        if det is None or not self.open_set_audit:
+            return False
+        return (sum(a["state"] == "UNFAMILIAR" for a in self.open_set_audit) / len(self.open_set_audit)) >= det.seq_fraction
+
+    def _apply_open_set(self, d: SessionDecision) -> SessionDecision:
+        """A conclusion that stands (ACCEPT/RETAIN/REVISE) becomes ABSTAIN with reason ``unfamiliar_part`` when the open-set check says the part is not a known one.
+        Decisions that already withhold (REQUEST_EVIDENCE, ABSTAIN) are left as they are; the belief, ledger and evidence ids are untouched."""
+        if not self.open_set_unfamiliar() or d.decision not in (Decision.ACCEPT, Decision.RETAIN, Decision.REVISE):
+            return d
+        n = sum(a["state"] == "UNFAMILIAR" for a in self.open_set_audit)
+        return dataclasses.replace(d, decision=Decision.ABSTAIN, accepted_class=None,
+                                   reasons=d.reasons + (f"unfamiliar_part: {n} of {len(self.open_set_audit)} views flagged by the open-set check",))
 
     def _engine_verdict(self) -> str:
         """What the W3 belief engine says NOW, in the two-valued form the controller's stop rule needs: a conclusion currently stands (ACCEPT,
@@ -410,6 +448,10 @@ class Session:
             res = PlanResult(act.kind, act.cid, Provenance.INFERRED, d.proposal.source, bool(d.fallback_used), d.proposal.rationale,
                              self._policy.inputs[-1].content_hash(), d.reason)
         self.proposals.append({"step": view.step, **res.to_dict()})
+        self.candidate_log.append({"step": view.step, "proposed": res.to_dict().get("cid"), "kind": res.kind,
+                                   "candidates": [{"cid": int(c.cid), "cost": float(c.cost), "frame_id": int(c.frame_id),
+                                                   "center": None if c.camera is None else [float(v) for v in c.camera.center()],
+                                                   "signals": {k: float(v) for k, v in (getattr(c, "signals", None) or {}).items()}} for c in view.candidates]})
         return res
 
     # ------------------------------------------------------------------ audit

@@ -1,6 +1,6 @@
 # Architecture
 
-RHAN COMPLETE v1 is a pipeline of ten resumable stages (S0–S9) that train and measure eight subsystems (W0–W7), and a small public API (`rhan.api`) that runs the trained system on a stream of
+RHAN COMPLETE v2 is a pipeline of ten resumable stages (S0–S9) that train and measure eight subsystems (W0–W7), and a small public API (`rhan.api`) that runs the trained system on a stream of
 views. This document says what each part is, what it may and may not do, and how the parts are tied together. What has *not* been demonstrated is in [`LIMITATIONS.md`](LIMITATIONS.md); the
 statistical decision rules are in [`SCIENTIFIC_GATES.md`](SCIENTIFIC_GATES.md).
 

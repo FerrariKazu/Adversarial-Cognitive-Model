@@ -396,4 +396,12 @@ def default_gate_specs() -> Dict[str, GateSpec]:
                     _c("selective_risk_at_target_coverage", "<=", "risk of ACCEPTed integrated decisions at the preregistered coverage")),
           invariants=("end_to_end_reproducible", "provenance_chain_complete", "stage1b_conformance"),
           requires=("B-001", "B-009"), comparison="all subsystems enabled, equal information and budget, sealed TEST partition"),
+        S("G11", "Open-set rejection of unseen parts (V2 extension, stage S10)", "reliability/open-set",
+          criteria=(_c("ood_accept_rate_combined", "<=", "share of held-out novel-category rows still ACCEPTED when the combined unfamiliarity rule is added to the V1 rule"),
+                    _c("ood_accept_reduction_vs_v1", ">=", "paired drop in novel-category acceptance relative to the V1 rule alone"),
+                    _c("id_coverage_loss_vs_v1", "<=", "paired loss of known-class coverage caused by the added rule"),
+                    _c("id_accepted_risk_combined", "<=", "accepted-and-wrong share among accepted known-class rows with the added rule")),
+          invariants=("threshold_selected_without_evaluation_novelty", "novel_categories_absent_from_class_space", "novel_sequences_absent_from_every_split",
+                      "scorers_fitted_on_train_reference_on_calib_only", "deterministic", "unfamiliar_verdict_never_evidence"),
+          comparison="same V1 acceptance rule with and without the added rule; sequence-clustered paired differences; novelty = held-out categories of the same dataset"),
     )}

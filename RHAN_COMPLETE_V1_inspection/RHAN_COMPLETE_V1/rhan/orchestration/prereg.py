@@ -68,3 +68,44 @@ def verify(run_dir: str | Path) -> Dict[str, Any]:
     cleaned = (pre / "frozen_specs.json").read_bytes()
     ok = sha256_bytes(cleaned) == sha256_bytes(json.dumps(json.loads(cleaned), indent=2, sort_keys=True).encode()) and bool(rec["sha256"])
     return {"ok": ok, **rec}
+
+
+def freeze_addendum(run_dir: str | Path, spec_file: str | Path, name: str, stages: Sequence[str], who: str = "operator") -> Dict[str, Any]:
+    """Pre-register thresholds for gates added AFTER a run's main freeze (V2 extension gates such as G11), as long as the stages that produce their metrics have not run.
+
+    The original ``frozen_specs.json`` and ``FROZEN.json`` are not touched.  A combined file ``frozen_specs_with_<name>.json`` (original gates + addendum gates) is written
+    for ``validate --specs``, together with ``ADDENDUM_<name>.json`` (sha256 of the addendum, time, the stages that must not have started).  Refused when one of ``stages``
+    has already started (the thresholds would not be pre-registered), when the main freeze is missing, or when the addendum was already frozen with a different file."""
+    layout = RunLayout(run_dir)
+    pre = layout.root / "prereg"
+    if not (pre / "FROZEN.json").exists():
+        raise ConfigError("freeze the main thresholds first (scripts/freeze_thresholds.py)")
+    started = [s_ for s_ in stages if layout.status(s_) != StageStatus.PENDING]
+    raw_bytes = Path(spec_file).read_bytes()
+    digest = sha256_bytes(raw_bytes)
+    mark = pre / f"ADDENDUM_{name}.json"
+    if mark.exists():
+        prev = json.loads(mark.read_text())
+        if prev["sha256"] != digest:
+            raise ConfigError(f"addendum {name!r} was frozen on {prev['frozen_at']} with a different file; refused")
+        return prev
+    if started:
+        raise ConfigError(f"stage(s) {started} have already run in this run: addendum thresholds frozen now would not be pre-registered. Use a new run directory.")
+    base = json.loads((pre / "frozen_specs.json").read_text())
+    add = _clean(json.loads(raw_bytes))
+    clash = sorted(set(base) & set(add))
+    if clash:
+        raise ConfigError(f"addendum redefines already frozen gate(s) {clash}")
+    merged = {**base, **add}
+    tmp = pre / "_check.json"
+    atomic_write_text(tmp, json.dumps(merged, sort_keys=True))
+    try:
+        specs = load_specs(tmp)
+    finally:
+        tmp.unlink(missing_ok=True)
+    atomic_write_text(pre / f"frozen_specs_with_{name}.json", json.dumps(merged, indent=2, sort_keys=True))
+    rec = {"sha256": digest, "source": Path(spec_file).name, "frozen_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"), "who": who,
+           "gates_frozen": sorted(g for g in add if specs[g].is_frozen), "stages_required_pending": list(stages), "pre_registered": True,
+           "note": "the original freeze is unchanged; validate with --specs <run>/prereg/frozen_specs_with_" + name + ".json"}
+    atomic_write_text(mark, json.dumps(rec, indent=2, sort_keys=True))
+    return rec

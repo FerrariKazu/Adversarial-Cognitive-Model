@@ -38,3 +38,8 @@ Update 2026-12-12 (B-010, see D-040): the G8 harness now has a spend criterion, 
 No real-system executor exists by design (`RealWorldExecutor` is a stub that raises). Before any claim about a real system: the user must choose the target system and approve a safety/ethics review, supply an executor implementing `ExecutorInterface`, enumerate the hypothesis space and prior with domain experts, and preregister the conclusion thresholds (`ConclusionRule` defaults are UNVALIDATED conventions). The out-of-space guard is conditional on the realised design (approximate under adaptive design).
 
 Update 2026-12-10: third run gave fallback rate 0.0 (valid proposals), so the format problem is closed; whether the model's proposals are GOOD is decided only by G8 with preregistered margins, still not run. The blocker stays open.
+
+## V2 items not built or not exercised (informational, not a numbered blocker)
+- Not built in V2.0: AnyUp upsampling (S11), looped world model / latent-planning baseline / play data (S12), encoder bench and own minimal JEPA (S13), thermal and scalar-sensor input adapters, dynamic scenes, lifelong refinement, hardening pass, pip library, remote (NVIDIA NIM) controller adapter, Colab+Hugging Face runner. Each needs real weights or hardware that this workspace lacks, or is sequenced after the Kaggle results are reviewed.
+- Not exercised: any real-weight model (LoopMap, AnyUp, DINOv3, small language models), a GPU, an RTX 4060 frame rate for the viewer.
+- G11 thresholds are proposed, not approved. G6, G9 and G10 cannot pass in this build regardless of numbers (B-006, B-011, B-001/B-009).

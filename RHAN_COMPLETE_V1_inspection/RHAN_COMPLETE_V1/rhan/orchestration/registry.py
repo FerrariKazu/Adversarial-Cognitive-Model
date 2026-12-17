@@ -41,6 +41,10 @@ def _req_s8(cfg) -> Tuple[str, ...]:
     return ("S0", "S1", "S2", "S4", "S5", "S7")
 
 
+def _req_s10(cfg) -> Tuple[str, ...]:
+    return tuple(dict.fromkeys(("S0", "S1", "S2", "S3")))
+
+
 def _req_s9(cfg) -> Tuple[str, ...]:
     return ("S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8")
 
@@ -82,4 +86,7 @@ STAGES: Dict[str, StageSpec] = {s.stage_id: s for s in (
               "rhan.orchestration.stage_active:run_s8"),
     StageSpec("S9", "Causal experimental engine and integrated system", "W7/api", ("G9", "G10"), _req_s9,
               "rhan.orchestration.stage_integrated:run_s9"),
+    # ---- V2 extension stages: not part of run_all; run with --stages S10 once their upstream stages are DONE
+    StageSpec("S10", "Open-set rejection of unseen parts (leave-class-out threshold, novel-category evaluation)", "W2/open-set", ("G11",), _req_s10,
+              "rhan.orchestration.stage_openset:run_s10"),
 )}

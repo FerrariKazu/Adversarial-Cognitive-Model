@@ -235,3 +235,27 @@ Each of these came from a test that exposed a silent failure mode; none changes 
 ## D-042 V1.4: G8 prints a progress line (2026-12-14)
 - Why: with a real language model S8 evaluates about 1,200 controller decisions per model and wrote nothing to the screen while it did (`JsonlLogger(echo=False)`), so a long Kaggle cell looked identical to a hung one and its log froze mid progress bar of the weight loading.
 - S8 now prints one line per 10 episodes (model label, episode count, seconds elapsed, path of the audit file). The audit file `<run>/evaluation/g8_<tag>/<model>/_work/controller_audit.jsonl` gains one line per decision, so `wc -l` on it shows progress from a Kaggle Console. No number, gate or output file changes.
+
+
+## D-050 V2: controller prompt contract, thinking switch, behaviour report (2026-12-14)
+- Why: the first real small-model G8 audit (Granite 4.2 3B, 305 episodes) showed 1,237 "observe" proposals and no "stop" except one truncation fallback; the v1 prompt never says when to stop, the reply limit of 160 tokens truncated one answer, and the audit did not record the belief decision, so ignored ACCEPTs could not be counted.
+- `SYSTEM_V2` states the decision contract (ACCEPT -> stop; otherwise observe the affordable candidate with the best gain per cost). `SYSTEM` (v1) is byte-frozen by a hash test. `prompt_version`, `max_new_tokens` and `enable_thinking` are config fields that are omitted from the run identity when at their defaults, so the identity hash of existing runs is unchanged (verified: 11b15c29bc4016d4).
+- Each controller audit note now carries the state it was shown (decision, n_eff, step, remaining budget, candidate count, top class); `scripts/controller_audit_report.py` and `controller_comparison.json["behaviour"]` report stop-proposal rate, ignored-ACCEPT rate, fallback rate, truncations, views per episode.
+- Not established: that prompt v2 makes any model pass G8. The spend criterion failed on v1 and more episodes cannot fix it; v2 is the experiment (Kaggle Cell 4 v4).
+
+## D-060 V2: open-set rejection of unseen parts (stage S10, gate G11) (2026-12-16)
+- Why: in the v4 development run about 75% of images of held-out categories were still ACCEPTED by the V1 rule (a closed-set head has no notion of "none of the above").
+- `rhan/reliability/openset.py`: Mahalanobis, cosine k-NN (to a TRAIN reference), max-logit and energy scorers, each on a normalised scale (x - median)/(q95 - median) of known CALIB rows (a percentile scale saturates at 1.0 and flags nothing; found and fixed). Feature scorers get a threshold by leave-class-out: pseudo-novel classes are held out inside TRAIN/CALIB, the threshold is the alpha-quantile of their combined score, median across folds. Logit scorers cannot use pseudo-novelty (the head already saw those classes) and use a known-CALIB false-alarm quantile instead.
+- `Session.decide()` turns ACCEPT/RETAIN/REVISE into ABSTAIN (`unfamiliar_part`) when enough views are flagged; belief, evidence and ledger are untouched, the controller can still stop, and an unfamiliar verdict can never become evidence. With no detector attached behaviour is bit-identical (tested).
+- Stage S10 is an EXTENSION stage: it is not part of `run_all`, `STAGE_ORDER` is unchanged. Extension stage configs enter the run identity only when configured.
+- Limits: tested on synthetic Gaussians and on the smoke fixture only; on the smoke fixture the leave-class-out threshold was costly (known coverage fell from 0.78 to 0.36), so the cost/benefit on CO3D is unknown until S10 runs. Novelty means held-out categories of the same dataset, not a defect or a part from another domain. G11 thresholds are proposed and unapproved.
+- `freeze_addendum` pre-registers extension-gate thresholds into an existing run until S10 starts (the original freeze is not touched; refused after S10 ran or when a different file was frozen before).
+
+## D-061 V2: replay recording, geometry backends and the static 3D viewer (2026-12-16)
+- A replay (`rhan-replay/1`) is a recording of one finished Session: per-view belief, decision, spend, camera geometry, candidate views offered, the ledger with the exact preimage of every hash. The recorder refuses a session whose preimages do not reproduce their hashes. The page (vendored three.js r149, MIT, classic script so it works by double-click) recomputes every SHA-256 in the browser and has a tamper button that breaks the chain visibly.
+- Geometry is decoration with a printed provenance (OBSERVED_GEOMETRY, RECONSTRUCTED, SYNTHETIC_PLACEHOLDER). It never enters the ledger or a belief. Surfaces are coloured by how many acquired views have actually covered them (frustum test), not by an invented confidence.
+- Backends: none, synthetic placeholder, point-cloud arrays, PLY (ascii/binary LE), COLMAP text model (what LoopMap exports). Running LoopMap itself is NOT implemented here: its weights are gated and its Python API cannot be exercised offline; the supported hand-off is its COLMAP export.
+- Tested headless (Chromium): load from file://, SHA-256 known-answer, chain verify, tamper detected, restore. Not tested: a real GPU, a real LoopMap export, an RTX 4060 frame rate.
+
+## D-062 V2: plain-language explanation layer (2026-12-16)
+- `rhan/explain`: deterministic templates over the replay (no language model); each sentence is a recorded number. A language model for conversation can sit on top later; it adds no knowledge to RHAN.

@@ -22,6 +22,10 @@ All ten phases are complete as far as this workspace can take them. "Complete" m
 | 9 Kaggle | DONE+TESTED off Kaggle: session budget, sealed hand-over/restore (tested across directories), 12 generated notebooks (in-process executor and a real local Jupyter kernel); never run on Kaggle |
 | 10 docs/gates/manifest/verdict | DONE: README, INSTALLATION, ARCHITECTURE, RESEARCH_JUSTIFICATION, SCIENTIFIC_GATES, MODEL_CARD, LIMITATIONS, LICENSE_AND_DATA_RIGHTS (all mechanically checked), IMPLEMENTATION_MANIFEST with the readiness table, MANIFEST.sha256, lint cleanup, wheel build check |
 
+## V2.0 additions (2026-12-17)
+DONE+TESTED (synthetic/headless only): controller prompt v2 + behaviour report (D-050), open-set rejection S10/G11 (D-060), replay recorder + geometry backends + static 3D viewer (D-061), explanation layer (D-062).
+NOT in V2.0: see the V2 section of BLOCKERS.md. Overall: about 98% of the V1 build is done; the science is still open (G2, G4, G7, G8 spend, unseen-part detection, sealed test); V2 phases 4, 5, 9-14 remain.
+
 ## If you are resuming this work (next actions, in order)
 1. Read `docs/LIMITATIONS.md`, `BLOCKERS.md` and `IMPLEMENTATION_MANIFEST.md`. Nothing is TRAINED or SCIENTIFICALLY VALIDATED.
 2. Decisions only a person can make (listed in `BLOCKERS.md`): a code licence; the dataset's terms (B-004); the pinned encoder weights file and its SHA-256 (B-005); the Stage 1B interface specification (B-001, B-009); which language model, if any, to try as controller (B-010).

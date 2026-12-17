@@ -1,0 +1,15 @@
+{
+  "_status": "PROPOSED by the implementer on 2026-12-16 for the V2 extension gate G11; NOT yet approved by the project owner. Binding only when scripts/freeze_thresholds.py is run (as the main spec of a new run, or with --addendum on a run whose S10 has not started). Edit the numbers before freezing if you disagree: nothing here comes from a measured result.",
+  "_principle": "Same as gate_thresholds_v2.json: every criterion is judged on the CONSERVATIVE bound of its confidence interval. Numbers are what the criterion would have to mean to matter for an inspection system that must not accept parts it does not know.",
+  "G11": {
+    "derivation": "preregistered:gate_thresholds_v3_ext",
+    "min_clusters": 100,
+    "thresholds": {
+      "ood_accept_rate_combined": 0.3,
+      "ood_accept_reduction_vs_v1": 0.3,
+      "id_coverage_loss_vs_v1": 0.25,
+      "id_accepted_risk_combined": 0.1
+    },
+    "rationale": "at most 30% of novel-category rows may still be accepted (the V1 rule let through about 75% in the v4 development run); the added rule must cut novel acceptance by at least 30 points relative to V1, cost at most 25 points of known-class coverage, and leave accepted known rows wrong at most 10% of the time"
+  }
+}

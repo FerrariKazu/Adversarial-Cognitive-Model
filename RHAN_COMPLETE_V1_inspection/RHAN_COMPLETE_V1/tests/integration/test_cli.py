@@ -278,8 +278,8 @@ def test_validate_audits_the_run_and_writes_one_report_per_gate(smoke_copy, caps
     payload = json.loads(out)
     gates = RunLayout(smoke_copy.dir).gates_dir
     assert code == 0 and payload["audit"]["ok"] and payload["violated"] == []
-    assert set(payload["gates"]) == {f"G{i}" for i in range(11)} and payload["gates"]["G10"] == "BLOCKED" and payload["gates"]["G0"] == "PASS"
-    assert {p.name for p in gates.glob("G*.json")} == {f"G{i}.json" for i in range(11)} and (gates / "SUMMARY.json").exists() and (gates / "GATES.md").exists()
+    assert set(payload["gates"]) == {f"G{i}" for i in range(12)} and payload["gates"]["G10"] == "BLOCKED" and payload["gates"]["G11"] == "BLOCKED" and payload["gates"]["G0"] == "PASS"
+    assert {p.name for p in gates.glob("G*.json")} == {f"G{i}.json" for i in range(12)} and (gates / "SUMMARY.json").exists() and (gates / "GATES.md").exists()
     assert all(read_json(p)["report"]["counts_as_evidence"] is False for p in gates.glob("G*.json")), "a smoke run can never produce evidence"
     code, out, _ = cli(capsys, "validate", "--run-dir", smoke_copy.dir)
     assert "run audit: OK" in out and "counts_as_evidence = False" in out and "BLOCKED" in out

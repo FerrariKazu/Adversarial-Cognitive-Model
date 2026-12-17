@@ -288,10 +288,18 @@ class ControllerConfig(BaseConfig):                    # S8
     local_device: str = "cpu"                          # cpu | cuda | cuda:0 ...
     local_dtype: str = ""                              # "" (library default) | float16 | bfloat16 | float32
     local_files_only: bool = True                      # False lets transformers download the pinned revision (Kaggle with Internet on)
+    OMIT_IF_DEFAULT = ("prompt_version", "enable_thinking", "max_new_tokens")          # V1 runs keep their identity (D-050)
+    prompt_version: str = "v1"                         # v1 = the recorded V1 prompt (Granite never stopped); v2 states the stop contract (D-050)
+    enable_thinking: Optional[bool] = None             # None = do not pass the switch; False = non-thinking mode for models whose chat template has one (e.g. Nanbeige)
+    max_new_tokens: int = 160                          # generation cap per proposal; a reasoning model or a long rationale needs more (V1 had one truncated reply)
 
     def validate(self) -> None:
         if self.model not in ("rule_based", "scripted", "local_lm"):
             raise ConfigError("model must be rule_based | scripted | local_lm")
+        if self.prompt_version not in ("v1", "v2"):
+            raise ConfigError("prompt_version must be v1 | v2")
+        if self.max_new_tokens < 16:
+            raise ConfigError("max_new_tokens must be >= 16")
         if self.margin_spend < 0 or not (0.0 <= self.positive_control_rate < 1.0):
             raise ConfigError("margin_spend must be >= 0 and positive_control_rate in [0, 1)")
 
@@ -309,10 +317,13 @@ class IntegratedConfig(BaseConfig):                    # S9
 
 TRAIN_DICT_FIELDS = ("train", "mask_train", "encoder_train", "head_train", "ensemble_train")   # stage-config fields holding TrainConfig overrides
 
-STAGE_CONFIGS: Dict[str, Type[BaseConfig]] = {
+CORE_STAGE_CONFIGS: Dict[str, Type[BaseConfig]] = {
     "S0": DataConfig, "S1": SemanticConfig, "S2": ObjectsConfig, "S3": ReliabilityConfig, "S4": EvidenceConfig,
     "S5": WorldConfig, "S6": ActionWorldConfig, "S7": ActiveConfig, "S8": ControllerConfig, "S9": IntegratedConfig,
 }
+from .cfg_openset import OpenSetConfig  # noqa: E402  (extension stages live in their own config modules)
+EXT_STAGE_CONFIGS: Dict[str, Type[BaseConfig]] = {"S10": OpenSetConfig}
+STAGE_CONFIGS: Dict[str, Type[BaseConfig]] = {**CORE_STAGE_CONFIGS, **EXT_STAGE_CONFIGS}
 
 
 @dataclass(frozen=True)
@@ -349,7 +360,9 @@ class RunConfig(BaseConfig):
     def identity_dict(self) -> Dict[str, Any]:
         """The experiment, RESOLVED: every stage's full configuration (defaults filled in, runtime-only fields removed at any depth).  Two run configs that
         differ only in a data path, a GPU count, a session limit, a checkpoint interval, or in whether a default value is written out, are the same run."""
-        return {"name": self.name, "seed": self.seed, "stages": {sid: self.stage_config(sid).identity_dict() for sid in STAGE_CONFIGS}}
+        # extension stages count only when the run configures them: a V1 run config keeps its identity under V2 code
+        sids = [s for s in STAGE_CONFIGS if s in CORE_STAGE_CONFIGS or s in self.stages]
+        return {"name": self.name, "seed": self.seed, "stages": {sid: self.stage_config(sid).identity_dict() for sid in sids}}
 
     # ---------------------------------------------------------------------------------------------------- loading
     @staticmethod
