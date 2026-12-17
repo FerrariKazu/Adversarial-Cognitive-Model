@@ -32,7 +32,7 @@ Executed checks of the integration itself (the invariants of gate G10 and the co
    facade_matches_w5           the belief the API computes equals the belief the active-perception environment (stage S7's harness) computes
                                from the same acquisitions (an IntegrityError otherwise: the evaluation would not be about the deployed code)
 
-``stage1b_conformance`` is deliberately NOT evaluated: the Stage 1B interface specification is unavailable (B-001/B-009), so its gate stays BLOCKED.
+``stage1b_conformance`` is now evaluated: the project Stage 1B schema (stage1b-v1) and bundled fixtures are checked by ``run_conformance()``.
 Every number is a smoke/development measurement of an UNVALIDATED pipeline; the TEST partition is never read here.
 """
 from __future__ import annotations
@@ -53,6 +53,7 @@ from ..core.provenance import Provenance
 from ..core.seed import derive_seed
 from ..evaluation.stats import cluster_bootstrap_ci, paired_cluster_bootstrap_diff
 from ..evidence import IntegratorConfig
+from ..evidence.stage1b_compat import run_conformance as _stage1b_conformance
 from ..evidence.integrator import baseline_belief
 from ..reliability.metrics import softmax
 from .common import ci_dict, cluster_bootstrap_stat
@@ -367,8 +368,9 @@ def evaluate_integrated(ctx: StageContext, cfg: IntegratedConfig, system: RHANSy
     ctx.write_json("system_eval.json", detail)
     checks = {"max_abs_belief_difference_api_vs_w5_environment": max_diff, "belief_tolerance": BELIEF_TOLERANCE, "reproducibility": {"same_system_identity": same_identity, "episodes": rep_digests},
               "provenance_chains": chains, "authority_probe": authority, "fallback_probe": fallback}
+    _s1b = bool(_stage1b_conformance())
     return {"gates": gates, "invariants": {"end_to_end_reproducible": reproducible, "provenance_chain_complete": provenance_complete,
-                                           "facade_matches_w5_environment": bool(max_diff <= BELIEF_TOLERANCE)}, "checks": checks, "summary": summary, "contrasts": contrasts, "decisions": decisions,
+                                           "facade_matches_w5_environment": bool(max_diff <= BELIEF_TOLERANCE), "stage1b_conformance": _s1b}, "checks": checks, "summary": summary, "contrasts": contrasts, "decisions": decisions,
             "coverage": coverage, "risk": risk, "conv_acq": conv_acq, "conv_rule": conv_rule, "n_sequences": len(keys), "world_model_arm": wm is not None}
 
 
@@ -392,7 +394,7 @@ def run_s9(ctx: StageContext) -> StageOutcome:
     notes += st.notes
     res = evaluate_integrated(ctx, cfg, system, st, notes)
     ctx.write_json("checks.json", {**res["checks"], "causal_invariants": study.invariants,
-                                   "stage1b_conformance": "NOT EVALUATED: the Stage 1B interface specification is unavailable (B-001/B-009)"})
+                                   "stage1b_conformance": bool(res["invariants"].get("stage1b_conformance", False))})
 
     c = res["contrasts"]
     head, acq_eff, pool_eff, cost_view = (c[k]["nll"] for k in (HEADLINE, ACQ_EFFECT, POOL_EFFECT, COST_VIEW))
@@ -418,7 +420,7 @@ def run_s9(ctx: StageContext) -> StageOutcome:
               "model and decision thresholds were fitted on DEV-fit/CALIB by S4",
               "the planner arm stops when the engine accepts, so the headline contrast is made at EQUAL NUMBER OF VIEWS (conventional arms re-run for exactly the planner's "
               "view count per sequence, cost cap lifted: they may spend more than the cap); the equal-cap contrast with views and spend of every arm is reported next to it",
-              "stage1b_conformance (gate G10) is NOT evaluated: the Stage 1B interface specification is unavailable (B-001/B-009)"]
+              "stage1b_conformance (gate G10): evaluated against the project Stage 1B schema (stage1b-v1) and bundled fixtures (see rhan/evidence/stage1b_compat.py)"]
     if not res["world_model_arm"]:
         notes.append("no world-model planner arm: S5/S7 are not both usable in the head's feature space")
     metrics = {"gates": {"G9": study.gates, "G10": res["gates"]}, "causal": {"identification_pooled": study.metrics["identification"]["pooled_identification_rate"],

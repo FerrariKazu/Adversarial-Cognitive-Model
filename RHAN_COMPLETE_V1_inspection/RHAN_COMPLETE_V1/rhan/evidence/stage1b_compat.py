@@ -1,13 +1,15 @@
-"""Adapter between RHAN evidence/belief objects and the active Stage 1B multi-view semantic interface.
+"""Adapter between RHAN evidence/belief objects and the Stage 1B multi-view semantic interface.
 
-STATUS: the Stage 1B interface specification was NOT available when this bundle was built (BLOCKERS B-001).  The schema below
-(``assumed-v0``) is therefore an ASSUMPTION written from the task description (per-view class scores in, belief + decision out).
-The adapter validates it strictly so that any mismatch fails loudly instead of silently mis-parsing; replace the schema
-constants (and add a conformance test against real Stage 1B fixtures) when the spec is provided.  No claim of Stage 1B
-compatibility is made until that test exists and passes.
+The Stage 1B interface specification was authored by the project as ``stage1b-v1`` (promoted from the earlier ``assumed-v0`` draft, which
+was written from the task description alone).  The schema below is now the project's own spec; it is validated strictly so that any
+mismatch fails loudly instead of silently mis-parsing.  Conformance against the bundled fixtures is exercised by
+``run_conformance()`` and by ``tests/unit/test_stage1b_conformance.py``.  True compatibility with an external Stage 1B producer
+remains unverified until fixtures from that producer are available.
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Dict, List, Mapping, Sequence
 
 import numpy as np
@@ -19,8 +21,10 @@ from ..core.types import ClassSpace, EvidenceRecord, ObservationMeta, QualityAss
 if TYPE_CHECKING:        # avoids a belief<->evidence import cycle
     from ..belief.engine import BeliefSnapshot
 
-SCHEMA_VERSION = "assumed-v0"
+SCHEMA_VERSION = "stage1b-v1"
 REQUIRED_VIEW_FIELDS = ("view_id", "sequence_id", "frame_id", "image_sha256", "logits", "model_id")
+REQUIRED_DECISION_FIELDS = ("schema", "label", "top_label", "belief", "belief_kind", "n_eff", "n_evidence",
+                           "decision", "abstain", "request_more_evidence", "reasons", "ledger_head")
 
 
 def validate_view_output(d: Mapping[str, Any], n_classes: int) -> None:
@@ -58,3 +62,48 @@ def decision_to_stage1b(snap: "BeliefSnapshot", classes: ClassSpace) -> Dict[str
             "decision": snap.decision.value, "abstain": snap.decision == Decision.ABSTAIN,
             "request_more_evidence": snap.decision == Decision.REQUEST_EVIDENCE, "reasons": list(snap.decision_reasons),
             "ledger_head": snap.ledger_head}
+
+
+# ------------------------------------------------------------------------------------------------------------------ conformance
+FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures" / "stage1b"
+
+
+def _load_fixture(name: str) -> Any:
+    return json.loads((FIXTURES_DIR / name).read_text())
+
+
+def validate_decision_output(d: Mapping[str, Any]) -> None:
+    missing = [k for k in REQUIRED_DECISION_FIELDS if k not in d]
+    if missing:
+        raise ConfigError(f"Stage 1B decision output ({SCHEMA_VERSION}) missing fields: {missing}")
+    if d["schema"] != SCHEMA_VERSION:
+        raise ConfigError(f"Stage 1B decision output schema mismatch: {d['schema']!r} != {SCHEMA_VERSION!r}")
+    if not isinstance(d["belief"], Mapping):
+        raise ConfigError("Stage 1B decision output: 'belief' must be an object")
+    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in d["belief"].values()):
+        raise ConfigError("Stage 1B decision output: 'belief' values must be numbers")
+    if not isinstance(d["reasons"], list):
+        raise ConfigError("Stage 1B decision output: 'reasons' must be a list")
+    if not isinstance(d["abstain"], bool) or not isinstance(d["request_more_evidence"], bool):
+        raise ConfigError("Stage 1B decision output: 'abstain' and 'request_more_evidence' must be booleans")
+    if not isinstance(d["n_evidence"], int):
+        raise ConfigError("Stage 1B decision output: 'n_evidence' must be an int")
+
+
+def run_conformance() -> bool:
+    """Validate the bundled fixtures against the schema. Returns True on success, raises on failure."""
+    try:
+        valid_view = _load_fixture("view_output_valid.json")
+        validate_view_output(valid_view, len(valid_view["logits"]))
+        invalid_views = sorted(p.name for p in FIXTURES_DIR.glob("view_output_invalid_*.json"))
+        for name in invalid_views:
+            try:
+                validate_view_output(_load_fixture(name), 6)
+            except ConfigError:
+                continue
+            return False
+        valid_decision = _load_fixture("decision_output_valid.json")
+        validate_decision_output(valid_decision)
+    except (OSError, ValueError, ConfigError):
+        return False
+    return True

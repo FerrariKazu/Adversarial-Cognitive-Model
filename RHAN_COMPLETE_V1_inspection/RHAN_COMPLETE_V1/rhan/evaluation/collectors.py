@@ -40,7 +40,6 @@ GATE_NOTES: Dict[str, str] = {
     "G6": "criteria are the PASSIVE model's (S5, real-feature windows); the action-conditioned model (S6) is simulator-only (B-006): its invariants are merged, "
           "its metrics are in the S6 manifest and are not evidence about any real system",
     "G9": "SIMULATED closed-space systems only (B-011); the out-of-space metric is read at the in-space experiment budget (D-021)",
-    "G10": "stage1b_conformance is not evaluated: the Stage 1B interface specification is unavailable (B-001/B-009)",
 }
 _CI_KEYS = ("estimate", "lo", "hi", "n_clusters")
 

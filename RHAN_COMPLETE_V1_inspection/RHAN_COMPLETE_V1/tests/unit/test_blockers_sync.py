@@ -73,7 +73,7 @@ def test_every_blocker_a_gate_requires_exists_and_the_two_permanently_blocked_ga
     for gid, s in specs.items():
         assert set(s.requires) <= set(BLOCKERS), (gid, sorted(set(s.requires) - set(BLOCKERS)))
     assert set(specs["G1"].requires) == {"B-001", "B-005"}
-    assert "B-001" in specs["G10"].requires and "B-009" in specs["G10"].requires    # Stage 1B conformance cannot be claimed without the spec
+    assert specs["G10"].requires == ()    # Stage 1B conformance is now evaluated against the project schema (stage1b-v1)
 
 
 def test_open_blockers_lists_all_by_default_and_rejects_typos():

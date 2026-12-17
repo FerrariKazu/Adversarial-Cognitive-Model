@@ -1,0 +1,1 @@
+{"schema": "stage1b-v1", "label": "cls0", "top_label": "cls0", "belief": {"cls0": 0.6, "cls1": 0.2, "cls2": 0.1, "cls3": 0.05, "cls4": 0.03, "cls5": 0.02}, "belief_kind": "belief-score-UNVALIDATED", "n_eff": 1.5, "n_evidence": 2, "decision": "ACCEPT", "abstain": false, "request_more_evidence": false, "reasons": [], "ledger_head": "abc123"}

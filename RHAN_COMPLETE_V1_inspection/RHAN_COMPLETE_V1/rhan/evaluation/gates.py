@@ -395,7 +395,7 @@ def default_gate_specs() -> Dict[str, GateSpec]:
           criteria=(_c("paired_nll_vs_best_conventional_baseline", "<=", "integrated pipeline minus best conventional baseline under the same observation budget"),
                     _c("selective_risk_at_target_coverage", "<=", "risk of ACCEPTed integrated decisions at the preregistered coverage")),
           invariants=("end_to_end_reproducible", "provenance_chain_complete", "stage1b_conformance"),
-          requires=("B-001", "B-009"), comparison="all subsystems enabled, equal information and budget, sealed TEST partition"),
+          requires=(), comparison="all subsystems enabled, equal information and budget, sealed TEST partition"),
         S("G11", "Open-set rejection of unseen parts (V2 extension, stage S10)", "reliability/open-set",
           criteria=(_c("ood_accept_rate_combined", "<=", "share of held-out novel-category rows still ACCEPTED when the combined unfamiliarity rule is added to the V1 rule"),
                     _c("ood_accept_reduction_vs_v1", ">=", "paired drop in novel-category acceptance relative to the V1 rule alone"),

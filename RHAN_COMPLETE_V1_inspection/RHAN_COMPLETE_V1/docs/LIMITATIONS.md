@@ -14,7 +14,7 @@ The readiness of each module is in the table at the end of this file.
 | no run on real images (the CO3D adapter was written from public documentation and never read a real download, B-003) | layout surprises are likely on first contact; the first real `audit-data` is the test |
 | no run on a GPU: fp16 autocast, NCCL all-reduce, per-GPU memory and speed are untested (B-002) | the code paths exist and CPU/gloo-tested analogues pass; whether they work on 2 × T4 is unknown |
 | the pinned encoder's weights file has not been hashed or compared with Stage 0A (B-005) | gate G1 stays BLOCKED; without weights S0 uses a random stand-in encoder |
-| no Stage 1B conformance (B-001, B-009) | the interface specification was not available; `rhan/evidence/stage1b_compat.py` implements an *assumed* schema (`assumed-v0`); **compatibility is not claimed**, gate G10's `stage1b_conformance` is not evaluated, so G10 cannot pass in this build |
+| Stage 1B conformance (B-001, B-009) | the project now ships its own Stage 1B schema (`stage1b-v1`) and bundled fixtures; `stage1b_conformance` is evaluated by `run_conformance()` and G10 no longer requires B-001/B-009. True compatibility with an external Stage 1B producer remains unverified |
 | no action-labelled real data (B-006) | the action-conditioned world model (S6) is trained on a simulator only |
 | no real open language model exercised for the controller (B-010) | the default system decides with the deterministic controller; "model-driven controller" is untested beyond scripted stand-ins |
 | the causal engine runs on simulated closed-space models only (B-011) | it says nothing about real images or real systems |

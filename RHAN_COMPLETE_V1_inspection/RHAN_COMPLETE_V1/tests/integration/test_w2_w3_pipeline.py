@@ -147,7 +147,7 @@ def test_belief_engine_end_to_end_with_ledger_audit_and_history(world, tmp_path)
     rep = led.verify(anchor=led.anchor())
     assert rep.ok
     out = decision_to_stage1b(snaps[-1], d.classes)
-    assert out["belief_kind"].startswith("belief-score-UNVALIDATED") and out["schema"] == "assumed-v0"
+    assert out["belief_kind"].startswith("belief-score-UNVALIDATED") and out["schema"] == "stage1b-v1"
     assert abs(sum(out["belief"].values()) - 1.0) < 1e-9
 
 
