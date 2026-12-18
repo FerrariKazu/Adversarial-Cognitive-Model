@@ -8,23 +8,38 @@ version = "2.0.0"
 description = "RHAN COMPLETE v2: modular visual-intelligence research system"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6", "pillow>=9", "torch>=2.1"]
+# TODO: licence not chosen by the owner yet; do not set a licence field or classifier here.
 
 [project.optional-dependencies]
 encoders = ["timm>=1.0", "safetensors", "huggingface_hub>=0.23"]
-storage = ["huggingface_hub>=0.23"]
-kaggle = ["timm>=1.0", "safetensors>=0.4", "huggingface_hub>=0.23", "psutil>=5.9", "nbformat>=5"]
-dev = ["pytest>=7", "pyflakes>=3", "nbformat>=5", "nbclient>=0.9", "ipykernel>=6"]
-vlm = ["transformers>=4.40"]
 llm = ["transformers>=4.40", "accelerate>=0.30"]
+llm-gguf = ["llama-cpp-python"]
+anomaly = ["ADEval"]
+kaggle = ["psutil>=5.9", "nbformat>=5"]
+colab = ["psutil>=5.9", "nbformat>=5"]
+dev = ["pytest>=7", "pyflakes>=3", "nbformat>=5", "nbclient>=0.9", "ipykernel>=6"]
+research = []
+all = ["timm>=1.0", "safetensors", "huggingface_hub>=0.23", "transformers>=4.40", "accelerate>=0.30", "llama-cpp-python", "ADEval", "psutil>=5.9", "nbformat>=5", "pytest>=7", "pyflakes>=3", "nbclient>=0.9", "ipykernel>=6"]
 
 [project.scripts]
-rhan = "rhan.orchestration.cli:main"
+rhan = "rhan.cli_main:main"
 rhan-benchmark = "rhan.training.benchmark:main"
 
+[project.entry-points."rhan.encoders"]
+# built-ins registered through the same mechanism (installed distributions only)
+[project.entry-points."rhan.geometry"]
+[project.entry-points."rhan.controllers"]
+[project.entry-points."rhan.chat"]
+[project.entry-points."rhan.datasets"]
+[project.entry-points."rhan.checks"]
+loopmap = "rhan.geometry.checks:check_loopmap"
+
 [tool.setuptools.packages.find]
-# The top-level kaggle/ directory holds runnable entry points only and is deliberately NOT a package: a package named `kaggle` would shadow the real
-# `kaggle` API client that Kaggle images install.  The implementation lives in rhan.kaggle.
 include = ["rhan*"]
+
+[tool.setuptools.package-data]
+rhan = ["py.typed", "replay/viewer_assets/*"]
+"rhan.replay" = ["viewer_assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
