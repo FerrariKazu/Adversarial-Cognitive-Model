@@ -64,7 +64,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | command-line scripts | `scripts/` | 20 |
 | examples | `examples/` | 7 (plus a shared helper) |
 | Kaggle wrappers | `kaggle/` | 4 |
-| documents | `docs/` | 13 |
+| documents | `docs/` | 14 |
 | test files | `tests/unit/` | 28 |
 | test files | `tests/integration/` | 16 |
 | test files | `tests/invariants/` | 2 |
