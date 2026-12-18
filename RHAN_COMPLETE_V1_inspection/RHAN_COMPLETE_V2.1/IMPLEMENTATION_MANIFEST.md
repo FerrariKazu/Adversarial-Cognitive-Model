@@ -51,8 +51,9 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 34 | 8225 | 222 | orchestration: 23, training: 15 |
 | Kaggle | session budget, hand-over, notebook support | `rhan/kaggle` | 6 | 1279 | 55 | kaggle: 6 |
 | V2 replay + viewer | replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer | `rhan/replay`, `rhan/geometry` | 7 | 756 | 20 | replay: 2, geometry: 1 |
+| V2 diagnostics | plugin registry, doctor, environment checks | `rhan/diagnostics` | 2 | 270 | 5 | diagnostics: 0 |
 | V2 explanation | deterministic plain-language account of a replay | `rhan/explain` | 2 | 71 | 2 | explain: 1 |
-| **total** | | | **165** | **23236** | **755** | |
+| **total** | | | **167** | **23506** | **760** | |
 
 ## Other deliverables (counted)
 
@@ -60,10 +61,10 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 |---|---|---|
 | notebooks | `notebooks/` | 12 |
 | YAML configs | `configs/` | 20 |
-| command-line scripts | `scripts/` | 19 |
+| command-line scripts | `scripts/` | 20 |
 | examples | `examples/` | 7 (plus a shared helper) |
 | Kaggle wrappers | `kaggle/` | 4 |
-| documents | `docs/` | 11 |
+| documents | `docs/` | 13 |
 | test files | `tests/unit/` | 28 |
 | test files | `tests/integration/` | 16 |
 | test files | `tests/invariants/` | 2 |
