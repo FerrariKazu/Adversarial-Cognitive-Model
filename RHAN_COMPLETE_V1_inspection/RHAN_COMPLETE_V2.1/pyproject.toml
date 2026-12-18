@@ -30,4 +30,4 @@ include = ["rhan*"]
 testpaths = ["tests"]
 pythonpath = [".", "tests"]
 addopts = "-q"
-markers = ["slow: slower tests", "gpu: requires CUDA"]
+markers = ["slow: slower tests", "gpu: requires CUDA", "gpu_weights: requires LoopMap weights"]

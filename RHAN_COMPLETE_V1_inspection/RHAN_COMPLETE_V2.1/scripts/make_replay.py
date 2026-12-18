@@ -12,6 +12,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rhan.api.replay import drive                               # noqa: E402
 from rhan.orchestration.evaluate import dev_replay              # noqa: E402
 from rhan.replay import (ColmapBackend, NullBackend, PlyBackend, SyntheticBackend, build_replay, export_viewer)   # noqa: E402
+try:
+    from rhan.geometry import LoopMapBackend  # noqa: E402
+except Exception:  # noqa: BLE001
+    LoopMapBackend = None  # noqa: N816
 
 
 def backend(spec: str):
@@ -23,6 +27,14 @@ def backend(spec: str):
         return PlyBackend(spec[4:])
     if spec.startswith("colmap:"):
         return ColmapBackend(spec[7:])
+    if spec.startswith("loopmap:"):
+        if LoopMapBackend is None:
+            raise SystemExit("loopmap backend unavailable: install loopmap")
+        return LoopMapBackend(image_dir=spec[8:])
+    if spec == "loopmap":
+        if LoopMapBackend is None:
+            raise SystemExit("loopmap backend unavailable: install loopmap")
+        raise SystemExit("--geometry loopmap requires a folder: use loopmap:DIR")
     raise SystemExit(f"unknown --geometry {spec!r}")
 
 

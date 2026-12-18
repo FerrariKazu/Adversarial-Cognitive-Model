@@ -43,6 +43,7 @@ class GeometryLayer:
     provenance: str
     backend: str
     note: str = ""
+    license_tag: str = ""
 
     def __post_init__(self):
         p = np.asarray(self.points)
@@ -59,7 +60,7 @@ class GeometryLayer:
             return self
         idx = np.sort(np.random.default_rng(seed).choice(n, max_points, replace=False))
         return GeometryLayer(np.asarray(self.points)[idx], None if self.colors is None else np.asarray(self.colors)[idx], self.label, self.provenance, self.backend,
-                             (self.note + " " if self.note else "") + f"(downsampled {n} -> {max_points})")
+                             (self.note + " " if self.note else "") + f"(downsampled {n} -> {max_points})", self.license_tag)
 
 
 class GeometryBackend(Protocol):
@@ -212,4 +213,4 @@ def recenter(layer: GeometryLayer, target_radius: float = 0.4):
     c = np.median(p, 0)
     r = float(np.quantile(np.linalg.norm(p - c, axis=1), 0.95)) or 1.0
     k = target_radius / r
-    return GeometryLayer(((p - c) * k).astype(np.float32), layer.colors, layer.label, layer.provenance, layer.backend, layer.note), c, k
+    return GeometryLayer(((p - c) * k).astype(np.float32), layer.colors, layer.label, layer.provenance, layer.backend, layer.note, layer.license_tag), c, k

@@ -42,7 +42,7 @@ PACKAGES = [
     ("facade", "RHANSystem / Session / drive / dev replay", ["api"]),
     ("pipeline", "stages S0-S9, runner, CLI, preflight, export, trainers", ["orchestration", "training"]),
     ("Kaggle", "session budget, hand-over, notebook support", ["kaggle"]),
-    ("V2 replay + viewer", "replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model), static three.js viewer", ["replay"]),
+    ("V2 replay + viewer", "replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer", ["replay", "geometry"]),
     ("V2 explanation", "deterministic plain-language account of a replay", ["explain"]),
 ]
 

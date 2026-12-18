@@ -36,8 +36,8 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 
 | subsystem | what | packages | files | lines | public names | test files importing it |
 |---|---|---|---|---|---|---|
-| foundation | types, hashing, config, seeds, logging, hash-chained evidence ledger | `rhan/core`, `rhan/ledger` | 12 | 1313 | 64 | core: 38, ledger: 12 |
-| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets` | 20 | 2203 | 64 | storage: 7, encoders: 4, datasets: 11 |
+| foundation | types, hashing, config, seeds, logging, hash-chained evidence ledger | `rhan/core`, `rhan/ledger` | 12 | 1313 | 64 | core: 39, ledger: 12 |
+| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets` | 20 | 2206 | 64 | storage: 7, encoders: 4, datasets: 11 |
 | S1 semantic head | per-view semantic head and probe (Stage-1B-style logits) | `rhan/perception` | 3 | 182 | 6 | perception: 5 |
 | W1 objects | masks, pooling, slots, tracking, object encoder | `rhan/objects` | 9 | 901 | 40 | objects: 5 |
 | W2 reliability | calibration, ensembles, error predictor, shift, selective risk, certificates | `rhan/reliability` | 12 | 1371 | 55 | reliability: 6 |
@@ -50,9 +50,9 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | facade | RHANSystem / Session / drive / dev replay | `rhan/api` | 4 | 725 | 14 | api: 2 |
 | pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 34 | 8225 | 222 | orchestration: 23, training: 15 |
 | Kaggle | session budget, hand-over, notebook support | `rhan/kaggle` | 6 | 1279 | 55 | kaggle: 6 |
-| V2 replay + viewer | replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model), static three.js viewer | `rhan/replay` | 4 | 406 | 14 | replay: 1 |
+| V2 replay + viewer | replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer | `rhan/replay`, `rhan/geometry` | 7 | 756 | 20 | replay: 2, geometry: 1 |
 | V2 explanation | deterministic plain-language account of a replay | `rhan/explain` | 2 | 71 | 2 | explain: 1 |
-| **total** | | | **162** | **22883** | **749** | |
+| **total** | | | **165** | **23236** | **755** | |
 
 ## Other deliverables (counted)
 
@@ -60,11 +60,11 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 |---|---|---|
 | notebooks | `notebooks/` | 12 |
 | YAML configs | `configs/` | 20 |
-| command-line scripts | `scripts/` | 18 |
+| command-line scripts | `scripts/` | 19 |
 | examples | `examples/` | 7 (plus a shared helper) |
 | Kaggle wrappers | `kaggle/` | 4 |
-| documents | `docs/` | 8 |
-| test files | `tests/unit/` | 27 |
+| documents | `docs/` | 11 |
+| test files | `tests/unit/` | 28 |
 | test files | `tests/integration/` | 16 |
 | test files | `tests/invariants/` | 2 |
 | test files | `tests/leakage/` | 1 |
