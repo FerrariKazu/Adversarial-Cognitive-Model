@@ -74,15 +74,15 @@ def _check_torch() -> Dict[str, Any]:
     except Exception:  # noqa: BLE001
         cuda = False
     detail += "; cuda=%s" % cuda
-    status = "ok" if True else "ok"
     if not cuda:
         status = "warn"
+    else:
+        status = "ok"
     free_mb = None
     if cuda:
         try:
-            prop = torch.cuda.get_device_properties(0)
-            used = torch.cuda.memory_allocated(0)
-            free_mb = (prop.total_memory - used) // (1024 * 1024)
+            free_bytes, total_bytes = torch.cuda.mem_get_info()
+            free_mb = free_bytes // (1024 * 1024)
             detail += "; free_vram_mb=%d" % free_mb
         except Exception:  # noqa: BLE001
             pass
@@ -137,7 +137,7 @@ def _check_network() -> Dict[str, Any]:
 
 CORE_CHECKS: List[Callable[[], Dict[str, Any]]] = [
     _check_python, _check_os, _check_numpy, _check_torch, _check_disk,
-    _check_writable_cache, _check_hf_token, _check_network,
+    _check_writable_cache, _check_hf_token,
 ]
 
 
@@ -146,31 +146,29 @@ def _self_check() -> Dict[str, Any]:
     name = "self_check"
     try:
         from rhan.orchestration.configs import RunConfig
-        from rhan.orchestration.context import RunLayout
         from rhan.orchestration.runner import PipelineRunner
         import tempfile
-        d = Path(tempfile.mkdtemp()) / "rhan_self_check"
-        d.mkdir(parents=True, exist_ok=True)
-        cfg = RunConfig()
-        # force smoke scope (default already smoke)
-        runner = PipelineRunner(d, cfg, verbose=False)
-        res = runner.run_stages(["S0"], force=True)
-        ok = all(getattr(r, "status", None) is not None and str(getattr(r, "status", "")).upper() in ("DONE", "StageStatus.DONE") or
-                 getattr(r, "exit_code", 0) == 0 for r in res)
-        # simpler: check exit codes
-        ok = all(getattr(r, "exit_code", 1) == 0 for r in res)
-        if not ok:
-            msgs = "; ".join(str(getattr(r, "message", r)) for r in res)
-            return {"name": name, "status": "fail", "detail": msgs, "fix": "inspect the smoke run"}
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td) / "rhan_self_check"
+            d.mkdir(parents=True, exist_ok=True)
+            cfg = RunConfig()
+            runner = PipelineRunner(d, cfg, verbose=False)
+            res = runner.run_stages(["S0"], force=True)
+            ok = all(getattr(r, "exit_code", 1) == 0 for r in res)
+            if not ok:
+                msgs = "; ".join(str(getattr(r, "message", r)) for r in res)
+                return {"name": name, "status": "fail", "detail": msgs, "fix": "inspect the smoke run"}
         return {"name": name, "status": "ok", "detail": "synthetic S0 completed", "fix": "none"}
     except Exception as e:  # noqa: BLE001
         return {"name": name, "status": "fail", "detail": "self-check failed: %s" % e,
                 "fix": "run `rhan doctor` for details"}
 
 
-def collect_checks() -> List[Callable[[], Dict[str, Any]]]:
+def collect_checks(network: bool = False) -> List[Callable[[], Dict[str, Any]]]:
     """Collect core checks + plugin-registered checks."""
     fns: List[Callable[[], Dict[str, Any]]] = list(CORE_CHECKS)
+    if network:
+        fns = fns + [_check_network]
     try:
         from rhan.plugins import list_plugins, load_plugin
     except Exception:  # noqa: BLE001
@@ -202,9 +200,9 @@ def collect_checks() -> List[Callable[[], Dict[str, Any]]]:
     return fns
 
 
-def run_checks(self_check: bool = False) -> List[Dict[str, Any]]:
+def run_checks(self_check: bool = False, network: bool = False) -> List[Dict[str, Any]]:
     results: List[Dict[str, Any]] = []
-    for fn in collect_checks():
+    for fn in collect_checks(network=network):
         try:
             results.append(_norm(fn(), getattr(fn, "__name__", "check")))
         except Exception as e:  # noqa: BLE001
@@ -214,8 +212,8 @@ def run_checks(self_check: bool = False) -> List[Dict[str, Any]]:
     return results
 
 
-def run_doctor(self_check: bool = False) -> Dict[str, Any]:
-    checks = run_checks(self_check=self_check)
+def run_doctor(self_check: bool = False, network: bool = False) -> Dict[str, Any]:
+    checks = run_checks(self_check=self_check, network=network)
     failed = any(c.get("status") == "fail" for c in checks)
     payload = {
         "checks": checks,
@@ -248,7 +246,7 @@ def doctor_main(argv=None) -> int:
     ap.add_argument("--self-check", action="store_true", dest="self_check")
     ap.add_argument("--network", action="store_true")
     args = ap.parse_args(argv)
-    payload = run_doctor(self_check=args.self_check)
+    payload = run_doctor(self_check=args.self_check, network=args.network)
     if args.json:
         print(json.dumps(payload, indent=2, sort_keys=True))
     else:

@@ -4,10 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rhan"
-version = "2.0.0"
+dynamic = ["version"]
 description = "RHAN COMPLETE v2: modular visual-intelligence research system"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6", "pillow>=9", "torch>=2.1"]
+# scipy/torch pins: minimum versions supporting the operators used; torch CUDA build chosen by user.
 # TODO: licence not chosen by the owner yet; do not set a licence field or classifier here.
 
 [project.optional-dependencies]
@@ -19,7 +20,8 @@ kaggle = ["psutil>=5.9", "nbformat>=5"]
 colab = ["psutil>=5.9", "nbformat>=5"]
 dev = ["pytest>=7", "pyflakes>=3", "nbformat>=5", "nbclient>=0.9", "ipykernel>=6"]
 research = []
-all = ["timm>=1.0", "safetensors", "huggingface_hub>=0.23", "transformers>=4.40", "accelerate>=0.30", "llama-cpp-python", "ADEval", "psutil>=5.9", "nbformat>=5", "pytest>=7", "pyflakes>=3", "nbclient>=0.9", "ipykernel>=6"]
+all = ["timm>=1.0", "safetensors", "huggingface_hub>=0.23", "transformers>=4.40", "accelerate>=0.30", "ADEval", "psutil>=5.9", "nbformat>=5", "pytest>=7", "pyflakes>=3", "nbclient>=0.9", "ipykernel>=6"]
+# llama-cpp-python is intentionally NOT in 'all' (source build; install via 'llm-gguf' extra).
 
 [project.scripts]
 rhan = "rhan.cli_main:main"
@@ -37,9 +39,13 @@ loopmap = "rhan.geometry.checks:check_loopmap"
 [tool.setuptools.packages.find]
 include = ["rhan*"]
 
+[tool.setuptools.dynamic]
+version = {attr = "rhan.__version__"}
+
 [tool.setuptools.package-data]
 rhan = ["py.typed", "replay/viewer_assets/*"]
 "rhan.replay" = ["viewer_assets/*"]
+"rhan.evidence" = ["fixtures/stage1b/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

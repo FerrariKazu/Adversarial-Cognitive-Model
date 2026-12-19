@@ -1,0 +1,33 @@
+name: release-build
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: RHAN_COMPLETE_V1_inspection/RHAN_COMPLETE_V2.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check dist/*
+      - name: Check wheel clean
+        run: python scripts/check_wheel_clean.py dist/*.whl
+      - name: SHA256SUMS
+        run: |
+          cd dist
+          sha256sum * > SHA256SUMS
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhan-dist
+          path: RHAN_COMPLETE_V1_inspection/RHAN_COMPLETE_V2.1/dist/

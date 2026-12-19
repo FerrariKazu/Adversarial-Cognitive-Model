@@ -24,6 +24,13 @@ FORBIDDEN_SECRETS = (
 )
 MAX_FILE_BYTES = 5 * 1024 * 1024
 
+# Resources that must be present in a valid wheel/sdist.
+EXPECTED_RESOURCES = (
+    "rhan/py.typed",
+    "rhan/evidence/fixtures/stage1b/",
+    "rhan/replay/viewer_assets/",
+)
+
 
 def _names(path: Path):
     if path.suffix == ".whl" or path.suffix == ".zip":
@@ -41,7 +48,9 @@ def _names(path: Path):
 
 def check(path: Path) -> int:
     problems = []
-    for name, size in _names(path):
+    collected = list(_names(path))
+    names = [n for n, _ in collected]
+    for name, size in collected:
         low = name.lower()
         if any(low.endswith(s) for s in FORBIDDEN_SUFFIXES):
             problems.append(f"forbidden suffix: {name}")
@@ -52,6 +61,9 @@ def check(path: Path) -> int:
         for secret in FORBIDDEN_SECRETS:
             if secret in name:
                 problems.append(f"secret-like name: {name}")
+    for res in EXPECTED_RESOURCES:
+        if not any(n == res or n.startswith(res) for n in names):
+            problems.append(f"missing expected resource: {res}")
     if problems:
         print("FAIL: wheel/sdist is not clean:", file=sys.stderr)
         for p in problems:

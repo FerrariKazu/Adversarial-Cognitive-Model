@@ -48,7 +48,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _cmd_doctor(args: argparse.Namespace) -> int:
     from rhan.diagnostics.doctor import run_doctor, render_table
-    payload = run_doctor(self_check=getattr(args, "self_check", False))
+    payload = run_doctor(self_check=getattr(args, "self_check", False),
+                         network=getattr(args, "network", False))
     if getattr(args, "json", False):
         print(json.dumps(payload, indent=2, sort_keys=True))
     else:
@@ -79,7 +80,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = ap.parse_args(argv)
     try:
         return int(args.func(args))
-    except (Exception,) as e:
+    except KeyboardInterrupt as e:
+        print(f"INTERRUPTED: {e or 'keyboard interrupt'}", file=sys.stderr)
+        return 130
+    except Exception as e:
         # mirror cli.main handling for the common typed errors
         from rhan.core.errors import RHANError, ConfigError, StageBlocked, GateError
         if isinstance(e, (ConfigError, StageBlocked, GateError)):
@@ -88,9 +92,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if isinstance(e, RHANError):
             print(f"ERROR: {type(e).__name__}: {e}", file=sys.stderr)
             return 1
-        if isinstance(e, KeyboardInterrupt):
-            print(f"INTERRUPTED: {e or 'keyboard interrupt'}", file=sys.stderr)
-            return 130
         raise
 
 
