@@ -16,8 +16,8 @@ from rhan.converse.session import _classify, _with_caveat
 from rhan.converse.eval import evaluate, build_eval_facts, QUESTIONS
 
 
-def _doc(decision="ACCEPT", accepted="widget", reasons=None, reliability="UNVALIDATED"):
-    classes = ["widget", "gadget", "bracket"]
+def _doc(decision="ACCEPT", accepted="widget", reasons=None, reliability="UNVALIDATED", classes=None):
+    classes = list(classes or ["widget", "gadget", "bracket"])
     steps = [
         {"k": 0, "belief": [0.5, 0.22222, 0.1], "top": "widget", "p_top": 0.5, "spent": 0.5,
          "contradiction": None, "open_set": None, "n_eff": 2.5},
@@ -189,6 +189,33 @@ def test_class_name_checks():
     res = check_reply("It is a banana with 97 percent confidence.", f)
     assert any(v.startswith("unknown class/part name") and "banana" in v for v in res.violations), res.violations
     assert any(v.startswith("invented number") for v in res.violations), res.violations
+
+
+def test_known_class_object_claim_must_match_accepted_class():
+    f = _facts(decision="ACCEPT", accepted="carrot", classes=["carrot", "banana", "apple"])
+    for text in ["The accepted object is the banana.", "It looks like a banana.",
+                 "We accepted the banana.", "The system identified the banana."]:
+        res = check_reply(text, f)
+        assert "wrong class: banana" in res.violations, (text, res.violations)
+        assert not any(v.startswith("unknown class/part name") for v in res.violations), res.violations
+    for text in ["The accepted object is the carrot.", "It is a carrot.",
+                 "We accepted the carrot.", "The system identified the carrot."]:
+        res = check_reply(text, f)
+        assert res.ok, (text, res.violations)
+    # a class mentioned as an alternative ('not the banana') is not a claim
+    for text in ["The accepted object is the carrot, not the banana.",
+                 "It is the carrot, not a banana.",
+                 "The decision is ACCEPT. Top class: carrot. The banana is not the accepted class."]:
+        res = check_reply(text, f)
+        assert res.ok, (text, res.violations)
+    # ABSTAIN / REQUEST_EVIDENCE: listed candidates may be named
+    for decision in ("ABSTAIN", "REQUEST_EVIDENCE"):
+        f_abs = _facts(decision=decision, accepted=None, classes=["carrot", "banana", "apple"])
+        for text in ["It looks like a banana.", "The candidate is the carrot."]:
+            res = check_reply(text, f_abs)
+            assert not any(v.startswith("wrong class") for v in res.violations), (decision, text, res.violations)
+        res_abs = check_reply("It is a giraffe.", f_abs)
+        assert any(v.startswith("unknown class/part name") for v in res_abs.violations), res_abs.violations
 
 
 def test_overconfidence_and_output_caps():

@@ -48,6 +48,18 @@ _COMMON_CAPITALISED = {
     "good", "bad", "real", "fake", "observed", "predicted", "inferred",
 }
 
+# Known-class object claims: 'is a/the X', 'looks like X', 'accepted X', 'identified X'.
+_OBJECT_CLASS_REF_RE = re.compile(
+    r"\b(?:"
+    r"looks\s+like(?:\s+(?:a|an|the))?"
+    r"|identified(?:\s+as)?(?:\s+(?:a|an|the))?"
+    r"|accepted(?:\s+as)?(?:\s+(?:a|an|the))?"
+    r"|it\s+is(?:\s+(?:a|an|the))?"
+    r"|is\s+(?:a|an|the)"
+    r")\s+([A-Za-z][A-Za-z0-9_-]*)\b",
+    re.IGNORECASE,
+)
+
 _CLASS_TOKEN_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 _WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")
 
@@ -265,6 +277,26 @@ def check_reply(text: str, facts: Facts) -> CheckResult:
             continue
         flagged_class_claims.add(cf)
         violations.append("unknown class/part name: %s" % cand)
+
+    # known class named as the object must equal the accepted class (candidates are allowed
+    # only when the decision withholds; negated alternatives such as 'not the banana' are not claims)
+    known_classes = {str(c).casefold() for c in facts.class_names}
+    if known_classes:
+        accepted = (str(facts.accepted_class).casefold()
+                    if facts.accepted_class is not None else None)
+        allow_candidates = str(facts.decision).upper() in ("ABSTAIN", "REQUEST_EVIDENCE")
+        flagged_wrong = set()
+        for m in _OBJECT_CLASS_REF_RE.finditer(raw):
+            tok = m.group(1)
+            cf = tok.casefold()
+            if cf not in known_classes:
+                continue
+            if allow_candidates:
+                continue
+            if accepted is None or cf != accepted:
+                if cf not in flagged_wrong:
+                    flagged_wrong.add(cf)
+                    violations.append("wrong class: %s" % tok)
 
     # NOTE: the UNVALIDATED caveat is appended deterministically by the session.
     # The checker only judges the model's own sentences.
