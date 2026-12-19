@@ -16,43 +16,52 @@ sys.path.insert(0, str(ROOT))
 
 def _make_fake_loopmap(points=None):
     if points is None:
-        points = np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float32)
-    colors = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]], dtype=np.uint8)
+        points = np.array([[[[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]],
+                           [[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]],
+                          [[[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]],
+                           [[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]]], dtype=np.float32)
+    # points shape (V, H, W, 3)
+    V, H, W, _ = points.shape
+    colors = (np.arange(V * H * W * 3, dtype=np.uint8).reshape(V, H, W, 3))
 
     class Primary:
         def __init__(self):
             self.points = points
-            self.colors = colors
-            self.camera_to_world = [np.eye(4)]
-            self.intrinsics = [np.eye(3)]
-            self.depth = None
+            self.camera_to_world = [np.eye(4) for _ in range(V)]
+            self.intrinsics = [np.eye(3) for _ in range(V)]
+            self.depth = np.zeros((V, H, W), dtype=np.float32)
+
+        def to_numpy(self):
+            return self
 
     class Mapper:
         @classmethod
-        def from_pretrained(cls, hub_id, device="cuda", **kw):
+        def from_pretrained(cls, hub_id, device="cuda", accelerate="auto", memory_efficient="auto", **kw):
             m = cls()
             m.hub_id = hub_id
             m.device = device
+            m.accelerate = accelerate
+            m.memory_efficient = memory_efficient
             return m
 
         @classmethod
-        def from_checkpoint(cls, path, device="cuda", **kw):
+        def from_checkpoint(cls, path, device="cuda", accelerate="auto", memory_efficient="auto", **kw):
             m = cls()
             m.checkpoint = path
             m.device = device
             return m
 
-        def load_images(self, paths):
-            self.loaded = list(paths)
-            return self.loaded
-
-        def loop(self, images=None):
+        def loop(self, images, **kw):
             r = types.SimpleNamespace(primary=Primary())
-            r.loaded = getattr(self, "loaded", images)
             return r
+
+    def load_image_sequence(paths):
+        arr = np.zeros((len(paths), 3, 4, 4), dtype=np.float32)
+        return types.SimpleNamespace(images=arr, paths=list(paths))
 
     mod = types.ModuleType("loopmap")
     mod.LoopMapper = Mapper
+    mod.load_image_sequence = load_image_sequence
     mod.__version__ = "0.0.fake"
     return mod
 
@@ -75,7 +84,7 @@ def test_layer_conversion_provenance_licence(fake_loopmap, tmp_path):
         p = tmp_path / f"img{i}.png"
         Image.new("RGB", (10, 10)).save(p)
         imgs.append(p)
-    cfg = LoopMapConfig(max_frames=2, max_side=5)
+    cfg = LoopMapConfig(max_frames=2, max_side=5, device="cpu")
     backend = LoopMapBackend(images=imgs, config=cfg)
     layer = backend.layer()
     assert layer is not None
@@ -97,21 +106,14 @@ def test_frame_cap_passed_to_mapper(fake_loopmap, tmp_path, monkeypatch):
         imgs.append(p)
     captured = {}
     mod = fake_loopmap
-    orig_from = mod.LoopMapper.from_pretrained
+    orig_load = mod.load_image_sequence
 
-    def fp(hub_id, device="cuda", **kw):
-        m = orig_from(hub_id, device=device, **kw)
-        orig_load = m.load_images
+    def lis(paths):
+        captured["paths"] = list(paths)
+        return orig_load(paths)
 
-        def li(paths):
-            captured["paths"] = list(paths)
-            return orig_load(paths)
-
-        m.load_images = li
-        return m
-
-    mod.LoopMapper.from_pretrained = fp
-    cfg = LoopMapConfig(max_frames=3, max_side=100)
+    mod.load_image_sequence = lis
+    cfg = LoopMapConfig(max_frames=3, max_side=100, device="cpu")
     backend = LoopMapBackend(images=imgs, config=cfg)
     backend.layer()
     assert len(captured["paths"]) == 3
@@ -134,7 +136,7 @@ def test_missing_module_raises_typed_error(monkeypatch):
     from rhan.geometry.loopmap_backend import LoopMapBackend, LoopMapConfig, LoopMapUnavailable
     from rhan.core.errors import DependencyUnavailable
     from rhan.replay.geometry import GeometryError
-    backend = LoopMapBackend(images=[], config=LoopMapConfig())
+    backend = LoopMapBackend(images=[], config=LoopMapConfig(device="cpu"))
     with pytest.raises((LoopMapUnavailable, DependencyUnavailable, GeometryError)):
         backend.layer()
 
@@ -142,7 +144,7 @@ def test_missing_module_raises_typed_error(monkeypatch):
 def test_allow_placeholder_labels_synthetic(fake_loopmap):
     # force failure by no images
     from rhan.geometry.loopmap_backend import LoopMapBackend, LoopMapConfig
-    cfg = LoopMapConfig(allow_placeholder=True)
+    cfg = LoopMapConfig(allow_placeholder=True, device="cpu")
     backend = LoopMapBackend(images=[], config=cfg)
     layer = backend.layer()
     assert layer.provenance == "SYNTHETIC_PLACEHOLDER"
@@ -198,6 +200,85 @@ def test_check_loopmap_keys_and_no_secret(monkeypatch):
         assert "SECRET_SENTINEL_VALUE" not in dumped
     finally:
         del os.environ["HF_TOKEN"]
+
+
+def test_revision_must_be_full_40_hex(fake_loopmap, tmp_path):
+    from PIL import Image
+    from rhan.geometry.loopmap_backend import LoopMapBackend, LoopMapConfig, LoopMapError
+    p = tmp_path / "a.png"
+    Image.new("RGB", (4, 4)).save(p)
+    for bad in ("abc123", "Z" * 40, "a" * 39, "a" * 41):
+        backend = LoopMapBackend(images=[p], config=LoopMapConfig(device="cpu", revision=bad))
+        with pytest.raises((LoopMapError, ValueError)):
+            backend.layer()
+
+
+def test_no_typeerror_retry_when_mapper_raises(fake_loopmap, tmp_path, monkeypatch):
+    from PIL import Image
+    from rhan.geometry.loopmap_backend import LoopMapBackend, LoopMapConfig, LoopMapError
+    p = tmp_path / "a.png"
+    Image.new("RGB", (4, 4)).save(p)
+    calls = []
+
+    class BoomMapper:
+        @classmethod
+        def from_pretrained(cls, *a, **k):
+            calls.append((a, k))
+            raise TypeError("real construction bug")
+
+    monkeypatch.setattr(fake_loopmap, "LoopMapper", BoomMapper)
+    backend = LoopMapBackend(images=[p], config=LoopMapConfig(device="cpu"))
+    with pytest.raises(LoopMapError):
+        backend.layer()
+    # one call, no retry with fewer arguments
+    assert len(calls) == 1
+    assert "accelerate" in calls[0][1] and "memory_efficient" in calls[0][1]
+
+
+def test_resolved_revision_recorded_in_layer_note(fake_loopmap, tmp_path, monkeypatch):
+    from PIL import Image
+    from rhan.geometry.loopmap_backend import LoopMapBackend, LoopMapConfig
+    p = tmp_path / "a.png"
+    Image.new("RGB", (4, 4)).save(p)
+    rev = "b" * 40
+    snap = tmp_path / "snap"
+    snap.mkdir()
+    (snap / "model.safetensors").write_bytes(b"ckpt")
+    import huggingface_hub
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", lambda *a, **k: str(snap))
+    layer = LoopMapBackend(images=[p], config=LoopMapConfig(device="cpu", revision=rev)).layer()
+    assert rev in layer.note
+    layer2 = LoopMapBackend(images=[p], config=LoopMapConfig(device="cpu")).layer()
+    assert "UNPINNED" in layer2.note or "unpinned" in layer2.note.lower()
+
+
+def test_checkpoint_picked_by_name_not_first_safetensors(fake_loopmap, tmp_path, monkeypatch):
+    from PIL import Image
+    from rhan.geometry.loopmap_backend import LoopMapBackend, LoopMapConfig, LoopMapUnavailable
+    p = tmp_path / "a.png"
+    Image.new("RGB", (4, 4)).save(p)
+    snap = tmp_path / "snap"
+    snap.mkdir()
+    (snap / "other.safetensors").write_bytes(b"x")
+    selected = {}
+
+    class PickMapper:
+        @classmethod
+        def from_checkpoint(cls, path, **kw):
+            selected["path"] = path
+            raise LoopMapUnavailable("stop after selection")
+
+    monkeypatch.setattr(fake_loopmap, "LoopMapper", PickMapper)
+    monkeypatch.setattr("huggingface_hub.snapshot_download", lambda *a, **k: str(snap), raising=False)
+    backend = LoopMapBackend(images=[p], config=LoopMapConfig(device="cpu", revision="c" * 40))
+    with pytest.raises(LoopMapUnavailable):
+        backend.layer()
+    # model.safetensors is absent: must fail before loading any other *.safetensors
+    assert "path" not in selected
+    (snap / "model.safetensors").write_bytes(b"x")
+    with pytest.raises(LoopMapUnavailable):
+        backend.layer()
+    assert selected["path"].endswith("model.safetensors")
 
 
 def test_lazy_import_grep():

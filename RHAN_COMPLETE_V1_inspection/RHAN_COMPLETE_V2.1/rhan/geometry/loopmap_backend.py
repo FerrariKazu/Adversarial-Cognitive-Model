@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import logging
 import os
-import tempfile
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, List, Optional, Sequence
@@ -27,6 +27,11 @@ logger = logging.getLogger(__name__)
 
 LICENSE_TAG = "noncommercial-research"
 PLACEHOLDER_LABEL = "placeholder shape (loopmap unavailable)"
+
+MAX_POINTS_DEFAULT = 20000
+
+_HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
+CHECKPOINT_NAME = "model.safetensors"
 
 
 class LoopMapError(RHANError):
@@ -48,9 +53,11 @@ class LoopMapConfig:
     hub_id: str = "facebook/loopmap"
     revision: str = ""
     device: str = "cuda"
+    accelerate: str = "auto"
     memory_efficient: str = "auto"
     max_frames: int = 8
     max_side: int = 624
+    max_points: int = MAX_POINTS_DEFAULT
     allow_placeholder: bool = False
     target_radius: float = 0.4
     license_tag: str = LICENSE_TAG
@@ -83,44 +90,30 @@ def _check_cuda(torch, device):
         )
 
 
-def _resize_image(path, max_side):
-    """Best-effort resize; returns original path on any failure."""
-    try:
-        from PIL import Image
-        with Image.open(path) as im:
-            w, h = im.size
-            if max(w, h) <= max_side:
-                return str(path)
-            scale = max_side / max(w, h)
-            nw, nh = int(w * scale), int(h * scale)
-            out_dir = Path(tempfile.mkdtemp(prefix="loopmap_"))
-            out = out_dir / Path(path).name
-            im.convert("RGB").resize((nw, nh)).save(out)
-            return str(out)
-    except Exception:  # noqa: BLE001
-        return str(path)
-
-
 class LoopMapBackend:
     name = "loopmap"
 
     def __init__(self, images=None, config=None, *, checkpoint=None, hub_id="facebook/loopmap",
-                 revision="", device="cuda", memory_efficient="auto", max_frames=8, max_side=624,
+                 revision="", device="cuda", accelerate="auto", memory_efficient="auto",
+                 max_frames=8, max_side=624, max_points=MAX_POINTS_DEFAULT,
                  allow_placeholder=False, target_radius=0.4, image_dir=None, **kw):
         if isinstance(images, LoopMapConfig):
             config = images
             images = None
         if config is None:
             config = LoopMapConfig(checkpoint=checkpoint, hub_id=hub_id, revision=revision,
-                                  device=device, memory_efficient=memory_efficient,
+                                  device=device, accelerate=accelerate,
+                                  memory_efficient=memory_efficient,
                                   max_frames=max_frames, max_side=max_side,
-                                  allow_placeholder=allow_placeholder, target_radius=target_radius,
+                                  max_points=max_points, allow_placeholder=allow_placeholder,
+                                  target_radius=target_radius,
                                   **{k: v for k, v in kw.items() if k in LoopMapConfig.__dataclass_fields__})
         self.config = config
         if image_dir is not None and images is None:
             d = Path(image_dir)
             images = sorted([p for p in d.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".bmp", ".webp"}]) if d.is_dir() else []
         self.images = list(images) if images is not None else None
+        self._resolved_revision = self.config.revision or "UNPINNED"
 
     def _placeholder_layer(self):
         rng = np.random.default_rng(0)
@@ -134,99 +127,202 @@ class LoopMapBackend:
             raise LoopMapFailure("LoopMapBackend needs at least one input image")
         paths = [str(p) for p in self.images]
         paths = paths[: self.config.max_frames]
-        paths = [_resize_image(p, self.config.max_side) for p in paths]
         return paths
 
     def _load_mapper(self, loopmap):
         torch = _import_torch()
         _check_cuda(torch, self.config.device)
+        revision = self.config.revision or ""
+        if revision and not _HEX40.match(revision):
+            raise LoopMapError("revision must be a full 40-character hex commit hash, got %r" % revision)
         if self.config.checkpoint:
             ckpt = Path(self.config.checkpoint)
             if not ckpt.exists():
                 raise LoopMapUnavailable("checkpoint not found: %s" % ckpt)
-            return loopmap.LoopMapper.from_checkpoint(str(ckpt), device=self.config.device)
-        # hub mode
+            self._resolved_revision = revision or "UNPINNED"
+            try:
+                return loopmap.LoopMapper.from_checkpoint(
+                    str(ckpt), device=self.config.device,
+                    accelerate=self.config.accelerate,
+                    memory_efficient=self.config.memory_efficient)
+            except Exception as e:  # noqa: BLE001
+                raise LoopMapUnavailable("could not load LoopMap checkpoint %s: %s" % (ckpt, e)) from e
+        hub_id = self.config.hub_id
+        if revision:
+            try:
+                from huggingface_hub import snapshot_download
+            except Exception as e:  # noqa: BLE001
+                raise LoopMapUnavailable("huggingface_hub is required to resolve a revision: %s" % e) from e
+            try:
+                local = snapshot_download(hub_id, revision=revision)
+            except Exception as e:  # noqa: BLE001
+                raise LoopMapUnavailable("could not resolve %s at revision %s: %s" % (hub_id, revision, e)) from e
+            local_dir = Path(local)
+            ckpt = local_dir / CHECKPOINT_NAME
+            if not ckpt.is_file():
+                raise LoopMapUnavailable("checkpoint %s not found in snapshot %s" % (CHECKPOINT_NAME, local_dir))
+            self._resolved_revision = revision
+            try:
+                return loopmap.LoopMapper.from_checkpoint(
+                    str(ckpt), device=self.config.device,
+                    accelerate=self.config.accelerate,
+                    memory_efficient=self.config.memory_efficient)
+            except Exception as e:  # noqa: BLE001
+                raise LoopMapUnavailable("could not load LoopMap checkpoint %s: %s" % (ckpt, e)) from e
+        # No revision given: unpinned load.  Record that fact in the layer metadata.
+        self._resolved_revision = "UNPINNED"
         try:
-            return loopmap.LoopMapper.from_pretrained(self.config.hub_id, device=self.config.device)
+            return loopmap.LoopMapper.from_pretrained(
+                hub_id, device=self.config.device,
+                accelerate=self.config.accelerate,
+                memory_efficient=self.config.memory_efficient)
         except Exception as e:  # noqa: BLE001
-            # some fakes/versions accept memory_efficient kwarg at construction
-            try:
-                return loopmap.LoopMapper.from_pretrained(self.config.hub_id, device=self.config.device,
-                                                          memory_efficient=self.config.memory_efficient)
-            except Exception:  # noqa: BLE001
-                raise LoopMapUnavailable("could not load LoopMap from %s: %s" % (self.config.hub_id, e)) from e
+            raise LoopMapUnavailable("could not load LoopMap from %s: %s" % (hub_id, e)) from e
 
-    def _run_mapper(self, mapper, paths):
-        # flexible calling conventions
-        images = None
-        if hasattr(mapper, "load_images"):
+    def _run(self, mapper, paths, loopmap):
+        # load images via module-level function
+        try:
+            seq = loopmap.load_image_sequence(paths)
+        except Exception as e:  # noqa: BLE001
+            raise LoopMapFailure("LoopMap image loading failed: %s" % e) from e
+        try:
+            result = mapper.loop(seq.images)
+        except Exception as e:  # noqa: BLE001
+            raise LoopMapFailure("LoopMap inference failed: %s" % e) from e
+        primary = getattr(result, "primary", result)
+        if hasattr(primary, "to_numpy") and callable(primary.to_numpy):
             try:
-                mapper.load_images(paths)
+                primary = primary.to_numpy()
             except Exception:  # noqa: BLE001
                 pass
-            try:
-                images = mapper.load_images(paths)
-            except Exception:  # noqa: BLE001
-                images = None
-        if hasattr(mapper, "loop"):
-            try:
-                result = mapper.loop(images) if images is not None else mapper.loop()
-            except TypeError:
-                result = mapper.loop(paths)
-            except Exception as e:  # noqa: BLE001
-                raise LoopMapFailure("LoopMap inference failed: %s" % e) from e
-        else:
-            raise LoopMapFailure("LoopMap mapper has no loop() method")
-        primary = getattr(result, "primary", result)
-        return primary
+        return primary, seq
 
     def layer(self):
+        allow = self.config.allow_placeholder
         try:
             loopmap = _import_loopmap()
             paths = self._prepare_paths()
             mapper = self._load_mapper(loopmap)
-            # memory-efficient mode if available
-            try:
-                if hasattr(mapper, "model") and hasattr(mapper.model, "memory_efficient_inference"):
-                    pass
-            except Exception:  # noqa: BLE001
-                pass
-            primary = self._run_mapper(mapper, paths)
-            pts = np.asarray(getattr(primary, "points", None))
-            if pts is None or pts.size == 0:
+            primary, seq = self._run(mapper, paths, loopmap)
+
+            pts_arr = np.asarray(getattr(primary, "points", None))
+            if pts_arr is None or pts_arr.size == 0:
                 raise LoopMapFailure("LoopMap returned no points")
-            pts = np.asarray(pts, dtype=np.float32).reshape(-1, 3)
-            colors = getattr(primary, "colors", None)
-            if colors is None:
-                colors = getattr(primary, "rgb", None)
-            if colors is not None:
-                colors = np.asarray(colors, dtype=np.uint8).reshape(-1, 3)
-                if colors.shape[0] != pts.shape[0]:
-                    colors = None
-            layer = GeometryLayer(pts, colors, "multi-view reconstruction (LoopMap)", "RECONSTRUCTED",
-                                 self.name, "LoopMap reconstruction; noncommercial research only",
-                                 self.config.license_tag)
+            pts_arr = np.asarray(pts_arr, dtype=np.float64)
+            # flatten (V, H, W, 3) -> (N, 3)
+            if pts_arr.ndim == 4:
+                V, H, W, _ = pts_arr.shape
+                pts_flat = pts_arr.reshape(-1, 3)
+            else:
+                pts_flat = pts_arr.reshape(-1, 3)
+                V = 1
+
+            # validity: drop non-finite
+            valid = np.isfinite(pts_flat).all(axis=1)
+            # robust radius: drop points beyond a robust radius (quantile-based)
+            if valid.any():
+                centre0 = np.median(pts_flat[valid], axis=0)
+                dists = np.linalg.norm(pts_flat[valid] - centre0, axis=1)
+                radius = float(np.quantile(dists, 0.99)) if dists.size else float("inf")
+                if not np.isfinite(radius) or radius <= 0:
+                    radius = float("inf")
+                too_far = np.zeros(len(pts_flat), dtype=bool)
+                # compute distance for all
+                d_all = np.linalg.norm(pts_flat - centre0, axis=1)
+                too_far = d_all > radius
+                valid = valid & (~too_far)
+
+            pts_valid = pts_flat[valid]
+
+            # colors from input images at same pixels
+            colors_valid = None
+            try:
+                raw_img = getattr(seq, "images", None)
+                # Move tensors to CPU first: np.asarray on CUDA fails (and silently became None).
+                if hasattr(raw_img, "detach"):
+                    raw_img = raw_img.detach().cpu()
+                elif isinstance(raw_img, (list, tuple)) and raw_img and hasattr(raw_img[0], "detach"):
+                    import torch
+                    raw_img = torch.stack([t.detach().cpu() for t in raw_img])
+                img = np.asarray(raw_img)
+                if img is not None and img.size > 0:
+                    if img.dtype.kind == "f":
+                        img = (img * 255.0).clip(0, 255).astype(np.uint8)
+                    else:
+                        img = img.astype(np.uint8)
+                    # expect (V, 3, H, W) or (V, H, W, 3)
+                    if img.ndim == 4 and img.shape[1] == 3:
+                        img = np.moveaxis(img, 1, -1)  # (V, H, W, 3)
+                    img_flat = img.reshape(-1, 3)
+                    # align with pts_flat ordering
+                    if img_flat.shape[0] == pts_flat.shape[0]:
+                        colors_flat = img_flat[valid]
+                        colors_valid = colors_flat
+            except Exception:  # noqa: BLE001
+                colors_valid = None
+
+            if pts_valid.shape[0] == 0:
+                raise LoopMapFailure("LoopMap returned no valid points")
+
+            # downsample to max_points with fixed seed
+            n = pts_valid.shape[0]
+            max_points = int(self.config.max_points)
+            if n > max_points:
+                idx = np.sort(np.random.default_rng(0).choice(n, max_points, replace=False))
+                pts_valid = pts_valid[idx]
+                if colors_valid is not None:
+                    colors_valid = colors_valid[idx]
+
+            # cameras
+            cameras = None
+            ctw = getattr(primary, "camera_to_world", None)
+            intr = getattr(primary, "intrinsics", None)
+            if ctw is not None or intr is not None:
+                cameras = {}
+                if ctw is not None:
+                    cameras["camera_to_world"] = np.asarray(ctw)
+                if intr is not None:
+                    cameras["intrinsics"] = np.asarray(intr)
+
+            layer = GeometryLayer(
+                pts_valid.astype(np.float32),
+                None if colors_valid is None else np.asarray(colors_valid, dtype=np.uint8),
+                "multi-view reconstruction (LoopMap)",
+                "RECONSTRUCTED",
+                self.name,
+                "LoopMap reconstruction; noncommercial research only; revision=%s" % self._resolved_revision,
+                self.config.license_tag,
+                cameras,
+            )
             layer, _c, _k = recenter(layer, target_radius=self.config.target_radius)
             return layer
-        except (LoopMapUnavailable, LoopMapFailure) as e:
-            if self.config.allow_placeholder:
+
+        except LoopMapUnavailable as e:
+            if allow:
                 logger.warning("LoopMap unavailable (%s); returning placeholder layer", e)
                 return self._placeholder_layer()
             raise
         except Exception as e:  # noqa: BLE001
-            # OOM or other runtime failure
             torch = None
             try:
                 torch = _import_torch()
             except Exception:  # noqa: BLE001
                 pass
-            msg = str(e).lower()
-            if torch is not None and "out of memory" in msg:
-                if self.config.allow_placeholder:
-                    logger.warning("LoopMap OOM (%s); returning placeholder layer", e)
-                    return self._placeholder_layer()
-                raise LoopMapFailure("LoopMap ran out of memory: reduce max_frames/max_side or use memory_efficient='auto'") from e
-            if self.config.allow_placeholder:
+            is_oom = False
+            if torch is not None:
+                oom_cls = getattr(getattr(torch, "cuda", None), "OutOfMemoryError", None)
+                if oom_cls is not None and isinstance(e, oom_cls):
+                    is_oom = True
+            if "out of memory" in str(e).lower():
+                is_oom = True
+            is_loader = isinstance(e, (RuntimeError, ValueError, TypeError, OSError, LoopMapFailure))
+            if not (isinstance(e, LoopMapUnavailable) or is_oom or is_loader):
+                raise
+            if is_oom:
+                exc = LoopMapFailure("LoopMap ran out of memory: reduce max_frames/max_side or use memory_efficient='auto'")
+            else:
+                exc = LoopMapFailure("LoopMap failed: %s" % e)
+            if allow:
                 logger.warning("LoopMap failed (%s); returning placeholder layer", e)
                 return self._placeholder_layer()
-            raise LoopMapFailure("LoopMap failed: %s" % e) from e
+            raise exc from e

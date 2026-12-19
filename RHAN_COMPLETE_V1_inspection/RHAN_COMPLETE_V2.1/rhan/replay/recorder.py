@@ -63,6 +63,19 @@ def _ledger_section(session) -> Dict[str, Any]:
     return {"genesis": led.genesis, "head": led.head, "count": len(entries), "verified_by_recorder": bool(rep.ok), "entries": entries}
 
 
+def _layer_cameras(layer):
+    cams = getattr(layer, "cameras", None)
+    if not cams:
+        return None
+    out = {}
+    for k, v in (cams.items() if isinstance(cams, dict) else {}.items()):
+        try:
+            out[k] = np.asarray(v).tolist()
+        except Exception:  # noqa: BLE001
+            out[k] = v
+    return out
+
+
 def build_replay(session, decision: Any = None, *, title: str = "RHAN replay", geometry: Optional[GeometryBackend] = None, fov_deg: float = 45.0, budget: Optional[float] = None,
                  scope: str = "development", note: str = "", max_points: int = 12000) -> Dict[str, Any]:
     """``decision`` is the session's terminal decision (``session.finalize()`` result or ``DriveResult.decision``); it is computed here when omitted."""
@@ -116,7 +129,9 @@ def build_replay(session, decision: Any = None, *, title: str = "RHAN replay", g
                 mask |= _frustum_mask(pts, cam["center"], cam["axis"], fov_deg).astype(np.int64) << st["k"]
         geo["layers"].append({"id": "L0", "label": layer.label, "provenance": layer.provenance, "backend": layer.backend, "note": layer.note, "n": int(len(pts)),
                               "points": [round(float(v), 4) for v in pts.reshape(-1)], "colors": None if layer.colors is None else [int(v) for v in np.asarray(layer.colors).reshape(-1)],
-                              "coverage_mask": [int(m) for m in mask], "is_evidence": False})
+                              "coverage_mask": [int(m) for m in mask], "is_evidence": False,
+                              "license_tag": layer.license_tag,
+                              "cameras": _layer_cameras(layer)})
 
     final = {"decision": d.decision.value, "accepted_class": None if d.accepted_class is None else names[d.accepted_class] if isinstance(d.accepted_class, (int, np.integer)) else str(d.accepted_class),
              "reasons": list(d.reasons), "spent": _num(session.spent), "belief_hash": d.belief_hash, "ledger_head": session.ledger.head}

@@ -36,7 +36,7 @@ R.authority.forEach(function (t) { $("authority").appendChild(el("li", "", t)); 
 R.limits.forEach(function (t) { $("limits").appendChild(el("li", "", t)); });
 if (R.explanation) { R.explanation.paragraphs.forEach(function (t) { $("words").appendChild(el("p", "", t)); }); $("words").appendChild(el("p", "mute", R.explanation.notice)); }
 var layer = R.geometry.layers[0] || null;
-$("geonote").textContent = layer ? ("Geometry: " + layer.label + " — " + layer.provenance.replace(/_/g, " ").toLowerCase() + ". Decoration only; not evidence." + (layer.note ? " " + layer.note : "")) : "No geometry layer in this replay: cameras, belief and ledger only.";
+$("geonote").textContent = layer ? ("Geometry: " + layer.label + " — " + layer.provenance.replace(/_/g, " ").toLowerCase() + ". Decoration only; not evidence." + (layer.license_tag ? " " + layer.license_tag + "." : "") + (layer.note ? " " + layer.note : "")) : "No geometry layer in this replay: cameras, belief and ledger only.";
 
 /* ---------- three.js scene ---------- */
 var stage = $("stage"), W = function () { return window.innerWidth; }, Hh = function () { return window.innerHeight; };

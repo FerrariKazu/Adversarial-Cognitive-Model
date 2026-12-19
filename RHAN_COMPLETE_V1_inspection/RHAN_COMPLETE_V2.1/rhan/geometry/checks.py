@@ -36,16 +36,15 @@ def check_loopmap() -> dict:
         cuda_ok = False
     detail_parts.append("cuda=%s" % cuda_ok)
     if not cuda_ok:
-        status = "fail"
-        fix = "install a CUDA build of torch or run on a GPU machine"
+        status = "warn"
+        fix = "CPU only: slow (LoopMap supports CPU)"
 
     # free VRAM
     free_mb = None
     if cuda_ok:
         try:
-            free = torch.cuda.get_device_properties(0).total_memory
-            used = torch.cuda.memory_allocated(0)
-            free_mb = (free - used) // (1024 * 1024)
+            free_bytes, _total = torch.cuda.mem_get_info()
+            free_mb = free_bytes // (1024 * 1024)
         except Exception:  # noqa: BLE001
             free_mb = None
     if free_mb is not None:
@@ -64,8 +63,7 @@ def check_loopmap() -> dict:
         detail_parts.append("loopmap=%s" % ver)
     except Exception:  # noqa: BLE001
         detail_parts.append("loopmap=MISSING")
-        if status != "fail":
-            status = "skip"
+        status = "skip"
         if not fix:
             fix = ("pip install the gated LoopMap package (facebook/loopmap) and run `rhan doctor`; "
                    "see https://github.com/facebookresearch/loopmap")

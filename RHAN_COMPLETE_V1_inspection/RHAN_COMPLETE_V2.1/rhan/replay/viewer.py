@@ -22,6 +22,6 @@ def export_viewer(replay: Dict[str, Any], out_dir: str | Path) -> Path:
     for f in FILES:
         shutil.copyfile(ASSETS / f, out / f)
     blob = json.dumps(replay, separators=(",", ":"), allow_nan=False)
-    (out / "replay.json").write_text(blob)
-    (out / "replay_data.js").write_text("window.RHAN_REPLAY = " + blob.replace("</", "<\\/") + ";\n")
+    (out / "replay.json").write_text(blob, encoding="utf-8")
+    (out / "replay_data.js").write_text("window.RHAN_REPLAY = " + blob.replace("</", "<\\/") + ";\n", encoding="utf-8")
     return out / "index.html"

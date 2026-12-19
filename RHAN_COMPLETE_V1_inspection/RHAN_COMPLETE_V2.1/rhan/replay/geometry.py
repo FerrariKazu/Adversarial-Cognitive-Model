@@ -22,7 +22,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional, Protocol, Sequence
+from typing import Any, Optional, Protocol, Sequence
 
 import numpy as np
 
@@ -44,6 +44,7 @@ class GeometryLayer:
     backend: str
     note: str = ""
     license_tag: str = ""
+    cameras: Optional[Any] = None
 
     def __post_init__(self):
         p = np.asarray(self.points)
@@ -60,7 +61,7 @@ class GeometryLayer:
             return self
         idx = np.sort(np.random.default_rng(seed).choice(n, max_points, replace=False))
         return GeometryLayer(np.asarray(self.points)[idx], None if self.colors is None else np.asarray(self.colors)[idx], self.label, self.provenance, self.backend,
-                             (self.note + " " if self.note else "") + f"(downsampled {n} -> {max_points})", self.license_tag)
+                             (self.note + " " if self.note else "") + f"(downsampled {n} -> {max_points})", self.license_tag, None)
 
 
 class GeometryBackend(Protocol):
@@ -190,7 +191,7 @@ class ColmapBackend:
         if not f.exists():
             raise GeometryError(f"{f} not found (export the reconstruction as a COLMAP text model)")
         pts, cols = [], []
-        for ln in f.read_text().splitlines():
+        for ln in f.read_text(encoding="utf-8").splitlines():
             if not ln or ln.startswith("#"):
                 continue
             t = ln.split()
@@ -213,4 +214,15 @@ def recenter(layer: GeometryLayer, target_radius: float = 0.4):
     c = np.median(p, 0)
     r = float(np.quantile(np.linalg.norm(p - c, axis=1), 0.95)) or 1.0
     k = target_radius / r
-    return GeometryLayer(((p - c) * k).astype(np.float32), layer.colors, layer.label, layer.provenance, layer.backend, layer.note, layer.license_tag), c, k
+    cams = layer.cameras
+    if isinstance(cams, dict):
+        cams = dict(cams)
+        if "camera_to_world" in cams:
+            a = np.asarray(cams["camera_to_world"], np.float64).copy()
+            if a.ndim == 3:
+                a[:, :3, 3] = (a[:, :3, 3] - c) * k
+            cams["camera_to_world"] = a
+        if "points" in cams:
+            a = np.asarray(cams["points"], np.float64)
+            cams["points"] = ((a - c) * k)
+    return GeometryLayer(((p - c) * k).astype(np.float32), layer.colors, layer.label, layer.provenance, layer.backend, layer.note, layer.license_tag, cams), c, k
