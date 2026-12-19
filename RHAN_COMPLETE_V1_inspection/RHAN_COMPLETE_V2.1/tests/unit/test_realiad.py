@@ -45,7 +45,36 @@ def test_fixture_parses_and_groups(tmp_path):
         assert (root / "realiad_1024" / e.mask_path).exists()
 
 
+def test_sample_key_regex_real_realiad_names():
+    # Three fixture file names of the real Real-IAD naming scheme.
+    from rhan.datasets.realiad_eval import DEFAULT_SAMPLE_KEY_PATTERN
+    import re as _re
+
+    pat = _re.compile(DEFAULT_SAMPLE_KEY_PATTERN)
+    cases = {
+        "audiojack/OK/S0001/audiojack_0001_OK_C1_20230901101234.jpg": "audiojack_0001_OK",
+        "audiojack/NG/HS/S0102/audiojack_0102_NG_HS_C2_20230902091544.jpg": "audiojack_0102_NG_HS",
+        "bottle_cap/OK/S0050/bottle_cap_0050_OK_C3_20230901110512.jpg": "bottle_cap_0050_OK",
+    }
+    for name, expected in cases.items():
+        m = pat.search(name)
+        assert m is not None, name
+        assert m.group(1) == expected, (name, m.group(1))
+
+
 def test_sample_key_regex_matches_adeval_on_filenames():
+    import pytest
+    from rhan.datasets.realiad_eval import DEFAULT_SAMPLE_KEY_PATTERN
+
+    # When adeval is importable, the regex must equal the one the Real-IAD docs give.
+    try:
+        import adeval  # noqa: F401
+        _adeval_available = True
+    except Exception:
+        _adeval_available = False
+    if _adeval_available:
+        assert DEFAULT_SAMPLE_KEY_PATTERN == r"([a-zA-Z][a-zA-Z0-9_]*_[0-9]{4}_[A-Z][A-Z_]*[A-Z])_C[0-9]_"
+
     names = [
         "audiojack_0001_OK_C1_20230901101234.jpg",
         "audiojack_0002_OK_C2_20230901101234.jpg",
@@ -55,21 +84,30 @@ def test_sample_key_regex_matches_adeval_on_filenames():
         "bottle_cap_0102_NG_SCRATCH_C1_20230902091544.jpg",
         "usb_0001_OK_C1_20230901101234.jpg",
         "usb_0010_NG_OPEN_C4_20230902091544.jpg",
+        "widget_0001_NG_NG_BENT_WIRE_C1_20230902091544.jpg",
+        "widget_0002_NG_NG_BENT_WIRE_C2_20230902091544.jpg",
+        "widget_0003_NG_HS_C3_20230902091544.jpg",
+        "widget_0004_NG_SCRATCH_C4_20230902091544.jpg",
+        "widget_0005_NG_OPEN_C1_20230902091544.jpg",
+        "widget_0006_NG_BENT_C2_20230902091544.jpg",
+        "widget_0007_OK_C3_20230902091544.jpg",
+        "widget_0008_OK_C4_20230902091544.jpg",
+        "widget_0009_NG_HS_C1_20230902091544.jpg",
+        "widget_0010_NG_OPEN_C2_20230902091544.jpg",
+        "widget_0011_NG_SCRATCH_C3_20230902091544.jpg",
+        "widget_0012_NG_BENT_C4_20230902091544.jpg",
     ]
-    # build 20 by repeating with different defect codes
-    defects = ["HS", "SCRATCH", "OPEN", "BENT"]
-    extra = []
-    for i in range(12):
-        extra.append(f"widget_{i:04d}_NG_{defects[i % 4]}_C{i % 4 + 1}_20230902091544.jpg")
-    all_names = names + extra
-    assert len(all_names) >= 20
-    for nm in all_names[:20]:
+    for nm in names:
         m = SAMPLE_KEY_RE.search(nm)
         assert m is not None, nm
-    # sample keys end with uppercase
-    for nm in all_names[:20]:
-        m = SAMPLE_KEY_RE.search(nm)
-        assert m.group(1)[-1].isupper()
+    # defect codes with underscores parse to expected key
+    m = SAMPLE_KEY_RE.search("widget_0001_NG_NG_BENT_WIRE_C1_20230902091544.jpg")
+    assert m is not None
+    assert m.group(1).endswith("NG_BENT_WIRE")
+
+    # three names that must NOT match
+    for bad in ["plain.jpg", "no_underscore.jpg", "1234_OK_C1.jpg"]:
+        assert SAMPLE_KEY_RE.search(bad) is None, bad
 
 
 def test_view_paths(tmp_path):
@@ -100,7 +138,7 @@ def test_missing_image_raises_naming_path(tmp_path):
     jf.write_text(json.dumps(data))
     with pytest.raises(RealIADError) as ei:
         RealIADIndex.from_json_dir(root, "realiad_1024", "realiad_jsons")
-    assert "missing" in str(ei.value).lower() or "nope" in str(ei.value)
+    assert "nope/missing.jpg" in str(ei.value)
 
 
 def test_unknown_resolution_raises(tmp_path):
@@ -119,8 +157,11 @@ def test_windows_paths_normalised(tmp_path):
     data["test"][0]["image_path"] = orig.replace("/", "\\")
     jf.write_text(json.dumps(data))
     idx = RealIADIndex.from_json_dir(root, "realiad_1024", "realiad_jsons")
-    e = [x for x in idx.entries if x.path == orig][0] if any(x.path == orig for x in idx.entries) else None
-    # at least no backslashes in stored paths
+    from pathlib import PureWindowsPath
+    # PureWindowsPath round-trip
+    assert PureWindowsPath(orig.replace("/", "\\")).as_posix() == orig
+    # stored path equals the POSIX original
+    assert any(en.path == orig for en in idx.entries)
     assert all("\\" not in en.path for en in idx.entries)
 
 
@@ -196,3 +237,77 @@ def test_adeval_wrapper_raises_when_missing():
     from rhan.datasets.realiad_eval import evaluate_with_adeval
     with pytest.raises(DependencyUnavailable):
         evaluate_with_adeval("/tmp/nope.pkl")
+
+
+def test_write_adeval_pickle_rejects_missing_or_nonfinite_score(tmp_path):
+    from rhan.datasets.realiad_eval import write_adeval_pickle
+    import json as _json
+    import numpy as np
+
+    for name, rec in [
+        ("missing", {"image_path": "a.jpg", "anomap": [0.0]}),
+        ("none", {"image_path": "a.jpg", "anomap": [0.0], "score": None}),
+        ("nan", {"image_path": "a.jpg", "anomap": [0.0], "score": float("nan")}),
+        ("inf", {"image_path": "a.jpg", "anomap": [0.0], "score": float("inf")}),
+    ]:
+        sf = tmp_path / f"{name}.json"
+        # allow_nan so the JSON file itself can carry NaN/Infinity
+        sf.write_text(_json.dumps([rec], allow_nan=True), encoding="utf-8")
+        with pytest.raises(RealIADError):
+            write_adeval_pickle(sf, tmp_path / f"{name}.pkl")
+    good = tmp_path / "good.json"
+    good.write_text(_json.dumps([{"image_path": "a.jpg", "anomap": [0.0], "score": 0.5}]), encoding="utf-8")
+    p = write_adeval_pickle(good, tmp_path / "good.pkl")
+    assert p.exists()
+
+def test_fuiad_normal_only_by_rate(tmp_path):
+    import json
+    root = make_fake_realiad(tmp_path, categories=1, samples=3, views=2)
+    # 0.0 is normal-only: inject an NG entry into train -> raises
+    jf = sorted((root / "realiad_jsons_fuiad_0.0").glob("*.json"))[0]
+    data = json.loads(jf.read_text())
+    ng_entry = dict(data["test"][0]) if data["test"] else None
+    # find an NG entry in test to move
+    ng_candidates = [e for e in data["test"] if e.get("anomaly_class") != "OK"]
+    assert ng_candidates
+    data["train"] = list(data["train"]) + [dict(ng_candidates[0])]
+    jf.write_text(json.dumps(data))
+    with pytest.raises(RealIADError):
+        RealIADIndex.from_json_dir(root, "realiad_1024", "0.0")
+    # 0.1 / 0.2 / 0.4 are not normal-only (NG in train allowed)
+    for rate in ("0.1", "0.2", "0.4"):
+        idx = RealIADIndex.from_json_dir(root, "realiad_1024", rate)
+        assert any(e.status == "NG" for e in idx.entries if e.split == "train")
+
+
+def test_adeval_wrapper_cli_argv(tmp_path, monkeypatch):
+    import sys
+    stub_dir = tmp_path / "stub"
+    stub_dir.mkdir()
+    # stub adeval package that is importable
+    (stub_dir / "adeval").mkdir()
+    (stub_dir / "adeval" / "__init__.py").write_text("")
+    (stub_dir / "adeval" / "__main__.py").write_text(
+        "import sys; print('ran'); sys.exit(0)\n"
+    )
+    monkeypatch.syspath_prepend(str(stub_dir))
+    # The child process needs the stub on its path; this test needs the env override.
+    monkeypatch.setenv("PYTHONPATH", str(stub_dir))
+    # make the stub's __main__ capture argv to a file
+    argv_file = tmp_path / "argv.txt"
+    (stub_dir / "adeval" / "__main__.py").write_text(
+        "import sys, json\n"
+        "open(%r, 'w').write(repr(sys.argv))\n" % str(argv_file)
+    )
+    from rhan.datasets.realiad_eval import evaluate_with_adeval
+    pkl = tmp_path / "r.pkl"
+    pkl.write_bytes(b"")
+    out = evaluate_with_adeval(str(pkl), sample_key_pattern="PAT", expected_views=3)
+    assert argv_file.exists()
+    argv = eval(argv_file.read_text())
+    assert "-m" not in argv  # sys.argv of child does not include -m
+    assert str(pkl) in argv
+    assert "--sample_key_pat" in argv
+    assert "PAT" in argv
+    assert "--expected_views_per_sample" in argv
+    assert "3" in argv

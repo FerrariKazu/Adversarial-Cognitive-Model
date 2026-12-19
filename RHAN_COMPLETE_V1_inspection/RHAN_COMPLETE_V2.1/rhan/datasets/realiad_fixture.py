@@ -152,6 +152,6 @@ def make_fake_realiad(
                     fn_sk = _sk(cat, first_ng, "NG", "HS")
                     te = [e for e in te if fn_sk not in e["image_path"]]
             data = {"meta": meta, "train": train_list, "test": list(te)}
-            (jdir / f"{cat}.json").write_text(__import__("json").dumps(data))
+            (jdir / f"{cat}.json").write_text(__import__("json").dumps(data), encoding="utf-8")
 
     return root

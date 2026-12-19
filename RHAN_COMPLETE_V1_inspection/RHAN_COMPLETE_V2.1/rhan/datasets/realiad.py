@@ -57,6 +57,7 @@ class RealIADIndex:
         entries: List[RealIADEntry] = []
         prefix_seen: Optional[str] = None
         for jf in json_files:
+            before = len(entries)
             try:
                 data = json.loads(jf.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError) as e:
@@ -124,8 +125,8 @@ class RealIADIndex:
                         split=split_name,
                     ))
 
-            if not entries:
-                raise RealIADError(f"no entries parsed from {jf}")
+            if len(entries) == before:
+                raise RealIADError(f"empty category: {jf}")
 
         if not entries:
             raise RealIADError("no entries found")

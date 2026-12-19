@@ -6,4 +6,4 @@ from .video import ClassTreeAdapter, FrameFolderAdapter, MultiViewManifestAdapte
 from .viewdata import ViewData, load_mask_grids, mask_grid_from_png, write_mask_grids  # noqa: F401
 from .realiad import RealIADIndex, RealIADEntry, RealIADError, SAMPLE_KEY_RE, iter_category_batches  # noqa: F401
 from .realiad_fixture import make_fake_realiad  # noqa: F401
-from .realiad_eval import evaluate_with_adeval  # noqa: F401
+from .realiad_eval import evaluate_with_adeval, write_adeval_pickle  # noqa: F401
