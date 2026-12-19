@@ -12,7 +12,8 @@ dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6", "pillow>=9", "torch>=
 # TODO: licence not chosen by the owner yet; do not set a licence field or classifier here.
 
 [project.optional-dependencies]
-encoders = ["timm>=1.0", "safetensors", "huggingface_hub>=0.23"]
+encoders = ["timm>=1.0.20", "safetensors", "huggingface_hub>=0.23"]
+anyup = ["git+https://github.com/wimmerth/anyup@1551eaa16b61600de78093c510005ae59ece8866"]
 llm = ["transformers>=4.40", "accelerate>=0.30"]
 llm-gguf = ["llama-cpp-python"]
 anomaly = ["ADEval"]
@@ -20,8 +21,8 @@ kaggle = ["psutil>=5.9", "nbformat>=5"]
 colab = ["psutil>=5.9", "nbformat>=5"]
 dev = ["pytest>=7", "pyflakes>=3", "nbformat>=5", "nbclient>=0.9", "ipykernel>=6"]
 research = []
-all = ["timm>=1.0", "safetensors", "huggingface_hub>=0.23", "transformers>=4.40", "accelerate>=0.30", "ADEval", "psutil>=5.9", "nbformat>=5", "pytest>=7", "pyflakes>=3", "nbclient>=0.9", "ipykernel>=6"]
-# llama-cpp-python is intentionally NOT in 'all' (source build; install via 'llm-gguf' extra).
+all = ["timm>=1.0.20", "safetensors", "huggingface_hub>=0.23", "transformers>=4.40", "accelerate>=0.30", "ADEval", "psutil>=5.9", "nbformat>=5", "pytest>=7", "pyflakes>=3", "nbclient>=0.9", "ipykernel>=6"]
+# llama-cpp-python and anyup are intentionally NOT in 'all' (source builds; install via 'llm-gguf' / 'anyup' extras).
 
 [project.scripts]
 rhan = "rhan.cli_main:main"
