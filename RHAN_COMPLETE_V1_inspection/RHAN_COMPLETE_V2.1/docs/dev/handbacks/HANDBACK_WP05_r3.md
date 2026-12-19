@@ -1,6 +1,6 @@
 # HANDBACK WP05 r3 - hardening review notes
 
-Commit: `25d582c`.
+Commits: `25d582c`, `a0afdb0` (fix misplaced `encoding` argument in `rhan/reliability/openset.py`; `tests/unit/test_openset.py` 6 passed).
 
 ## Files changed
 - `tests/hardening/test_determinism.py`: kept `xfail(strict=False)` with the S2 ~1e-6 reason; added a bitwise stage-artifact digest test that pins `torch.set_num_threads(1)` to test the multi-threaded reduction candidate; marked both long determinism tests `slow`.
