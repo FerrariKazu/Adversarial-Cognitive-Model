@@ -9,3 +9,14 @@ from .eig import EIGHead, eig_features, fit_eig_head  # noqa: F401
 from .rollout import (belief_entropy, hypothetical_record, mc_expected_entropy_reduction,  # noqa: F401
                       realised_entropy_reduction, what_if_belief)
 from .modelset import ModelSet  # noqa: F401
+from .looped import (FixedDepthExit, LoopedPredictor, LoopedPredictorConfig, UncertaintyExit, ExitPolicy,  # noqa: F401
+                     looped_world_loss, train_looped_predictor)
+from .play_data import PlayDataSampler, PlayWindows, make_play_windows  # noqa: F401
+
+
+def __getattr__(name):
+    # Lazy: latent_planner imports active_perception, which imports world_model.annotate helpers.  Deferring this avoids a package cycle.
+    if name == "LatentPlanningPolicy":
+        from .latent_planner import LatentPlanningPolicy
+        return LatentPlanningPolicy
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

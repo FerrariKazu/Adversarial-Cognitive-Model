@@ -53,7 +53,8 @@ def run_episode(env: _BaseEnv, policy: Policy, seed: int, key: str, stop_rule: O
     th = sha256_obj({"pol": policy.name, "cids": [s.cid for s in steps], "spent": round(env.spent, 9), "belief": p.round(10).tolist()})[:16]
     return EpisodeResult(policy.name, key, env.condition_hash, int(label), p.copy(), beliefs, steps, env.steps, float(env.spent), int(top),
                          bool(top == label), nll, ent, dec.value, reason, th, env.PROVENANCE.value,
-                         float(np.mean(env.h_vis[1:])) if len(env.h_vis) > 1 else float("nan"), float(final.n_eff))
+                         float(np.mean(env.h_vis[1:])) if len(env.h_vis) > 1 else float("nan"), float(final.n_eff),
+                         int(getattr(policy, "predictor_calls", 0)))
 
 
 @dataclass

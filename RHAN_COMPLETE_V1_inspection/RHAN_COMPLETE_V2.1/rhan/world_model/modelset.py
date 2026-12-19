@@ -45,12 +45,17 @@ class ModelSet:
                 "vis": np.mean([o[2] for o in outs], 0), "z": np.mean([o[3] for o in outs], 0), "epistemic_available": self.epistemic_available}
 
     # ------------------------------------------------------------------ persistence
+    @property
+    def predictor_kind(self) -> str:
+        return "looped" if type(self.cfg).__name__ == "LoopedPredictorConfig" else "world_model"
+
     def save(self, directory: str | Path) -> None:
         d = Path(directory)
         d.mkdir(parents=True, exist_ok=True)
         for i, m in enumerate(self.members):
             torch.save({k: v.detach().cpu() for k, v in m.state_dict().items()}, d / f"member_{i}.pt")
-        atomic_write_text(d / "world_set.json", json.dumps({"predictor": self.cfg.to_dict(), "n_members": len(self.members), "scale": self.scale,
+        atomic_write_text(d / "world_set.json", json.dumps({"predictor_kind": self.predictor_kind, "predictor": self.cfg.to_dict(),
+                                                           "n_members": len(self.members), "scale": self.scale,
                                                            "scale_fit_id": self.scale_fit_id,
                                                            "provenance": "PREDICTED outputs only; reliability UNVALIDATED until intervals are checked on unseen data"},
                                                           indent=2, sort_keys=True))
@@ -59,10 +64,19 @@ class ModelSet:
     def load(directory: str | Path) -> "ModelSet":
         d = Path(directory)
         meta = json.loads((d / "world_set.json").read_text(encoding="utf-8"))
-        cfg = PredictorConfig.from_dict(meta["predictor"])
+        kind = meta.get("predictor_kind", "world_model")          # old runs have no field -> world_model
+        if kind == "world_model":
+            cfg = PredictorConfig.from_dict(meta["predictor"])
+            factory = WorldModel
+        elif kind == "looped":
+            from .looped import LoopedPredictor, LoopedPredictorConfig
+            cfg = LoopedPredictorConfig.from_dict(meta["predictor"])
+            factory = LoopedPredictor
+        else:
+            raise ValueError(f"unknown predictor_kind {kind!r} in world_set.json")
         members = []
         for i in range(int(meta["n_members"])):
-            m = WorldModel(cfg)
-            m.load_state_dict(torch.load(d / f"member_{i}.pt", map_location="cpu"))
+            m = factory(cfg)
+            m.load_state_dict(torch.load(d / f"member_{i}.pt", map_location="cpu", weights_only=True))
             members.append(m.eval())
         return ModelSet(members, meta["scale"], meta.get("scale_fit_id", ""))

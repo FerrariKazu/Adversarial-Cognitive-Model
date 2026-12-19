@@ -118,6 +118,7 @@ class EpisodeResult:
     provenance: str
     acq_visibility: float = float("nan")      # mean assessed visibility of the ACQUIRED views (excluding the initial one)
     n_eff: float = float("nan")               # effective number of independent observations behind ``belief`` (input of the terminal rule)
+    predictor_calls: int = 0                  # total predictor calls made by the policy in this episode (0 for non-model policies)
 
     def summary(self) -> Dict[str, Any]:
         return {"policy": self.policy, "episode": self.episode_key, "n_acq": self.n_acq, "spent": round(self.spent, 6),
