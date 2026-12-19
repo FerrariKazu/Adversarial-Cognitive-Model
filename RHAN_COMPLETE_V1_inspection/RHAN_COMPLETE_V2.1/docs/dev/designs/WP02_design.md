@@ -71,3 +71,12 @@ All behind ChatModel. ScriptedChatModel (tests), HFChatAdapter (transformers; pi
 ## Open questions
 - Whether fallback template should call explain_replay when source_doc present: yes, use it when available.
 - Whether ConversationSession should accept model=None: yes, returns template fallback.
+## Review changes (Claude, 2026-12-19)
+1. DECISION-CONSISTENCY: reply must not state a decision other than facts.decision; fixed synonym map; violation "wrong decision".
+2. Facts carry reliability, scope, preregistration_status. Replies with a number or decision must include CAVEAT_TEMPLATE when reliability is UNVALIDATED; checker verifies. Never "calibrated"/"certified" unless facts say so.
+3. "What should I do next" uses fixed table decision -> suggested plant action (ACCEPT pass, REQUEST_EVIDENCE take next view, REVISE re-inspect, ABSTAIN hand to human); phrased as suggestion; RHAN never actuates.
+4. Class-name check does not rely on quotes: deny-pattern for snake_case / Capitalised multi-token / quoted/backticked tokens; case-fold check against class_names.
+5. Digits normalised (Arabic-Indic, full-width) before extraction; English supported now.
+6. Output caps: max length, no URLs, no markdown links, no code blocks; otherwise fallback.
+7. "Talk better" eval: 30 questions x replay docs for 5 decisions, per model, reporting grounded-rate, fallback-rate, mean length. Deterministic decoding. No model "recommended" without numbers.
+8. Retained: user text untrusted, history display-only, ScriptedChatModel, no network in tests, pinned revisions, no trust_remote_code.
