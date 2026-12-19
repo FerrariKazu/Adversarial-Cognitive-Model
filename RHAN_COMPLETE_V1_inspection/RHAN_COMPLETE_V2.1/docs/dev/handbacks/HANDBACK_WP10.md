@@ -1,10 +1,11 @@
-# HANDBACK WP10 - Lifelong refinement protocol (status only)
+# HANDBACK WP10 - Lifelong refinement protocol (design only)
 
-Status: NOT STARTED. WP10 is DESIGN-FIRST.
+Status: DESIGN-FIRST. Design note written; awaiting "design approved".
 
-- No design note has been written yet (`docs/dev/designs/WP10_design.md` does not exist).
-- No implementation code has been added and no tests have been written.
-- Next action: write `docs/dev/designs/WP10_design.md` covering `RefinementBatch`, `ChildRun`,
-  `PromotionDecision`, child-run directory layout, CLI sketch (`rhan refine plan|run|promote|rollback`),
-  reuse points, failure modes and tests, then STOP for the reviewer's "design approved".
-- No code may be written before that approval.
+- `docs/dev/designs/WP10_design.md` now covers the data model (`RefinementBatch`, `ChildRun`,
+  `PromotionDecision`), child-run directory layout (sibling control root so the parent run
+  directory is never touched), CLI sketch (`rhan refine plan|run|promote|rollback`), reuse points,
+  failure modes (partial runs, parallel lock, rights-tag inheritance, sealed TEST leakage) and
+  the required tests.
+- No implementation code or tests have been written.
+- Next action: STOP for the reviewer's "design approved". No code before that approval.
