@@ -30,7 +30,7 @@ def freeze(run_dir: str | Path, spec_file: str | Path, who: str = "operator", al
     started = [s for s in ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9") if layout.status(s) != StageStatus.PENDING]
     mark = pre / "FROZEN.json"
     if mark.exists():
-        prev = json.loads(mark.read_text())
+        prev = json.loads(mark.read_text(encoding="utf-8"))
         if prev["sha256"] != digest:
             raise ConfigError(f"this run's thresholds were frozen on {prev['frozen_at']} with sha256 {prev['sha256'][:16]}…; a different file ({digest[:16]}…) is refused. "
                               "Start a new run directory to pre-register different thresholds.")
@@ -50,7 +50,7 @@ def freeze(run_dir: str | Path, spec_file: str | Path, who: str = "operator", al
     frozen = [g for g, s in specs.items() if s.is_frozen]
     atomic_write_text(pre / "frozen_specs.json", json.dumps(cleaned, indent=2, sort_keys=True))
     for a in also:
-        atomic_write_text(pre / Path(a).name, Path(a).read_text())
+        atomic_write_text(pre / Path(a).name, Path(a).read_text(encoding="utf-8"))
     rec = {"sha256": digest, "source": str(src.name), "frozen_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"), "who": who,
            "gates_frozen": frozen, "also_frozen": extras, "stages_already_started": started, "pre_registered": not started,
            "note": "record this sha256 outside the run directory (a file kept next to its data detects corruption, not deliberate replacement)"}
@@ -64,7 +64,7 @@ def verify(run_dir: str | Path) -> Dict[str, Any]:
     mark = pre / "FROZEN.json"
     if not mark.exists():
         raise ConfigError("nothing frozen in this run directory")
-    rec = json.loads(mark.read_text())
+    rec = json.loads(mark.read_text(encoding="utf-8"))
     cleaned = (pre / "frozen_specs.json").read_bytes()
     ok = sha256_bytes(cleaned) == sha256_bytes(json.dumps(json.loads(cleaned), indent=2, sort_keys=True).encode()) and bool(rec["sha256"])
     return {"ok": ok, **rec}
@@ -85,13 +85,13 @@ def freeze_addendum(run_dir: str | Path, spec_file: str | Path, name: str, stage
     digest = sha256_bytes(raw_bytes)
     mark = pre / f"ADDENDUM_{name}.json"
     if mark.exists():
-        prev = json.loads(mark.read_text())
+        prev = json.loads(mark.read_text(encoding="utf-8"))
         if prev["sha256"] != digest:
             raise ConfigError(f"addendum {name!r} was frozen on {prev['frozen_at']} with a different file; refused")
         return prev
     if started:
         raise ConfigError(f"stage(s) {started} have already run in this run: addendum thresholds frozen now would not be pre-registered. Use a new run directory.")
-    base = json.loads((pre / "frozen_specs.json").read_text())
+    base = json.loads((pre / "frozen_specs.json").read_text(encoding="utf-8"))
     add = _clean(json.loads(raw_bytes))
     clash = sorted(set(base) & set(add))
     if clash:

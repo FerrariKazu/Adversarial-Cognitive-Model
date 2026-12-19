@@ -416,9 +416,9 @@ def inv_claims_scoped(f: Family, demo_dir: Path, seed: int) -> Tuple[bool, Dict[
     no_claim_outside = bool(c_oos.kind == "out_of_space" and not c_oos.claims)
     ok &= no_claim_outside
     if demo_claim is not None:
-        (demo_dir / "cee_claim.json").write_text(__import__("json").dumps(demo_claim, indent=2, sort_keys=True))
+        (demo_dir / "cee_claim.json").write_text(__import__("json").dumps(demo_claim, indent=2, sort_keys=True), encoding="utf-8")
         (demo_dir / "cee_hypotheses.json").write_text(__import__("json").dumps(
-            [{"hid": s.hid, "description": s.description, "digest": s.digest()} for s in hs], indent=2, sort_keys=True))
+            [{"hid": s.hid, "description": s.description, "digest": s.digest()} for s in hs], indent=2, sort_keys=True), encoding="utf-8")
     return bool(ok), {"per_truth": rows, "out_of_space_conclusion_carries_no_claim": no_claim_outside, "out_of_space_kind": c_oos.kind}, logs
 
 

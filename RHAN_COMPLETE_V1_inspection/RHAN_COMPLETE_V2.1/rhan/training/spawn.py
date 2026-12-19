@@ -162,7 +162,7 @@ def run_spawned(target: str | Callable, args: Sequence[Any] = (), kwargs: Option
                                               nprocs=nprocs, join=False)
             while not ctx.join(timeout=poll_s):
                 if stop_flag is not None and not stop_file.exists() and stop_flag():
-                    stop_file.write_text("stop")
+                    stop_file.write_text("stop", encoding="utf-8")
         except BaseException as e:                              # noqa: BLE001 - includes KeyboardInterrupt: never leave orphan workers behind
             if ctx is not None:
                 for p in ctx.processes:

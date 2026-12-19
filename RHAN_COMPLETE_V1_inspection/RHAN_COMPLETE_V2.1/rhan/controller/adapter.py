@@ -13,6 +13,7 @@ control-character-stripped.  The model's reply is parsed strictly (one JSON obje
 from __future__ import annotations
 
 import json
+import math
 import re
 from typing import Any, Callable, Dict, List, Optional, Protocol, Sequence
 
@@ -111,8 +112,8 @@ def parse_proposal(text: str, source: str, trace: Optional[Dict[str, str]] = Non
     if not isinstance(rat, str):
         raise ProposalParseError("rationale must be a string")
     conf = obj.get("confidence")
-    if conf is not None and (isinstance(conf, bool) or not isinstance(conf, (int, float))):
-        raise ProposalParseError("confidence must be a number or null")
+    if conf is not None and (isinstance(conf, bool) or not isinstance(conf, (int, float)) or not math.isfinite(conf)):
+        raise ProposalParseError("confidence must be a finite number or null")
     return Proposal(kind, target, clean_text(rat, MAX_RATIONALE), None if conf is None else float(conf), source, trace=dict(trace or {}))
 
 

@@ -99,7 +99,7 @@ def load_state(path: str | Path) -> Dict[str, Any]:
     """Read a state file and check its own digest."""
     p = Path(path)
     try:
-        st = json.loads(p.read_text())
+        st = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         raise StateError(f"state file {p} is unreadable: {type(e).__name__}: {e}") from e
     if not isinstance(st, dict) or st.get("format") != STATE_FORMAT:
@@ -128,7 +128,7 @@ class SealReport:
 def _read_run(run_dir: Path) -> Dict[str, Any]:
     p = run_dir / "RUN.json"
     try:
-        run = json.loads(p.read_text())
+        run = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         raise StateError(f"{run_dir} has no readable RUN.json: only a run that has started can be sealed ({type(e).__name__}: {e})") from e
     if not run.get("config_hash") or run.get("seed") is None:
@@ -308,7 +308,7 @@ def restore(source_base: str | Path, dest_base: str | Path, run_name: Optional[s
     final = verify_state(dst, st)
     if not final["ok"]:
         raise StateError(f"the restored run does not match its sealed state: {final}")
-    atomic_write_text(state_path(dst, run_name), state_path(src, run_name).read_text())          # the record of what was restored: ``verify`` works on the destination too
+    atomic_write_text(state_path(dst, run_name), state_path(src, run_name).read_text(encoding="utf-8"))          # the record of what was restored: ``verify`` works on the destination too
     return RestoreReport(run_name, dest_run, copied, skipped, nbytes, st.get("stages", {}), time.time() - t0)
 
 

@@ -161,7 +161,7 @@ def _ddp_worker(rank: int, world: int, port: int, workload: str, v: Variant, bat
         times, loss, peak = _loop(ddp, batch_fn, loss_fn, dev, v.amp, steps, warmup, world)
         dist.barrier()
         if rank == 0:
-            Path(out).write_text(json.dumps(_summarise(v, times, loss, peak, batch, ["rank-0 timings; the global batch is world x per-device batch"]).to_dict()))
+            Path(out).write_text(json.dumps(_summarise(v, times, loss, peak, batch, ["rank-0 timings; the global batch is world x per-device batch"]).to_dict()), encoding="utf-8")
     finally:
         dist.destroy_process_group()
 
@@ -171,7 +171,7 @@ def measure_ddp(workload: str, v: Variant, batch: int, steps: int, warmup: int, 
     with tempfile.TemporaryDirectory() as td:
         out = str(Path(td) / "m.json")
         mp.spawn(_ddp_worker, args=(v.world, _free_port(), workload, v, batch, steps, warmup, seed, out), nprocs=v.world, join=True)
-        return Measurement(**json.loads(Path(out).read_text()))
+        return Measurement(**json.loads(Path(out).read_text(encoding="utf-8")))
 
 
 # ------------------------------------------------------------------------------------------------------------------ recommendation
@@ -234,7 +234,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     rep = run_benchmark(a.workload, a.batch_size, a.steps, a.warmup, a.ddp_cpu_check)
     text = json.dumps(rep, indent=2, sort_keys=True)
     if a.out:
-        Path(a.out).write_text(text)
+        Path(a.out).write_text(text, encoding="utf-8")
     print(text)
     return 0
 

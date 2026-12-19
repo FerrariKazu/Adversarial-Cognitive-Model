@@ -138,7 +138,7 @@ class ViewData:
     @staticmethod
     def load(directory: str | Path) -> "ViewData":
         d = Path(directory)
-        meta = json.loads((d / "viewdata.json").read_text())
+        meta = json.loads((d / "viewdata.json").read_text(encoding="utf-8"))
         z = np.load(d / "viewdata.npz")
         g = lambda k: z[k] if k in z.files else None  # noqa: E731
         f32 = lambda a: None if a is None else a.astype(np.float32)  # noqa: E731

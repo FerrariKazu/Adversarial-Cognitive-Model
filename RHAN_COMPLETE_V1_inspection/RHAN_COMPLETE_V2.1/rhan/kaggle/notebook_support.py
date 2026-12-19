@@ -257,7 +257,7 @@ def show_json(path: str | Path, keys: Optional[Sequence[str]] = None, max_chars:
     if not p.is_file():
         print(f"{p} does not exist (yet)")
         return
-    d = json.loads(p.read_text())
+    d = json.loads(p.read_text(encoding="utf-8"))
     if keys and isinstance(d, dict):
         d = {k: d[k] for k in keys if k in d}
     print(_clip(d, max_chars))

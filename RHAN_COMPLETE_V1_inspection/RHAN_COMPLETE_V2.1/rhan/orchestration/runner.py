@@ -197,7 +197,7 @@ class PipelineRunner:
             else:
                 scfg = self.cfg.stage_config(sid)
                 import json
-                stored = json.loads(cfg_file.read_text())
+                stored = json.loads(cfg_file.read_text(encoding="utf-8"))
                 if stored != json.loads(json.dumps(scfg.to_dict(), default=list)):
                     issues.append(f"{sid}: stage_config.json differs from the current run config (config edited after the stage ran)")
         return {"ok": not issues, "issues": issues, "files_checked": checked, "stages": self.layout.summary()}

@@ -47,7 +47,7 @@ class RunReader:
         return self.layout.stage_dir(stage_id)
 
     def read_json(self, stage_id: str, rel: str) -> Any:
-        return json.loads((self.upstream_dir(stage_id) / rel).read_text())
+        return json.loads((self.upstream_dir(stage_id) / rel).read_text(encoding="utf-8"))
 
     def load_npy(self, stage_id: str, rel: str) -> np.ndarray:
         return np.load(self.upstream_dir(stage_id) / rel)
@@ -57,6 +57,6 @@ class RunReader:
 
     # ------------------------------------------------------------------ data description (no feature arrays are loaded)
     def data_meta(self) -> Tuple[ClassSpace, Dict[str, Any]]:
-        meta = json.loads((self.upstream_dir("S0") / "viewdata" / "viewdata.json").read_text())
+        meta = json.loads((self.upstream_dir("S0") / "viewdata" / "viewdata.json").read_text(encoding="utf-8"))
         return ClassSpace(tuple(meta["classes"])), {"source": meta["source"], "encoder_id": meta["encoder_id"], "side": meta["side"],
                                                     "content_hash": meta["content_hash"], "n_rows": len(meta["seq_ids"])}

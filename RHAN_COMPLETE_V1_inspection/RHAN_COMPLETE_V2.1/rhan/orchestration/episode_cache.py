@@ -37,7 +37,7 @@ class EpisodeCache:
         hp = self.root / _HEADER
         ok = False
         try:
-            ok = hp.exists() and json.loads(hp.read_text()) == self.header
+            ok = hp.exists() and json.loads(hp.read_text(encoding="utf-8")) == self.header
         except Exception:  # noqa: BLE001
             ok = False
         if not ok:

@@ -146,7 +146,7 @@ def check_disk(path: Path) -> Check:
 
 def check_ram() -> Check:
     try:
-        for ln in Path("/proc/meminfo").read_text().splitlines():
+        for ln in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
             if ln.startswith("MemAvailable:"):
                 gib = int(ln.split()[1]) / 2 ** 20
                 return Check("ram", OK if gib >= 4 else WARN, f"{gib:.1f} GiB available", False, {"available_gib": round(gib, 2)})

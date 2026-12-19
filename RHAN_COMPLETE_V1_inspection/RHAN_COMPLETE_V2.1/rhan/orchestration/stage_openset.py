@@ -62,7 +62,7 @@ def run_s10(ctx: StageContext) -> StageOutcome:
         Xo = ctx.load_npy("S2", "ood_object_features.npy")
     lg_o = head0.logits_np(Xo)
     import json
-    calib = calibrator_from_dict(json.loads((ctx.upstream_dir("S3") / "calibrator.json").read_text()))
+    calib = calibrator_from_dict(json.loads((ctx.upstream_dir("S3") / "calibrator.json").read_text(encoding="utf-8")))
     probs, probs_o = calib.apply(logits), calib.apply(lg_o)
 
     dv_a, dv_b = split_halves(vd, dv, "s3-dev")

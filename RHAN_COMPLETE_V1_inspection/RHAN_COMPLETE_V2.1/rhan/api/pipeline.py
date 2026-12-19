@@ -144,15 +144,15 @@ class ReliabilityModels:
     @staticmethod
     def from_run(rd: RunReader, head0: SemanticHead) -> "ReliabilityModels":
         d = rd.upstream_dir("S3")
-        calibrator = calibrator_from_dict(json.loads((d / "calibrator.json").read_text()))
-        meta = json.loads((d / "ensemble.json").read_text())
+        calibrator = calibrator_from_dict(json.loads((d / "calibrator.json").read_text(encoding="utf-8")))
+        meta = json.loads((d / "ensemble.json").read_text(encoding="utf-8"))
         hc = HeadConfig.from_dict(meta["head_config"])
         members = [head0]
         for i in range(1, int(meta["n_members"])):
             m = SemanticHead(hc)
             m.load_state_dict(torch.load(d / f"ens_member_{i}.pt", map_location="cpu", weights_only=True))
             members.append(m.eval())
-        ep = json.loads((d / "error_predictor.json").read_text())
+        ep = json.loads((d / "error_predictor.json").read_text(encoding="utf-8"))
         return ReliabilityModels(calibrator, DeepEnsemble(members), ShiftDetector.load(d), None if ep.get("status") == "SKIPPED" else ErrorPredictor.from_dict(ep))
 
     def describe(self, x: np.ndarray, logits: np.ndarray, quality: float, visibility: float) -> Dict[str, Optional[float]]:
@@ -233,7 +233,7 @@ class RHANSystem:
             limits.append("S7 is not DONE: no observation model, so plan() is unavailable")
         if planner == "world_model" and (world is None or obs is None):
             raise DependencyUnavailable("planner='world_model' needs S5 (forecasts) and S7 (observation model, trust prior) to be DONE")
-        run = json.loads(rd.layout.run_json.read_text()) if rd.layout.run_json.exists() else {}
+        run = json.loads(rd.layout.run_json.read_text(encoding="utf-8")) if rd.layout.run_json.exists() else {}
         fp = {"run_name": run.get("name"), "run_config_hash": run.get("config_hash"), "classes": classes.space_id, "model_id": model_id,
               "stages": {s: rd.layout.digest_of(s) for s in ("S0", which, "S3", "S4", "S5", "S7") if rd.layout.digest_of(s)},
               "decision_config_hash": sha256_obj(dcfg.to_dict())[:16], "dependence_status": dependence.status, "planner": planner}

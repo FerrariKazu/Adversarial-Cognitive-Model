@@ -112,7 +112,7 @@ def run_g8(run_dir: str | Path, run_cfg: RunConfig, models: Sequence[Dict[str, s
                           run_cfg.name, out)
         try:
             outcome = run_s8(ctx)
-            comp = json.loads((out / "controller_comparison.json").read_text())
+            comp = json.loads((out / "controller_comparison.json").read_text(encoding="utf-8"))
             v = verdict(comp, prereg, exploratory)
             v["model_fingerprint"] = comp.get("model_fingerprint")
             v["status"] = getattr(outcome.status, "value", str(outcome.status))

@@ -28,7 +28,7 @@ class FrameFolderAdapter:
         for sdir in sorted(p for p in self.root.iterdir() if p.is_dir()):
             poses = {}
             if (sdir / "poses.json").exists():
-                poses = json.loads((sdir / "poses.json").read_text())
+                poses = json.loads((sdir / "poses.json").read_text(encoding="utf-8"))
             frames = sorted(f for f in sdir.iterdir() if f.suffix.lower() in IMG_EXT)
             for i, f in enumerate(frames):
                 cam = None
@@ -45,7 +45,7 @@ class MultiViewManifestAdapter:
 
     def items(self) -> List[ImageItem]:
         out = []
-        for line in self.manifest.read_text().splitlines():
+        for line in self.manifest.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             d = json.loads(line)
@@ -72,7 +72,7 @@ class ClassTreeAdapter:
             if max_sequences_per_class:
                 seqs = seqs[:max_sequences_per_class]
             for sdir in seqs:
-                poses = json.loads((sdir / "poses.json").read_text()) if (sdir / "poses.json").exists() else {}
+                poses = json.loads((sdir / "poses.json").read_text(encoding="utf-8")) if (sdir / "poses.json").exists() else {}
                 frames = sorted(f for f in sdir.iterdir() if f.suffix.lower() in IMG_EXT)
                 for i, f in enumerate(frames):
                     cam = CameraView.from_matrices(poses[f.name]["R_wc"], poses[f.name]["t_wc"]) if f.name in poses else None

@@ -86,7 +86,7 @@ def publish_bundle(bundle_dir: str | Path, store: ArtifactStore, *, prefix: str 
     if not rep.get("ok"):
         raise IntegrityError(f"{b} does not verify against its manifest; not uploading: {rep.get('issues', [])[:5]}")
     try:
-        meta = json.loads((b / EXPORT_NAME).read_text())
+        meta = json.loads((b / EXPORT_NAME).read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         raise IntegrityError(f"{b / EXPORT_NAME} is unreadable: {e}") from e
     ds = tuple(datasets) if datasets is not None else (str(meta.get("dataset_id") or "unknown"),)

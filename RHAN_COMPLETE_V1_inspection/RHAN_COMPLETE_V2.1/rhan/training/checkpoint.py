@@ -47,7 +47,7 @@ class CheckpointManager:
         p = self.dir / "RUN_IDENTITY.json"
         if not p.exists():
             return
-        have = json.loads(p.read_text())
+        have = json.loads(p.read_text(encoding="utf-8"))
         diff = {k: (have.get(k), identity.get(k)) for k in IDENTITY_KEYS if have.get(k) != identity.get(k)}
         if diff:
             raise ResumeError(f"this directory belongs to a different experiment; mismatch (stored, requested): {diff}")
@@ -91,7 +91,7 @@ class CheckpointManager:
         side = path.with_name(path.name + ".sha256")
         if not path.exists() or not side.exists():
             return False
-        return sha256_file(path) == side.read_text().strip()
+        return sha256_file(path) == side.read_text(encoding="utf-8").strip()
 
     def load_latest(self, identity: Optional[Dict[str, Any]] = None, map_location="cpu") -> Optional[Dict[str, Any]]:
         if identity is not None:
@@ -114,7 +114,7 @@ class CheckpointManager:
 
     def best_info(self) -> Optional[Dict[str, Any]]:
         p = self.dir / "BEST.json"
-        return json.loads(p.read_text()) if p.exists() else None
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
     # ------------------------------------------------------------------ manifest
     def manifest(self) -> Dict[str, Any]:
@@ -126,7 +126,7 @@ class CheckpointManager:
 
     def _read(self, name: str):
         p = self.dir / name
-        return json.loads(p.read_text()) if p.exists() else None
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
     def upload_all(self, store, key_prefix: str, category: str = "checkpoint", datasets=()) -> List[str]:
         """Push rolling/best checkpoints + pointers to an ArtifactStore (HF/local), pointers LAST."""

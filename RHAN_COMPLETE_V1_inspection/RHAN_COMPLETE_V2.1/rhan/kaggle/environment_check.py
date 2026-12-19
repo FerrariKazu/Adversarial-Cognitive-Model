@@ -148,7 +148,7 @@ def check_working(env: KaggleEnv, cap_gib: float = DEFAULT_CAP_GIB) -> Check:
         return Check("working_dir", FAIL, f"{w} does not exist")
     probe = w / f".rhan_write_probe{os.getpid()}"
     try:
-        probe.write_text("x")
+        probe.write_text("x", encoding="utf-8")
         probe.unlink()
     except OSError as e:
         return Check("working_dir", FAIL, f"{w} is not writable: {e}")

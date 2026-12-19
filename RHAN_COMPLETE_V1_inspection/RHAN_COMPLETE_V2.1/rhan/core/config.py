@@ -183,7 +183,7 @@ def read_config_file(path: str | Path) -> Dict[str, Any]:
     """A YAML or JSON mapping from disk; every way this can go wrong is a ConfigError that names the file (never a bare traceback)."""
     p = Path(path)
     try:
-        text = p.read_text()
+        text = p.read_text(encoding="utf-8")
     except OSError as e:
         raise ConfigError(f"cannot read the config file {p}: {e.strerror or e}") from e
     try:

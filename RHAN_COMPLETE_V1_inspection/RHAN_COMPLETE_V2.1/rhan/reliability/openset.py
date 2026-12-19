@@ -229,7 +229,7 @@ class OpenSetDetector:
         if self.model.ref_unit is not None:
             arrays["ref_unit"] = self.model.ref_unit
         np.savez(d / "openset.npz", **arrays)
-        (d / "openset.json").write_text(json.dumps({"scorers": list(self.model.scorers), "k": self.model.k, "combined_threshold": self.combined_threshold,
+        (d / "openset.json").write_text(json.dumps({"scorers": list(self.model.scorers, encoding="utf-8"), "k": self.model.k, "combined_threshold": self.combined_threshold,
                                                     "logit_threshold": self.logit_threshold, "use": list(self.use), "seq_fraction": self.seq_fraction,
                                                     "dim": None if self.model.shift is None else self.model.shift.dim, "meta": self.meta}, sort_keys=True), encoding="utf-8")
 

@@ -48,12 +48,12 @@ class ShiftDetector:
         d.mkdir(parents=True, exist_ok=True)
         np.save(d / f"{prefix}_means.npy", self.means)
         np.save(d / f"{prefix}_prec.npy", self.prec)
-        (d / f"{prefix}.json").write_text(json.dumps({"dim": self.dim, "threshold": self.threshold, "quantile": self.quantile}, sort_keys=True))
+        (d / f"{prefix}.json").write_text(json.dumps({"dim": self.dim, "threshold": self.threshold, "quantile": self.quantile}, sort_keys=True), encoding="utf-8")
 
     @staticmethod
     def load(directory, prefix: str = "shift") -> "ShiftDetector":
         d = Path(directory)
-        m = json.loads((d / f"{prefix}.json").read_text())
+        m = json.loads((d / f"{prefix}.json").read_text(encoding="utf-8"))
         return ShiftDetector(np.load(d / f"{prefix}_means.npy"), np.load(d / f"{prefix}_prec.npy"), int(m["dim"]), m["threshold"], m["quantile"])
 
 

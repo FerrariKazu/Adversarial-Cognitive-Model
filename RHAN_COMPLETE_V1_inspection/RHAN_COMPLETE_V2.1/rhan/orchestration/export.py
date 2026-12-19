@@ -87,7 +87,7 @@ class ExportResult:
 def _dataset_id(layout: RunLayout) -> str:
     p = layout.stage_dir("S0") / "audit.json"
     if p.exists():
-        a = json.loads(p.read_text())
+        a = json.loads(p.read_text(encoding="utf-8"))
         return str((a.get("rights") or {}).get("dataset_id") or (a.get("source") or {}).get("dataset_id") or "unknown")
     return "unknown"
 
@@ -168,7 +168,7 @@ def build_export(run_dir: str | Path, out_dir: str | Path, *, categories: Option
     gates = {}
     sp = layout.gates_dir / "SUMMARY.json"
     if sp.exists():
-        gates = json.loads(sp.read_text())
+        gates = json.loads(sp.read_text(encoding="utf-8"))
     from ..evaluation.blockers import BLOCKERS
     meta = {"run": {k: run.get(k) for k in ("name", "seed", "config_hash")}, "dataset_id": ds, "scope": (layout.load_manifest("S0") or {}).get("scope"),
             "source_audit": {"ok": source_audit["ok"], "checked": source_audit["checked"], "issues": source_audit["issues"][:50]},
@@ -225,7 +225,7 @@ def verify_bundle(bundle: str | Path, allow_extra: bool = False, expect_manifest
     if expect_manifest_sha256 is not None and sha256_file(mp) != expect_manifest_sha256.strip().lower():
         issues.append(f"{MANIFEST_NAME} does not have the expected hash (it was changed after the export reported its hash)")
     listed: Dict[str, str] = {}
-    for ln in mp.read_text().splitlines():
+    for ln in mp.read_text(encoding="utf-8").splitlines():
         if not ln.strip():
             continue
         try:
@@ -263,7 +263,7 @@ def verify_run_dir(run_dir: str | Path) -> Dict[str, Any]:
     cfg = None
     cp = layout.root / "run_config.json"
     if cp.exists():
-        cfg = RunConfig.from_dict(json.loads(cp.read_text()))
+        cfg = RunConfig.from_dict(json.loads(cp.read_text(encoding="utf-8")))
         if cfg.identity_hash() != run.get("config_hash") or cfg.seed != run.get("seed"):
             issues.append("run_config.json does not match the identity recorded in RUN.json")
     else:
@@ -286,7 +286,7 @@ def verify_run_dir(run_dir: str | Path) -> Dict[str, Any]:
         if not cf.exists():
             issues.append(f"{sid}: stage_config.json missing")
         elif cfg is not None:
-            stored = json.loads(cf.read_text())
+            stored = json.loads(cf.read_text(encoding="utf-8"))
             if stored != json.loads(json.dumps(cfg.stage_config(sid).to_dict(), default=list)):
                 issues.append(f"{sid}: stage_config.json differs from run_config.json (config edited after the stage ran)")
     return {"ok": not issues, "kind": "run", "issues": issues, "checked": checked, "stages": layout.summary()}
@@ -302,7 +302,7 @@ def verify_target(target: str | Path, allow_extra: bool = False, expect_manifest
         side = Path(str(t) + ".sha256")
         if not side.exists():
             return {"ok": False, "kind": "archive", "issues": [f"{side.name} not found"], "checked": 0}
-        parts = side.read_text().split()
+        parts = side.read_text(encoding="utf-8").split()
         if not parts:
             return {"ok": False, "kind": "archive", "issues": [f"{side.name} is empty"], "checked": 0}
         have = sha256_file(t)

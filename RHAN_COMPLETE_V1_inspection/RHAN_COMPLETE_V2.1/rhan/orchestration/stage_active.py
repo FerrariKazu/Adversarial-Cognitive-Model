@@ -494,7 +494,7 @@ def proprietary_dependency_scan(root: Path, requirement_files: Sequence[Path]) -
         if "__pycache__" in p.parts:
             continue
         try:
-            tree = ast.parse(p.read_text())
+            tree = ast.parse(p.read_text(encoding="utf-8"))
         except SyntaxError:
             hits.append(f"{p}: unparsable")
             continue
@@ -512,7 +512,7 @@ def proprietary_dependency_scan(root: Path, requirement_files: Sequence[Path]) -
     for f in requirement_files:
         if f.exists():
             scanned.append(f.name)
-            for line in f.read_text().splitlines():
+            for line in f.read_text(encoding="utf-8").splitlines():
                 name = line.split("#")[0].strip()
                 for sep in ("==", ">=", "<=", "~=", "<", ">", "[", ";", " "):
                     name = name.split(sep)[0]
@@ -527,7 +527,7 @@ def no_evidence_route_scan(root: Path) -> Dict[str, Any]:
     hits: List[str] = []
     files = sorted((root / "controller").glob("*.py"))
     for p in files:
-        for node in ast.walk(ast.parse(p.read_text())):
+        for node in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in EVIDENCE_MUTATORS:
                 hits.append(f"controller/{p.name}:{node.lineno}: calls .{node.func.attr}()")
     return {"ok": bool(files) and not hits, "hits": hits, "modules_scanned": len(files), "mutators": list(EVIDENCE_MUTATORS)}
@@ -666,7 +666,7 @@ def _margins_status(cfg: ControllerConfig) -> str:
     import json as _json
     for name in ("g8_margins_v2.json", "g8_margins_v1.json"):
         try:
-            d = _json.loads((Path(__file__).resolve().parents[2] / "configs" / "prereg" / name).read_text())
+            d = _json.loads((Path(__file__).resolve().parents[2] / "configs" / "prereg" / name).read_text(encoding="utf-8"))
             m = d["margins"]
             same_spend = abs(cfg.margin_spend - float(m.get("spend", 0.0))) < 1e-12
             if abs(cfg.margin_nll - m["nll"]) < 1e-12 and abs(cfg.margin_acc - m["accuracy"]) < 1e-12 and same_spend:

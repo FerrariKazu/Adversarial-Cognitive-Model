@@ -27,7 +27,7 @@ def load_data(ctx: StageContext) -> Tuple[ViewData, Parts]:
 
 
 def load_parts(path: Path) -> Parts:
-    raw = json.loads(Path(path).read_text())
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
     parts = {SplitRole(k): list(v) for k, v in raw["roles"].items()}
     check_disjoint(parts)
     if partition_hash(parts) != raw["partition_hash"]:
@@ -112,4 +112,4 @@ def cluster_bootstrap_stat(fn, arrays: Sequence[np.ndarray], clusters: Sequence,
 
 def stage_config_of(ctx: StageContext, stage_id: str) -> dict:
     """The resolved config an upstream stage ran with (read from its stage_config.json)."""
-    return json.loads((ctx.upstream_dir(stage_id) / "stage_config.json").read_text())
+    return json.loads((ctx.upstream_dir(stage_id) / "stage_config.json").read_text(encoding="utf-8"))

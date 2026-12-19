@@ -40,7 +40,7 @@ def save_head(ctx: StageContext, prefix: str, model: SemanticHead) -> List[str]:
 def load_head(ctx: StageContext, stage_id: str, prefix: str) -> SemanticHead:
     d = ctx.upstream_dir(stage_id)
     import json
-    cfg = HeadConfig.from_dict(json.loads((d / f"{prefix}_config.json").read_text()))
+    cfg = HeadConfig.from_dict(json.loads((d / f"{prefix}_config.json").read_text(encoding="utf-8")))
     m = SemanticHead(cfg)
     m.load_state_dict(torch.load(d / f"{prefix}.pt", map_location="cpu", weights_only=True))
     return m.eval()

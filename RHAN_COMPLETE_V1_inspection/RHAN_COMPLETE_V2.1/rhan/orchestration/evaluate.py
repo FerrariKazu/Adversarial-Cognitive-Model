@@ -60,7 +60,7 @@ def _ctx(layout: RunLayout, run_cfg: RunConfig, icfg: IntegratedConfig, scope: s
 
 def open_vault(layout: RunLayout) -> PartitionVault:
     """The vault of this run (ledger at ``<run>/vault/ledger.jsonl``).  The TEST ids are read here and only here."""
-    raw = json.loads((layout.stage_dir("S0") / "splits.json").read_text())
+    raw = json.loads((layout.stage_dir("S0") / "splits.json").read_text(encoding="utf-8"))
     vdir = layout.root / "vault"
     return PartitionVault(raw["roles"]["test"], raw["partition_hash"], EventLog(vdir / "ledger.jsonl", log_id="vault", anchor_path=vdir / "ledger.anchor.json"))
 

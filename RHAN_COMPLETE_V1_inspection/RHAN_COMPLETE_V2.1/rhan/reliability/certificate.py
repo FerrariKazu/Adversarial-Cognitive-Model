@@ -174,7 +174,7 @@ class ReliabilityRegistry:
 
     # ---- persistence (hash-checked against accidental corruption)
     def _load(self) -> None:
-        d = json.loads(self.path.read_text())
+        d = json.loads(self.path.read_text(encoding="utf-8"))
         self._frozen, self._certs = d["frozen"], d["certs"]
         for cid, c in self._certs.items():
             if Certificate.from_dict(c).certificate_id != cid:

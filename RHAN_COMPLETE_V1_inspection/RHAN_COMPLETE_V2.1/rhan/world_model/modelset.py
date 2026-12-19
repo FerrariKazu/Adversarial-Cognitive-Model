@@ -58,7 +58,7 @@ class ModelSet:
     @staticmethod
     def load(directory: str | Path) -> "ModelSet":
         d = Path(directory)
-        meta = json.loads((d / "world_set.json").read_text())
+        meta = json.loads((d / "world_set.json").read_text(encoding="utf-8"))
         cfg = PredictorConfig.from_dict(meta["predictor"])
         members = []
         for i in range(int(meta["n_members"])):

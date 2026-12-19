@@ -54,7 +54,7 @@ class FeatureStoreWriter:
         meta = {"spec": spec.__dict__, "encoder_id": encoder_id, "preprocess_id": preprocess_id, "layout": spec.layout}
         p = self.root / "STORE.json"
         if p.exists():
-            old = json.loads(p.read_text())
+            old = json.loads(p.read_text(encoding="utf-8"))
             if old != meta:
                 raise IntegrityError(f"feature store {self.root} already exists with different spec/encoder: {old} vs {meta}")
         else:
@@ -93,7 +93,7 @@ class FeatureStoreWriter:
             m = dict(m)
             m["feature_sha256"] = row_hash(cls[i], pmean[i], None if grid is None else grid[i], None if inter is None else inter[i])
             rows.append(m)
-        with open(tmp / "meta.jsonl", "w") as f:
+        with open(tmp / "meta.jsonl", "w", encoding="utf-8") as f:
             for r in rows:
                 f.write(json.dumps(r, sort_keys=True) + "\n")
         files["meta"] = sha256_file(tmp / "meta.jsonl")
@@ -109,14 +109,14 @@ class FeatureStoreWriter:
 class FeatureStoreReader:
     def __init__(self, root: str | Path, name: str = "features", verify: bool = False):
         self.root = Path(root) / name
-        meta = json.loads((self.root / "STORE.json").read_text())
+        meta = json.loads((self.root / "STORE.json").read_text(encoding="utf-8"))
         self.spec = StoreSpec(**meta["spec"])
         self.encoder_id, self.preprocess_id = meta["encoder_id"], meta["preprocess_id"]
         self.shards: List[Dict[str, Any]] = []
         self._mm: Dict[Tuple[int, str], np.ndarray] = {}
         self._meta: Dict[int, List[Dict[str, Any]]] = {}
         for rp in sorted(self.root.glob("shard_*/receipt.json")):
-            r = json.loads(rp.read_text())
+            r = json.loads(rp.read_text(encoding="utf-8"))
             self.shards.append(r)
         self.offsets = np.cumsum([0] + [s["n"] for s in self.shards])
         if verify:
@@ -129,7 +129,7 @@ class FeatureStoreReader:
 
     def verify_shard(self, shard_id: int) -> None:
         d = self.root / f"shard_{shard_id:06d}"
-        r = json.loads((d / "receipt.json").read_text())
+        r = json.loads((d / "receipt.json").read_text(encoding="utf-8"))
         for nm, h in r["files"].items():
             fn = d / ("meta.jsonl" if nm == "meta" else f"{nm}.npy")
             if sha256_file(fn) != h:
@@ -151,7 +151,7 @@ class FeatureStoreReader:
     def metas(self, s: int) -> List[Dict[str, Any]]:
         if s not in self._meta:
             p = self.root / f"shard_{self.shards[s]['shard_id']:06d}" / "meta.jsonl"
-            self._meta[s] = [json.loads(l) for l in p.read_text().splitlines()]
+            self._meta[s] = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()]
         return self._meta[s]
 
     def meta(self, i: int) -> Dict[str, Any]:
