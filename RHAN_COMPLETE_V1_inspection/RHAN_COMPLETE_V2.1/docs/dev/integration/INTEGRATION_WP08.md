@@ -15,6 +15,14 @@
   with upstream `S0` (and optional OOD ViewData) after review.
 - `EncoderBenchConfig.image_size` default is 224 (overridable, e.g. 518). AnyUp default variant is
   `anyup_multi_backbone`; the paper variant is rejected because no checksum is pinned.
+- Bench train/dev uses the S1-style sequence-disjoint `stratified_partition`, and the S13 subsample
+  is seeded and class-stratified (`subsample_rows_per_class` recorded). `benchmark_encoders` names
+  its comparison key `highest_s1_dev_accuracy_on_this_subsample`.
+- S13 has no OOD source wired (`ood_viewdata=None`), so the report states plainly that open-set AUROC
+  is absent in S13.
+- The pinned `anyup` git commit has no `setup.py` / `pyproject.toml`, so `pip install` of that commit
+  fails; a checked-out source tree at the pinned commit on `PYTHONPATH` imports `anyup.model` and was
+  verified against the real pinned checkpoint (see `HANDBACK_WP08_r4.md`).
 - `AnyUpAdapter` never writes to the S0 store or ledger; `provenance="UPSAMPLED"` is metadata only.
   Upsampled tensors are derived and must stay out of the evidence ledger.
 - DINOv3 rows are table entries in `DINOV3_TABLE`; only verified revisions may be added.
