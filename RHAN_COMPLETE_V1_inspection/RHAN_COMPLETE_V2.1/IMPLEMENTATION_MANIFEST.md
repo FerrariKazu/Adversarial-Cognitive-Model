@@ -37,7 +37,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | subsystem | what | packages | files | lines | public names | test files importing it |
 |---|---|---|---|---|---|---|
 | foundation | types, hashing, config, seeds, logging, hash-chained evidence ledger | `rhan/core`, `rhan/ledger` | 12 | 1400 | 65 | core: 44, ledger: 12 |
-| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets`, `rhan/sensors` | 27 | 3346 | 97 | storage: 7, encoders: 7, datasets: 13, sensors: 1 |
+| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets`, `rhan/sensors` | 27 | 3441 | 98 | storage: 7, encoders: 7, datasets: 13, sensors: 1 |
 | S1 semantic head | per-view semantic head and probe (Stage-1B-style logits) | `rhan/perception` | 3 | 182 | 6 | perception: 6 |
 | W1 objects | masks, pooling, slots, tracking, object encoder | `rhan/objects` | 9 | 901 | 40 | objects: 5 |
 | W2 reliability | calibration, ensembles, error predictor, shift, selective risk, certificates | `rhan/reliability` | 12 | 1371 | 55 | reliability: 6 |
@@ -52,9 +52,9 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | Kaggle | session budget, hand-over, notebook support | `rhan/kaggle` | 6 | 1279 | 55 | kaggle: 6 |
 | V2 replay + viewer | replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer | `rhan/replay`, `rhan/geometry` | 7 | 877 | 20 | replay: 2, geometry: 1 |
 | V2 diagnostics | plugin registry, doctor, environment checks | `rhan/diagnostics` | 2 | 268 | 5 | diagnostics: 1 |
-| V2 conversation | plain-language conversation layer over recorded facts (WP02) | `rhan/converse` | 8 | 1128 | 17 | converse: 1 |
+| V2 conversation | plain-language conversation layer over recorded facts (WP02) | `rhan/converse` | 8 | 1160 | 17 | converse: 1 |
 | V2 explanation | deterministic plain-language account of a replay | `rhan/explain` | 2 | 71 | 2 | explain: 1 |
-| **total** | | | **189** | **26851** | **825** | |
+| **total** | | | **189** | **26978** | **826** | |
 
 ## Other deliverables (counted)
 
@@ -65,7 +65,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | command-line scripts | `scripts/` | 20 |
 | examples | `examples/` | 7 (plus a shared helper) |
 | Kaggle wrappers | `kaggle/` | 4 |
-| documents | `docs/` | 38 |
+| documents | `docs/` | 40 |
 | test files | `tests/unit/` | 28 |
 | test files | `tests/integration/` | 16 |
 | test files | `tests/invariants/` | 2 |
