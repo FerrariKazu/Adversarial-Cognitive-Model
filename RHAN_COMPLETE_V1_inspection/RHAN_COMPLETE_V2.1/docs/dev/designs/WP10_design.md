@@ -1,6 +1,6 @@
 # WP10 design - Lifelong refinement protocol (D-200..209)
 
-Status: DESIGN-FIRST. Awaiting "design approved" before any code or tests are written.
+Status: APPROVED with changes (review round 4, 2026-12-19). No code written yet; tests first, then implementation.
 
 ## Goal
 
@@ -61,13 +61,20 @@ Proposed module: `rhan/refinement/` (new package; central CLI/registry wiring af
 - `inherited_rights`: the MOST RESTRICTED rights tag of all inputs (parent run rights and every
   refinement batch used): `research_only` dominates `cleared`; if any tag is missing/unknown the
   result is `research_only`.
+- `dataset_licence_id`: the dataset licence id recorded in `RUN.json` (string, mandatory; unknown
+  becomes `research_only` for inherited rights).
 - `batches`: list of batch ids + content hashes + split partition hashes.
 - `plan`: allowed refit switches (`calibrator`, `openset`, `class_stats`, `heads` default
-  `False`), seed, reference-set identity/hash, margins file hash.
+  `False`), seed, reference-set identity/hash, margins file hash, and the `pool_parent` switch
+  (default `True`; see "Forgetting" below).
 - `diff`: structured diff against the parent: only the refit artifact paths, config switches and
   data hashes that changed; the parent's config and all frozen artifacts are listed as unchanged.
 - `status`: `planned` -> `running` -> `refit_complete` -> `promoted` or `rejected` or
   `rolled_back`; partial/failed states never promote.
+- Reliability status of a promoted child: `UNVALIDATED`.  The parent's G3 certificate does not
+  carry over (its scope is the final test, which a refinement never reads).  `RUN.json` states
+  this in plain words and `promote` copies no certificate and no gate result.  The parent
+  certificate stays on the parent.
 - `control_plane_note`: pointer to promotion/rollback audit notes (not evidence).
 
 ### `PromotionDecision`
@@ -85,13 +92,19 @@ Proposed module: `rhan/refinement/` (new package; central CLI/registry wiring af
 
 ## Frozen reference set and margins
 
-- The reference set is a fixed, read-only subset of the parent's allowed (non-sealed-TEST) rows
-  chosen before the child run, identified by a list of image ids/sequence ids and a hash recorded
-  in the child plan. Both parent and child artifacts are evaluated on the SAME rows. The sealed
-  TEST partition is never part of it.
+- The reference set has TWO parts, both from the frozen margins file, both evaluated for parent
+  and child on the SAME rows:
+  1. **No-regression check**: the parent's DEV rows (an optimistic baseline for the parent).
+  2. **Adaptation check**: the new batch's DEV rows.
+  Both sets and both margins come from the frozen margins file; a missing or changed file refuses
+  promotion.  The sealed TEST partition is never part of either set.
 - The margin prereg FILE is supplied by the operator/Claude (it is an input). Its bytes and
   SHA-256 are recorded in the child before any refit; changing it later refuses promotion. If the
-  file is absent, malformed or its hash differs, promotion is denied.
+  file is absent, malformed or its hash differs, promotion is denied.  Changing the margins file
+  after `plan` refuses promotion.
+- `pool_parent` (default `True`): a calibrator or open-set reference refit pools the parent's
+  non-sealed CALIB rows with the new CALIB rows so it does not forget the old distribution.  The
+  switch and the row counts are recorded in `refinement.json`.
 - Drift reports reuse `fit_shift_detector` (feature-statistics shift) plus a confidence-histogram
   shift statistic; they only write `recommendation: "consider_refinement"` or `"no_recommendation"`
   and never start a child.
@@ -122,7 +135,15 @@ The parent run directory is NEVER modified. Child runs live in a sibling control
 
 - `registry.json` maps `parent_run_identity` -> `active_child_id` (or `null` = parent) and keeps
   the append-only history. Rollback sets the pointer to `null` and appends an audit note; it does
-  not delete the child and does not touch the parent directory.
+  not delete the child and does not touch the parent directory.  Loading defaults to the parent:
+  `RHANSystem.from_run(...)` keeps loading the parent unless `use_refinement=True` is passed
+  explicitly.  A run with an active child still loads the parent by default (tested).  The
+  registry pointer does not change default behaviour.
+- The `O_EXCL` lock stores pid, host and time in the lock file and is never broken automatically.
+  `rhan refine unlock --force` records an audit note before removing it.  Windows path rules are
+  covered by tests.
+- Promotion writes nothing to the parent's `prereg/` or gate results.  A crash between "pointer
+  written" and "audit appended" leaves a state that `rollback` can still fix.
 - All writes use atomic temp-file + replace (`atomic_write_text` / rename); a crash leaves either
   the old state or a complete new file. `_tmp` artifacts are ignored on resume.
 - Parent bytes are verified unchanged (tree hash before/after) as a test and as a runtime check
@@ -130,7 +151,10 @@ The parent run directory is NEVER modified. Child runs live in a sibling control
 
 ## CLI sketch (`rhan refine ...`)
 
-Parser extension in `rhan/orchestration/cli.py` after approval (or thin wrapper):
+The whole parser lives in `rhan/refinement/cli.py` as `main(argv)` plus `register(subparsers)`;
+`rhan/orchestration/cli.py` is not edited except for one dispatch line by the reviewer.
+
+Parser extension sketch:
 
 - `rhan refine plan --parent <run_dir> --batch <batch_spec> [--rights cleared|research_only]
   [--margins <file>] [--reference <spec>] [--set refine.heads=false]`
@@ -217,13 +241,21 @@ Under `tests/synthetic/test_w10_refine.py` unless split:
 
 No real data, real weights or network in tests; all fixtures are synthetic.
 
-## Open questions for approval
+## Answers to the open questions (approved)
 
 1. Control root default is the sibling `<parent>.refinements/` so the parent directory is never
-   touched; confirm this is acceptable versus a workspace-level control directory.
-2. Reference set: use the parent's DEV rows by default (non-sealed) and allow an explicit frozen
-   reference spec via the margin/prereg file; confirm.
-3. Rights tag set: keep two tags (`cleared`, `research_only`) with missing/unknown mapped to
-   `research_only`; confirm.
-4. Optional head refit: default OFF; when ON, refit only existing heads with existing trainers
-   (no encoder/world-model training); confirm scope.
+   touched.  Accepted.
+2. Reference set: parent DEV rows (no-regression check) plus the new batch's DEV rows
+   (adaptation check), both from the frozen margins file.  Accepted.
+3. Two rights tags (`cleared`, `research_only`); missing/unknown becomes `research_only`.
+   The dataset licence id is also recorded in `RUN.json`.  Accepted.
+4. Optional head refit defaults OFF.  When ON, only existing heads with existing trainers are
+   refit (no encoder or world-model training), and the refit artifact hashes are recorded.
+   Accepted.
+
+## Extra tests added to the list (approved)
+
+12. Margins file changed after `plan` -> promote refused.
+13. Promotion writes nothing to the parent's `prereg/` or gate results.
+14. A crash between "pointer written" and "audit appended" leaves a state that `rollback` can
+    still fix.
