@@ -13,6 +13,7 @@ from rhan.core.provenance import SplitRole
 from rhan.core.types import ClassSpace
 from rhan.datasets import ViewData
 from rhan.encoders import RandomProjectionAdapter, benchmark_encoders
+from rhan.encoders.bench import _split_rows
 from rhan.orchestration.cfg_encoder_bench import EncoderBenchConfig
 from rhan.orchestration.configs import DataConfig, RunConfig
 from rhan.orchestration.context import RunLayout, StageContext
@@ -22,9 +23,12 @@ from rhan.encoders import LicenseReviewRequired
 
 def _vd(n=60, C=3, D=8, seed=0):
     rng = np.random.default_rng(seed)
-    labels = np.tile(np.arange(C), n // C)
+    per = n // C
+    labels = np.repeat(np.arange(C), per)
+    n = len(labels)
     cls = rng.normal(size=(n, D)).astype(np.float32) + labels[:, None] * 0.8
-    seqs = [f"s{i // 5}" for i in range(n)]
+    # whole sequences per class, 5 rows per sequence
+    seqs = [f"s{int(labels[i])}_{i // 5}" for i in range(n)]
     return ViewData(ClassSpace(tuple(f"c{i}" for i in range(C))), cls, cls.copy(), None, 2, labels,
                     seqs, np.arange(n, dtype=np.int64), [None] * n, [f"i{i}" for i in range(n)], None,
                     np.ones(n, np.float32), np.ones(n, np.float32), "synthetic-w8", "random")
@@ -45,7 +49,25 @@ def test_benchmark_encoders_reports_promised_metric_names():
         assert np.isfinite(rec["s1_dev_nll"])
     assert out["encoders"]["enc-a"]["extraction_seconds_per_1000"] == 12.5
     assert "openset_auroc" in out["encoders"]["enc-a"] and "openset_auroc" not in out["encoders"]["enc-b"]
-    assert "best_by_s1_dev_accuracy" in out["comparison"]
+    assert "highest_s1_dev_accuracy_on_this_subsample" in out["comparison"]
+
+
+def test_bench_split_never_puts_one_sequence_on_both_sides():
+    vd = _vd(n=60, C=3, seed=4)
+    tr, dv = _split_rows(vd, seed=0)
+    seqs = np.asarray(vd.seq_ids)
+    tr_seqs, dv_seqs = set(seqs[tr]), set(seqs[dv])
+    assert tr_seqs and dv_seqs
+    assert tr_seqs.isdisjoint(dv_seqs)
+    # every row of a chosen sequence is on the same side and none were dropped
+    assert set(tr.tolist()) | set(dv.tolist()) == set(range(len(vd)))
+    for s in tr_seqs:
+        assert set(tr) >= set(np.where(seqs == s)[0])
+    for s in dv_seqs:
+        assert set(dv) >= set(np.where(seqs == s)[0])
+    # seed changes the partition but keeps it sequence-disjoint
+    tr2, dv2 = _split_rows(vd, seed=1)
+    assert set(seqs[tr2]).isdisjoint(set(seqs[dv2]))
 
 
 def _ctx(tmp_path, cfg, data_cfg=None):
@@ -85,6 +107,30 @@ def test_s13_stage_reports_metrics_and_records_blocked_encoder(tmp_path, monkeyp
     assert out.invariants["default_encoder_unchanged"] and out.invariants["no_cache_overwrite"] and out.invariants["licence_gated"]
     rep = json.loads((ctx.dir / "encoder_bench.json").read_text(encoding="utf-8"))
     assert "bench" in rep and "blocked" in rep
+    assert "open-set AUROC is absent in S13" in " ".join(rep["notes"])
+
+
+def test_s13_subsample_is_seeded_class_stratified_and_records_counts(tmp_path, monkeypatch):
+    a = RandomProjectionAdapter(dim=8, patch=8, image_size=32)
+    monkeypatch.setattr(s13, "build_encoder", lambda kind, cfg: a)
+    data_cfg = DataConfig(kind="png", n_classes=2, seqs_per_class=3, frames=2,
+                          encoder_image_size=32, grid=2, extract_batch=4,
+                          shard_rows=32, store_name="features")
+    cfg = EncoderBenchConfig(encoders=("fake-ok",), image_size=32, batch_size=4, max_rows=5)
+    ctx = _ctx(tmp_path / "a", cfg, data_cfg=data_cfg)
+    out = s13.run_s13(ctx)
+    rep = json.loads((ctx.dir / "encoder_bench.json").read_text(encoding="utf-8"))
+    assert rep["subsample_rows"] == 5
+    counts = rep["subsample_rows_per_class"]
+    assert set(counts) == {"class_0", "class_1"}
+    assert sum(counts.values()) == 5 and min(counts.values()) >= 2
+    assert out.metrics["subsample_rows_per_class"] == counts
+    # same seed -> same stratified choice; nothing from the head-only slice assumption
+    ctx2 = _ctx(tmp_path / "b", cfg, data_cfg=data_cfg)
+    s13.run_s13(ctx2)
+    rep2 = json.loads((ctx2.dir / "encoder_bench.json").read_text(encoding="utf-8"))
+    assert rep2["subsample_rows_per_class"] == counts
+    assert rep2["identity_digest"] == rep["identity_digest"]
 
 
 def test_s13_stage_blocked_when_no_encoder_can_run(tmp_path):

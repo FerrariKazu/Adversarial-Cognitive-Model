@@ -26,7 +26,7 @@ def test_dinov3_and_vjepa_refuse_without_licence_review():
     with pytest.raises(LicenseReviewRequired):
         build_encoder("vjepa2.1")
     with pytest.raises(NotImplementedError):                       # even with acknowledgement: slot only
-        build_encoder("dinov3", EncoderConfig(license_acknowledged=True))
+        build_encoder("vjepa2.1", EncoderConfig(license_acknowledged=True))
 
 
 def test_preprocess_modes_shapes_and_range():

@@ -133,6 +133,55 @@ def test_upsampling_leaves_s0_feature_store_untouched(tmp_path):
     assert _hash_tree(store) == before
 
 
+def test_anyup_weights_are_verified_once_per_call(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(up_mod.AnyUpAdapter, "_verify", staticmethod(lambda p: calls.append(Path(p))))
+    cached = tmp_path / "cache" / "anyup_multi_backbone.pth"
+    cached.parent.mkdir(parents=True)
+    cached.write_bytes(b"weights")
+    p = AnyUpAdapter(cache_dir=tmp_path / "cache")._ensure_weights()
+    assert Path(p) == cached and len(calls) == 1
+    explicit = tmp_path / "explicit.pth"
+    explicit.write_bytes(b"weights")
+    calls.clear()
+    p2 = AnyUpAdapter(weights_path=explicit)._ensure_weights()
+    assert Path(p2) == explicit and len(calls) == 1
+
+
+def test_anyup_is_imported_only_inside_load_and_not_in_all_extra(tmp_path, monkeypatch):
+    import ast
+    try:
+        import tomllib
+    except ImportError:               # Python 3.10
+        import tomli as tomllib
+    src = Path(up_mod.__file__).read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            assert all("anyup" not in a.name for a in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            assert not (node.module and "anyup" in node.module)
+    for fn in [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
+        if fn.name == "load":
+            continue
+        for node in ast.walk(fn):
+            assert not (isinstance(node, ast.Constant) and node.value == "anyup.model")
+    calls = []
+    def fake_import(name, *a, **k):
+        calls.append(name)
+        raise ImportError("anyup not installed")
+    monkeypatch.setattr(up_mod.importlib, "import_module", fake_import)
+    a = AnyUpAdapter(weights_path=tmp_path / "none.pth")
+    assert calls == []
+    with pytest.raises(DependencyUnavailable, match="pinned"):
+        a.load()
+    assert "anyup.model" in calls
+    root = Path(__file__).resolve().parents[2]
+    extras = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["optional-dependencies"]
+    assert "anyup" in extras
+    assert not any("anyup" in req for req in extras.get("all", []))
+
+
 def test_anyup_forward_signature_at_pinned_commit():
     mod = pytest.importorskip("anyup.model")           # anyup is an optional extra; not installed in CI
     sig = inspect.signature(mod.AnyUp.forward)

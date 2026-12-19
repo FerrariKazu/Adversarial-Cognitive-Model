@@ -9,31 +9,33 @@ from typing import Any, Dict, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from ..core.seed import derive_seed
+from ..core.errors import DataAuditError
+from ..core.provenance import SplitRole
+from ..datasets.splits import indices_for, stratified_partition
 from ..perception import fit_linear_probe
 from ..reliability.metrics import auroc, nll_per_item, softmax
 from .adapters import EncoderAdapter
 
+_BENCH_FRACTIONS = {SplitRole.TRAIN: 0.60, SplitRole.DEV: 0.40}
+
 
 def _split_rows(vd, seed: int) -> Tuple[np.ndarray, np.ndarray]:
-    """Deterministic per-class train/dev row split; separate sequences per row are not available here."""
-    y = np.asarray(vd.labels, int)
-    rng = np.random.default_rng(derive_seed("w8-bench-split", seed))
-    tr, dv = [], []
-    for c in np.unique(y):
-        idx = np.where(y == c)[0]
-        rng.shuffle(idx)
-        if len(idx) == 1:
-            tr.extend(idx.tolist())
-            continue
-        cut = max(1, int(round(0.6 * len(idx))))
-        cut = min(cut, len(idx) - 1)
-        tr.extend(idx[:cut].tolist())
-        dv.extend(idx[cut:].tolist())
-    if not dv:
-        dv = tr[-1:]
-        tr = tr[:-1] or dv
-    return np.array(tr, int), np.array(dv, int)
+    """Sequence-disjoint deterministic per-class train/dev split (same partition rule as S1).
+
+    Rows are split by whole sequence, never per row: several views of one object/sequence can never
+    land on both sides.  The seed is mixed into the partition salt.
+    """
+    parts = stratified_partition(vd.sequence_classes(), f"w8-bench-split:{int(seed)}", _BENCH_FRACTIONS)
+    if not parts[SplitRole.DEV] and len(parts[SplitRole.TRAIN]) > 1:
+        # Too few sequences per class for the default cut: move one whole training sequence to DEV.
+        moved = parts[SplitRole.TRAIN][-1]
+        parts[SplitRole.TRAIN] = parts[SplitRole.TRAIN][:-1]
+        parts[SplitRole.DEV] = [moved]
+    tr = indices_for(vd.seq_ids, parts, SplitRole.TRAIN)
+    dv = indices_for(vd.seq_ids, parts, SplitRole.DEV)
+    if len(tr) == 0 or len(dv) == 0:
+        raise DataAuditError("encoder bench needs at least two sequences to build a sequence-disjoint train/dev split")
+    return tr.astype(np.int64), dv.astype(np.int64)
 
 
 def benchmark_encoders(encoders: Sequence[Tuple[str, EncoderAdapter]], datasets: Mapping[str, Any], *,
@@ -76,5 +78,5 @@ def benchmark_encoders(encoders: Sequence[Tuple[str, EncoderAdapter]], datasets:
         out["encoders"][name] = rec
     accs = {n: r["s1_dev_accuracy"] for n, r in out["encoders"].items()}
     out["comparison"] = {"s1_dev_accuracy": accs,
-                         "best_by_s1_dev_accuracy": max(accs, key=accs.get) if accs else None}
+                         "highest_s1_dev_accuracy_on_this_subsample": max(accs, key=accs.get) if accs else None}
     return out

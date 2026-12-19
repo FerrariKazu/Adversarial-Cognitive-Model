@@ -136,6 +136,7 @@ class AnyUpAdapter:
                             f.write(chunk)
                     self._verify(tmp)
                     os.replace(tmp, p)
+                    return p
                 except IntegrityError:
                     if tmp is not None and tmp.exists():
                         tmp.unlink(missing_ok=True)
@@ -144,8 +145,7 @@ class AnyUpAdapter:
                     if tmp is not None and tmp.exists():
                         tmp.unlink(missing_ok=True)
                     raise DependencyUnavailable(f"could not download AnyUp weights from {ANYUP_WEIGHTS_URL}: {e}") from e
-            else:
-                self._verify(p)
+        # Verify the file exactly once on the cached / explicitly supplied path.
         self._verify(p)
         return p
 
