@@ -36,24 +36,25 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 
 | subsystem | what | packages | files | lines | public names | test files importing it |
 |---|---|---|---|---|---|---|
-| foundation | types, hashing, config, seeds, logging, hash-chained evidence ledger | `rhan/core`, `rhan/ledger` | 12 | 1313 | 64 | core: 39, ledger: 12 |
-| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets` | 20 | 2206 | 64 | storage: 7, encoders: 4, datasets: 11 |
+| foundation | types, hashing, config, seeds, logging, hash-chained evidence ledger | `rhan/core`, `rhan/ledger` | 12 | 1400 | 65 | core: 40, ledger: 12 |
+| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets`, `rhan/sensors` | 25 | 2936 | 89 | storage: 7, encoders: 4, datasets: 11, sensors: 1 |
 | S1 semantic head | per-view semantic head and probe (Stage-1B-style logits) | `rhan/perception` | 3 | 182 | 6 | perception: 5 |
 | W1 objects | masks, pooling, slots, tracking, object encoder | `rhan/objects` | 9 | 901 | 40 | objects: 5 |
 | W2 reliability | calibration, ensembles, error predictor, shift, selective risk, certificates | `rhan/reliability` | 12 | 1371 | 55 | reliability: 6 |
 | W3 evidence and belief | set-mode integration, dependence model, belief engine, decisions | `rhan/evidence`, `rhan/belief` | 8 | 1036 | 28 | evidence: 10, belief: 4 |
 | W4 world model | decoder-free predictive models (passive, action-conditioned), baselines, simulator | `rhan/world_model`, `rhan/simulator` | 14 | 1076 | 39 | world_model: 3, simulator: 4 |
 | W5 active perception | planners compared under equal conditions | `rhan/active_perception` | 10 | 1111 | 34 | active_perception: 4 |
-| W6 controller | propose-only controller harness, validator, fallback, model adapters | `rhan/controller` | 12 | 922 | 34 | controller: 6 |
+| W6 controller | propose-only controller harness, validator, fallback, model adapters | `rhan/controller` | 12 | 923 | 34 | controller: 7 |
 | W7 causal engine | exact inference over closed simulated hypothesis spaces | `rhan/causal` | 7 | 1244 | 51 | causal: 1 |
 | gates | gate specs, collectors, partition vault, power, blockers register | `rhan/evaluation` | 5 | 818 | 27 | evaluation: 13 |
 | facade | RHANSystem / Session / drive / dev replay | `rhan/api` | 4 | 725 | 14 | api: 2 |
-| pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 34 | 8225 | 222 | orchestration: 23, training: 15 |
+| pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 34 | 8225 | 222 | orchestration: 25, training: 15 |
 | Kaggle | session budget, hand-over, notebook support | `rhan/kaggle` | 6 | 1279 | 55 | kaggle: 6 |
-| V2 replay + viewer | replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer | `rhan/replay`, `rhan/geometry` | 7 | 756 | 20 | replay: 2, geometry: 1 |
-| V2 diagnostics | plugin registry, doctor, environment checks | `rhan/diagnostics` | 2 | 270 | 5 | diagnostics: 0 |
+| V2 replay + viewer | replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer | `rhan/replay`, `rhan/geometry` | 7 | 877 | 20 | replay: 2, geometry: 1 |
+| V2 diagnostics | plugin registry, doctor, environment checks | `rhan/diagnostics` | 2 | 268 | 5 | diagnostics: 1 |
+| V2 conversation | plain-language conversation layer over recorded facts (WP02) | `rhan/converse` | 8 | 1099 | 17 | converse: 1 |
 | V2 explanation | deterministic plain-language account of a replay | `rhan/explain` | 2 | 71 | 2 | explain: 1 |
-| **total** | | | **167** | **23506** | **760** | |
+| **total** | | | **180** | **25542** | **803** | |
 
 ## Other deliverables (counted)
 
@@ -64,13 +65,13 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | command-line scripts | `scripts/` | 20 |
 | examples | `examples/` | 7 (plus a shared helper) |
 | Kaggle wrappers | `kaggle/` | 4 |
-| documents | `docs/` | 14 |
+| documents | `docs/` | 29 |
 | test files | `tests/unit/` | 28 |
 | test files | `tests/integration/` | 16 |
 | test files | `tests/invariants/` | 2 |
 | test files | `tests/leakage/` | 1 |
 | test files | `tests/resume/` | 1 |
-| test files | `tests/synthetic/` | 9 |
+| test files | `tests/synthetic/` | 11 |
 
 Test counts are not recorded here: a number written into a file goes stale the next time a test is added. `pytest --collect-only -q tests` prints the current count.
 

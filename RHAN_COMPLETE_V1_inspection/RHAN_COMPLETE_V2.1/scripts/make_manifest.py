@@ -29,7 +29,7 @@ SKIP_SUFFIX = (".pyc", ".pyo")
 # subsystem -> (what it is, packages)
 PACKAGES = [
     ("foundation", "types, hashing, config, seeds, logging, hash-chained evidence ledger", ["core", "ledger"]),
-    ("W0 data, encoder, feature cache", "storage, frozen-encoder adapters, datasets and splits", ["storage", "encoders", "datasets"]),
+    ("W0 data, encoder, feature cache", "storage, frozen-encoder adapters, datasets and splits", ["storage", "encoders", "datasets", "sensors"]),
     ("S1 semantic head", "per-view semantic head and probe (Stage-1B-style logits)", ["perception"]),
     ("W1 objects", "masks, pooling, slots, tracking, object encoder", ["objects"]),
     ("W2 reliability", "calibration, ensembles, error predictor, shift, selective risk, certificates", ["reliability"]),
@@ -44,6 +44,7 @@ PACKAGES = [
     ("Kaggle", "session budget, hand-over, notebook support", ["kaggle"]),
     ("V2 replay + viewer", "replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer", ["replay", "geometry"]),
     ("V2 diagnostics", "plugin registry, doctor, environment checks", ["diagnostics"]),
+    ("V2 conversation", "plain-language conversation layer over recorded facts (WP02)", ["converse"]),
     ("V2 explanation", "deterministic plain-language account of a replay", ["explain"]),
 ]
 
