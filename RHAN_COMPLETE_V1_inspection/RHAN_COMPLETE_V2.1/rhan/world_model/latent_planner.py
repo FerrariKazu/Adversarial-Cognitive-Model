@@ -5,6 +5,17 @@ identical episodes.  It is not tuned to win and no thresholds are asserted here.
 (never labels or unacquired features).  Every predictor call is counted and capped by ``max_predictor_calls``
 per decision; the count is exposed on the policy (``predictor_calls`` total, ``last_act_predictor_calls``)
 and stamped into the action note and ``EpisodeResult.predictor_calls``.
+
+Honest limits (do NOT read this as a belief-updating planner):
+
+* Later steps append the predicted mean feature/pose/visibility to the history of the ORIGINAL view and
+  score each gain with the same original belief.  The belief is NOT updated with the predicted logits
+  (the WP06 design proposed that), so predicted gains add up without diminishing returns.
+* Surrogate observations copy the last history quality (or a fixed 0.75 when the history is empty); their
+  quality is not re-estimated from the predicted observation.
+* When the predictor-call budget is exhausted, shooting stops.  Every candidate sequence is scored on the
+  prefix that was actually evaluated: both gain and cost come from that same prefix (no truncated gain
+  divided by a full-sequence cost).
 """
 from __future__ import annotations
 
@@ -100,21 +111,26 @@ class LatentPlanningPolicy(Policy):
 
         rng = np.random.default_rng(derive_seed("w6-latent-planner", self.seed, view.episode_key, view.step))
         best = None                                   # (score, first_index, seq_index, first_cid, total_gain, seq)
+        budget_exhausted = False
         for shoot in range(self.n_shoot):
+            if budget_exhausted:
+                break
             perm = rng.permutation(len(cands))
             seq = []
-            spent = 0.0
+            planned_cost = 0.0
             for j in perm:
                 c = cands[int(j)]
-                if c.cost <= 0 or spent + float(c.cost) > float(view.remaining_cost) + 1e-12:
+                if c.cost <= 0 or planned_cost + float(c.cost) > float(view.remaining_cost) + 1e-12:
                     continue
                 seq.append(c)
-                spent += float(c.cost)
+                planned_cost += float(c.cost)
                 if len(seq) >= self.horizon:
                     break
             if not seq:
                 continue
+            evaluated = [seq[0]]                     # prefix actually scored (gain and cost agree)
             total_gain = first_gain[seq[0].cid]
+            spent = float(seq[0].cost)
             prev_cand, prev_mean, prev_vis = seq[0], first_mean[seq[0].cid], first_vis[seq[0].cid]
             cur_view = view
             for c in seq[1:]:
@@ -123,16 +139,21 @@ class LatentPlanningPolicy(Policy):
                 w1 = query_windows(one, self.history, self.dt_scale)
                 out1 = self._predict(w1)
                 if out1 is None:
+                    budget_exhausted = True
                     break
                 m1, _s1, v1 = out1
                 g = float(est.gain(c, float(v1[0])))
                 total_gain += g
+                spent += float(c.cost)
+                evaluated.append(c)
                 prev_cand, prev_mean, prev_vis = c, np.asarray(m1[0], np.float32), float(v1[0])
             score = total_gain / (max(spent, 1e-9) ** self.alpha)
             first_idx = next(i for i, c in enumerate(cands) if c.cid == seq[0].cid)
             key = (-score, first_idx, shoot)
             if best is None or key < best[0]:
-                best = (key, seq[0].cid, total_gain, spent, [c.cid for c in seq])
+                best = (key, seq[0].cid, total_gain, spent, [c.cid for c in evaluated])
+            if self._calls_this_act >= self.max_predictor_calls:
+                budget_exhausted = True
         if best is None:
             chosen, score, gain, spent, seq_ids = fallback.cid, 0.0, 0.0, 0.0, []
         else:

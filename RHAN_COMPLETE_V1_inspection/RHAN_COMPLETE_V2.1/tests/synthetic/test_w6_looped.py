@@ -380,8 +380,45 @@ def test_looped_modelset_roundtrip_old_world_set_without_kind_still_loads(tmp_pa
     torch.save({k: v.detach().cpu() for k, v in wm.state_dict().items()}, old / "member_0.pt")
     (old / "world_set.json").write_text(json.dumps({"predictor": wc.to_dict(), "n_members": 1, "scale": 1.0,
                                                     "scale_fit_id": ""}), encoding="utf-8")
+    assert "predictor_kind" not in json.loads((old / "world_set.json").read_text(encoding="utf-8"))
     loaded_old = ModelSet.load(old)
     assert isinstance(loaded_old.members[0], WorldModel)
+    assert loaded_old.predictor_kind == "world_model"
+
+
+def test_latent_planner_choice_is_stable_when_shoots_exceed_call_budget():
+    from rhan.perception import fit_linear_probe
+    from rhan.simulator import ControlledViewWorld, collect_action_dataset
+    from rhan.active_perception import run_episode
+
+    C, D = 4, 12
+    CS = ClassSpace(tuple(f"c{i}" for i in range(C)))
+    world = lambda: ControlledViewWorld(world_seed=1, n_classes=C, dim=D, noise_sigma=1.0, vis_floor=0.05, vis_gain=0.95)
+    dat = collect_action_dataset(world(), 80, 6, "random", seed=1)
+    eps = np.array([int(s[2:]) for s in dat["seq_ids"]])
+    tr = np.where(eps < 50)[0]
+    probe = fit_linear_probe(dat["features"][tr], dat["labels"][tr], C, l2=1e-1)
+    score_fn = lambda x: probe.logits(x)
+    obs = ClassConditionalObsModel(2).fit(score_fn(dat["features"][tr]), dat["labels"][tr], dat["visibility"][tr], SplitRole.TRAIN, "tr")
+    acts, budget = _actions(), 4.0
+    cfg = IntegratorConfig()
+    mk_env = lambda k: ControlledCameraEnvironment(world(), acts, score_fn, CS.space_id, C, Budget(budget))
+    # max_predictor_calls=1: the shared first-step query exhausts the budget; shooting must stop after the first shot.
+    mk_pol = lambda n_shoot: LatentPlanningPolicy(_PersistencePredictor(D), obs, DependenceModel(), cfg,
+                                                  n_samples=8, seed=0, horizon=3, n_shoot=n_shoot, max_predictor_calls=1)
+    choices = []
+    for n_shoot in (2, 50):
+        r = run_episode(mk_env(0), mk_pol(n_shoot), 0, "budget-key")
+        choices.append([s.cid for s in r.steps])
+    assert choices[0] == choices[1]
+
+
+def test_modelset_predictor_kind_uses_isinstance_not_class_name():
+    class CustomLoopedConfig(LoopedPredictorConfig):
+        pass
+    cfg = CustomLoopedConfig(feat_dim=8, d_model=16, d_latent=4, n_loops=2)
+    ms = ModelSet([SimpleNamespace(cfg=cfg)])
+    assert ms.predictor_kind == "looped"
 
 
 def test_default_run_identity_hash_unchanged():

@@ -47,7 +47,8 @@ class ModelSet:
     # ------------------------------------------------------------------ persistence
     @property
     def predictor_kind(self) -> str:
-        return "looped" if type(self.cfg).__name__ == "LoopedPredictorConfig" else "world_model"
+        from .looped import LoopedPredictorConfig          # lazy: avoid import cost/cycles until needed
+        return "looped" if isinstance(self.cfg, LoopedPredictorConfig) else "world_model"
 
     def save(self, directory: str | Path) -> None:
         d = Path(directory)
