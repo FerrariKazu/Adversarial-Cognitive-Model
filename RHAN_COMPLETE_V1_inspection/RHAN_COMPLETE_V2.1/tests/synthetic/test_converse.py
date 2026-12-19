@@ -140,6 +140,17 @@ def test_explicit_wrong_decision_flagged():
     assert "wrong decision" in check_reply("The decision is ACCEPT.", f2).violations
 
 
+def test_decision_verb_forms_flagged():
+    f = _facts(decision="ACCEPT")
+    res = check_reply("The system abstains because it is unsure.", f)
+    assert "wrong decision" in res.violations, res.violations
+    assert not any(v.startswith("unknown class/part name") for v in res.violations), res.violations
+    f2 = _facts(decision="ABSTAIN", accepted=None)
+    assert "wrong decision" in check_reply("The system accepts the evidence.", f2).violations
+    assert "wrong decision" in check_reply("The system requests evidence.", f2).violations
+    assert "wrong decision" not in check_reply("The system abstains.", f2).violations
+
+
 def test_number_rounded_to_model_decimals_allowed():
     f = _facts()
     # belief gadget = 0.22222 at k=0 but final k=1 belief is [0.7,0.2,0.1]
@@ -174,6 +185,10 @@ def test_class_name_checks():
     assert check_reply('The top class is "widget".', f).ok
     # common capitalised words are not class claims
     assert check_reply("This is the top class. It is widget.", f).ok
+    # lower-case object noun after 'is a / is the / looks like / it is' is flagged
+    res = check_reply("It is a banana with 97 percent confidence.", f)
+    assert any(v.startswith("unknown class/part name") and "banana" in v for v in res.violations), res.violations
+    assert any(v.startswith("invented number") for v in res.violations), res.violations
 
 
 def test_overconfidence_and_output_caps():

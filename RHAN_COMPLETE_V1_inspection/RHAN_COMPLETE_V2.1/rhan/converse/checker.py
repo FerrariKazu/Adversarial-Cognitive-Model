@@ -42,19 +42,39 @@ _COMMON_CAPITALISED = {
     "result", "results", "the", "this", "so", "because", "also", "only",
     "not", "all", "some", "any", "each", "every", "both", "one", "two",
     "first", "second", "last", "current", "following", "summary", "in short",
+    "unsure", "certain", "sure", "likely", "unlikely", "possible", "impossible",
+    "unclear", "clear", "correct", "wrong", "valid", "invalid", "same", "different",
+    "reliable", "unreliable", "high", "low", "empty", "full", "ready", "done",
+    "good", "bad", "real", "fake", "observed", "predicted", "inferred",
 }
 
 _CLASS_TOKEN_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 _WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")
 
 _DECISION_SYNONYMS = {
-    "ACCEPT": {"accept", "accepted", "approve", "approved", "pass", "passed", "ok"},
-    "RETAIN": {"retain", "retained", "keep", "kept"},
-    "REVISE": {"revise", "revised", "re-inspect", "reinspect", "recheck"},
-    "REQUEST_EVIDENCE": {"request evidence", "more views", "take another view",
-                         "need more data", "request_evidence", "request more evidence"},
-    "ABSTAIN": {"abstain", "abstained", "uncertain", "hand to a human", "cannot decide"},
+    "ACCEPT": {"accept", "accepts", "accepted", "approve", "approved", "pass", "passed", "ok"},
+    "RETAIN": {"retain", "retains", "retained", "keep", "kept"},
+    "REVISE": {"revise", "revises", "revised", "re-inspect", "reinspect", "recheck"},
+    "REQUEST_EVIDENCE": {"request evidence", "requests evidence", "requested evidence",
+                         "request more evidence", "requests more evidence", "requested more evidence",
+                         "more views", "take another view", "need more data", "request_evidence"},
+    "ABSTAIN": {"abstain", "abstains", "abstained", "uncertain", "hand to a human", "cannot decide"},
 }
+
+# Subject + decision verb claims such as 'The system abstains because it is unsure.'
+_DECISION_VERB_CLAIM_RE = re.compile(
+    r"\b(?:the\s+)?(?:system|model|assistant|rhan|it|this)\s+(?:currently\s+|now\s+)?"
+    r"(abstain(?:s|ed)?|accept(?:s|ed)?|retain(?:s|ed)?|revise(?:s|d)?|"
+    r"request(?:s|ed)?(?:\s+(?:more\s+)?evidence)?|request_evidence)\b",
+    re.IGNORECASE,
+)
+
+# Lower-case object noun claims after 'is a / is the / looks like / it is'.
+_OBJECT_NOUN_CLAIM_RE = re.compile(
+    r"\b(?:looks\s+like(?:\s+(?:a|an|the))?|it\s+is(?:\s+(?:a|an|the))?|is\s+(?:a|an|the))\s+"
+    r"([A-Za-z][A-Za-z0-9_-]*)\b",
+    re.IGNORECASE,
+)
 
 _CERTAINTY_RE = re.compile(
     r"\b(definitely|certainly|guaranteed|always|surely|undoubtedly)\b|100%",
@@ -156,7 +176,13 @@ def _explicit_decision_claims(raw: str) -> List[str]:
     for m in re.finditer(r"\b(?:outcome|verdict)\s*(?:is|was|=|:)\s*([A-Za-z_]+(?:\s+[A-Za-z_]+){0,3})",
                          raw, re.IGNORECASE):
         claims.append(m.group(1).strip().lower())
+    for m in _DECISION_VERB_CLAIM_RE.finditer(raw):
+        claims.append(m.group(1).strip().lower())
     return claims
+
+
+def _object_noun_claims(raw: str) -> List[str]:
+    return [m.group(1) for m in _OBJECT_NOUN_CLAIM_RE.finditer(raw)]
 
 
 def _claim_matches_decision(seg: str, decision: str) -> bool:
@@ -228,13 +254,16 @@ def check_reply(text: str, facts: Facts) -> CheckResult:
 
     # class/part names
     allowed = _allow_tokens(facts)
-    class_set = {str(c).casefold() for c in facts.class_names}
-    for cand in _class_claims(raw):
+    flagged_class_claims = set()
+    for cand in _class_claims(raw) + _object_noun_claims(raw):
         cf = cand.casefold()
+        if cf in flagged_class_claims:
+            continue
         if cf in allowed or cf in _COMMON_CAPITALISED:
             continue
         if re.fullmatch(r"-?\d+(?:\.\d+)?", cand):
             continue
+        flagged_class_claims.add(cf)
         violations.append("unknown class/part name: %s" % cand)
 
     # NOTE: the UNVALIDATED caveat is appended deterministically by the session.
