@@ -393,3 +393,90 @@ class LatentState:
 
     def as_evidence_record(self, *_a, **_k):
         raise ProvenanceError(f"a {self.provenance.value} latent state can never be converted into observed evidence")
+
+
+# ----------------------------------------------------------------------------- sensor observation (WP09)
+@dataclass(frozen=True)
+class SensorObservation:
+    """A scalar-sensor observation: summary features (not class evidence).
+
+    ``quality`` travels with the observation; ``noise``/``noise_sigma`` are derived from the
+    sensor certificate.  Conversion to evidence happens only through an existing, reviewed path.
+    """
+
+    sensor_id: str
+    modality: str
+    unit: str
+    mean: float
+    std: float
+    slope: float
+    range: float
+    out_of_range_fraction: float
+    quality: float = 1.0
+    noise: float = 0.0
+    noise_sigma: Optional[float] = None
+    certificate_id: Optional[str] = None
+    at: Optional[float] = None
+
+    def __post_init__(self):
+        if not (0.0 <= float(self.quality) <= 1.0):
+            raise ValueError("quality must be in [0,1]")
+
+    @property
+    def rng(self) -> float:
+        return self.range
+
+    @property
+    def features(self) -> Dict[str, float]:
+        return {
+            "mean": float(self.mean),
+            "std": float(self.std),
+            "slope": float(self.slope),
+            "range": float(self.range),
+            "out_of_range_fraction": float(self.out_of_range_fraction),
+        }
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "sensor_id": self.sensor_id,
+            "modality": self.modality,
+            "unit": self.unit,
+            "mean": float(self.mean),
+            "std": float(self.std),
+            "slope": float(self.slope),
+            "range": float(self.range),
+            "out_of_range_fraction": float(self.out_of_range_fraction),
+            "quality": float(self.quality),
+            "noise": float(self.noise),
+            "noise_sigma": (None if self.noise_sigma is None else float(self.noise_sigma)),
+            "certificate_id": self.certificate_id,
+            "at": self.at,
+            "features": self.features,
+        }
+
+    @staticmethod
+    def from_dict(d: Dict[str, Any]) -> "SensorObservation":
+        dd = dict(d)
+        # features may supply values
+        feats = dd.pop("features", None)
+        if isinstance(feats, dict):
+            dd.setdefault("mean", feats.get("mean", 0.0))
+            dd.setdefault("std", feats.get("std", 0.0))
+            dd.setdefault("slope", feats.get("slope", 0.0))
+            dd.setdefault("range", feats.get("range", 0.0))
+            dd.setdefault("out_of_range_fraction", feats.get("out_of_range_fraction", 0.0))
+        return SensorObservation(
+            sensor_id=dd["sensor_id"],
+            modality=dd["modality"],
+            unit=dd["unit"],
+            mean=float(dd.get("mean", 0.0)),
+            std=float(dd.get("std", 0.0)),
+            slope=float(dd.get("slope", 0.0)),
+            range=float(dd.get("range", 0.0)),
+            out_of_range_fraction=float(dd.get("out_of_range_fraction", 0.0)),
+            quality=float(dd.get("quality", 1.0)),
+            noise=float(dd.get("noise", dd.get("noise_level", 0.0))),
+            noise_sigma=(None if dd.get("noise_sigma") is None else float(dd["noise_sigma"])),
+            certificate_id=dd.get("certificate_id"),
+            at=dd.get("at"),
+        )
