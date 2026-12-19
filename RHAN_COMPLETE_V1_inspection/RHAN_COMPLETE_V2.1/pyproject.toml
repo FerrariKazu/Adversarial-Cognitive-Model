@@ -19,7 +19,7 @@ llm-gguf = ["llama-cpp-python"]
 anomaly = ["ADEval"]
 kaggle = ["psutil>=5.9", "nbformat>=5"]
 colab = ["psutil>=5.9", "nbformat>=5"]
-dev = ["pytest>=7", "pyflakes>=3", "nbformat>=5", "nbclient>=0.9", "ipykernel>=6"]
+dev = ["pytest>=7", "pyflakes>=3", "nbformat>=5", "nbclient>=0.9", "ipykernel>=6", "tomli; python_version<'3.11'"]
 research = []
 all = ["timm>=1.0.20", "safetensors", "huggingface_hub>=0.23", "transformers>=4.40", "accelerate>=0.30", "ADEval", "psutil>=5.9", "nbformat>=5", "pytest>=7", "pyflakes>=3", "nbclient>=0.9", "ipykernel>=6"]
 # llama-cpp-python and anyup are intentionally NOT in 'all' (source builds; install via 'llm-gguf' / 'anyup' extras).
