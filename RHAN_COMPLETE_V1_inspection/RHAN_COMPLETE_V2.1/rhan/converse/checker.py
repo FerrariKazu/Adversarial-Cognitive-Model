@@ -1,4 +1,4 @@
-"""Deterministic grounding checker for conversation replies (NO language model)."""
+"""Deterministic, heuristic grounding checker for conversation replies (NO language model)."""
 from __future__ import annotations
 
 import re
@@ -216,6 +216,51 @@ def _any_other_decision(seg: str, actual: str) -> bool:
     return False
 
 
+
+_IRREGULAR_PLURALS = {
+    "child": "children", "person": "people", "man": "men", "woman": "women",
+    "mouse": "mice", "goose": "geese", "tooth": "teeth", "foot": "feet",
+    "leaf": "leaves", "knife": "knives", "wife": "wives", "life": "lives",
+    "half": "halves", "self": "selves", "calf": "calves", "thief": "thieves",
+}
+_IRREGULAR_SINGULARS = {v: k for k, v in _IRREGULAR_PLURALS.items()}
+
+
+def _plural_forms(word: str) -> set:
+    """Simple plural forms for a (lower-case) class name."""
+    forms = {word + "s", word + "es"}
+    if word in _IRREGULAR_PLURALS:
+        forms.add(_IRREGULAR_PLURALS[word])
+    return forms
+
+
+def _known_class_variants(facts: Facts) -> dict:
+    """Map lower-case singular/plural word forms to their class name."""
+    variants: dict = {}
+    for c in facts.class_names:
+        base = str(c).casefold()
+        variants[base] = base
+        for form in _plural_forms(base):
+            variants[form] = base
+        # Also accept an irregular singular if the class itself is plural.
+        if base in _IRREGULAR_SINGULARS:
+            variants[_IRREGULAR_SINGULARS[base]] = base
+    return variants
+
+
+def _in_negated_context(text: str, start: int, end: int) -> bool:
+    """Heuristic: is this mention in a negated or alternative context?"""
+    before = text[max(0, start - 24):start]
+    after = text[end:end + 24]
+    if re.search(r"(?:not|rather than|instead of|other than|except|nor|no)\s+(?:a|an|the)?\s*$",
+                 before, re.IGNORECASE):
+        return True
+    if re.search(r"^\s*(?:is|are|was|were)?\s*not\b", after, re.IGNORECASE):
+        return True
+    return False
+
+
+
 @dataclass
 class CheckResult:
     ok: bool
@@ -284,8 +329,24 @@ def check_reply(text: str, facts: Facts) -> CheckResult:
     if known_classes:
         accepted = (str(facts.accepted_class).casefold()
                     if facts.accepted_class is not None else None)
+        top = str(facts.top_class).casefold()
+        allowed_classes = {x for x in (top, accepted) if x}
         allow_candidates = str(facts.decision).upper() in ("ABSTAIN", "REQUEST_EVIDENCE")
         flagged_wrong = set()
+        # A mention of any known class (singular or plural) other than the top or accepted
+        # class is a violation unless it is a candidate in a withhold decision or sits in a
+        # clearly negated/alternative context.
+        if not allow_candidates:
+            variants = _known_class_variants(facts)
+            for m in re.finditer(r"[A-Za-z][A-Za-z0-9_-]*", raw):
+                word = m.group(0)
+                cls = variants.get(word.casefold())
+                if cls is None or cls in allowed_classes or cls in flagged_wrong:
+                    continue
+                if _in_negated_context(raw, m.start(), m.end()):
+                    continue
+                flagged_wrong.add(cls)
+                violations.append("wrong class: %s" % word)
         for m in _OBJECT_CLASS_REF_RE.finditer(raw):
             tok = m.group(1)
             cf = tok.casefold()
