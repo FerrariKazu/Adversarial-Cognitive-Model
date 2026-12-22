@@ -45,6 +45,7 @@ PACKAGES = [
     ("V2 replay + viewer", "replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer", ["replay", "geometry"]),
     ("V2 diagnostics", "plugin registry, doctor, environment checks", ["diagnostics"]),
     ("V2 conversation", "plain-language conversation layer over recorded facts (WP02)", ["converse"]),
+    ("V2 refinement", "lifelong refinement protocol (WP10)", ["refinement"]),
     ("V2 explanation", "deterministic plain-language account of a replay", ["explain"]),
 ]
 
