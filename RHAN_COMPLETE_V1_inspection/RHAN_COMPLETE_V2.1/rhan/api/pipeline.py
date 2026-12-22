@@ -183,13 +183,21 @@ class RHANSystem:
     # ------------------------------------------------------------------ construction
     @classmethod
     def from_run(cls, run_dir: str | Path, *, controller_factory: Optional[Callable[[], GuardedController]] = None, planner: str = "greedy_ig",
-                 seed: Optional[int] = None) -> "RHANSystem":
+                 seed: Optional[int] = None, use_refinement: bool = False) -> "RHANSystem":
         """Load a finished run.  Needs S0, S3, S4 and the head stage S4 read (S1 or S2); S5 (forecasts) and S7 (planning) are optional.
 
         ``planner`` is the information-gain ranker behind ``plan``: "greedy_ig" (model-free; the default, because no gate result supports the
         world-model ranker) or "world_model" (visibility forecast shrunk by the CALIB trust prior, needs S5 and S7)."""
         if planner not in ("greedy_ig", "world_model"):
             raise ConfigError("planner must be 'greedy_ig' or 'world_model'")
+        if use_refinement:
+            from ..refinement.control import control_root_for, parent_identity
+            from ..refinement.registry import Registry
+            cr = control_root_for(run_dir)
+            reg = Registry(cr)
+            active = reg.active_child(parent_identity(run_dir))
+            if active is not None:
+                raise ConfigError("refinement child %s exists but loading a refined run is not supported in this version (refit not implemented)" % active)
         rd = RunReader(run_dir)
         s4 = rd.stage_config("S4") if rd.is_done("S4") else None
         if s4 is None:
