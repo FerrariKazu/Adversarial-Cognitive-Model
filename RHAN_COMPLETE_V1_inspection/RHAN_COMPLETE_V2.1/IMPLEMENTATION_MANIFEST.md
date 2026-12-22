@@ -52,10 +52,10 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | Kaggle | session budget, hand-over, notebook support | `rhan/kaggle` | 6 | 1279 | 55 | kaggle: 6 |
 | V2 replay + viewer | replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer | `rhan/replay`, `rhan/geometry` | 7 | 877 | 20 | replay: 2, geometry: 1 |
 | V2 diagnostics | plugin registry, doctor, environment checks | `rhan/diagnostics` | 2 | 268 | 5 | diagnostics: 1 |
-| V2 conversation | plain-language conversation layer over recorded facts (WP02) | `rhan/converse` | 8 | 1228 | 17 | converse: 1 |
+| V2 conversation | plain-language conversation layer over recorded facts (WP02) | `rhan/converse` | 8 | 1264 | 17 | converse: 1 |
 | V2 refinement | lifelong refinement protocol (WP10) | `rhan/refinement` | 9 | 1211 | 35 | refinement: 1 |
 | V2 explanation | deterministic plain-language account of a replay | `rhan/explain` | 2 | 71 | 2 | explain: 1 |
-| **total** | | | **198** | **28285** | **861** | |
+| **total** | | | **198** | **28321** | **861** | |
 
 ## Other deliverables (counted)
 
@@ -63,7 +63,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 |---|---|---|
 | notebooks | `notebooks/` | 12 |
 | YAML configs | `configs/` | 20 |
-| command-line scripts | `scripts/` | 20 |
+| command-line scripts | `scripts/` | 22 |
 | examples | `examples/` | 7 (plus a shared helper) |
 | Kaggle wrappers | `kaggle/` | 4 |
 | documents | `docs/` | 40 |
@@ -72,7 +72,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | test files | `tests/invariants/` | 2 |
 | test files | `tests/leakage/` | 1 |
 | test files | `tests/resume/` | 1 |
-| test files | `tests/synthetic/` | 16 |
+| test files | `tests/synthetic/` | 18 |
 
 Test counts are not recorded here: a number written into a file goes stale the next time a test is added. `pytest --collect-only -q tests` prints the current count.
 
