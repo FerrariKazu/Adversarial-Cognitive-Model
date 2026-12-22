@@ -34,6 +34,7 @@ def main(argv=None) -> int:
     ap.add_argument("--prompt-version", default="v1", choices=["v1", "v2"], help="v1 = the recorded V1 prompt; v2 states the stop contract (D-050)")
     ap.add_argument("--max-new-tokens", type=int, default=160)
     ap.add_argument("--enable-thinking", default=None, choices=["true", "false"], help="chat-template switch for thinking models (omit = not passed)")
+    ap.add_argument("--stop-rule", default="model", choices=["model", "enforced"], help="model = the language model proposes stop itself (the pre-registered arm); enforced = a rule stops at ACCEPT and the model only picks views (D-300; the run is labelled EXPLORATORY)")
     ap.add_argument("--margin-nll", type=float, default=None, help="departs from the pre-registration: the run is labelled EXPLORATORY")
     ap.add_argument("--margin-acc", type=float, default=None, help="departs from the pre-registration: the run is labelled EXPLORATORY")
     a = ap.parse_args(argv)
@@ -61,7 +62,7 @@ def main(argv=None) -> int:
         return 2
     summary = run_g8(a.run_dir, cfg, models, tag=a.tag, n_episodes=1_000_000 if a.all_episodes else a.episodes, prereg_path=a.prereg, margin_nll=a.margin_nll, margin_acc=a.margin_acc, device=a.device, dtype=a.dtype,
                      local_files_only=a.local_files_only, prompt_version=a.prompt_version, max_new_tokens=a.max_new_tokens,
-                     enable_thinking=None if a.enable_thinking is None else a.enable_thinking == "true")
+                     enable_thinking=None if a.enable_thinking is None else a.enable_thinking == "true", stop_rule=a.stop_rule)
     print(json.dumps({k: summary[k] for k in ("prereg", "prereg_frozen_in_this_run", "margins_used", "exploratory", "models")}, indent=2))
     failed = sorted(m for m, r in summary["models"].items() if r.get("verdict") == "ERROR")
     if failed:

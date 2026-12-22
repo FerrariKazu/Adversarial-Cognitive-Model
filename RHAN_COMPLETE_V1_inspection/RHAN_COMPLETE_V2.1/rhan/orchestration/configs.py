@@ -325,7 +325,9 @@ CORE_STAGE_CONFIGS: Dict[str, Type[BaseConfig]] = {
     "S5": WorldConfig, "S6": ActionWorldConfig, "S7": ActiveConfig, "S8": ControllerConfig, "S9": IntegratedConfig,
 }
 from .cfg_openset import OpenSetConfig  # noqa: E402  (extension stages live in their own config modules)
-EXT_STAGE_CONFIGS: Dict[str, Type[BaseConfig]] = {"S10": OpenSetConfig}
+from .cfg_looped_wm import LoopedWMConfig  # noqa: E402
+from .cfg_encoder_bench import EncoderBenchConfig  # noqa: E402
+EXT_STAGE_CONFIGS: Dict[str, Type[BaseConfig]] = {"S10": OpenSetConfig, "S12": LoopedWMConfig, "S13": EncoderBenchConfig}
 STAGE_CONFIGS: Dict[str, Type[BaseConfig]] = {**CORE_STAGE_CONFIGS, **EXT_STAGE_CONFIGS}
 
 

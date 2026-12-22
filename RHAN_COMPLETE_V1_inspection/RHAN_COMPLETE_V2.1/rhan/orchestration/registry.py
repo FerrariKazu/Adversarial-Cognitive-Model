@@ -45,6 +45,14 @@ def _req_s10(cfg) -> Tuple[str, ...]:
     return tuple(dict.fromkeys(("S0", "S1", "S2", "S3")))
 
 
+def _req_s12(cfg) -> Tuple[str, ...]:
+    return ("S0", "S2") if cfg.feature_from == "S2" else ("S0",)
+
+
+def _req_s13(cfg) -> Tuple[str, ...]:
+    return ("S0",)
+
+
 def _req_s9(cfg) -> Tuple[str, ...]:
     return ("S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8")
 
@@ -89,4 +97,8 @@ STAGES: Dict[str, StageSpec] = {s.stage_id: s for s in (
     # ---- V2 extension stages: not part of run_all; run with --stages S10 once their upstream stages are DONE
     StageSpec("S10", "Open-set rejection of unseen parts (leave-class-out threshold, novel-category evaluation)", "W2/open-set", ("G11",), _req_s10,
               "rhan.orchestration.stage_openset:run_s10"),
+    StageSpec("S12", "Looped (weight-tied, multi-exit) world model: per-exit prediction error report", "W4/looped", (), _req_s12,
+              "rhan.orchestration.stage_looped_wm:run_s12", trains=True),
+    StageSpec("S13", "Encoder bench: report-only comparison of frozen encoders (licence-gated)", "W0/encoders", (), _req_s13,
+              "rhan.orchestration.stage_encoder_bench:run_s13", needs_gpu_for_real_data=True),
 )}
