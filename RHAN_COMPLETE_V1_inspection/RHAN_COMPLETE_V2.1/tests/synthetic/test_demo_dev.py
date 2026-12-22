@@ -51,3 +51,26 @@ def test_run_demo_no_model(tmp_path, capsys):
 def test_main_missing_run_dir(tmp_path):
     rc = main(["--run-dir", str(tmp_path / "nope"), "--sequences", "1"])
     assert rc == 1
+
+
+def test_facts_from_a_real_format_session_trace_use_recorded_values_only():
+    """``rhan-trace/1`` traces (what the integrated stage writes) store the top class, not the full belief."""
+    import importlib.util
+    import pathlib
+    spec = importlib.util.spec_from_file_location("demo_dev", pathlib.Path(__file__).resolve().parents[2] / "scripts" / "demo_dev.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    doc = {"format": "rhan-trace/1", "spent": 1.5,
+           "evidence": [{"frame_id": 50}, {"frame_id": 38}],
+           "snapshots": [{"decision": "REQUEST_EVIDENCE", "top_class": "ball", "p_top": 0.5, "n_eff": 1.0},
+                         {"decision": "ACCEPT", "top_class": "ball", "p_top": 0.78, "n_eff": 1.58, "reasons": [], "reliability": "UNVALIDATED"}],
+           "ledger": {"head": "abc", "count": 4}}
+    facts = mod.facts_from_trace(doc, ["ball", "apple"])
+    assert facts.decision == "ACCEPT" and facts.accepted_class == "ball" and facts.top_class == "ball"
+    assert facts.belief == {"ball": 0.78}                      # only the recorded value; no invented vector
+    assert facts.views_taken == 2 and facts.ledger_count == 4 and facts.class_names == ["ball", "apple"]
+    assert mod._obs_order(doc) == "50, 38"
+    # a withheld decision carries its reasons and no accepted class
+    doc["snapshots"][-1].update({"decision": "ABSTAIN", "reasons": ["n_eff 1.00 < 1.5"]})
+    f2 = mod.facts_from_trace(doc, [])
+    assert f2.accepted_class is None and f2.abstain_reasons == ["n_eff 1.00 < 1.5"]
