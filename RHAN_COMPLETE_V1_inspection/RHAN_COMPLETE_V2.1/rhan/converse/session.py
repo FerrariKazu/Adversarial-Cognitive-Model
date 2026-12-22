@@ -16,6 +16,8 @@ class Turn:
     violations: List[str] = field(default_factory=list)
     used_fallback: bool = False
     intent: str = ""
+    model_error: bool = False
+    raw_reply: str = ""
 
 
 _NEXT_STEP = {
@@ -140,9 +142,9 @@ class ConversationSession:
         try:
             out = self.model.generate(msgs, max_new_tokens=256)
         except Exception:
-            return "", None
+            return "", None, True
         res = check_reply(out, self.facts)
-        return out, res
+        return out, res, False
 
     def ask(self, question: str) -> Turn:
         intent = _classify(question)
@@ -160,14 +162,16 @@ class ConversationSession:
                             used_fallback=True, intent=intent)
                 self.history.append(turn)
                 return turn
-            out, res = self._ask_model(question)
+            out, res, errored = self._ask_model(question)
             if res is not None and res.ok:
                 turn = Turn(text=_with_caveat(out, self.facts), grounded=True, violations=[],
-                            used_fallback=False, intent=intent)
+                            used_fallback=False, intent=intent, model_error=errored,
+                            raw_reply=out if out else "")
             else:
                 violations = [] if res is None else res.violations
                 turn = Turn(text=_with_caveat(base, self.facts), grounded=False, violations=violations,
-                            used_fallback=True, intent=intent)
+                            used_fallback=True, intent=intent, model_error=errored,
+                            raw_reply=out if out else "")
             self.history.append(turn)
             return turn
 
@@ -177,13 +181,15 @@ class ConversationSession:
             self.history.append(turn)
             return turn
 
-        out, res = self._ask_model(question)
+        out, res, errored = self._ask_model(question)
         if res is not None and res.ok:
             turn = Turn(text=_with_caveat(out, self.facts), grounded=True, violations=[],
-                        used_fallback=False, intent=intent)
+                        used_fallback=False, intent=intent, model_error=errored,
+                        raw_reply=out if out else "")
         else:
             violations = ["model error"] if res is None else res.violations
             turn = Turn(text=_fallback_text(self.facts, intent), grounded=False, violations=violations,
-                        used_fallback=True, intent=intent)
+                        used_fallback=True, intent=intent, model_error=errored,
+                        raw_reply=out if out else "")
         self.history.append(turn)
         return turn

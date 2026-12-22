@@ -139,9 +139,12 @@ def evaluate(models: Dict[str, ChatModel], facts_list=None, questions: Optional[
     report: Dict[str, Any] = {"models": {}}
     for name, model in models.items():
         total = passed = fallback = 0
+        generation_errors = 0
         lengths: List[int] = []
         planted_totals: Dict[str, int] = {}
         planted_caught: Dict[str, int] = {}
+        planted_totals_model: Dict[str, int] = {}
+        planted_caught_model: Dict[str, int] = {}
         for facts in facts_list:
             session = ConversationSession(facts, model=model)
             for q in questions:
@@ -152,12 +155,22 @@ def evaluate(models: Dict[str, ChatModel], facts_list=None, questions: Optional[
                     fallback += 1
                 elif turn.grounded:
                     passed += 1
+                if getattr(turn, "model_error", False):
+                    generation_errors += 1
                 # planted-error check on the reply actually shown (model reply or fallback text)
                 catches = _planted_catch(facts, turn.text)
                 for kind, caught in catches.items():
                     planted_totals[kind] = planted_totals.get(kind, 0) + 1
                     if caught:
                         planted_caught[kind] = planted_caught.get(kind, 0) + 1
+                # planted-error check on raw model replies only
+                raw = getattr(turn, "raw_reply", "") or ""
+                if raw:
+                    catches_m = _planted_catch(facts, raw)
+                    for kind, caught in catches_m.items():
+                        planted_totals_model[kind] = planted_totals_model.get(kind, 0) + 1
+                        if caught:
+                            planted_caught_model[kind] = planted_caught_model.get(kind, 0) + 1
         planted_report = {}
         for kind in planted_totals:
             t = planted_totals[kind]
@@ -166,6 +179,14 @@ def evaluate(models: Dict[str, ChatModel], facts_list=None, questions: Optional[
                 "caught": planted_caught.get(kind, 0),
                 "catch_fraction": (planted_caught.get(kind, 0) / t) if t else 0.0,
             }
+        planted_report_model = {}
+        for kind in planted_totals_model:
+            t = planted_totals_model[kind]
+            planted_report_model[kind] = {
+                "total": t,
+                "caught": planted_caught_model.get(kind, 0),
+                "catch_fraction": (planted_caught_model.get(kind, 0) / t) if t else 0.0,
+            }
         report["models"][name] = {
             "total": total,
             "passed_unchanged": passed,
@@ -173,7 +194,10 @@ def evaluate(models: Dict[str, ChatModel], facts_list=None, questions: Optional[
             "pass_fraction": (passed / total) if total else 0.0,
             "fallback_fraction": (fallback / total) if total else 0.0,
             "mean_length": (sum(lengths) / len(lengths)) if lengths else 0.0,
+            "generation_errors": generation_errors,
+            "generation_error_fraction": (generation_errors / total) if total else 0.0,
             "planted": planted_report,
+            "planted_on_model_replies": planted_report_model,
         }
     return report
 
@@ -200,6 +224,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("ERROR: give --model KEY at least once", file=sys.stderr)
         return 1
     rep = evaluate(models)
+    for name, r in rep["models"].items():
+        if r["total"] > 0 and r.get("generation_errors", 0) == r["total"]:
+            print("ERROR: every generation errored for model %s (%d/%d). "
+                  "Not reporting as pass/fallback result." % (name, r["generation_errors"], r["total"]),
+                  file=sys.stderr)
+            return 1
     if args.json:
         print(json.dumps(rep, ensure_ascii=False, indent=2))
     else:

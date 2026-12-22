@@ -370,12 +370,13 @@ def test_gguf_path_downloads_one_file_and_uses_chat_completion(monkeypatch, tmp_
         def __init__(self, model_path, n_ctx=2048, **kw):
             calls["init"] = (model_path, n_ctx)
 
-        def create_chat_completion(self, **kw):
-            calls["chat"] = kw
-            return {"choices": [{"message": {"content": "The decision is ACCEPT."}}]}
+        def create_completion(self, prompt, max_tokens=256, temperature=0.0, stop=None):
+            calls["completion"] = {"prompt": prompt, "max_tokens": max_tokens,
+                                   "temperature": temperature, "stop": stop}
+            return {"choices": [{"text": "The decision is ACCEPT."}]}
 
-        def __call__(self, *a, **k):
-            raise AssertionError("must use create_chat_completion, not raw completion")
+        def create_chat_completion(self, **kw):
+            raise AssertionError("must use raw completion, not create_chat_completion")
 
     import sys, types
     fake_hub = types.ModuleType("huggingface_hub")
@@ -389,9 +390,9 @@ def test_gguf_path_downloads_one_file_and_uses_chat_completion(monkeypatch, tmp_
     assert out == "The decision is ACCEPT."
     assert calls["download"][1] == "Nanbeige4.3-3B-Q4_K_M.gguf"
     assert calls["download"][2] == "b" * 40
-    assert "chat" in calls and "temperature" in calls["chat"]
-    assert calls["chat"]["temperature"] == 0.0
-    assert "prompt" not in calls["chat"]
+    assert "completion" in calls
+    assert calls["completion"]["temperature"] == 0.0
+    assert "prompt" in calls["completion"]
 
 
 def test_offline_mode_passes_local_files_only(monkeypatch, tmp_path):
@@ -449,3 +450,37 @@ def test_cli_one_shot_json_and_unknown_model(tmp_path, capsys):
     assert "widget" in data["text"] and CAVEAT_TEMPLATE in data["text"]
     rc2 = main([str(p), "--model", "nope", "--ask", "hi"])
     assert rc2 == 1
+
+
+class _RaisingModel:
+    def generate(self, messages, max_new_tokens=256):
+        raise TypeError("unknown keyword")
+
+
+def test_eval_generation_errors_zero_for_normal_model():
+    r = evaluate({"echo": _EchoModel()})
+    assert r["models"]["echo"]["generation_errors"] == 0
+    assert r["models"]["echo"]["generation_error_fraction"] == 0.0
+    assert "planted_on_model_replies" in r["models"]["echo"]
+
+
+def test_eval_generation_errors_all_for_raising_model():
+    r = evaluate({"bad": _RaisingModel()})
+    assert r["models"]["bad"]["generation_errors"] == r["models"]["bad"]["total"]
+    assert r["models"]["bad"]["generation_error_fraction"] == 1.0
+    assert r["models"]["bad"]["planted_on_model_replies"] == {}
+
+
+def test_cli_exits_nonzero_when_all_generations_errored(monkeypatch, capsys):
+    import rhan.converse.eval as E
+    fake_report = {"models": {"qwen2.5-0.5b": {
+        "total": 10, "passed_unchanged": 0, "fallback": 10,
+        "pass_fraction": 0.0, "fallback_fraction": 1.0, "mean_length": 0.0,
+        "generation_errors": 10, "generation_error_fraction": 1.0,
+        "planted": {}, "planted_on_model_replies": {},
+    }}}
+    monkeypatch.setattr(E, "evaluate", lambda models, facts_list=None, questions=None: fake_report)
+    monkeypatch.setattr(E, "make_chat_model", lambda spec, offline=False, device="cpu": object())
+    rc = E.main(["--model", "qwen2.5-0.5b"])
+    assert rc == 1
+    assert "every generation errored" in capsys.readouterr().err
