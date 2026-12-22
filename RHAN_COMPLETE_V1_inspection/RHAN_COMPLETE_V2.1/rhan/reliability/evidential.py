@@ -16,6 +16,7 @@ from torch.nn import functional as F
 
 from ..perception.heads import HeadConfig, SemanticHead
 from ..training import SessionManager, StageTrainer, TensorDictDataset, TrainConfig
+from ..training import gpu
 from ..training.trainer import TrainResult
 
 
@@ -81,8 +82,9 @@ def train_evidential_head(x_tr, y_tr, x_val, y_val, head_cfg: HeadConfig, train_
         return evidential_loss(a, b["y"], coef), {"acc": (a.argmax(1) == b["y"]).float().mean().item()}
 
     def eval_fn(m):
-        a = m.evidence(xv) + 1.0
-        return {"val_loss": float(evidential_loss(a, yv, m.kl_weight)), "val_acc": float((a.argmax(1) == yv).float().mean())}
+        xv_, yv_ = gpu.to_model_device(m, (xv, yv))
+        a = m.evidence(xv_) + 1.0
+        return {"val_loss": float(evidential_loss(a, yv_, m.kl_weight)), "val_acc": float((a.argmax(1) == yv_).float().mean())}
 
     tr = StageTrainer(model, ds, loss_fn, train_cfg, run_dir, eval_fn=eval_fn, data_hash=ds.content_hash(), session=session, store=store)
     res = tr.fit()

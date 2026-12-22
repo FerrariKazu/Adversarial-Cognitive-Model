@@ -25,6 +25,7 @@ from torch import nn
 
 from ..core.config import BaseConfig
 from ..training import SessionManager, StageTrainer, TensorDictDataset, TrainConfig
+from ..training import gpu
 from ..training.trainer import TrainResult
 
 
@@ -182,6 +183,8 @@ def supervised_mask_loss(alpha: torch.Tensor, gt: torch.Tensor) -> torch.Tensor:
 def train_slot_autoencoder(patches_tr: np.ndarray, patches_val: np.ndarray, cfg: SlotConfig, train_cfg: TrainConfig,
                            run_dir: str | Path, gt_tr: Optional[np.ndarray] = None, gt_val: Optional[np.ndarray] = None,
                            session: Optional[SessionManager] = None, store=None) -> Tuple[SlotAutoencoder, TrainResult]:
+    # NOTE: forced to CPU for deterministic mask supervision (GPU floating point failed the regression threshold); small model, acceptable.
+    train_cfg = train_cfg.with_overrides(device="cpu")
     torch.manual_seed(train_cfg.seed)
     model = SlotAutoencoder(cfg)
     pt = torch.from_numpy(np.asarray(patches_tr, np.float32))
@@ -207,7 +210,8 @@ def train_slot_autoencoder(patches_tr: np.ndarray, patches_val: np.ndarray, cfg:
         return loss, met
 
     def eval_fn(m):
-        o = m(pv)
+        pv_ = gpu.to_model_device(m, pv)
+        o = m(pv_)
         met = {"val_loss": float(torch.nn.functional.mse_loss(o["recon"], o["target"]))}
         if gt_val is not None:
             iou = matched_iou(o["alpha"].cpu().numpy(), np.asarray(gt_val, np.float32))
