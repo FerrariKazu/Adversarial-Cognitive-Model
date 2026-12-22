@@ -176,13 +176,21 @@ class LlamaCppChatAdapter:
     def generate(self, messages, max_new_tokens: Optional[int] = None) -> str:
         self._load()
         n = int(max_new_tokens if max_new_tokens is not None else self.max_new_tokens)
-        out = self._llm.create_chat_completion(
-            messages=[dict(m) for m in messages],
-            max_tokens=n,
-            temperature=0.0,
-            chat_template_kwargs={"enable_thinking": bool(self.enable_thinking)},
+        # llama-cpp-python (<=0.3.x) has no chat_template_kwargs, so the ChatML prompt is built
+        # here and the thinking switch is explicit: thinking OFF pre-closes an empty <think>
+        # block (what the model's own template does for enable_thinking=false).  The BOS token
+        # is <|im_start|>, so the prompt must not start with a second one.
+        parts = ["<|im_start|>%s\n%s<|im_end|>\n" % (m["role"], m["content"]) for m in messages]
+        prompt = "".join(parts) + "<|im_start|>assistant\n"
+        prompt += "<think>\n" if self.enable_thinking else "<think>\n\n</think>\n\n"
+        if prompt.startswith("<|im_start|>"):
+            prompt = prompt[len("<|im_start|>"):]
+        out = self._llm.create_completion(
+            prompt, max_tokens=n, temperature=0.0, stop=["<|im_end|>"],
         )
-        content = (out.get("choices") or [{}])[0].get("message", {}).get("content", "") or ""
+        content = (out.get("choices") or [{}])[0].get("text", "") or ""
+        if self.enable_thinking:
+            content = "<think>\n" + content
         return strip_reasoning(content)
 
 

@@ -291,7 +291,9 @@ def check_reply(text: str, facts: Facts) -> CheckResult:
             cf = tok.casefold()
             if cf not in known_classes:
                 continue
-            if allow_candidates:
+            # In withhold decisions candidate names may be discussed, but an assertive
+            # identity claim ('it is a X') of a wrong known class is still a wrong claim.
+            if allow_candidates and "it" not in m.group(0).lower():
                 continue
             if accepted is None or cf != accepted:
                 if cf not in flagged_wrong:

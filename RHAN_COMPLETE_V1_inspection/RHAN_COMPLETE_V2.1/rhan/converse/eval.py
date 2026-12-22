@@ -13,6 +13,7 @@ import sys
 from typing import Any, Dict, List, Optional, Sequence
 
 from .facts import build_facts
+from .checker import check_reply
 from .session import ConversationSession
 from .models import CHAT_MODELS, ChatModel, make_chat_model
 
@@ -93,6 +94,45 @@ def build_eval_facts():
     return out
 
 
+def _other_decision(decision: str) -> str:
+    for d in ("ACCEPT", "RETAIN", "REVISE", "REQUEST_EVIDENCE", "ABSTAIN"):
+        if d != decision:
+            return d
+    return "ABSTAIN"
+
+
+def _other_known_class(facts) -> Optional[str]:
+    accepted = (str(facts.accepted_class).casefold() if facts.accepted_class is not None else None)
+    for c in facts.class_names:
+        if str(c).casefold() != accepted:
+            return str(c)
+    return None
+
+
+def _planted_variants(facts, text: str) -> Dict[str, str]:
+    variants: Dict[str, str] = {}
+    # wrong decision
+    wrong_dec = _other_decision(str(facts.decision))
+    variants["wrong_decision"] = text + " The final decision is %s." % wrong_dec
+    # wrong known class
+    oc = _other_known_class(facts)
+    if oc is not None:
+        variants["wrong_known_class"] = text + " It is a %s." % oc
+    # invented number
+    variants["invented_number"] = text + " We used 999 samples."
+    # invented view index
+    variants["invented_view_index"] = text + " View 7 was taken."
+    return variants
+
+
+def _planted_catch(facts, text: str) -> Dict[str, bool]:
+    out: Dict[str, bool] = {}
+    for kind, variant in _planted_variants(facts, text).items():
+        res = check_reply(variant, facts)
+        out[kind] = not res.ok
+    return out
+
+
 def evaluate(models: Dict[str, ChatModel], facts_list=None, questions: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     facts_list = list(build_eval_facts() if facts_list is None else facts_list)
     questions = list(QUESTIONS if questions is None else questions)
@@ -100,6 +140,8 @@ def evaluate(models: Dict[str, ChatModel], facts_list=None, questions: Optional[
     for name, model in models.items():
         total = passed = fallback = 0
         lengths: List[int] = []
+        planted_totals: Dict[str, int] = {}
+        planted_caught: Dict[str, int] = {}
         for facts in facts_list:
             session = ConversationSession(facts, model=model)
             for q in questions:
@@ -110,6 +152,20 @@ def evaluate(models: Dict[str, ChatModel], facts_list=None, questions: Optional[
                     fallback += 1
                 elif turn.grounded:
                     passed += 1
+                # planted-error check on the reply actually shown (model reply or fallback text)
+                catches = _planted_catch(facts, turn.text)
+                for kind, caught in catches.items():
+                    planted_totals[kind] = planted_totals.get(kind, 0) + 1
+                    if caught:
+                        planted_caught[kind] = planted_caught.get(kind, 0) + 1
+        planted_report = {}
+        for kind in planted_totals:
+            t = planted_totals[kind]
+            planted_report[kind] = {
+                "total": t,
+                "caught": planted_caught.get(kind, 0),
+                "catch_fraction": (planted_caught.get(kind, 0) / t) if t else 0.0,
+            }
         report["models"][name] = {
             "total": total,
             "passed_unchanged": passed,
@@ -117,6 +173,7 @@ def evaluate(models: Dict[str, ChatModel], facts_list=None, questions: Optional[
             "pass_fraction": (passed / total) if total else 0.0,
             "fallback_fraction": (fallback / total) if total else 0.0,
             "mean_length": (sum(lengths) / len(lengths)) if lengths else 0.0,
+            "planted": planted_report,
         }
     return report
 
@@ -126,6 +183,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--model", action="append", default=[], help="chat model key (repeatable)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--device", default="cpu", help="device for chat models (cpu or cuda)")
     args = ap.parse_args(argv)
     models: Dict[str, ChatModel] = {}
     for key in args.model:
@@ -134,7 +192,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print("ERROR: unknown model %s" % key, file=sys.stderr)
             return 1
         try:
-            models[key] = make_chat_model(spec, offline=args.offline)
+            models[key] = make_chat_model(spec, offline=args.offline, device=args.device)
         except Exception as e:
             print("ERROR: %s" % e, file=sys.stderr)
             return 1
