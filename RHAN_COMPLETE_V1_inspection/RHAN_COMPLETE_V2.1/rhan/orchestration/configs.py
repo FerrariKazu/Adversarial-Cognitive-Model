@@ -77,7 +77,7 @@ class DataConfig(BaseConfig):
     frac_test: float = 0.15
 
     def validate(self) -> None:
-        if self.kind not in ("synthetic", "png", "co3d", "feature_store"):
+        if self.kind not in ("synthetic", "png", "co3d", "uco3d", "realiad", "feature_store"):
             raise ConfigError(f"unknown data kind {self.kind!r}")
         if self.scope not in SCOPES:
             raise ConfigError(f"scope must be one of {SCOPES}")

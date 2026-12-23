@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """G7 latent-planner arm: run the LatentPlanningPolicy on the S7 replay episodes.
 
 Reports the three preregistered G7 criteria for the latent planner against the
@@ -27,11 +28,63 @@ from rhan.orchestration.stage_active import (
 from rhan.world_model import LatentPlanningPolicy
 
 
+def conservative_verdict(op: str, lo: float, hi: float, threshold: float) -> str:
+    """Judge a criterion on the conservative end of its 95%% interval.
+
+    ``>=`` uses the lower bound, ``<=`` uses the upper bound.  An interval that
+    straddles the threshold is INCONCLUSIVE rather than PASS or FAIL.
+    """
+    if op == ">=":
+        if lo >= threshold:
+            return "PASS"
+        if hi < threshold:
+            return "FAIL"
+        return "INCONCLUSIVE"
+    if op == "<=":
+        if hi <= threshold:
+            return "PASS"
+        if lo > threshold:
+            return "FAIL"
+        return "INCONCLUSIVE"
+    raise ValueError(f"unknown op {op!r}")
+
+
+def verdict(op: str, lo: float, hi: float, threshold: float) -> str:
+    return conservative_verdict(op, lo, hi, threshold)
+
+
+def judge(op: str, lo: float, hi: float, threshold: float) -> str:
+    return conservative_verdict(op, lo, hi, threshold)
+
+
+def derive_verdicts(payload: dict) -> dict:
+    """Re-derive the G7 verdicts from a saved arm report (no recomputation)."""
+    thresholds = payload["thresholds"]
+    out = {}
+    pairs = (
+        ("paired_nll_vs_random", payload["nll_rand"], "<="),
+        ("paired_nll_vs_greedy_ig", payload["nll_greedy"], "<="),
+        ("information_per_observation_gain", payload["ipo_gain"], ">="),
+    )
+    for name, ci, op in pairs:
+        out[name] = conservative_verdict(op, float(ci["lo"]), float(ci["hi"]), float(thresholds[name]))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir", default="/home/ferrarikazu/rhan_scratch/rhan_runs/rhan-kaggle-v4-medium-s29-g10")
     ap.add_argument("--max-predictor-calls", type=int, default=256)
+    ap.add_argument("--from-json", default=None, help="re-derive verdicts from a saved arm report without recomputing")
     args = ap.parse_args()
+
+    if args.from_json is not None:
+        payload = json.loads(Path(args.from_json).read_text())
+        verdicts = derive_verdicts(payload)
+        print("=== G7 latent-planner arm (re-derived) ===")
+        for name in ("paired_nll_vs_random", "paired_nll_vs_greedy_ig", "information_per_observation_gain"):
+            print("%-38s threshold=% .4f  %s" % (name, payload["thresholds"][name], verdicts[name]))
+        return 0
 
     run_dir = Path(args.run_dir)
     cfg = RunConfig.from_run_dir(run_dir)
@@ -109,18 +162,21 @@ def main() -> int:
         "paired_nll_vs_greedy_ig": est(nll_greedy),
         "information_per_observation_gain": est(ipo_gain),
     }
-    passes = {
-        "paired_nll_vs_random": crit["paired_nll_vs_random"] <= thresholds["paired_nll_vs_random"],
-        "paired_nll_vs_greedy_ig": crit["paired_nll_vs_greedy_ig"] <= thresholds["paired_nll_vs_greedy_ig"],
-        "information_per_observation_gain": crit["information_per_observation_gain"] >= thresholds["information_per_observation_gain"],
+    verdicts = {
+        "paired_nll_vs_random": conservative_verdict("<=", float(nll_rand["lo"]), float(nll_rand["hi"]), thresholds["paired_nll_vs_random"]),
+        "paired_nll_vs_greedy_ig": conservative_verdict("<=", float(nll_greedy["lo"]), float(nll_greedy["hi"]), thresholds["paired_nll_vs_greedy_ig"]),
+        "information_per_observation_gain": conservative_verdict(">=", float(ipo_gain["lo"]), float(ipo_gain["hi"]), thresholds["information_per_observation_gain"]),
     }
+    passes = {k: (v == "PASS") for k, v in verdicts.items()}
 
     print("\n=== G7 latent-planner arm ===")
     print("episodes: %d  budget: %s" % (len(st.eval_keys), scfg.budget))
     print("best model-free baseline (selection): %s" % best_free_used)
     for name in ("paired_nll_vs_random", "paired_nll_vs_greedy_ig", "information_per_observation_gain"):
-        print("%-38s value=% .4f  threshold=% .4f  %s" % (
-            name, crit[name], thresholds[name], "PASS" if passes[name] else "FAIL"))
+        ci = {"paired_nll_vs_random": nll_rand, "paired_nll_vs_greedy_ig": nll_greedy,
+              "information_per_observation_gain": ipo_gain}[name]
+        print("%-38s value=% .4f  threshold=% .4f  lo=% .4f  hi=% .4f  %s" % (
+            name, crit[name], thresholds[name], float(ci["lo"]), float(ci["hi"]), verdicts[name]))
 
     out = {
         "run_dir": str(run_dir),
@@ -130,7 +186,8 @@ def main() -> int:
         "selection_ipo": sel_ipo,
         "criteria": crit,
         "thresholds": thresholds,
-        "passes": passes,
+        "verdicts": verdicts,
+        "passes": verdicts,
         "nll_rand": nll_rand,
         "nll_greedy": nll_greedy,
         "ipo_gain": ipo_gain,

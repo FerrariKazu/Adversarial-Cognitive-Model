@@ -243,7 +243,7 @@ def check_encoder(data: DataConfig, deep: bool) -> List[Check]:
 
 def check_storage(data: DataConfig) -> Check:
     from ..storage.base import UploadPolicy
-    ds = {"synthetic": "synthetic", "co3d": "co3d"}.get(data.kind, "unreviewed-dataset")
+    ds = {"synthetic": "synthetic", "co3d": "co3d", "uco3d": "uco3d", "realiad": "realiad"}.get(data.kind, "unreviewed-dataset")
     r = UploadPolicy.default().rights.get(ds)
     if r is not None and r.allow_derived_upload:
         return Check("upload_rights", OK, f"dataset {ds!r}: derived artifacts may be uploaded ({r.licence})", False)

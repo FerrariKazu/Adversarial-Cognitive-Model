@@ -125,6 +125,7 @@ def collect_gate_inputs(layout: RunLayout) -> Dict[str, GateInputs]:
     s0 = _manifest(layout, "S0")
     if s0 is None:
         raise StageBlocked("no finished S0 in this run directory: nothing to collect")
+    scope = (s0.get("scope") if isinstance(s0, Mapping) else None) or "smoke"
     data_id = f"{s0.get('data_hash', '')}/{(s0.get('metrics') or {}).get('partition_hash', '')}"
     out: Dict[str, GateInputs] = {}
     for gid in default_gate_specs():
@@ -162,6 +163,11 @@ def collect_gate_inputs(layout: RunLayout) -> Dict[str, GateInputs]:
                 merged[k] = v
                 gi.sources[k] = "S0 audit / preflight"
             gi.notes += notes
+        if gid == "G10" and scope == "smoke":
+            # A smoke run has no real Stage 1B interface spec to conform against (B-001/B-009): the bundled-fixture
+            # conformance check is plumbing only and must not turn G10 into a PASS.
+            merged.pop("stage1b_conformance", None)
+            gi.notes.append("stage1b_conformance is NOT evaluated in smoke scope (B-001/B-009): G10 stays BLOCKED")
         gi.invariants = merged
         gi.n_clusters = min((c.n_clusters for c in gi.metrics.values() if c.n_clusters > 0), default=0)
         if gid in GATE_NOTES:
