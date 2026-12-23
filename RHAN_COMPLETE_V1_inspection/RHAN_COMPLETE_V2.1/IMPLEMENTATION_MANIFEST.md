@@ -46,7 +46,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | W5 active perception | planners compared under equal conditions | `rhan/active_perception` | 10 | 1113 | 34 | active_perception: 5 |
 | W6 controller | propose-only controller harness, validator, fallback, model adapters | `rhan/controller` | 12 | 923 | 34 | controller: 7 |
 | W7 causal engine | exact inference over closed simulated hypothesis spaces | `rhan/causal` | 7 | 1244 | 51 | causal: 1 |
-| gates | gate specs, collectors, partition vault, power, blockers register | `rhan/evaluation` | 5 | 818 | 27 | evaluation: 13 |
+| gates | gate specs, collectors, partition vault, power, blockers register | `rhan/evaluation` | 5 | 824 | 27 | evaluation: 13 |
 | facade | RHANSystem / Session / drive / dev replay | `rhan/api` | 4 | 733 | 14 | api: 3 |
 | pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 38 | 8589 | 226 | orchestration: 29, training: 16 |
 | Kaggle | session budget, hand-over, notebook support | `rhan/kaggle` | 6 | 1279 | 55 | kaggle: 6 |
@@ -55,7 +55,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | V2 conversation | plain-language conversation layer over recorded facts (WP02) | `rhan/converse` | 8 | 1325 | 17 | converse: 1 |
 | V2 refinement | lifelong refinement protocol (WP10) | `rhan/refinement` | 9 | 1211 | 35 | refinement: 1 |
 | V2 explanation | deterministic plain-language account of a replay | `rhan/explain` | 2 | 71 | 2 | explain: 1 |
-| **total** | | | **198** | **28382** | **861** | |
+| **total** | | | **198** | **28388** | **861** | |
 
 ## Other deliverables (counted)
 
@@ -67,7 +67,7 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | examples | `examples/` | 7 (plus a shared helper) |
 | Kaggle wrappers | `kaggle/` | 4 |
 | documents | `docs/` | 40 |
-| test files | `tests/unit/` | 28 |
+| test files | `tests/unit/` | 29 |
 | test files | `tests/integration/` | 17 |
 | test files | `tests/invariants/` | 2 |
 | test files | `tests/leakage/` | 1 |
