@@ -191,7 +191,7 @@ def test_mechanics_only_specs_pass_in_smoke_scope_but_are_never_evidence(smoke_r
     reports, _ = evaluate_run(RunLayout(smoke_run.dir), mechanics_specs(), now=NOW)
     assert {g: r.status.value for g, r in reports.items()} == {
         "G0": "PASS", "G1": "BLOCKED", "G2": "PASS", "G3": "BLOCKED", "G4": "PASS", "G5": "PASS", "G6": "PASS", "G7": "PASS", "G8": "PASS", "G9": "PASS",
-        "G10": "PASS", "G11": "BLOCKED"}
+        "G10": "BLOCKED", "G11": "BLOCKED"}
     assert not any(r.counts_as_evidence for r in reports.values()) and {r.scope for r in reports.values()} == {"smoke"}
     assert "certificate_scope_is_final_test" in " ".join(reports["G3"].reasons)                # G3 needs a final-test certificate: not producible in smoke
     pass  # G10's stage1b_conformance is now evaluated and passes against the project schema

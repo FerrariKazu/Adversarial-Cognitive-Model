@@ -155,7 +155,9 @@ def test_an_example_on_an_unfinished_run_names_the_missing_stages(smoke_copy, tm
 
 # ------------------------------------------------------------------------------------------------------------------ scripts
 # standalone tools: not wrappers over one CLI command, each tested in its own file (test_notebooks.py, test_manifest.py, test_smoke_controller_script.py)
-STANDALONE_TOOLS = ("make_notebooks", "make_manifest", "smoke_controller_llm", "headroom_probe", "g8_at_scale", "freeze_thresholds", "controller_audit_report", "make_replay")
+STANDALONE_TOOLS = ("make_notebooks", "make_manifest", "smoke_controller_llm", "headroom_probe", "g8_at_scale", "freeze_thresholds", "controller_audit_report", "make_replay",
+                    "check_wheel_clean", "demo_dev", "g7_latent_planner_arm", "loopmap_probe", "make_results_table",
+                    "make_rhan_v13_architecture", "make_rhan_v13_architecture_v2")
 
 
 def test_the_scripts_directory_is_exactly_the_documented_set():
