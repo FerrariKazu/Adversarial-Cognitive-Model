@@ -1,0 +1,21 @@
+# Confirmatory CO3D extraction plan (dev tooling only; no evaluation is run).
+name: rhan-confirmatory-co3d
+run_identity: rhan-confirmatory-co3d-2026-12-25
+categories:
+  - apple
+  - backpack
+  - banana
+  - baseballbat
+  - bicycle
+  - bottle
+  - bowl
+  - broom
+  - cake
+  - car
+planned_sequence_clusters: 2400
+minimum_sequence_clusters: 1200
+frames_per_sequence: 8
+resumable: true
+split_seed: 20261225
+sealed_fraction: 0.3
+manifest: runs/confirmatory_co3d/manifest.json

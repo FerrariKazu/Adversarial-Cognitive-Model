@@ -2,6 +2,10 @@
 
 Three situations: a laptop or server (to read, test and run the smoke profile), a GPU machine, and Kaggle. None of them downloads datasets or model weights for you.
 
+RHAN's own source code is proposed under Apache-2.0 (root `LICENSE`); owner and relevant rights-holder confirmation is outstanding, so the licence is not legally confirmed
+(D-063). This is a research-preview candidate; it is not published on PyPI, so install it from a local copy or from a locally built wheel. Dataset and weight terms are separate
+([`LICENSE_AND_DATA_RIGHTS.md`](LICENSE_AND_DATA_RIGHTS.md)).
+
 ## Requirements
 
 - Python **3.10 or newer** (the test suite was last run on 3.13).
@@ -59,7 +63,7 @@ be read from inside a notebook, so set `SESSION_HOURS` yourself.
 |---|---|
 | image dataset (CO3D-style layout) | attach it; set `data.data_root` (the notebook's `DATA_ROOT`) |
 | frozen encoder weights + their SHA-256 | attach the file; set `data.encoder_weights_file` and `data.encoder_weights_sha256`. Without the hash the weights are recorded but not checked |
-| a licence decision for the data | see [`LICENSE_AND_DATA_RIGHTS.md`](LICENSE_AND_DATA_RIGHTS.md) |
+| a data-rights review for the dataset | see [`LICENSE_AND_DATA_RIGHTS.md`](LICENSE_AND_DATA_RIGHTS.md) |
 | gate thresholds | you derive and freeze them; none ship ([`SCIENTIFIC_GATES.md`](SCIENTIFIC_GATES.md)) |
 
 ## Verifying an install

@@ -29,6 +29,7 @@ SCIENTIFICALLY VALIDATED: a frozen gate passed on the sealed test partition. BLO
 | V2 open-set rejection (S10, G11) | yes | yes: synthetic Gaussians + smoke fixture | yes, conditional | no | no | thresholds PROPOSED not approved; cost/benefit on CO3D unknown until S10 runs; novelty = held-out categories only (D-060) |
 | V2 replay recorder + 3D viewer | yes | yes: headless Chromium, synthetic data | n/a | n/a | no | no real-GPU or RTX 4060 frame-rate check; LoopMap not run here, only its COLMAP export is read (D-061) |
 | V2 explanation layer | yes | yes | n/a | n/a | no | templates over recorded numbers; no language model (D-062) |
+| G12 compositional generalization harness (draft) | yes | yes: generated fixture on CPU only | no | no | no | draft spec only; no real dataset, terms unread, thresholds not frozen, fixture mechanics only (D-063) |
 
 Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the numbers and defaults are in [`IMPLEMENTATION_DECISIONS.md`](IMPLEMENTATION_DECISIONS.md).
 
@@ -36,8 +37,8 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 
 | subsystem | what | packages | files | lines | public names | test files importing it |
 |---|---|---|---|---|---|---|
-| foundation | types, hashing, config, seeds, logging, hash-chained evidence ledger | `rhan/core`, `rhan/ledger` | 12 | 1400 | 65 | core: 45, ledger: 12 |
-| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets`, `rhan/sensors` | 27 | 3441 | 98 | storage: 7, encoders: 7, datasets: 13, sensors: 1 |
+| foundation | types, hashing, config, seeds, logging, hash-chained evidence ledger | `rhan/core`, `rhan/ledger` | 12 | 1400 | 65 | core: 50, ledger: 12 |
+| W0 data, encoder, feature cache | storage, frozen-encoder adapters, datasets and splits | `rhan/storage`, `rhan/encoders`, `rhan/datasets`, `rhan/sensors` | 27 | 3447 | 98 | storage: 8, encoders: 9, datasets: 13, sensors: 1 |
 | S1 semantic head | per-view semantic head and probe (Stage-1B-style logits) | `rhan/perception` | 3 | 182 | 6 | perception: 6 |
 | W1 objects | masks, pooling, slots, tracking, object encoder | `rhan/objects` | 9 | 905 | 40 | objects: 5 |
 | W2 reliability | calibration, ensembles, error predictor, shift, selective risk, certificates | `rhan/reliability` | 12 | 1373 | 55 | reliability: 6 |
@@ -45,29 +46,30 @@ Open blockers are listed in [`BLOCKERS.md`](BLOCKERS.md); the reasons behind the
 | W4 world model | decoder-free predictive models (passive, action-conditioned), baselines, simulator | `rhan/world_model`, `rhan/simulator` | 17 | 1594 | 49 | world_model: 4, simulator: 5 |
 | W5 active perception | planners compared under equal conditions | `rhan/active_perception` | 10 | 1113 | 34 | active_perception: 5 |
 | W6 controller | propose-only controller harness, validator, fallback, model adapters | `rhan/controller` | 12 | 923 | 34 | controller: 7 |
-| W7 causal engine | exact inference over closed simulated hypothesis spaces | `rhan/causal` | 7 | 1244 | 51 | causal: 1 |
-| gates | gate specs, collectors, partition vault, power, blockers register | `rhan/evaluation` | 5 | 824 | 27 | evaluation: 13 |
+| W7 causal engine | exact inference over closed simulated hypothesis spaces | `rhan/causal` | 7 | 1273 | 51 | causal: 1 |
+| gates | gate specs, collectors, partition vault, power, blockers register | `rhan/evaluation` | 5 | 828 | 27 | evaluation: 14 |
 | facade | RHANSystem / Session / drive / dev replay | `rhan/api` | 4 | 733 | 14 | api: 3 |
-| pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 38 | 8589 | 226 | orchestration: 29, training: 16 |
+| pipeline | stages S0-S9, runner, CLI, preflight, export, trainers | `rhan/orchestration`, `rhan/training` | 38 | 8639 | 226 | orchestration: 31, training: 16 |
 | Kaggle | session budget, hand-over, notebook support | `rhan/kaggle` | 6 | 1279 | 55 | kaggle: 6 |
 | V2 replay + viewer | replay recorder, geometry backends (placeholder, point cloud, PLY, COLMAP text model, LoopMap), static three.js viewer | `rhan/replay`, `rhan/geometry` | 7 | 877 | 20 | replay: 2, geometry: 1 |
 | V2 diagnostics | plugin registry, doctor, environment checks | `rhan/diagnostics` | 2 | 268 | 5 | diagnostics: 1 |
 | V2 conversation | plain-language conversation layer over recorded facts (WP02) | `rhan/converse` | 8 | 1325 | 17 | converse: 1 |
-| V2 refinement | lifelong refinement protocol (WP10) | `rhan/refinement` | 9 | 1211 | 35 | refinement: 1 |
+| V2 refinement | lifelong refinement protocol (WP10) | `rhan/refinement` | 9 | 1296 | 38 | refinement: 2 |
 | V2 explanation | deterministic plain-language account of a replay | `rhan/explain` | 2 | 71 | 2 | explain: 1 |
-| **total** | | | **198** | **28388** | **861** | |
+| G12 compositional generalization (draft) | fixture generator, combination-disjoint split builder, relation head, baselines B0-B4, local adapters, fixture harness (off by default) | `rhan/compositional` | 13 | 5277 | 99 | compositional: 8 |
+| **total** | | | **211** | **33839** | **963** | |
 
 ## Other deliverables (counted)
 
 | what | where | count |
 |---|---|---|
-| notebooks | `notebooks/` | 12 |
-| YAML configs | `configs/` | 20 |
-| command-line scripts | `scripts/` | 23 |
+| notebooks | `notebooks/` | 13 |
+| YAML configs | `configs/` | 21 |
+| command-line scripts | `scripts/` | 30 |
 | examples | `examples/` | 7 (plus a shared helper) |
 | Kaggle wrappers | `kaggle/` | 4 |
-| documents | `docs/` | 40 |
-| test files | `tests/unit/` | 29 |
+| documents | `docs/` | 17 |
+| test files | `tests/unit/` | 39 |
 | test files | `tests/integration/` | 17 |
 | test files | `tests/invariants/` | 2 |
 | test files | `tests/leakage/` | 1 |

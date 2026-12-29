@@ -1,0 +1,66 @@
+{
+  "claims_nothing_about": "task performance, safety or non-inferiority",
+  "episodes": [
+    {
+      "acquired": [
+        1,
+        2,
+        3
+      ],
+      "condition_hash": "823714201113bce802a5",
+      "decision": "ABSTAIN",
+      "n_fallback": 0,
+      "n_proposals": 3,
+      "sequence": "car/194_20899_41094",
+      "spent": 3.755894,
+      "stop": "budget-exhausted"
+    },
+    {
+      "acquired": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "condition_hash": "3fb4563d99fef986bcc1",
+      "decision": "RETAIN",
+      "n_fallback": 0,
+      "n_proposals": 4,
+      "sequence": "apple/43_2125_6381",
+      "spent": 4.891726,
+      "stop": "budget-exhausted"
+    },
+    {
+      "acquired": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "condition_hash": "a012c842e9b2bcdd9b69",
+      "decision": "ACCEPT",
+      "n_fallback": 0,
+      "n_proposals": 4,
+      "sequence": "keyboard/76_7525_15861",
+      "spent": 4.346203,
+      "stop": "budget-exhausted"
+    }
+  ],
+  "fallback_rate": 0.0,
+  "fallbacks": 0,
+  "first_rejections": [],
+  "model": {
+    "config_sha256": "c915f673c6c8e9c2a8ab28d0",
+    "model_id": "ibm-granite/granite-4.2-3b",
+    "revision": "e459acceac81e5fe67c07d9cfc72329a332e7eb1"
+  },
+  "proposals": 11,
+  "reading": "descriptive. Whether this model may drive the system is decided by the pre-registered non-inferiority gate (G8), not by this report",
+  "run_dir": "/kaggle/working/rhan_runs/rhan-kaggle-v2",
+  "selftest": false,
+  "sequences": 3,
+  "sources": [
+    "model:ibm-granite/granite-4.2-3b@e459acce"
+  ],
+  "why_fallback": {}
+}

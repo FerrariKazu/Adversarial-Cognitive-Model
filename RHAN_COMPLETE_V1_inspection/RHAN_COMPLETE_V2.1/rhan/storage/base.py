@@ -76,6 +76,12 @@ class UploadPolicy:
             "imagenet": DatasetRights("imagenet", "ImageNet terms (non-commercial research)", None),
             "realiad": DatasetRights("realiad", "CC BY-NC-SA 4.0", None,
                                     note="research only; derived upload unreviewed (allow_derived_upload=None)"),
+            "superclevr": DatasetRights("superclevr", "dataset terms not read", None,
+                                       note="G12 adapter exists; derived upload withheld until the terms are reviewed"),
+            "movic": DatasetRights("movic", "dataset terms not read", None,
+                                  note="G12 adapter exists; derived upload withheld until the terms are reviewed"),
+            "clevrtex": DatasetRights("clevrtex", "dataset terms not read", None,
+                                     note="G12 adapter reserved for a later robustness experiment; derived upload withheld"),
         })
 
 

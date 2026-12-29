@@ -1,0 +1,21 @@
+n=10 OUTSIDE latent_confounder_outside_a_space_without_latents: flagged 0.110 [0.063,0.186] (11/100) falsely_identified 0.820 [0.733,0.883] (82/100)
+n=10 OUTSIDE collider_outside_the_chain_class: flagged 1.000 [0.963,1.000] (100/100) falsely_identified 0.000 [0.000,0.037] (0/100)
+n=10 INSIDE two_variable: false_alarm 0.020 [0.006,0.070] (2/100) identified_correct 0.930 [0.863,0.966] (93/100) wrong_among_identified 1/94
+n=10 INSIDE three_variable: false_alarm 0.000 [0.000,0.037] (0/100) identified_correct 1.000 [0.963,1.000] (100/100) wrong_among_identified 0/100
+n=10 took 4s
+n=20 OUTSIDE latent_confounder_outside_a_space_without_latents: flagged 0.530 [0.433,0.625] (53/100) falsely_identified 0.470 [0.375,0.567] (47/100)
+n=20 OUTSIDE collider_outside_the_chain_class: flagged 1.000 [0.963,1.000] (100/100) falsely_identified 0.000 [0.000,0.037] (0/100)
+n=20 INSIDE two_variable: false_alarm 0.030 [0.010,0.085] (3/100) identified_correct 0.970 [0.915,0.990] (97/100) wrong_among_identified 0/97
+n=20 INSIDE three_variable: false_alarm 0.020 [0.006,0.070] (2/100) identified_correct 0.980 [0.930,0.994] (98/100) wrong_among_identified 0/98
+n=20 took 2s
+n=40 OUTSIDE latent_confounder_outside_a_space_without_latents: flagged 0.890 [0.814,0.937] (89/100) falsely_identified 0.110 [0.063,0.186] (11/100)
+n=40 OUTSIDE collider_outside_the_chain_class: flagged 1.000 [0.963,1.000] (100/100) falsely_identified 0.000 [0.000,0.037] (0/100)
+n=40 INSIDE two_variable: false_alarm 0.020 [0.006,0.070] (2/100) identified_correct 0.980 [0.930,0.994] (98/100) wrong_among_identified 0/98
+n=40 INSIDE three_variable: false_alarm 0.020 [0.006,0.070] (2/100) identified_correct 0.980 [0.930,0.994] (98/100) wrong_among_identified 0/98
+n=40 took 2s
+n=80 OUTSIDE latent_confounder_outside_a_space_without_latents: flagged 1.000 [0.963,1.000] (100/100) falsely_identified 0.000 [0.000,0.037] (0/100)
+n=80 OUTSIDE collider_outside_the_chain_class: flagged 1.000 [0.963,1.000] (100/100) falsely_identified 0.000 [0.000,0.037] (0/100)
+n=80 INSIDE two_variable: false_alarm 0.010 [0.002,0.054] (1/100) identified_correct 0.990 [0.946,0.998] (99/100) wrong_among_identified 0/99
+n=80 INSIDE three_variable: false_alarm 0.000 [0.000,0.037] (0/100) identified_correct 1.000 [0.963,1.000] (100/100) wrong_among_identified 0/100
+n=80 took 2s
+DONE

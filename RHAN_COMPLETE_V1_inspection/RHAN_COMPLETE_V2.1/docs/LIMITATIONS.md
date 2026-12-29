@@ -7,6 +7,7 @@ decisions that shaped the behaviour described here are in [`IMPLEMENTATION_DECIS
 
 **Nothing has been trained on real data, and nothing is scientifically validated.** The code was built and tested on a synthetic fixture on a CPU. Every number a run of the
 smoke configuration prints is a measurement of a synthetic fixture and carries scope `smoke`; its gate reports have `counts_as_evidence = False`. No research gate has passed.
+This 2.2.0 build is a research-preview candidate (see [`RELEASE_2X_RESEARCH_PREVIEW.md`](RELEASE_2X_RESEARCH_PREVIEW.md)).
 The readiness of each module is in the table at the end of this file.
 
 | Not done | Why it matters |
@@ -18,7 +19,8 @@ The readiness of each module is in the table at the end of this file.
 | no action-labelled real data (B-006) | the action-conditioned world model (S6) is trained on a simulator only |
 | no real open language model exercised for the controller (B-010) | the default system decides with the deterministic controller; "model-driven controller" is untested beyond scripted stand-ins |
 | the causal engine runs on simulated closed-space models only (B-011) | it says nothing about real images or real systems |
-| no gate has a frozen spec | every gate with criteria is BLOCKED by design until a person freezes thresholds derived on development data and takes one look at the sealed partition |
+| no gate has a frozen spec | every gate with criteria is BLOCKED by design until a person freezes thresholds derived on development data and takes one look at the sealed partition. G1 has a proposal only ([`G1_THRESHOLD_SPEC.md`](G1_THRESHOLD_SPEC.md)); G12 has a draft fixture harness only ([`G12_SPEC.md`](G12_SPEC.md)) |
+| G7 and G11 are documented limitations | no learned planner beats greedy information gain on the evaluated episodes, and the open-set rule trades known coverage for novel rejection; see [`G7_LIMITATION_REPORT.md`](G7_LIMITATION_REPORT.md) and [`G11_LIMITATION_REPORT.md`](G11_LIMITATION_REPORT.md) |
 | the sealed-test path exists on the command line for **gate G10 only** | G0–G9 can produce development-scope reports and nothing that counts as evidence; the vault supports final-test reports for every gate, but no per-subsystem evaluator takes a look (details and the procedure in [`SCIENTIFIC_GATES.md`](SCIENTIFIC_GATES.md)). This is the largest unbuilt piece of the gate programme and is **not** in the blocker registry, because it is work, not a missing fact |
 | Kaggle itself was never run | the notebooks are tested on the smoke profile by an in-process executor and, where `nbclient` and a kernel are installed, in a real Jupyter kernel on a CPU machine (all twelve ran in order in one such run); the hand-over between sessions is tested across directories, not on Kaggle |
 

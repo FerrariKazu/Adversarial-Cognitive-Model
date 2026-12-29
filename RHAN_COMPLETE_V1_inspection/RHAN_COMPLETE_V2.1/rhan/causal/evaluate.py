@@ -102,17 +102,20 @@ class Comparison:
 
 
 def conditions_hash(hypotheses: Sequence[SCM], prior: Optional[Sequence[float]], candidates: Sequence[Experiment], budget: Budget,
-                    rule: ConclusionRule, truths: Mapping[str, SCM], n_runs: int, seed: int) -> str:
-    return sha256_obj({"h": [s.digest() for s in hypotheses], "prior": None if prior is None else [round(float(p), 12) for p in prior],
+                    rule: ConclusionRule, truths: Mapping[str, SCM], n_runs: int, seed: int, coverage_first: bool = False) -> str:
+    protocol = {"coverage_first": True} if coverage_first else {}       # absent when off: existing hashes do not move
+    return sha256_obj({**protocol, "h": [s.digest() for s in hypotheses], "prior": None if prior is None else [round(float(p), 12) for p in prior],
                        "cand": [(e.eid, list(e.do), e.n, e.cost) for e in candidates],
                        "budget": [None if math.isinf(budget.max_cost) else budget.max_cost, budget.max_experiments], "rule": rule.__dict__,
                        "truths": {k: v.digest() for k, v in sorted(truths.items())}, "n_runs": n_runs, "seed": seed})[:20]
 
 
 def run_one(strategy: str, truth: SCM, truth_name: str, run: int, hypotheses: Sequence[SCM], candidates: Sequence[Experiment],
-            budget: Budget, rule: ConclusionRule, prior: Optional[Sequence[float]], seed: int) -> RunResult:
+            budget: Budget, rule: ConclusionRule, prior: Optional[Sequence[float]], seed: int,
+            coverage_first: bool = False) -> RunResult:
     ex = SimulatorExecutor(CausalSandbox(truth), seed=derive_seed("cee-eval", seed, truth_name, run), executor_id=f"sandbox:{truth_name}:{run}")
-    eng = CEEEngine(hypotheses, ex, prior, log=CausalLog(log_id=f"eval:{strategy}:{truth_name}:{run}"), budget=budget, rule=rule, seed=seed)
+    eng = CEEEngine(hypotheses, ex, prior, log=CausalLog(log_id=f"eval:{strategy}:{truth_name}:{run}"), budget=budget, rule=rule, seed=seed,
+                    coverage_first=coverage_first)
     rng = np.random.default_rng(derive_seed("cee-eval-strategy", seed, truth_name, run))
     c = eng.run(candidates, chooser=make_chooser(strategy, candidates, rng))
     post = eng.posterior_dict()
@@ -122,13 +125,14 @@ def run_one(strategy: str, truth: SCM, truth_name: str, run: int, hypotheses: Se
 
 def compare_strategies(hypotheses: Sequence[SCM], candidates: Sequence[Experiment], strategies: Sequence[str] = STRATEGIES,
                        truths: Optional[Mapping[str, SCM]] = None, n_runs: int = 20, budget: Budget = Budget(),
-                       rule: ConclusionRule = ConclusionRule(), prior: Optional[Sequence[float]] = None, seed: int = 0) -> Comparison:
+                       rule: ConclusionRule = ConclusionRule(), prior: Optional[Sequence[float]] = None, seed: int = 0,
+                       coverage_first: bool = False) -> Comparison:
     """Run every strategy on every truth ``n_runs`` times under identical conditions.  ``truths`` defaults to the hypotheses themselves;
     pass an SCM that is NOT in the space to test the out-of-space guard."""
     tr = dict(truths) if truths is not None else {s.hid: s for s in hypotheses}
-    res = [run_one(s, t, name, r, hypotheses, candidates, budget, rule, prior, seed)
+    res = [run_one(s, t, name, r, hypotheses, candidates, budget, rule, prior, seed, coverage_first)
            for name, t in sorted(tr.items()) for r in range(n_runs) for s in strategies]
-    return Comparison(tuple(res), conditions_hash(hypotheses, prior, candidates, budget, rule, tr, n_runs, seed))
+    return Comparison(tuple(res), conditions_hash(hypotheses, prior, candidates, budget, rule, tr, n_runs, seed, coverage_first))
 
 
 @dataclass(frozen=True)
@@ -156,7 +160,7 @@ def wilson(k: int, n: int, z: float = 1.96) -> Tuple[float, float]:
 
 def calibration_study(hypotheses: Sequence[SCM], candidates: Sequence[Experiment], n_runs: int = 100, budget: Budget = Budget(),
                       rule: ConclusionRule = ConclusionRule(), prior: Optional[Sequence[float]] = None, seed: int = 0,
-                      strategy: str = "eig") -> CalibrationStudy:
+                      strategy: str = "eig", coverage_first: bool = False) -> CalibrationStudy:
     """Simulation-based calibration: draw the truth FROM THE PRIOR, run a strategy, and compare how often an 'identified' conclusion is wrong with
     what its own posterior predicts.  A Bayesian posterior is calibrated at any data-dependent stopping time, so an exact implementation passes
     (up to Monte-Carlo noise) and a wrong likelihood/prior/do-semantics does not.  Valid only in-space with the stated prior: it checks the
@@ -169,7 +173,8 @@ def calibration_study(hypotheses: Sequence[SCM], candidates: Sequence[Experiment
         k = int(rng.choice(K, p=pr))
         t = hypotheses[k]
         ex = SimulatorExecutor(CausalSandbox(t), seed=derive_seed("cee-calib-ex", seed, r), executor_id=f"calib:{r}")
-        eng = CEEEngine(hypotheses, ex, prior, log=CausalLog(log_id=f"calib:{r}"), budget=budget, rule=rule, seed=seed)
+        eng = CEEEngine(hypotheses, ex, prior, log=CausalLog(log_id=f"calib:{r}"), budget=budget, rule=rule, seed=seed,
+                        coverage_first=coverage_first)
         c = eng.run(candidates, chooser=make_chooser(strategy, candidates, np.random.default_rng(derive_seed("cee-calib-s", seed, r))))
         if c.kind == "identified":
             ident += 1

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 
-GATE_ORDER = ["G%d" % i for i in range(12)]
+GATE_ORDER = ["G%d" % i for i in range(13)]
 
 
 def _read_json(path: Path) -> Any:
@@ -36,7 +36,7 @@ def _fmt_ci(ci: Any) -> str:
 
 
 def _gate_sort_key(p: Path) -> int:
-    name = p.stem  # G0..G11
+    name = p.stem  # G0..G12
     digits = "".join(ch for ch in name if ch.isdigit())
     try:
         return int(digits)

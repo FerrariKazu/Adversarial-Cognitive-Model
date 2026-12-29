@@ -1,4 +1,4 @@
-# Scientific gates G0–G10 (+ G11, a V2 extension gate)
+# Scientific gates G0–G10 (+ G11, a V2 extension gate; G12, a draft research milestone)
 
 A gate is a decision rule written as data *before* the measurement it judges. This build ships the gate machinery, the development-scope measurements and the procedure for
 freezing thresholds. **It ships no thresholds and no gate has passed.** Nothing here may be read as a result.
@@ -37,6 +37,7 @@ freezing thresholds. **It ships no thresholds and no gate has passed.** Nothing 
 | G9 | W7 causal engine (simulated) | calibration of wrong identifications, \|z\| (≤); out-of-closed-space detection rate (≥); in-space identification rate (≥) | observations cannot separate equivalent hypotheses; outcomes only from executors; a real system needs approval; audit log replays; claims scoped to the closed space | B-011, B-006 |
 | G10 | integrated system | paired NLL vs the best conventional baseline at equal views (≤); selective risk at the preregistered coverage (≤) | end-to-end reproducible; provenance chain complete; **Stage 1B conformance** (project spec stage1b-v1) | none (Stage 1B promoted to project spec; true external compatibility unverified) |
 | G11 | V2 extension (stage S10): open-set rejection of unseen parts | share of held-out novel-category rows still ACCEPTED with the added rule (≤); paired drop versus the V1 rule (≥); paired known-class coverage loss (≤); accepted-and-wrong share among accepted known rows (≤) | threshold chosen without the evaluation novelty (leave-class-out inside TRAIN/CALIB); novel categories absent from every split; scorers fitted on TRAIN, reference on CALIB; deterministic; an unfamiliar verdict is never evidence | none (thresholds PROPOSED, `configs/prereg/gate_thresholds_v3_ext.json`, not yet approved) |
+| G12 | draft: compositional generalization and relational transfer | paired accuracy gain of the RHAN object-centric relation head over the best baseline on held-out compositions at a fixed observation budget (≥) | scene splits disjoint; held-out combinations absent from train; relation head uses learned representations; queries use predicted relations only | none (DRAFT spec, null thresholds, no sealed evaluator; fixture harness only: `rhan/compositional/`, `docs/G12_SPEC.md`) |
 
 Gates G6 and G9 judge components whose open blockers mean they cannot pass in this build regardless of numbers. G10's Stage 1B conformance is now evaluated against the project spec `stage1b-v1`
 (promoted from the assumed schema); true external compatibility remains unverified, so a real-data G10 verdict still cannot count as external conformance.
@@ -79,6 +80,11 @@ A PASS is a statement about one frozen criterion on one sealed partition of one 
 gate, it is a gate that cannot yet be asked. Whether a criterion is the *right* one for a research claim is a scientific judgement the tool cannot make; the freezing procedure only guarantees that the
 judgement was made before the number was seen.
 
+
+## G12 (draft research milestone)
+G12 is a DRAFT gate template for compositional generalization and relational transfer (`docs/G12_SPEC.md`). Its thresholds are **null**: a pilot on real data must derive a margin
+before the owner freezes it. No sealed-test evaluator is wired. The fixture harness `scripts/g12_harness.py` runs only on a generated fixture, reports scope `smoke` with
+`counts_as_evidence = False`, and stays BLOCKED; its unit tests check the split-building rules, the relation head, the baselines and the conservative verdict path.
 
 ## G11 (V2 extension)
 G11 is a development-scope gate for the open-set rule added in V2 (D-060). Its thresholds are **proposed by the implementer and are not approved**; they bind only when

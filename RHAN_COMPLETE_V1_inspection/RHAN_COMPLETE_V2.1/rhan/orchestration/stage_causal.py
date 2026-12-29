@@ -28,7 +28,7 @@ import numpy as np
 
 from ..api.records import RecordFactory
 from ..causal import (SCM, Approval, Budget, CausalLog, CEEEngine, ExecutorInterface, Experiment, Outcome, RealWorldExecutor, SimulatorExecutor, do,
-                      expected_information_gain, identifiability_report, observe, three_variable_family, two_variable_family, verify_claim)
+                      expected_information_gain, identifiability_report, noisy_copy, observe, root, table, three_variable_family, two_variable_family, verify_claim)
 from ..causal.evaluate import STRATEGIES, calibration_study, calibration_z, compare_strategies, wilson
 from ..core.errors import ApprovalRequired, ConfigError, IntegrityError, ProvenanceError
 from ..core.provenance import Provenance, ReliabilityStatus
@@ -66,11 +66,31 @@ def families() -> Tuple[Family, Family]:
 
 
 def outside_cases() -> Tuple[OutsideCase, OutsideCase]:
+    """The two STRUCTURAL cases the default gate measures.  The coverage-first protocol was designed while looking at these."""
     f2, f3 = families()
     no_latent = Family("two_variable_without_latent", f2.space[:2], f2.candidates, f2.budget, f2.high_data)
     collider = three_variable_family(with_collider=True)[3]
     return (OutsideCase("latent_confounder_outside_a_space_without_latents", no_latent, f2.space[2]),
             OutsideCase("collider_outside_the_chain_class", f3, collider))
+
+
+def outside_cases_heldout() -> Tuple[OutsideCase, ...]:
+    """Cases NOT used to design the coverage-first protocol.  Wrong noise level, not wrong structure.  Not part of the default gate."""
+    f2, f3 = families()
+    no_latent = Family("two_variable_without_latent", f2.space[:2], f2.candidates, f2.budget, f2.high_data)
+    strong_two = SCM("X->Y (strong)", [root("X"), noisy_copy("Y", "X", 0.05)], "strong X causes Y")
+    strong_latent = SCM("X<-U->Y (strong)", [root("U", latent=True), noisy_copy("X", "U", 0.05), noisy_copy("Y", "U", 0.05)], "strong latent common cause")
+    strong_three = SCM("X->Y->Z (strong)", [root("X"), noisy_copy("Y", "X", 0.05), noisy_copy("Z", "Y", 0.05)], "strong chain")
+    asym_latent = SCM("X<-U->Y (asymmetric)", [root("U", latent=True), noisy_copy("X", "U", 0.35), noisy_copy("Y", "U", 0.05)], "asymmetric latent common cause")
+    return (OutsideCase("strong_effect_outside_fixed_delta", no_latent, strong_two),
+            OutsideCase("strong_latent_outside_fixed_delta", no_latent, strong_latent),
+            OutsideCase("strong_chain_outside_fixed_eps", f3, strong_three),
+            OutsideCase("asymmetric_latent_outside_fixed_eps", no_latent, asym_latent))
+
+
+def with_samples(f: Family, n: int) -> Family:
+    """The same family with ``n`` samples per in-budget experiment (costs unchanged; the data-rich protocol is left as it is)."""
+    return dataclasses.replace(f, candidates=tuple(dataclasses.replace(e, n=int(n)) for e in f.candidates))
 
 
 class _FakeRealExecutor(ExecutorInterface):
@@ -99,12 +119,12 @@ def _seed(base: int, *parts: Any) -> int:
 
 
 # ------------------------------------------------------------------------------------------------------------------ measurements
-def identification(fams: Sequence[Family], runs: int, n_boot: int, seed: int) -> Dict[str, Any]:
+def identification(fams: Sequence[Family], runs: int, n_boot: int, seed: int, coverage_first: bool = False) -> Dict[str, Any]:
     """Planner vs baselines inside each space: same truths, candidates, budget, conclusion rule and executor seeds."""
     out: Dict[str, Any] = {"families": {}}
     k = n = 0
     for f in fams:
-        cmp = compare_strategies(f.space, f.candidates, STRATEGIES, n_runs=runs, budget=f.budget, seed=_seed(seed, f.name))
+        cmp = compare_strategies(f.space, f.candidates, STRATEGIES, n_runs=runs, budget=f.budget, seed=_seed(seed, f.name), coverage_first=coverage_first)
         summ = cmp.summary()
         paired = {b: cmp.paired("eig", b, n_boot=n_boot, seed=seed).to_dict() for b in STRATEGIES if b != "eig"}
         eig = cmp.of("eig")
@@ -122,14 +142,14 @@ def identification(fams: Sequence[Family], runs: int, n_boot: int, seed: int) ->
 Z_CAP = 1e6          # a resample whose posterior was certain and wrong has an infinite z; it is reported as this finite, threshold-exceeding value
 
 
-def calibration(fams: Sequence[Family], runs: int, seed: int, n_boot: int = 300) -> Dict[str, Any]:
+def calibration(fams: Sequence[Family], runs: int, seed: int, n_boot: int = 300, coverage_first: bool = False) -> Dict[str, Any]:
     """Simulation-based calibration per family, and ``max_abs_z`` over families WITH a percentile-bootstrap interval (resampling identified runs within each
     family, then taking the max over families again): a gate must compare the conservative bound of an interval to its threshold, not a bare point value."""
     res: Dict[str, Any] = {"families": {}}
     zs: List[float] = []
     records: List[Any] = []
     for f in fams:
-        c = calibration_study(f.space, f.candidates, n_runs=runs, budget=f.budget, seed=_seed(seed, "cal", f.name))
+        c = calibration_study(f.space, f.candidates, n_runs=runs, budget=f.budget, seed=_seed(seed, "cal", f.name), coverage_first=coverage_first)
         res["families"][f.name] = {"n_runs": c.n_runs, "n_identified": c.n_identified, "n_wrong": c.n_wrong, "expected_wrong": c.expected_wrong,
                                    "z": c.z, "mean_posterior_top": c.mean_posterior_top, "error_rate_ci_wilson": list(c.error_rate_ci)}
         if c.n_identified >= 1 and math.isfinite(c.z):
@@ -157,10 +177,11 @@ def calibration(fams: Sequence[Family], runs: int, seed: int, n_boot: int = 300)
     return res
 
 
-def _run_outside(case: OutsideCase, run: int, protocol: str, seed: int) -> Dict[str, Any]:
+def _run_outside(case: OutsideCase, run: int, protocol: str, seed: int, coverage_first: bool = False) -> Dict[str, Any]:
     f = case.family
     ex = SimulatorExecutor(CausalSandbox(case.truth), seed=_seed(seed, "oos", case.name, run), executor_id=f"sandbox:{case.truth.hid}:{run}")
-    eng = CEEEngine(f.space, ex, None, log=CausalLog(log_id=f"oos:{case.name}:{protocol}:{run}"), budget=f.budget if protocol == "budget" else Budget(), seed=seed)
+    eng = CEEEngine(f.space, ex, None, log=CausalLog(log_id=f"oos:{case.name}:{protocol}:{run}"), budget=f.budget if protocol == "budget" else Budget(), seed=seed,
+                    coverage_first=coverage_first and protocol == "budget")
     if protocol == "budget":
         c = eng.run(f.candidates)
     else:
@@ -171,13 +192,13 @@ def _run_outside(case: OutsideCase, run: int, protocol: str, seed: int) -> Dict[
     return {"kind": c.kind, "naive_top_posterior": naive, "gof_p": c.gof_p, "n_experiments": len(eng.outcomes)}
 
 
-def out_of_space(cases: Sequence[OutsideCase], runs: int, seed: int) -> Dict[str, Any]:
+def out_of_space(cases: Sequence[OutsideCase], runs: int, seed: int, coverage_first: bool = False) -> Dict[str, Any]:
     res: Dict[str, Any] = {"cases": {}}
     pooled = {"budget": [0, 0, 0, 0], "high_data": [0, 0, 0, 0]}          # flagged, identified, naive-confident, n
     for case in cases:
         entry: Dict[str, Any] = {}
         for protocol in ("budget", "high_data"):
-            rs = [_run_outside(case, r, protocol, seed) for r in range(runs)]
+            rs = [_run_outside(case, r, protocol, seed, coverage_first) for r in range(runs)]
             fl = sum(r["kind"] == "out_of_space" for r in rs)
             idn = sum(r["kind"] == "identified" for r in rs)
             nc = sum((r["naive_top_posterior"] >= 0.95) for r in rs if r["naive_top_posterior"] == r["naive_top_posterior"])
@@ -433,16 +454,20 @@ class CausalStudy:
     notes: List[str]
 
 
-def run_causal_study(work: Path, demo_dir: Path, seed: int, runs: int, calibration_runs: int, n_boot: int, classes: ClassSpace) -> CausalStudy:
+def run_causal_study(work: Path, demo_dir: Path, seed: int, runs: int, calibration_runs: int, n_boot: int, classes: ClassSpace,
+                     coverage_first: bool = False, samples_per_experiment: Optional[int] = None) -> CausalStudy:
     if runs < 2 or calibration_runs < 2:
         raise ConfigError("the causal study needs at least 2 runs per truth and 2 calibration runs")
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True, exist_ok=True)
     fams = families()
     cases = outside_cases()
-    ident = identification(fams, runs, n_boot, seed)
-    cal = calibration(fams, calibration_runs, seed, n_boot)
-    oos = out_of_space(cases, runs, seed)
+    if samples_per_experiment is not None:
+        fams = tuple(with_samples(f, samples_per_experiment) for f in fams)
+        cases = tuple(dataclasses.replace(c, family=with_samples(c.family, samples_per_experiment)) for c in cases)
+    ident = identification(fams, runs, n_boot, seed, coverage_first)
+    cal = calibration(fams, calibration_runs, seed, n_boot, coverage_first)
+    oos = out_of_space(cases, runs, seed, coverage_first)
     inv: Dict[str, bool] = {}
     det: Dict[str, Any] = {}
     inv["observation_cannot_separate_equivalent_hypotheses"], det["observation_cannot_separate_equivalent_hypotheses"] = inv_observation_cannot_separate(fams, ident, seed)

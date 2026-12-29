@@ -176,7 +176,8 @@ Chooser = Callable[["CEEEngine", List[PlanEntry]], Optional[Experiment]]
 
 class CEEEngine:
     def __init__(self, hypotheses: Sequence[SCM], executor: Optional[ExecutorInterface] = None, prior: Optional[Sequence[float]] = None,
-                 log: Optional[CausalLog] = None, budget: Budget = Budget(), rule: ConclusionRule = ConclusionRule(), seed: int = 0):
+                 log: Optional[CausalLog] = None, budget: Budget = Budget(), rule: ConclusionRule = ConclusionRule(), seed: int = 0,
+                 coverage_first: bool = False):
         self.scms: Tuple[SCM, ...] = tuple(hypotheses)
         self.observed, self.m = check_space(self.scms)
         K = len(self.scms)
@@ -186,6 +187,7 @@ class CEEEngine:
         self.prior = pr
         self.log_prior = np.log(pr)
         self.executor, self.budget, self.rule, self.seed = executor, budget, rule, seed
+        self.coverage_first = bool(coverage_first)
         self.digest = space_digest(self.scms, pr)
         if executor is not None:
             ex_obs = executor.observed() if hasattr(executor, "observed") else None
@@ -442,11 +444,26 @@ class CEEEngine:
         return c
 
     # ------------------------------------------------------------------ closed loop
+    def _cover(self, candidates: Sequence[Experiment], approver: Optional[Approver]) -> None:
+        """Coverage first (OFF by default): run every candidate intervention once BEFORE any conclusion can be drawn, so that a confident posterior
+        cannot end the loop without the experiment that would contradict it.  Fails closed if the budget cannot pay for all of them.  ``max_steps``
+        bounds the planner only."""
+        done = {o.do for o in self.outcomes}
+        todo = [e for e in candidates if e.do not in done]
+        if self.spent + sum(e.cost for e in todo) > self.budget.max_cost or len(self.outcomes) + len(todo) > self.budget.max_experiments:
+            raise ConfigError("coverage_first needs a budget that pays for every candidate experiment once")
+        for e in todo:
+            if self.exhausted:
+                return
+            self.execute(e, approver)
+
     def run(self, candidates: Sequence[Experiment], chooser: Optional[Chooser] = None, approver: Optional[Approver] = None,
             max_steps: Optional[int] = None) -> Conclusion:
         """Plan, execute and update until the posterior is conclusive, nothing informative is affordable, the chooser stops, or max_steps."""
         cand = list(candidates)
         self._validate_candidates(cand)
+        if self.coverage_first:
+            self._cover(cand, approver)
         steps = 0
         while not self.exhausted and (max_steps is None or steps < max_steps):
             if self.outcomes and float(self.posterior.max()) >= self.rule.tau:

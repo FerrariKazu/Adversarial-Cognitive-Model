@@ -9,7 +9,12 @@ description = "RHAN COMPLETE v2: modular visual-intelligence research system"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6", "pillow>=9", "torch>=2.1"]
 # scipy/torch pins: minimum versions supporting the operators used; torch CUDA build chosen by user.
-# TODO: licence not chosen by the owner yet; do not set a licence field or classifier here.
+license = {text = "Apache-2.0"}
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+]
 
 [project.optional-dependencies]
 encoders = ["timm>=1.0.20", "safetensors", "huggingface_hub>=0.23"]

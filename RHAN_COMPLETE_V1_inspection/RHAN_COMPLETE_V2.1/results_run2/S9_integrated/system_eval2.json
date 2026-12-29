@@ -1,0 +1,6024 @@
+{
+  "arms": {
+    "conv_full_pipeline": "as conv_full_w3 + conventional pooling 'max_confidence' (S4's best on DEV-fit; gain 146.5882), belief = softmax(gain * log pooled)",
+    "conv_full_w3": "conventional acquisition 'fixed_sweep' (selected on DEV-fit), same cost/view cap, no early stop, + W3 pooling",
+    "conv_matched_pipeline": "as conv_matched_w3 + conventional pooling 'max_confidence' (S4's best on DEV-fit; gain 146.5882), belief = softmax(gain * log pooled)",
+    "conv_matched_w3": "'fixed_sweep' acquisition for exactly as many views as 'planned' took in the same sequence (cost cap lifted) + W3 pooling",
+    "planned": "planner (info gain per cost, stops when the W3 engine accepts) + W3 pooling + W3 decision rule, through the inference API",
+    "planned_world_model": "as 'planned' with the world-model-aware ranker (trust prior fitted on CALIB)"
+  },
+  "conditions": {
+    "budget_cost_cap": 6.0,
+    "cost_rule": "1.0 + 0.5 x pose distance from the current pose",
+    "initial_view": "free, identical for every arm (same seed and sequence)",
+    "max_views_including_initial": 8,
+    "n_sequences": 57,
+    "partition": "S4 DEV-eval half; never seen by S4's fitting, S7's selection or this stage's selection"
+  },
+  "contrast_keys": {
+    "equal_cap__planned_minus_conv_full_pipeline": "same cost cap, NOT the same number of views: the planner usually stops earlier; read with the n_obs/spent summaries",
+    "equal_views__conv_matched_w3_minus_conv_matched_pipeline": "how the same views are combined (W3 vs conventional)",
+    "equal_views__planned_minus_conv_matched_pipeline": "headline (gate G10): same number of views per sequence; negative = integrated system better",
+    "equal_views__planned_minus_conv_matched_w3": "which views (planner vs the conventional acquisition), same W3 pooling",
+    "world_model_planner_minus_greedy_planner": "world-model-aware ranker vs the greedy information-gain ranker (both stop on ACCEPT)"
+  },
+  "contrasts": {
+    "equal_cap__planned_minus_conv_full_pipeline": {
+      "accuracy": {
+        "estimate": 0.017543859649122806,
+        "hi": 0.05263157894736842,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": -0.9220297601467395,
+        "hi": 8.570142646229289e-17,
+        "level": 0.95,
+        "lo": -2.328814276360419,
+        "n_clusters": 57
+      }
+    },
+    "equal_views__conv_matched_w3_minus_conv_matched_pipeline": {
+      "accuracy": {
+        "estimate": 0.017543859649122806,
+        "hi": 0.05263157894736842,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": -1.1131904065750742,
+        "hi": 0.0,
+        "level": 0.95,
+        "lo": -2.4520029146517874,
+        "n_clusters": 57
+      }
+    },
+    "equal_views__planned_minus_conv_matched_pipeline": {
+      "accuracy": {
+        "estimate": 0.03508771929824561,
+        "hi": 0.08771929824561403,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": -1.4067845165665385,
+        "hi": 4.2850713231146446e-17,
+        "level": 0.95,
+        "lo": -2.908528537821897,
+        "n_clusters": 57
+      }
+    },
+    "equal_views__planned_minus_conv_matched_w3": {
+      "accuracy": {
+        "estimate": 0.017543859649122806,
+        "hi": 0.05263157894736842,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": -0.2935941099914645,
+        "hi": 4.2850713231146446e-17,
+        "level": 0.95,
+        "lo": -0.7650384598781226,
+        "n_clusters": 57
+      }
+    },
+    "world_model_planner_minus_greedy_planner": {
+      "accuracy": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      }
+    }
+  },
+  "conventional_acquisition": "fixed_sweep",
+  "conventional_acquisition_selection_mean_nll_on_dev_fit": {
+    "fixed_sweep": 0.0,
+    "random": 0.0
+  },
+  "conventional_gain": 146.58823943579802,
+  "conventional_pooling": "max_confidence",
+  "decisions_of_planned": {
+    "ABSTAIN": 2,
+    "ACCEPT": 55
+  },
+  "episodes": [
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          11,
+          1,
+          2
+        ],
+        "decision": null,
+        "key": "car/194_20899_41094",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.7387455701828,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_full_w3": {
+        "cids": [
+          11,
+          1,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "car/194_20899_41094",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.7387455701828,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          11,
+          1
+        ],
+        "decision": null,
+        "key": "car/194_20899_41094",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.455284595489502,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_w3": {
+        "cids": [
+          11,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/194_20899_41094",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.455284595489502,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "key": "car/194_20899_41094",
+      "label": 4,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/194_20899_41094",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3016801550984383,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/194_20899_41094",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3016801550984383,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          6,
+          8,
+          3
+        ],
+        "decision": null,
+        "key": "apple/43_2125_6381",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.103875994682312,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_full_w3": {
+        "cids": [
+          6,
+          8,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/43_2125_6381",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.103875994682312,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          6,
+          8,
+          3
+        ],
+        "decision": null,
+        "key": "apple/43_2125_6381",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.103875994682312,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_w3": {
+        "cids": [
+          6,
+          8,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/43_2125_6381",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.103875994682312,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "key": "apple/43_2125_6381",
+      "label": 0,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/43_2125_6381",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.740048050880432,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/43_2125_6381",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.740048050880432,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          2,
+          11,
+          0,
+          3,
+          8
+        ],
+        "decision": null,
+        "key": "keyboard/76_7525_15861",
+        "label": 8,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.5450820326805115,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_full_w3": {
+        "cids": [
+          2,
+          11,
+          0,
+          3,
+          8
+        ],
+        "decision": "RETAIN",
+        "key": "keyboard/76_7525_15861",
+        "label": 8,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.5450820326805115,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          2,
+          11,
+          0
+        ],
+        "decision": null,
+        "key": "keyboard/76_7525_15861",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3668930381536484,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_w3": {
+        "cids": [
+          2,
+          11,
+          0
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7525_15861",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3668930381536484,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "key": "keyboard/76_7525_15861",
+      "label": 8,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7525_15861",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.2290283888578415,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7525_15861",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.2290283888578415,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          8,
+          5,
+          11
+        ],
+        "decision": null,
+        "key": "apple/110_13055_23696",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.465504288673401,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_full_w3": {
+        "cids": [
+          8,
+          5,
+          11
+        ],
+        "decision": "RETAIN",
+        "key": "apple/110_13055_23696",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.465504288673401,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          8,
+          5,
+          11
+        ],
+        "decision": null,
+        "key": "apple/110_13055_23696",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.465504288673401,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_w3": {
+        "cids": [
+          8,
+          5,
+          11
+        ],
+        "decision": "RETAIN",
+        "key": "apple/110_13055_23696",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.465504288673401,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "key": "apple/110_13055_23696",
+      "label": 0,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/110_13055_23696",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.802607014775276,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/110_13055_23696",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.802607014775276,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          0,
+          3,
+          5
+        ],
+        "decision": null,
+        "key": "car/268_28448_56662",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.894773781299591,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_full_w3": {
+        "cids": [
+          0,
+          3,
+          5
+        ],
+        "decision": "RETAIN",
+        "key": "car/268_28448_56662",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.894773781299591,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          0,
+          3
+        ],
+        "decision": null,
+        "key": "car/268_28448_56662",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.305420875549316,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_w3": {
+        "cids": [
+          0,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "car/268_28448_56662",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.305420875549316,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "key": "car/268_28448_56662",
+      "label": 4,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/268_28448_56662",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.5887446999549866,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/268_28448_56662",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.5887446999549866,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          4,
+          6,
+          2
+        ],
+        "decision": null,
+        "key": "cup/31_1337_4060",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.446080029010773,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_full_w3": {
+        "cids": [
+          4,
+          6,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "cup/31_1337_4060",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.446080029010773,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          4,
+          6,
+          2
+        ],
+        "decision": null,
+        "key": "cup/31_1337_4060",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.446080029010773,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_w3": {
+        "cids": [
+          4,
+          6,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "cup/31_1337_4060",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.446080029010773,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "key": "cup/31_1337_4060",
+      "label": 6,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/31_1337_4060",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.538946494460106,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/31_1337_4060",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.538946494460106,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          5,
+          7,
+          2
+        ],
+        "decision": null,
+        "key": "bottle/42_2109_6440",
+        "label": 2,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.3869646191596985,
+        "stop": "budget-exhausted",
+        "top": 2
+      },
+      "conv_full_w3": {
+        "cids": [
+          5,
+          7,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "bottle/42_2109_6440",
+        "label": 2,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.3869646191596985,
+        "stop": "budget-exhausted",
+        "top": 2
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          5,
+          7
+        ],
+        "decision": null,
+        "key": "bottle/42_2109_6440",
+        "label": 2,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.480316996574402,
+        "stop": "budget-exhausted",
+        "top": 2
+      },
+      "conv_matched_w3": {
+        "cids": [
+          5,
+          7
+        ],
+        "decision": "ACCEPT",
+        "key": "bottle/42_2109_6440",
+        "label": 2,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.480316996574402,
+        "stop": "budget-exhausted",
+        "top": 2
+      },
+      "key": "bottle/42_2109_6440",
+      "label": 2,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "bottle/42_2109_6440",
+        "label": 2,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.338751047849655,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 2
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "bottle/42_2109_6440",
+        "label": 2,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.338751047849655,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 2
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          10,
+          7,
+          2
+        ],
+        "decision": null,
+        "key": "bowl/69_5672_13081",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.141682922840118,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_full_w3": {
+        "cids": [
+          10,
+          7,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5672_13081",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.141682922840118,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          10,
+          7,
+          2
+        ],
+        "decision": null,
+        "key": "bowl/69_5672_13081",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.141682922840118,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_w3": {
+        "cids": [
+          10,
+          7,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5672_13081",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.141682922840118,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "key": "bowl/69_5672_13081",
+      "label": 3,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5672_13081",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.238563030958176,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 3
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5672_13081",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.238563030958176,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 3
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          4,
+          6,
+          1
+        ],
+        "decision": null,
+        "key": "banana/47_2638_7272",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.424173891544342,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_full_w3": {
+        "cids": [
+          4,
+          6,
+          1
+        ],
+        "decision": "RETAIN",
+        "key": "banana/47_2638_7272",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.424173891544342,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          4,
+          6
+        ],
+        "decision": null,
+        "key": "banana/47_2638_7272",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.873170018196106,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_w3": {
+        "cids": [
+          4,
+          6
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/47_2638_7272",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.873170018196106,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "key": "banana/47_2638_7272",
+      "label": 1,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/47_2638_7272",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.7398770451545715,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/47_2638_7272",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.7398770451545715,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          1,
+          5,
+          8
+        ],
+        "decision": null,
+        "key": "car/194_20901_41098",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.9507681131362915,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_full_w3": {
+        "cids": [
+          1,
+          5,
+          8
+        ],
+        "decision": "RETAIN",
+        "key": "car/194_20901_41098",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.9507681131362915,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          1,
+          5
+        ],
+        "decision": null,
+        "key": "car/194_20901_41098",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.322849154472351,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_w3": {
+        "cids": [
+          1,
+          5
+        ],
+        "decision": "ACCEPT",
+        "key": "car/194_20901_41098",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.322849154472351,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "key": "car/194_20901_41098",
+      "label": 4,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/194_20901_41098",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.4662037268280983,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/194_20901_41098",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.4662037268280983,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          7,
+          10,
+          2
+        ],
+        "decision": null,
+        "key": "hydrant/167_18191_34823",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.586397975683212,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_full_w3": {
+        "cids": [
+          7,
+          10,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "hydrant/167_18191_34823",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.586397975683212,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          7,
+          10,
+          5
+        ],
+        "decision": null,
+        "key": "hydrant/167_18191_34823",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.289914131164551,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_w3": {
+        "cids": [
+          7,
+          10,
+          5
+        ],
+        "decision": "RETAIN",
+        "key": "hydrant/167_18191_34823",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.289914131164551,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "key": "hydrant/167_18191_34823",
+      "label": 7,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/167_18191_34823",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.503856286406517,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/167_18191_34823",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.503856286406517,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          0,
+          11,
+          8
+        ],
+        "decision": null,
+        "key": "hydrant/216_22855_49631",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.618047773838043,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_full_w3": {
+        "cids": [
+          0,
+          11,
+          8
+        ],
+        "decision": "RETAIN",
+        "key": "hydrant/216_22855_49631",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.618047773838043,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          0,
+          11
+        ],
+        "decision": null,
+        "key": "hydrant/216_22855_49631",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.153861403465271,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_w3": {
+        "cids": [
+          0,
+          11
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/216_22855_49631",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.153861403465271,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "key": "hydrant/216_22855_49631",
+      "label": 7,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/216_22855_49631",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.202093705534935,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/216_22855_49631",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.202093705534935,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          1,
+          9,
+          3
+        ],
+        "decision": null,
+        "key": "keyboard/76_7692_16142",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.224502325057983,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_full_w3": {
+        "cids": [
+          1,
+          9,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "keyboard/76_7692_16142",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.224502325057983,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          1,
+          9
+        ],
+        "decision": null,
+        "key": "keyboard/76_7692_16142",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.411833882331848,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_w3": {
+        "cids": [
+          1,
+          9
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7692_16142",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.411833882331848,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "key": "keyboard/76_7692_16142",
+      "label": 8,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7692_16142",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.0087746381759644,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7692_16142",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.0087746381759644,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          8,
+          0,
+          9
+        ],
+        "decision": null,
+        "key": "chair/62_4318_10787",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.672154664993286,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_full_w3": {
+        "cids": [
+          8,
+          0,
+          9
+        ],
+        "decision": "RETAIN",
+        "key": "chair/62_4318_10787",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.672154664993286,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          8,
+          0
+        ],
+        "decision": null,
+        "key": "chair/62_4318_10787",
+        "label": 5,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.071797609329224,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_w3": {
+        "cids": [
+          8,
+          0
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4318_10787",
+        "label": 5,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.071797609329224,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "key": "chair/62_4318_10787",
+      "label": 5,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4318_10787",
+        "label": 5,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.9768719226121902,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4318_10787",
+        "label": 5,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.9768719226121902,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": null,
+        "key": "bowl/69_5700_13112",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.072045743465424,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_full_w3": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5700_13112",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.072045743465424,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": null,
+        "key": "bowl/69_5700_13112",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.072045743465424,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_w3": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5700_13112",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.072045743465424,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "key": "bowl/69_5700_13112",
+      "label": 3,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5700_13112",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.24360054731369,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 3
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5700_13112",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.24360054731369,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 3
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          6,
+          8,
+          1,
+          3
+        ],
+        "decision": null,
+        "key": "apple/171_18615_34188",
+        "label": 0,
+        "n_obs": 5,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.88194015622139,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_full_w3": {
+        "cids": [
+          6,
+          8,
+          1,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "apple/171_18615_34188",
+        "label": 0,
+        "n_obs": 5,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.88194015622139,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          6,
+          8
+        ],
+        "decision": null,
+        "key": "apple/171_18615_34188",
+        "label": 0,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.961171418428421,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_w3": {
+        "cids": [
+          6,
+          8
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/171_18615_34188",
+        "label": 0,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.961171418428421,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "key": "apple/171_18615_34188",
+      "label": 0,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/171_18615_34188",
+        "label": 0,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.4053918570280075,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/171_18615_34188",
+        "label": 0,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.4053918570280075,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          9,
+          6,
+          1
+        ],
+        "decision": null,
+        "key": "bowl/69_5613_12996",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.093771278858185,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_full_w3": {
+        "cids": [
+          9,
+          6,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5613_12996",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.093771278858185,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          9,
+          6,
+          1
+        ],
+        "decision": null,
+        "key": "bowl/69_5613_12996",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.093771278858185,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_w3": {
+        "cids": [
+          9,
+          6,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5613_12996",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.093771278858185,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "key": "bowl/69_5613_12996",
+      "label": 3,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5613_12996",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.16161747276783,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 3
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5613_12996",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.16161747276783,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 3
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          4,
+          6,
+          2
+        ],
+        "decision": null,
+        "key": "hydrant/216_22866_49900",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.896409273147583,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_full_w3": {
+        "cids": [
+          4,
+          6,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "hydrant/216_22866_49900",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.896409273147583,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          4,
+          6
+        ],
+        "decision": null,
+        "key": "hydrant/216_22866_49900",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.834022641181946,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_w3": {
+        "cids": [
+          4,
+          6
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/216_22866_49900",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.834022641181946,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "key": "hydrant/216_22866_49900",
+      "label": 7,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/216_22866_49900",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.579956889152527,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/216_22866_49900",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.579956889152527,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          5,
+          8,
+          3
+        ],
+        "decision": null,
+        "key": "apple/43_2177_6557",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.376601934432983,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_full_w3": {
+        "cids": [
+          5,
+          8,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "apple/43_2177_6557",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.376601934432983,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          5,
+          8,
+          3
+        ],
+        "decision": null,
+        "key": "apple/43_2177_6557",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.376601934432983,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_w3": {
+        "cids": [
+          5,
+          8,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "apple/43_2177_6557",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.376601934432983,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "key": "apple/43_2177_6557",
+      "label": 0,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/43_2177_6557",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.557808578014374,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/43_2177_6557",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.557808578014374,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          0,
+          7,
+          2
+        ],
+        "decision": null,
+        "key": "apple/151_16773_32218",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.292403280735016,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_full_w3": {
+        "cids": [
+          0,
+          7,
+          2
+        ],
+        "decision": "REVISE",
+        "key": "apple/151_16773_32218",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.292403280735016,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          0,
+          7
+        ],
+        "decision": null,
+        "key": "apple/151_16773_32218",
+        "label": 0,
+        "n_obs": 3,
+        "nll": 27.631021115928547,
+        "p_top": 1.0,
+        "spent": 3.551456332206726,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_w3": {
+        "cids": [
+          0,
+          7
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/151_16773_32218",
+        "label": 0,
+        "n_obs": 3,
+        "nll": 6.547449850586125,
+        "p_top": 0.9985629084889059,
+        "spent": 3.551456332206726,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "key": "apple/151_16773_32218",
+      "label": 0,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/151_16773_32218",
+        "label": 0,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.8948855474591255,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/151_16773_32218",
+        "label": 0,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.8948855474591255,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          0,
+          6,
+          10
+        ],
+        "decision": null,
+        "key": "car/106_12674_24709",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.627588301897049,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_full_w3": {
+        "cids": [
+          0,
+          6,
+          10
+        ],
+        "decision": "RETAIN",
+        "key": "car/106_12674_24709",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.627588301897049,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          0,
+          6
+        ],
+        "decision": null,
+        "key": "car/106_12674_24709",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.130595266819,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_w3": {
+        "cids": [
+          0,
+          6
+        ],
+        "decision": "ACCEPT",
+        "key": "car/106_12674_24709",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.130595266819,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "key": "car/106_12674_24709",
+      "label": 4,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/106_12674_24709",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.1398725509643555,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/106_12674_24709",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.1398725509643555,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          3,
+          10,
+          9
+        ],
+        "decision": null,
+        "key": "car/250_26740_54067",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.863573491573334,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_full_w3": {
+        "cids": [
+          3,
+          10,
+          9
+        ],
+        "decision": "RETAIN",
+        "key": "car/250_26740_54067",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.863573491573334,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          3,
+          10
+        ],
+        "decision": null,
+        "key": "car/250_26740_54067",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.339856803417206,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_w3": {
+        "cids": [
+          3,
+          10
+        ],
+        "decision": "ACCEPT",
+        "key": "car/250_26740_54067",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.339856803417206,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "key": "car/250_26740_54067",
+      "label": 4,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/250_26740_54067",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.258058249950409,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "car/250_26740_54067",
+        "label": 4,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.258058249950409,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          4,
+          0
+        ],
+        "decision": null,
+        "key": "bowl/69_5403_12681",
+        "label": 3,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.05194354057312,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_full_w3": {
+        "cids": [
+          4,
+          0
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5403_12681",
+        "label": 3,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.05194354057312,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          4,
+          0,
+          2
+        ],
+        "decision": null,
+        "key": "bowl/69_5403_12681",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.194384455680847,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_w3": {
+        "cids": [
+          4,
+          0,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "bowl/69_5403_12681",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.194384455680847,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "key": "bowl/69_5403_12681",
+      "label": 3,
+      "planned": {
+        "cids": [
+          0,
+          2,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5403_12681",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.98078279197216,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          2,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5403_12681",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.98078279197216,
+        "stop": "budget-exhausted",
+        "top": 3
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          7,
+          10,
+          1
+        ],
+        "decision": null,
+        "key": "cup/34_1486_4758",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.569721102714539,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_full_w3": {
+        "cids": [
+          7,
+          10,
+          1
+        ],
+        "decision": "RETAIN",
+        "key": "cup/34_1486_4758",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.569721102714539,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          7,
+          10
+        ],
+        "decision": null,
+        "key": "cup/34_1486_4758",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.050210773944855,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_w3": {
+        "cids": [
+          7,
+          10
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/34_1486_4758",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.050210773944855,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "key": "cup/34_1486_4758",
+      "label": 6,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/34_1486_4758",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.927059143781662,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/34_1486_4758",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.927059143781662,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          9,
+          1,
+          6
+        ],
+        "decision": null,
+        "key": "bowl/69_5464_12863",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.007073700428009,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_full_w3": {
+        "cids": [
+          9,
+          1,
+          6
+        ],
+        "decision": "RETAIN",
+        "key": "bowl/69_5464_12863",
+        "label": 3,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.007073700428009,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          9,
+          1
+        ],
+        "decision": null,
+        "key": "bowl/69_5464_12863",
+        "label": 3,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.2474544644355774,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_w3": {
+        "cids": [
+          9,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5464_12863",
+        "label": 3,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.2474544644355774,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "key": "bowl/69_5464_12863",
+      "label": 3,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5464_12863",
+        "label": 3,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.881602928042412,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 3
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "bowl/69_5464_12863",
+        "label": 3,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.881602928042412,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 3
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          5,
+          8,
+          9
+        ],
+        "decision": null,
+        "key": "car/336_34852_64130",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.997371107339859,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_full_w3": {
+        "cids": [
+          5,
+          8,
+          9
+        ],
+        "decision": "RETAIN",
+        "key": "car/336_34852_64130",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.997371107339859,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          5,
+          8,
+          2
+        ],
+        "decision": null,
+        "key": "car/336_34852_64130",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.912665128707886,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_w3": {
+        "cids": [
+          5,
+          8,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "car/336_34852_64130",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.912665128707886,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "key": "car/336_34852_64130",
+      "label": 4,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "car/336_34852_64130",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.9450229704380035,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "car/336_34852_64130",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.9450229704380035,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          0,
+          9,
+          6
+        ],
+        "decision": null,
+        "key": "laptop/222_23398_47619",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.757070064544678,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_full_w3": {
+        "cids": [
+          0,
+          9,
+          6
+        ],
+        "decision": "RETAIN",
+        "key": "laptop/222_23398_47619",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.757070064544678,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          0,
+          9
+        ],
+        "decision": null,
+        "key": "laptop/222_23398_47619",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.751654028892517,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_matched_w3": {
+        "cids": [
+          0,
+          9
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/222_23398_47619",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.751654028892517,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "key": "laptop/222_23398_47619",
+      "label": 9,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/222_23398_47619",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.9827620536088943,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 9
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/222_23398_47619",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.9827620536088943,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 9
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          2,
+          10,
+          5
+        ],
+        "decision": null,
+        "key": "keyboard/76_7704_16159",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.035944700241089,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_full_w3": {
+        "cids": [
+          2,
+          10,
+          5
+        ],
+        "decision": "RETAIN",
+        "key": "keyboard/76_7704_16159",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.035944700241089,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          2,
+          10
+        ],
+        "decision": null,
+        "key": "keyboard/76_7704_16159",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3007506132125854,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_w3": {
+        "cids": [
+          2,
+          10
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7704_16159",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3007506132125854,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "key": "keyboard/76_7704_16159",
+      "label": 8,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7704_16159",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.8714460283517838,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7704_16159",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.8714460283517838,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          4,
+          1,
+          7
+        ],
+        "decision": null,
+        "key": "keyboard/76_7736_16200",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.190965056419373,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_full_w3": {
+        "cids": [
+          4,
+          1,
+          7
+        ],
+        "decision": "RETAIN",
+        "key": "keyboard/76_7736_16200",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.190965056419373,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          4,
+          1,
+          7
+        ],
+        "decision": null,
+        "key": "keyboard/76_7736_16200",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.190965056419373,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_w3": {
+        "cids": [
+          4,
+          1,
+          7
+        ],
+        "decision": "RETAIN",
+        "key": "keyboard/76_7736_16200",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.190965056419373,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "key": "keyboard/76_7736_16200",
+      "label": 8,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7736_16200",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.807560980319977,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7736_16200",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.807560980319977,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          6,
+          9,
+          3
+        ],
+        "decision": null,
+        "key": "banana/49_2883_7871",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.448169410228729,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_full_w3": {
+        "cids": [
+          6,
+          9,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "banana/49_2883_7871",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.448169410228729,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          6,
+          9,
+          3
+        ],
+        "decision": null,
+        "key": "banana/49_2883_7871",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.448169410228729,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_w3": {
+        "cids": [
+          6,
+          9,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "banana/49_2883_7871",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.448169410228729,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "key": "banana/49_2883_7871",
+      "label": 1,
+      "planned": {
+        "cids": [
+          0,
+          2,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/49_2883_7871",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.8387994170188904,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          2,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/49_2883_7871",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.8387994170188904,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          8,
+          1,
+          5,
+          10,
+          3
+        ],
+        "decision": null,
+        "key": "banana/434_61679_121336",
+        "label": 1,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.600565068423748,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_full_w3": {
+        "cids": [
+          8,
+          1,
+          5,
+          10,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "banana/434_61679_121336",
+        "label": 1,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.600565068423748,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          8,
+          1,
+          5
+        ],
+        "decision": null,
+        "key": "banana/434_61679_121336",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3701132610440254,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_w3": {
+        "cids": [
+          8,
+          1,
+          5
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/434_61679_121336",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3701132610440254,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "key": "banana/434_61679_121336",
+      "label": 1,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/434_61679_121336",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.184039743617177,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/434_61679_121336",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.184039743617177,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          5,
+          8,
+          3
+        ],
+        "decision": null,
+        "key": "apple/39_1802_5230",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.076157808303833,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_full_w3": {
+        "cids": [
+          5,
+          8,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "apple/39_1802_5230",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.076157808303833,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          5,
+          8,
+          3
+        ],
+        "decision": null,
+        "key": "apple/39_1802_5230",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.076157808303833,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "conv_matched_w3": {
+        "cids": [
+          5,
+          8,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "apple/39_1802_5230",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.076157808303833,
+        "stop": "budget-exhausted",
+        "top": 0
+      },
+      "key": "apple/39_1802_5230",
+      "label": 0,
+      "planned": {
+        "cids": [
+          1,
+          2,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/39_1802_5230",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.6675531417131424,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      },
+      "planned_world_model": {
+        "cids": [
+          1,
+          2,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "apple/39_1802_5230",
+        "label": 0,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.6675531417131424,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 0
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          9,
+          6,
+          11
+        ],
+        "decision": null,
+        "key": "chair/94_10358_18827",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.383663713932037,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_full_w3": {
+        "cids": [
+          9,
+          6,
+          11
+        ],
+        "decision": "RETAIN",
+        "key": "chair/94_10358_18827",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.383663713932037,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          9,
+          6,
+          11
+        ],
+        "decision": null,
+        "key": "chair/94_10358_18827",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.383663713932037,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_w3": {
+        "cids": [
+          9,
+          6,
+          11
+        ],
+        "decision": "RETAIN",
+        "key": "chair/94_10358_18827",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.383663713932037,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "key": "chair/94_10358_18827",
+      "label": 5,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/94_10358_18827",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.7484746873378754,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/94_10358_18827",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.7484746873378754,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          11,
+          4,
+          9
+        ],
+        "decision": null,
+        "key": "keyboard/140_16061_31015",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.4823899269104,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_full_w3": {
+        "cids": [
+          11,
+          4,
+          9
+        ],
+        "decision": "RETAIN",
+        "key": "keyboard/140_16061_31015",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.4823899269104,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          11,
+          4
+        ],
+        "decision": null,
+        "key": "keyboard/140_16061_31015",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.565696656703949,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_w3": {
+        "cids": [
+          11,
+          4
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/140_16061_31015",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.565696656703949,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "key": "keyboard/140_16061_31015",
+      "label": 8,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/140_16061_31015",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.952193632721901,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/140_16061_31015",
+        "label": 8,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.952193632721901,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          4,
+          1,
+          6
+        ],
+        "decision": null,
+        "key": "laptop/140_16063_31427",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.2182252407073975,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_full_w3": {
+        "cids": [
+          4,
+          1,
+          6
+        ],
+        "decision": "RETAIN",
+        "key": "laptop/140_16063_31427",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.2182252407073975,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          4,
+          1
+        ],
+        "decision": null,
+        "key": "laptop/140_16063_31427",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.350945234298706,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_matched_w3": {
+        "cids": [
+          4,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/140_16063_31427",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.350945234298706,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "key": "laptop/140_16063_31427",
+      "label": 9,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/140_16063_31427",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.7255387157201767,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 9
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/140_16063_31427",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.7255387157201767,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 9
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          0,
+          4,
+          2
+        ],
+        "decision": null,
+        "key": "cup/34_1449_4510",
+        "label": 6,
+        "n_obs": 4,
+        "nll": 27.631021115928547,
+        "p_top": 1.0,
+        "spent": 5.619103968143463,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_full_w3": {
+        "cids": [
+          0,
+          4,
+          2
+        ],
+        "decision": "ABSTAIN",
+        "key": "cup/34_1449_4510",
+        "label": 6,
+        "n_obs": 4,
+        "nll": 22.364264459017654,
+        "p_top": 0.9999999998062137,
+        "spent": 5.619103968143463,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          0,
+          4,
+          9,
+          2
+        ],
+        "decision": null,
+        "key": "cup/34_1449_4510",
+        "label": 6,
+        "n_obs": 5,
+        "nll": 27.631021115928547,
+        "p_top": 1.0,
+        "spent": 8.096315383911133,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "conv_matched_w3": {
+        "cids": [
+          0,
+          4,
+          9,
+          2
+        ],
+        "decision": "ABSTAIN",
+        "key": "cup/34_1449_4510",
+        "label": 6,
+        "n_obs": 5,
+        "nll": 12.877110054006865,
+        "p_top": 0.9999974441099888,
+        "spent": 8.096315383911133,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "key": "cup/34_1449_4510",
+      "label": 6,
+      "planned": {
+        "cids": [
+          7,
+          0,
+          1,
+          2
+        ],
+        "decision": "ABSTAIN",
+        "key": "cup/34_1449_4510",
+        "label": 6,
+        "n_obs": 5,
+        "nll": 2.706345883379949,
+        "p_top": 0.9332196152735233,
+        "spent": 5.8878243714571,
+        "stop": "budget-exhausted",
+        "top": 3
+      },
+      "planned_world_model": {
+        "cids": [
+          7,
+          0,
+          1,
+          2
+        ],
+        "decision": "ABSTAIN",
+        "key": "cup/34_1449_4510",
+        "label": 6,
+        "n_obs": 5,
+        "nll": 2.706345883379949,
+        "p_top": 0.9332196152735233,
+        "spent": 5.8878243714571,
+        "stop": "budget-exhausted",
+        "top": 3
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          0,
+          7,
+          6
+        ],
+        "decision": null,
+        "key": "laptop/256_27662_54315",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.371443539857864,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_full_w3": {
+        "cids": [
+          0,
+          7,
+          6
+        ],
+        "decision": "RETAIN",
+        "key": "laptop/256_27662_54315",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.371443539857864,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          0,
+          7,
+          3
+        ],
+        "decision": null,
+        "key": "laptop/256_27662_54315",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.168991506099701,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_matched_w3": {
+        "cids": [
+          0,
+          7,
+          3
+        ],
+        "decision": "RETAIN",
+        "key": "laptop/256_27662_54315",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.168991506099701,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "key": "laptop/256_27662_54315",
+      "label": 9,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/256_27662_54315",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.892190665006638,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 9
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/256_27662_54315",
+        "label": 9,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.892190665006638,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 9
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          5,
+          3,
+          2
+        ],
+        "decision": null,
+        "key": "car/185_19981_37675",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.752006709575653,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_full_w3": {
+        "cids": [
+          5,
+          3,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "car/185_19981_37675",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.752006709575653,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          5,
+          3,
+          8
+        ],
+        "decision": null,
+        "key": "car/185_19981_37675",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.616223871707916,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_w3": {
+        "cids": [
+          5,
+          3,
+          8
+        ],
+        "decision": "RETAIN",
+        "key": "car/185_19981_37675",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 6.616223871707916,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "key": "car/185_19981_37675",
+      "label": 4,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "car/185_19981_37675",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.911852404475212,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "car/185_19981_37675",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.911852404475212,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 4
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": null,
+        "key": "cup/34_1399_4315",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.940808892250061,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_full_w3": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "cup/34_1399_4315",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.940808892250061,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          7,
+          10
+        ],
+        "decision": null,
+        "key": "cup/34_1399_4315",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.8513494729995728,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_w3": {
+        "cids": [
+          7,
+          10
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/34_1399_4315",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.8513494729995728,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "key": "cup/34_1399_4315",
+      "label": 6,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/34_1399_4315",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.842545121908188,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/34_1399_4315",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.842545121908188,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          9,
+          0,
+          6
+        ],
+        "decision": null,
+        "key": "keyboard/76_7803_16293",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.658057451248169,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_full_w3": {
+        "cids": [
+          9,
+          0,
+          6
+        ],
+        "decision": "RETAIN",
+        "key": "keyboard/76_7803_16293",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.658057451248169,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          9,
+          0,
+          6
+        ],
+        "decision": null,
+        "key": "keyboard/76_7803_16293",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.658057451248169,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_w3": {
+        "cids": [
+          9,
+          0,
+          6
+        ],
+        "decision": "RETAIN",
+        "key": "keyboard/76_7803_16293",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.658057451248169,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "key": "keyboard/76_7803_16293",
+      "label": 8,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7803_16293",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.126291319727898,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/76_7803_16293",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.126291319727898,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          0,
+          4,
+          8
+        ],
+        "decision": null,
+        "key": "chair/62_4318_10819",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.8932435512542725,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_full_w3": {
+        "cids": [
+          0,
+          4,
+          8
+        ],
+        "decision": "RETAIN",
+        "key": "chair/62_4318_10819",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.8932435512542725,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          0,
+          4,
+          8
+        ],
+        "decision": null,
+        "key": "chair/62_4318_10819",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.8932435512542725,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_w3": {
+        "cids": [
+          0,
+          4,
+          8
+        ],
+        "decision": "RETAIN",
+        "key": "chair/62_4318_10819",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.8932435512542725,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "key": "chair/62_4318_10819",
+      "label": 5,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4318_10819",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.844301763921976,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4318_10819",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.844301763921976,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          11,
+          6,
+          4
+        ],
+        "decision": null,
+        "key": "hydrant/194_20906_41104",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.289389252662659,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_full_w3": {
+        "cids": [
+          11,
+          6,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "hydrant/194_20906_41104",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.289389252662659,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          11,
+          6,
+          4
+        ],
+        "decision": null,
+        "key": "hydrant/194_20906_41104",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.289389252662659,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_w3": {
+        "cids": [
+          11,
+          6,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "hydrant/194_20906_41104",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.289389252662659,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "key": "hydrant/194_20906_41104",
+      "label": 7,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/194_20906_41104",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.2176443194039166,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/194_20906_41104",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.2176443194039166,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          9,
+          6,
+          2
+        ],
+        "decision": null,
+        "key": "cup/30_1159_3440",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.273048222064972,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_full_w3": {
+        "cids": [
+          9,
+          6,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "cup/30_1159_3440",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.273048222064972,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          9,
+          6
+        ],
+        "decision": null,
+        "key": "cup/30_1159_3440",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.4660139083862305,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_w3": {
+        "cids": [
+          9,
+          6
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/30_1159_3440",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.4660139083862305,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "key": "cup/30_1159_3440",
+      "label": 6,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/30_1159_3440",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.9475540965795517,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/30_1159_3440",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.9475540965795517,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": null,
+        "key": "banana/51_3048_8484",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.23275750875473,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_full_w3": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "banana/51_3048_8484",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.23275750875473,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": null,
+        "key": "banana/51_3048_8484",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.23275750875473,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_w3": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "banana/51_3048_8484",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.23275750875473,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "key": "banana/51_3048_8484",
+      "label": 1,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/51_3048_8484",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.073016852140427,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/51_3048_8484",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.073016852140427,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          6,
+          5,
+          8,
+          9,
+          4
+        ],
+        "decision": null,
+        "key": "laptop/256_27657_54074",
+        "label": 9,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.977057494223118,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_full_w3": {
+        "cids": [
+          6,
+          5,
+          8,
+          9,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "laptop/256_27657_54074",
+        "label": 9,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.977057494223118,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          6,
+          5
+        ],
+        "decision": null,
+        "key": "laptop/256_27657_54074",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.5616592466831207,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "conv_matched_w3": {
+        "cids": [
+          6,
+          5
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/256_27657_54074",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.5616592466831207,
+        "stop": "budget-exhausted",
+        "top": 9
+      },
+      "key": "laptop/256_27657_54074",
+      "label": 9,
+      "planned": {
+        "cids": [
+          0,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/256_27657_54074",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.113568250089884,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 9
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "laptop/256_27657_54074",
+        "label": 9,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.113568250089884,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 9
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          11,
+          6,
+          8
+        ],
+        "decision": null,
+        "key": "hydrant/194_20930_42343",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.195417284965515,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_full_w3": {
+        "cids": [
+          11,
+          6,
+          8
+        ],
+        "decision": "RETAIN",
+        "key": "hydrant/194_20930_42343",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.195417284965515,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          11,
+          6,
+          8
+        ],
+        "decision": null,
+        "key": "hydrant/194_20930_42343",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.195417284965515,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_w3": {
+        "cids": [
+          11,
+          6,
+          8
+        ],
+        "decision": "RETAIN",
+        "key": "hydrant/194_20930_42343",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.195417284965515,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "key": "hydrant/194_20930_42343",
+      "label": 7,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/194_20930_42343",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.661914423108101,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/194_20930_42343",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.661914423108101,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          2,
+          3,
+          5
+        ],
+        "decision": null,
+        "key": "car/157_17278_33448",
+        "label": 4,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.2520135045051575,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_full_w3": {
+        "cids": [
+          2,
+          3,
+          5
+        ],
+        "decision": "ABSTAIN",
+        "key": "car/157_17278_33448",
+        "label": 4,
+        "n_obs": 4,
+        "nll": 3.0320190802558993e-12,
+        "p_top": 0.999999999996968,
+        "spent": 5.2520135045051575,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          2,
+          3,
+          5,
+          1
+        ],
+        "decision": null,
+        "key": "car/157_17278_33448",
+        "label": 4,
+        "n_obs": 5,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 7.162874460220337,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "conv_matched_w3": {
+        "cids": [
+          2,
+          3,
+          5,
+          1
+        ],
+        "decision": "ABSTAIN",
+        "key": "car/157_17278_33448",
+        "label": 4,
+        "n_obs": 5,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 7.162874460220337,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "key": "car/157_17278_33448",
+      "label": 4,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "decision": "ABSTAIN",
+        "key": "car/157_17278_33448",
+        "label": 4,
+        "n_obs": 5,
+        "nll": 2.4424906541753475e-15,
+        "p_top": 0.9999999999999976,
+        "spent": 5.864197015762329,
+        "stop": "budget-exhausted",
+        "top": 4
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "decision": "ABSTAIN",
+        "key": "car/157_17278_33448",
+        "label": 4,
+        "n_obs": 5,
+        "nll": 2.4424906541753475e-15,
+        "p_top": 0.9999999999999976,
+        "spent": 5.864197015762329,
+        "stop": "budget-exhausted",
+        "top": 4
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": null,
+        "key": "banana/47_2641_7275",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.264636933803558,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_full_w3": {
+        "cids": [
+          7,
+          10,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "banana/47_2641_7275",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.264636933803558,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          7,
+          10
+        ],
+        "decision": null,
+        "key": "banana/47_2641_7275",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.4445042610168457,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_w3": {
+        "cids": [
+          7,
+          10
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/47_2641_7275",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.4445042610168457,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "key": "banana/47_2641_7275",
+      "label": 1,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/47_2641_7275",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.722776919603348,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/47_2641_7275",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.722776919603348,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          6,
+          8,
+          4
+        ],
+        "decision": null,
+        "key": "chair/62_4326_11460",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.325892806053162,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_full_w3": {
+        "cids": [
+          6,
+          8,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "chair/62_4326_11460",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.325892806053162,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          6,
+          8,
+          4
+        ],
+        "decision": null,
+        "key": "chair/62_4326_11460",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.325892806053162,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_w3": {
+        "cids": [
+          6,
+          8,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "chair/62_4326_11460",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.325892806053162,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "key": "chair/62_4326_11460",
+      "label": 5,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4326_11460",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.8258498683571815,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4326_11460",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.8258498683571815,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          11,
+          0,
+          2
+        ],
+        "decision": null,
+        "key": "hydrant/250_26741_53521",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.475254476070404,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_full_w3": {
+        "cids": [
+          11,
+          0,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "hydrant/250_26741_53521",
+        "label": 7,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.475254476070404,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          11,
+          0
+        ],
+        "decision": null,
+        "key": "hydrant/250_26741_53521",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.059611141681671,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "conv_matched_w3": {
+        "cids": [
+          11,
+          0
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/250_26741_53521",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.059611141681671,
+        "stop": "budget-exhausted",
+        "top": 7
+      },
+      "key": "hydrant/250_26741_53521",
+      "label": 7,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/250_26741_53521",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.016954943537712,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "hydrant/250_26741_53521",
+        "label": 7,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.016954943537712,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 7
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          2,
+          10,
+          1
+        ],
+        "decision": null,
+        "key": "chair/62_4324_10931",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.5194395780563354,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_full_w3": {
+        "cids": [
+          2,
+          10,
+          1
+        ],
+        "decision": "RETAIN",
+        "key": "chair/62_4324_10931",
+        "label": 5,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.5194395780563354,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          2,
+          10
+        ],
+        "decision": null,
+        "key": "chair/62_4324_10931",
+        "label": 5,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.030191540718079,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "conv_matched_w3": {
+        "cids": [
+          2,
+          10
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4324_10931",
+        "label": 5,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 4.030191540718079,
+        "stop": "budget-exhausted",
+        "top": 5
+      },
+      "key": "chair/62_4324_10931",
+      "label": 5,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4324_10931",
+        "label": 5,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.248769700527191,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "chair/62_4324_10931",
+        "label": 5,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.248769700527191,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 5
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          8,
+          11,
+          5
+        ],
+        "decision": null,
+        "key": "banana/51_3039_8468",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.372004687786102,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_full_w3": {
+        "cids": [
+          8,
+          11,
+          5
+        ],
+        "decision": "RETAIN",
+        "key": "banana/51_3039_8468",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.372004687786102,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          8,
+          11
+        ],
+        "decision": null,
+        "key": "banana/51_3039_8468",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.5006657242774963,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_w3": {
+        "cids": [
+          8,
+          11
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/51_3039_8468",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.5006657242774963,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "key": "banana/51_3039_8468",
+      "label": 1,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/51_3039_8468",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.878784626722336,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/51_3039_8468",
+        "label": 1,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 2.878784626722336,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          6,
+          9,
+          4
+        ],
+        "decision": null,
+        "key": "cup/31_1352_4179",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.721461355686188,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_full_w3": {
+        "cids": [
+          6,
+          9,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "cup/31_1352_4179",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.721461355686188,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          6,
+          9,
+          4
+        ],
+        "decision": null,
+        "key": "cup/31_1352_4179",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.721461355686188,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_w3": {
+        "cids": [
+          6,
+          9,
+          4
+        ],
+        "decision": "RETAIN",
+        "key": "cup/31_1352_4179",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.721461355686188,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "key": "cup/31_1352_4179",
+      "label": 6,
+      "planned": {
+        "cids": [
+          0,
+          2,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/31_1352_4179",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.781133234500885,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          2,
+          3
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/31_1352_4179",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.781133234500885,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          4,
+          8,
+          0,
+          6,
+          2
+        ],
+        "decision": null,
+        "key": "banana/45_2361_6986",
+        "label": 1,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.575731314718723,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_full_w3": {
+        "cids": [
+          4,
+          8,
+          0,
+          6,
+          2
+        ],
+        "decision": "RETAIN",
+        "key": "banana/45_2361_6986",
+        "label": 1,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.575731314718723,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          4,
+          8,
+          0
+        ],
+        "decision": null,
+        "key": "banana/45_2361_6986",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3737416341900826,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "conv_matched_w3": {
+        "cids": [
+          4,
+          8,
+          0
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/45_2361_6986",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3737416341900826,
+        "stop": "budget-exhausted",
+        "top": 1
+      },
+      "key": "banana/45_2361_6986",
+      "label": 1,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/45_2361_6986",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.1504951305687428,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "banana/45_2361_6986",
+        "label": 1,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.1504951305687428,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 1
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          6,
+          3,
+          7,
+          5,
+          8
+        ],
+        "decision": null,
+        "key": "keyboard/200_21493_39993",
+        "label": 8,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.4946008659899235,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_full_w3": {
+        "cids": [
+          6,
+          3,
+          7,
+          5,
+          8
+        ],
+        "decision": "RETAIN",
+        "key": "keyboard/200_21493_39993",
+        "label": 8,
+        "n_obs": 6,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.4946008659899235,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          6,
+          3,
+          7
+        ],
+        "decision": null,
+        "key": "keyboard/200_21493_39993",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3228977769613266,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "conv_matched_w3": {
+        "cids": [
+          6,
+          3,
+          7
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/200_21493_39993",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.3228977769613266,
+        "stop": "budget-exhausted",
+        "top": 8
+      },
+      "key": "keyboard/200_21493_39993",
+      "label": 8,
+      "planned": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/200_21493_39993",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.1649683974683285,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1,
+          2
+        ],
+        "decision": "ACCEPT",
+        "key": "keyboard/200_21493_39993",
+        "label": 8,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.1649683974683285,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 8
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          1,
+          5,
+          11
+        ],
+        "decision": null,
+        "key": "cup/30_1209_3586",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.580912470817566,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_full_w3": {
+        "cids": [
+          1,
+          5,
+          11
+        ],
+        "decision": "RETAIN",
+        "key": "cup/30_1209_3586",
+        "label": 6,
+        "n_obs": 4,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 5.580912470817566,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          1,
+          5
+        ],
+        "decision": null,
+        "key": "cup/30_1209_3586",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.692895233631134,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_w3": {
+        "cids": [
+          1,
+          5
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/30_1209_3586",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.692895233631134,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "key": "cup/30_1209_3586",
+      "label": 6,
+      "planned": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/30_1209_3586",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.072816349565983,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      },
+      "planned_world_model": {
+        "cids": [
+          0,
+          1
+        ],
+        "decision": "ACCEPT",
+        "key": "cup/30_1209_3586",
+        "label": 6,
+        "n_obs": 3,
+        "nll": -0.0,
+        "p_top": 1.0,
+        "spent": 3.072816349565983,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 6
+      }
+    },
+    {
+      "conv_full_pipeline": {
+        "cids": [
+          2,
+          10,
+          4
+        ],
+        "decision": null,
+        "key": "bottle/38_1665_5031",
+        "label": 2,
+        "n_obs": 4,
+        "nll": 27.631021115928547,
+        "p_top": 1.0,
+        "spent": 5.355691432952881,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_full_w3": {
+        "cids": [
+          2,
+          10,
+          4
+        ],
+        "decision": "ABSTAIN",
+        "key": "bottle/38_1665_5031",
+        "label": 2,
+        "n_obs": 4,
+        "nll": 0.016650268413421168,
+        "p_top": 0.9834875811678068,
+        "spent": 5.355691432952881,
+        "stop": "budget-exhausted",
+        "top": 2
+      },
+      "conv_matched_pipeline": {
+        "cids": [
+          2,
+          10,
+          4
+        ],
+        "decision": null,
+        "key": "bottle/38_1665_5031",
+        "label": 2,
+        "n_obs": 4,
+        "nll": 27.631021115928547,
+        "p_top": 1.0,
+        "spent": 5.355691432952881,
+        "stop": "budget-exhausted",
+        "top": 6
+      },
+      "conv_matched_w3": {
+        "cids": [
+          2,
+          10,
+          4
+        ],
+        "decision": "ABSTAIN",
+        "key": "bottle/38_1665_5031",
+        "label": 2,
+        "n_obs": 4,
+        "nll": 0.016650268413421845,
+        "p_top": 0.9834875811678061,
+        "spent": 5.355691432952881,
+        "stop": "budget-exhausted",
+        "top": 2
+      },
+      "key": "bottle/38_1665_5031",
+      "label": 2,
+      "planned": {
+        "cids": [
+          8,
+          9,
+          10
+        ],
+        "decision": "ACCEPT",
+        "key": "bottle/38_1665_5031",
+        "label": 2,
+        "n_obs": 4,
+        "nll": 2.0112983481129846e-08,
+        "p_top": 0.9999999798870167,
+        "spent": 3.7794181257486343,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 2
+      },
+      "planned_world_model": {
+        "cids": [
+          8,
+          9,
+          10
+        ],
+        "decision": "ACCEPT",
+        "key": "bottle/38_1665_5031",
+        "label": 2,
+        "n_obs": 4,
+        "nll": 2.0112983481129846e-08,
+        "p_top": 0.9999999798870167,
+        "spent": 3.7794181257486343,
+        "stop": "controller-stop: belief meets the acceptance rule",
+        "top": 2
+      }
+    }
+  ],
+  "selective": {
+    "conventional_pipeline_risk_at_the_same_coverage": {
+      "estimate": 0.03636363636363636,
+      "hi": 0.10954545454545413,
+      "level": 0.95,
+      "lo": 0.0,
+      "n_clusters": 57
+    },
+    "coverage_of_accepted_decisions": 0.9649122807017544,
+    "note": "the target coverage of gate G10 is preregistered at spec freeze; here the realised coverage of the W3 rule is reported",
+    "risk_among_accepted": {
+      "estimate": 0.0,
+      "hi": 0.0,
+      "level": 0.95,
+      "lo": 0.0,
+      "n_clusters": 57
+    },
+    "risk_coverage_conventional": [
+      {
+        "coverage": 0.017543859649122806,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.12280701754385964,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.22807017543859648,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.3333333333333333,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.43859649122807015,
+        "risk": 0.04
+      },
+      {
+        "coverage": 0.5614035087719298,
+        "risk": 0.03125
+      },
+      {
+        "coverage": 0.6666666666666666,
+        "risk": 0.05263157894736842
+      },
+      {
+        "coverage": 0.7719298245614035,
+        "risk": 0.045454545454545456
+      },
+      {
+        "coverage": 0.8771929824561403,
+        "risk": 0.04
+      },
+      {
+        "coverage": 1.0,
+        "risk": 0.05263157894736842
+      }
+    ],
+    "risk_coverage_planned": [
+      {
+        "coverage": 0.017543859649122806,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.12280701754385964,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.22807017543859648,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.3333333333333333,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.43859649122807015,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.5614035087719298,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.6666666666666666,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.7719298245614035,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.8771929824561403,
+        "risk": 0.0
+      },
+      {
+        "coverage": 1.0,
+        "risk": 0.017543859649122806
+      }
+    ]
+  },
+  "summary": {
+    "conv_full_pipeline": {
+      "accuracy": {
+        "estimate": 0.9649122807017544,
+        "hi": 1.0,
+        "level": 0.95,
+        "lo": 0.9122807017543859,
+        "n_clusters": 57
+      },
+      "n_obs": {
+        "estimate": 4.175438596491228,
+        "hi": 4.333333333333333,
+        "level": 0.95,
+        "lo": 4.017543859649122,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": 0.9695095128395982,
+        "hi": 2.4237737820989955,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "spent": {
+        "estimate": 5.443198617286327,
+        "hi": 5.529342684100725,
+        "level": 0.95,
+        "lo": 5.359820561155089,
+        "n_clusters": 57
+      }
+    },
+    "conv_full_w3": {
+      "accuracy": {
+        "estimate": 0.9824561403508771,
+        "hi": 1.0,
+        "level": 0.95,
+        "lo": 0.9473684210526315,
+        "n_clusters": 57
+      },
+      "n_obs": {
+        "estimate": 4.175438596491228,
+        "hi": 4.333333333333333,
+        "level": 0.95,
+        "lo": 4.017543859649122,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": 0.3926476267970896,
+        "hi": 1.1776507704189971,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "spent": {
+        "estimate": 5.443198617286327,
+        "hi": 5.529342684100725,
+        "level": 0.95,
+        "lo": 5.359820561155089,
+        "n_clusters": 57
+      }
+    },
+    "conv_matched_pipeline": {
+      "accuracy": {
+        "estimate": 0.9473684210526315,
+        "hi": 1.0,
+        "level": 0.95,
+        "lo": 0.8947368421052632,
+        "n_clusters": 57
+      },
+      "n_obs": {
+        "estimate": 3.56140350877193,
+        "hi": 3.719298245614035,
+        "level": 0.95,
+        "lo": 3.4210526315789473,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": 1.4542642692593972,
+        "hi": 2.9085285385187944,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "spent": {
+        "estimate": 4.598433031063331,
+        "hi": 4.914046171843483,
+        "level": 0.95,
+        "lo": 4.313211260291568,
+        "n_clusters": 57
+      }
+    },
+    "conv_matched_w3": {
+      "accuracy": {
+        "estimate": 0.9649122807017544,
+        "hi": 1.0,
+        "level": 0.95,
+        "lo": 0.9122807017543859,
+        "n_clusters": 57
+      },
+      "n_obs": {
+        "estimate": 3.56140350877193,
+        "hi": 3.719298245614035,
+        "level": 0.95,
+        "lo": 3.4210526315789473,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": 0.341073862684323,
+        "hi": 0.9074777168981201,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "spent": {
+        "estimate": 4.598433031063331,
+        "hi": 4.914046171843483,
+        "level": 0.95,
+        "lo": 4.313211260291568,
+        "n_clusters": 57
+      }
+    },
+    "planned": {
+      "accuracy": {
+        "estimate": 0.9824561403508771,
+        "hi": 1.0,
+        "level": 0.95,
+        "lo": 0.9473684210526315,
+        "n_clusters": 57
+      },
+      "n_obs": {
+        "estimate": 3.56140350877193,
+        "hi": 3.719298245614035,
+        "level": 0.95,
+        "lo": 3.4210526315789473,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": 0.04747975269285851,
+        "hi": 0.14243925772571608,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "spent": {
+        "estimate": 3.4816656497372476,
+        "hi": 3.688032102719227,
+        "level": 0.95,
+        "lo": 3.3038378527970056,
+        "n_clusters": 57
+      }
+    },
+    "planned_world_model": {
+      "accuracy": {
+        "estimate": 0.9824561403508771,
+        "hi": 1.0,
+        "level": 0.95,
+        "lo": 0.9473684210526315,
+        "n_clusters": 57
+      },
+      "n_obs": {
+        "estimate": 3.56140350877193,
+        "hi": 3.719298245614035,
+        "level": 0.95,
+        "lo": 3.4210526315789473,
+        "n_clusters": 57
+      },
+      "nll": {
+        "estimate": 0.04747975269285851,
+        "hi": 0.14243925772571608,
+        "level": 0.95,
+        "lo": 0.0,
+        "n_clusters": 57
+      },
+      "spent": {
+        "estimate": 3.4816656497372476,
+        "hi": 3.688032102719227,
+        "level": 0.95,
+        "lo": 3.3038378527970056,
+        "n_clusters": 57
+      }
+    }
+  }
+}

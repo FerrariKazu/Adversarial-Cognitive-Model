@@ -8,7 +8,7 @@ results after a real run; the sections that depend on such results are marked **
 
 | | |
 |---|---|
-| Name / version | RHAN COMPLETE v2 (`rhan` 1.0.0) |
+| Name / version | RHAN COMPLETE v2.2 — 2.x research preview (`rhan` 2.2.0) |
 | Kind | A modular visual-intelligence research system: a frozen image encoder plus small trained heads (object representation, reliability, a world model) and non-neural components (evidence integration, belief, planning, a guarded controller, a causal experiment engine) |
 | Inputs | Several images of one object from different viewpoints (with optional camera poses), or their cached frozen features |
 | Outputs | A class belief over a closed label set with an effective-evidence count and a decision (ACCEPT / RETAIN / REVISE / REQUEST_EVIDENCE / ABSTAIN); optionally a recommended next view; predicted (never observed) features for unseen views; every output labelled with its provenance |
@@ -16,7 +16,7 @@ results after a real run; the sections that depend on such results are marked **
 | Trained components | semantic head (S1), mask head / object head / optional object encoder (S2), calibrator, ensemble, error predictor (S3), world models (S5, S6) — all small relative to the encoder |
 | Non-trained components | evidence integration, dependence model (fitted, not trained by gradient), belief engine, planners, controller harness, causal engine |
 | Hardware target | 2 × Tesla T4 on Kaggle, sessions of about five hours, resumable (untested on that hardware, B-002) |
-| Code licence | none chosen yet ([`LICENSE_AND_DATA_RIGHTS.md`](LICENSE_AND_DATA_RIGHTS.md)) |
+| Code licence | Apache-2.0 **proposed** ([`LICENSE`](../LICENSE), [`LICENSE_AND_DATA_RIGHTS.md`](LICENSE_AND_DATA_RIGHTS.md)); owner and rights-holder confirmation outstanding, not legally confirmed; datasets and weights are not bundled and keep their own terms |
 
 ## Intended use
 
@@ -39,8 +39,8 @@ authors on a large curated image set (Oquab et al., 2023); its content and any o
 
 ## Evaluation
 
-- **Procedure.** Eleven gates (G0–G10) with frozen, pre-declared thresholds, sequence-level confidence intervals and a one-look sealed test partition ([`SCIENTIFIC_GATES.md`](SCIENTIFIC_GATES.md)).
-- **Results on real data: EMPTY.** No gate has a frozen spec, none has been run on real data, and the command line can take the sealed-test look for gate G10 only (which cannot pass in this build).
+- **Procedure.** Gate templates G0–G11 (G11 is the V2 extension gate) plus the draft G12 harness, with pre-declared thresholds, sequence-level confidence intervals and a one-look sealed test partition ([`SCIENTIFIC_GATES.md`](SCIENTIFIC_GATES.md), [`G12_SPEC.md`](G12_SPEC.md)).
+- **Results on real data: EMPTY.** No gate has a frozen spec, none has been run on real data, and the command line can take the sealed-test look for gate G10 only (which cannot pass in this build). G7 and G11 ship as documented limitations ([`G7_LIMITATION_REPORT.md`](G7_LIMITATION_REPORT.md), [`G11_LIMITATION_REPORT.md`](G11_LIMITATION_REPORT.md)).
 - **Development measurements on the synthetic fixture** exist and are mechanics checks, not performance. They show, for example, that the decision protocol runs end to end and that, on the fixture, the
   head's confident wrong ACCEPTs, the planners' lack of a significant advantage, and the causal guard's low power at small budgets all occur ([`LIMITATIONS.md`](LIMITATIONS.md)).
 

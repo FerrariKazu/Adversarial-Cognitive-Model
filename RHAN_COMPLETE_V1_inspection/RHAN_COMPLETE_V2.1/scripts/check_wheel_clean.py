@@ -62,7 +62,8 @@ def check(path: Path) -> int:
             if secret in name:
                 problems.append(f"secret-like name: {name}")
     for res in EXPECTED_RESOURCES:
-        if not any(n == res or n.startswith(res) for n in names):
+        # sdist members carry a top-level ``rhan-<version>/`` prefix; accept both layouts
+        if not any(n == res or n.startswith(res) or ("/" + res) in n for n in names):
             problems.append(f"missing expected resource: {res}")
     if problems:
         print("FAIL: wheel/sdist is not clean:", file=sys.stderr)

@@ -26,6 +26,19 @@ SKIP_DIRS = {"__pycache__", ".pytest_cache", ".rhan_notebooks", ".git", ".venv",
 SKIP_FILES = {"MANIFEST.sha256"}
 SKIP_SUFFIX = (".pyc", ".pyo")
 
+# Public-release allowlist policy: files that are kept out of MANIFEST.sha256 and out of the clean
+# public repository.  Internal notes, work-package briefs, scratch material, historical build logs
+# and a third-party-derived audit sample are not part of the research preview.
+# See docs/RELEASE_2X_RESEARCH_PREVIEW.md and the publication content audit.
+EXCLUDED_DIRS = {"scratchpad", "WP_BRIEF", "docs_atlas", "docs/dev"}
+EXCLUDED_FILES = {
+    "results5_report.md",
+    "0001_g8_enforced_stop_and_resume.patch",
+    "build_v2_2_tarball.py",
+    "PROGRESS.md",
+    "tests/fixtures/controller_audit_granite_v1_sample.jsonl",
+}
+
 # subsystem -> (what it is, packages)
 PACKAGES = [
     ("foundation", "types, hashing, config, seeds, logging, hash-chained evidence ledger", ["core", "ledger"]),
@@ -47,6 +60,7 @@ PACKAGES = [
     ("V2 conversation", "plain-language conversation layer over recorded facts (WP02)", ["converse"]),
     ("V2 refinement", "lifelong refinement protocol (WP10)", ["refinement"]),
     ("V2 explanation", "deterministic plain-language account of a replay", ["explain"]),
+    ("G12 compositional generalization (draft)", "fixture generator, combination-disjoint split builder, relation head, baselines B0-B4, local adapters, fixture harness (off by default)", ["compositional"]),
 ]
 
 # subsystem -> (implemented, tested, training-ready, trained, validated, note).  Everything is a statement about THIS build.
@@ -70,6 +84,8 @@ READINESS = [
     ("V2 open-set rejection (S10, G11)", "yes", "yes: synthetic Gaussians + smoke fixture", "yes, conditional", "no", "no", "thresholds PROPOSED not approved; cost/benefit on CO3D unknown until S10 runs; novelty = held-out categories only (D-060)"),
     ("V2 replay recorder + 3D viewer", "yes", "yes: headless Chromium, synthetic data", "n/a", "n/a", "no", "no real-GPU or RTX 4060 frame-rate check; LoopMap not run here, only its COLMAP export is read (D-061)"),
     ("V2 explanation layer", "yes", "yes", "n/a", "n/a", "no", "templates over recorded numbers; no language model (D-062)"),
+    ("G12 compositional generalization harness (draft)", "yes", "yes: generated fixture on CPU only", "no", "no", "no",
+     "draft spec only; no real dataset, terms unread, thresholds not frozen, fixture mechanics only (D-063)"),
 ]
 COLUMNS = ("IMPLEMENTED", "TESTED", "TRAINING-READY", "TRAINED", "SCIENTIFICALLY VALIDATED")
 
@@ -79,6 +95,9 @@ def files():
     for p in sorted(ROOT.rglob("*")):
         rel = p.relative_to(ROOT)
         if not p.is_file() or p.is_symlink() or set(rel.parts) & SKIP_DIRS or p.name in SKIP_FILES or p.suffix in SKIP_SUFFIX or any(x.endswith(".egg-info") for x in rel.parts):
+            continue
+        posix = rel.as_posix()
+        if any(posix == d or posix.startswith(d + "/") for d in EXCLUDED_DIRS) or posix in EXCLUDED_FILES:
             continue
         # Run artifacts / downloaded bundles are never part of the source tree.
         if any(part.startswith("results_") or part == "kaggle_outputs" for part in rel.parts):
@@ -130,7 +149,8 @@ def importing_test_files():
 
 
 def count_by(pattern_dir, glob):
-    return len([p for p in (ROOT / pattern_dir).rglob(glob) if "__pycache__" not in p.parts])
+    prefix = pattern_dir.rstrip("/") + "/"
+    return len([p for p in files() if p.startswith(prefix) and Path(p).match(glob)])
 
 
 def render():

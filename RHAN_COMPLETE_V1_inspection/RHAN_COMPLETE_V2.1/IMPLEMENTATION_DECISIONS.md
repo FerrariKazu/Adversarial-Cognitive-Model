@@ -257,6 +257,25 @@ Each of these came from a test that exposed a silent failure mode; none changes 
 - Backends: none, synthetic placeholder, point-cloud arrays, PLY (ascii/binary LE), COLMAP text model (what LoopMap exports). Running LoopMap itself is NOT implemented here: its weights are gated and its Python API cannot be exercised offline; the supported hand-off is its COLMAP export.
 - Tested headless (Chromium): load from file://, SHA-256 known-answer, chain verify, tamper detected, restore. Not tested: a real GPU, a real LoopMap export, an RTX 4060 frame rate.
 
+## D-063 V2.2 research-preview candidate: licence, venue, G12 draft harness (2026-12-23)
+- Apache-2.0 was specified in the owner's brief for this candidate as the licence of RHAN's own source code
+  (explicit patent grant; compatible with reuse). This record was written by the coding agent, not by the
+  owner: the   owner must confirm the choice, and check that the research group, the university and
+  collaborators agree, before the candidate is made public. **This confirmation is still outstanding**
+  (see D-066); the licence is not legally confirmed. Datasets and model weights are not bundled and keep
+  their own terms; the upload policy keeps every unreviewed dataset withheld for derived artifacts.
+- Venue: at the time of this record the candidate was not published; a clean repository was later pushed
+  publicly to GitHub (see D-066). Zenodo downloads and DOI archiving are for a later tagged release. No PyPI
+  publication and no upload were done in this step. The public release must come from a clean new
+  repository built only from the files listed in `MANIFEST.sha256` (see D-064), not from this working
+  repository.
+- G12 is added as a DRAFT gate template with null thresholds (no number ships) and a fixture-only harness
+  (`rhan/compositional/`, `scripts/g12_harness.py`). Its adapters for Super-CLEVR and MOVi-C read local
+  normalized exports only; CLEVRTex is reserved. The terms of all three datasets are unread, so all three
+  are recorded as unreviewed in `UploadPolicy`. The harness reports scope `smoke` and `counts_as_evidence=False`.
+- G7 and G11 ship in the 2.x preview as documented limitations (see `docs/G7_LIMITATION_REPORT.md` and
+  `docs/G11_LIMITATION_REPORT.md`); no threshold or development episode was retuned.
+
 ## D-062 V2: plain-language explanation layer (2026-12-16)
 - `rhan/explain`: deterministic templates over the replay (no language model); each sentence is a recorded number. A language model for conversation can sit on top later; it adds no knowledge to RHAN.
 
@@ -277,3 +296,58 @@ Each of these came from a test that exposed a silent failure mode; none changes 
 - What: `LoopedWMConfig` and `EncoderBenchConfig` are registered in `EXT_STAGE_CONFIGS`; `S12` (requires S0 and S2, or S0 when `feature_from=S0`) and `S13` (requires S0) are registered in `STAGES` with no gates. Both are extension stages: they are not part of `run_all`, they feed no gate, and they are run with `--stages S12` / `--stages S13`.
 - Scope: S12 reports per-exit prediction numbers only; S13 is report-only and never changes the default encoder. S13 needs real image items, so on the synthetic smoke fixture it is BLOCKED with a message saying so (tested). Neither stage supplies evidence for any gate.
 - Not changed: default run identity hash `11b15c29bc4016d4`; core stages; thresholds. Test: `tests/integration/test_stage_s12_s13.py`.
+
+## D-064 V2.2: handback corrections and clean public release (2026-12-23)
+- Handback omission: the first handback did not list two edits to protected files. `rhan/evaluation/gates.py`
+  adds only the G12 draft template (null thresholds, no sealed evaluator, criterion and invariants listed in
+  `docs/G12_SPEC.md`); the reviewer accepted it. `rhan/refinement/batch.py` removes the wall-clock `created`
+  field from the batch identity and content hashes so that the same batch spec gives the same id at any
+  time. Batch ids planned before this change will differ; no existing batch file or result was changed.
+- Public release: do not push the working repository (it also holds unpublished experiments and audit
+  material outside the manifest). Build a clean new repository from the files listed in `MANIFEST.sha256`
+  only, verify `sha256sum -c MANIFEST.sha256` in it, commit, and push that repository after the owner
+  confirms the licence with the research group, the university and collaborators. No push was done in
+  this step; a later step pushed the clean repository to `FerrariKazu/rhan-complete` (commit `88b18eb`,
+  tag `v2.2.0`) and that incomplete publication is corrected in D-066.
+
+## D-065 V2.3: split-builder fixes, G1 approval, dataset licences, confirmatory spec (2026-12-24)
+- G12 split builder rewritten by the reviewer (gate-critical): sealed partition reserved by hash up front and
+  never evaluated, size-matched easy/hard with recorded `unused` ids, relation-level held-out compositions
+  (`dev-comp-rel`), group (sequence) integrity with group-level bootstrap clusters. Tests in
+  `tests/unit/test_g12_compositional.py`. No threshold was added anywhere.
+- G1: the owner approved the proposal in `docs/G1_THRESHOLD_SPEC.md` in principle (2026-12-23) and is open to a
+  slightly more flexible value later. It is not frozen in `default_gate_specs()` until a freeze record exists.
+- Dataset licences for Super-CLEVR (CC BY 4.0), MOVi-C (CC BY 4.0 data, Apache-2.0 code) and CLEVRTex (CC BY 4.0
+  data, BSD-3-Clause code) are recorded as OWNER-REPORTED. They were not confirmed from the dataset pages the
+  reviewer could read (two state no licence; one could not be fetched). `reviewed` stays False and derived
+  uploads stay withheld until the licence text is checked at the source. Attribution is required.
+- Confirmatory sizing for G2, G4 and G9: `docs/CONFIRMATORY_RUN_SPEC.md`.
+
+## D-066 V2.2 publication correction and content audit (2026-12-24)
+- Actual publication state: a clean repository built from the 480-file manifest was pushed publicly to
+  GitHub as `FerrariKazu/rhan-complete`, commit `88b18eb1026f1ae0772f31c1c99d254bf6c679d3`, annotated
+  tag `v2.2.0`. No GitHub Release, PyPI package or Zenodo record was created. The push happened before
+  owner/rights-holder licence confirmation and before a content audit, so it is an incomplete
+  publication. Removing files in a later commit does not remove them from that Git history.
+- Licence: Apache-2.0 stays the proposed licence for RHAN-authored source code. Owner and relevant
+  rights-holder (research group, university, collaborators) confirmation remains outstanding (D-063);
+  the licence is not described as legally confirmed.
+- Content audit: all manifest files were classified path by path. Excluded by default: `scratchpad/`,
+  `WP_BRIEF/`, `docs_atlas/`, `docs/dev/`, `PROGRESS.md`, `results5_report.md`,
+  `0001_g8_enforced_stop_and_resume.patch`, `build_v2_2_tarball.py` and
+  `tests/fixtures/controller_audit_granite_v1_sample.jsonl` (audit sample from a run on a dataset with
+  unreviewed terms; the test now builds its own rows). `scripts/make_manifest.py` skips these paths so
+  `MANIFEST.sha256` is the allowlist. A hard-coded local path default in
+  `scripts/g7_latent_planner_arm.py` was removed; a test that read a leftover `/tmp` report now builds
+  its own payload. 71 files are excluded and 2 added (`docs/CONFIRMATORY_RUN_SPEC.md`,
+  `tests/unit/test_batch_identity.py`), giving 411 allowlisted files.
+- Protected-file changes: `rhan/evaluation/gates.py` keeps only the accepted G12 draft template (null
+  thresholds, no sealed evaluator). `rhan/refinement/batch.py` now records an explicit batch identity
+  scheme: `batch-identity/2` excludes the wall-clock `created` field; `batch-identity/1` is the legacy
+  scheme that included it. `verify_batch` checks stored batches against the declared scheme, or against
+  both known schemes for untagged artifacts, and never rewrites or silently reinterprets a recorded
+  batch id. Deterministic-identity and backwards-compatibility tests are in
+  `tests/unit/test_batch_identity.py`.
+- Correction step: the candidate was rebuilt locally from the allowlist with regenerated manifest,
+  documentation, changelog, wheel and source distribution. No push, remote tag change, GitHub Release,
+  PyPI, Zenodo or credential access was done in this step.

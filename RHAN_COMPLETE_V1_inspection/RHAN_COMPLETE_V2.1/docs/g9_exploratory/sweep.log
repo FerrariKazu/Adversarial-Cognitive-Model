@@ -1,0 +1,26 @@
+n=10 OUTSIDE latent_confounder_outside_a_space_without_latents: flagged 0.010 [0.002,0.054] (1/100) falsely_identified 0.980 [0.930,0.994] (98/100)
+n=10 OUTSIDE collider_outside_the_chain_class: flagged 0.330 [0.246,0.427] (33/100) falsely_identified 0.670 [0.573,0.754] (67/100)
+n=10 INSIDE two_variable: false_alarm 0.010 [0.002,0.054] (1/100) identified_correct 0.970 [0.915,0.990] (97/100) wrong_among_identified 1/98
+n=10 INSIDE three_variable: false_alarm 0.000 [0.000,0.037] (0/100) identified_correct 1.000 [0.963,1.000] (100/100) wrong_among_identified 0/100
+n=10 took 15s
+n=20 OUTSIDE latent_confounder_outside_a_space_without_latents: flagged 0.010 [0.002,0.054] (1/100) falsely_identified 0.990 [0.946,0.998] (99/100)
+n=20 OUTSIDE collider_outside_the_chain_class: flagged 0.630 [0.532,0.718] (63/100) falsely_identified 0.370 [0.282,0.468] (37/100)
+n=20 INSIDE two_variable: false_alarm 0.020 [0.006,0.070] (2/100) identified_correct 0.980 [0.930,0.994] (98/100) wrong_among_identified 0/98
+n=20 INSIDE three_variable: false_alarm 0.000 [0.000,0.037] (0/100) identified_correct 0.970 [0.915,0.990] (97/100) wrong_among_identified 3/100
+n=20 took 18s
+n=40 OUTSIDE latent_confounder_outside_a_space_without_latents: flagged 0.010 [0.002,0.054] (1/100) falsely_identified 0.990 [0.946,0.998] (99/100)
+n=40 OUTSIDE collider_outside_the_chain_class: flagged 0.910 [0.838,0.952] (91/100) falsely_identified 0.090 [0.048,0.162] (9/100)
+n=40 INSIDE two_variable: false_alarm 0.000 [0.000,0.037] (0/100) identified_correct 1.000 [0.963,1.000] (100/100) wrong_among_identified 0/100
+n=40 INSIDE three_variable: false_alarm 0.000 [0.000,0.037] (0/100) identified_correct 0.990 [0.946,0.998] (99/100) wrong_among_identified 1/100
+n=40 took 17s
+n=80 OUTSIDE latent_confounder_outside_a_space_without_latents: flagged 0.010 [0.002,0.054] (1/100) falsely_identified 0.990 [0.946,0.998] (99/100)
+n=80 OUTSIDE collider_outside_the_chain_class: flagged 1.000 [0.963,1.000] (100/100) falsely_identified 0.000 [0.000,0.037] (0/100)
+n=80 INSIDE two_variable: false_alarm 0.000 [0.000,0.037] (0/100) identified_correct 1.000 [0.963,1.000] (100/100) wrong_among_identified 0/100
+n=80 INSIDE three_variable: false_alarm 0.020 [0.006,0.070] (2/100) identified_correct 0.980 [0.930,0.994] (98/100) wrong_among_identified 0/98
+n=80 took 32s
+n=160 OUTSIDE latent_confounder_outside_a_space_without_latents: flagged 0.020 [0.006,0.070] (2/100) falsely_identified 0.980 [0.930,0.994] (98/100)
+n=160 OUTSIDE collider_outside_the_chain_class: flagged 1.000 [0.963,1.000] (100/100) falsely_identified 0.000 [0.000,0.037] (0/100)
+n=160 INSIDE two_variable: false_alarm 0.000 [0.000,0.037] (0/100) identified_correct 1.000 [0.963,1.000] (100/100) wrong_among_identified 0/100
+n=160 INSIDE three_variable: false_alarm 0.010 [0.002,0.054] (1/100) identified_correct 0.990 [0.946,0.998] (99/100) wrong_among_identified 0/99
+n=160 took 23s
+DONE

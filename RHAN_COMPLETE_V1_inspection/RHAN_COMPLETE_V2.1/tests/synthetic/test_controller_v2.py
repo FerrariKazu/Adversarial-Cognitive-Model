@@ -10,8 +10,6 @@ from rhan.controller.report import summarize_records
 from rhan.ledger import EventLog
 from test_w6_controller import mkinp
 
-FIX = Path(__file__).resolve().parents[1] / "fixtures" / "controller_audit_granite_v1_sample.jsonl"
-
 
 
 def test_prompt_versions_differ_and_unknown_is_rejected():
@@ -57,8 +55,16 @@ def test_ignored_accept_rate_counts_observe_proposals_in_accept_states(tmp_path)
     assert s["accept_states_seen"] == 2 and s["ignored_accept_rate"] == 0.5 and s["stop_proposal_rate"] == 0.5
 
 
-def test_report_on_the_real_v1_granite_audit_sample():
-    s = summarize_audit(FIX)
+def test_report_on_a_v1_style_audit_without_state(tmp_path):
+    # A V1-style audit log: 40 observe proposals, no state block.  The rates are None, not zero.
+    path = tmp_path / "audit.jsonl"
+    rows = [{"body": {"event": "controller_decision", "episode": f"seq/{i // 4}",
+                       "chosen": {"kind": "observe", "source": "model:test-model@rev", "target": i % 3},
+                       "primary": {"kind": "observe", "source": "model:test-model@rev", "target": i % 3},
+                       "fallback_used": False, "circuit_open": False, "reason": ""}}
+            for i in range(40)]
+    path.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+    s = summarize_audit(path)
     assert s["decisions"] == 40 and s["primary_proposals_by_kind"] == {"observe": 40} and s["stop_proposal_rate"] == 0.0
     assert s["ignored_accept_rate"] is None and s["accept_states_seen"] is None          # V1 audit files carry no state block: unknown, not zero
 

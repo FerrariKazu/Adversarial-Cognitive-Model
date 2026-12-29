@@ -328,7 +328,7 @@ def minimum_detectable_effect(diffs_dev: np.ndarray, clusters_dev: Sequence, n_t
     return float((norm.ppf(1 - alpha / 2) + norm.ppf(power)) * sd / math.sqrt(max(n_test_clusters, 1)))
 
 
-# ------------------------------------------------------------------------------------------------------------------ the eleven gates
+# ------------------------------------------------------------------------------------------------------------------ the gate templates
 def _c(metric: str, op: str, desc: str) -> GateCriterion:
     return GateCriterion(metric, op, None, desc)
 
@@ -404,4 +404,8 @@ def default_gate_specs() -> Dict[str, GateSpec]:
           invariants=("threshold_selected_without_evaluation_novelty", "novel_categories_absent_from_class_space", "novel_sequences_absent_from_every_split",
                       "scorers_fitted_on_train_reference_on_calib_only", "deterministic", "unfamiliar_verdict_never_evidence"),
           comparison="same V1 acceptance rule with and without the added rule; sequence-clustered paired differences; novelty = held-out categories of the same dataset"),
+        S("G12", "Compositional generalization and relational transfer (draft extension)", "compositional",
+          criteria=(_c("comp_hard_accuracy_gain_vs_best_baseline", ">=", "paired accuracy gain of the RHAN object-centric relation head over the best baseline on held-out compositions at a fixed observation budget"),),
+          invariants=("scene_splits_disjoint", "held_out_combinations_absent_from_train", "relation_head_uses_learned_representations", "queries_use_predicted_relations_only"),
+          requires=(), comparison="identical frozen inputs, equal head size and training budget; scene-clustered paired differences; thresholds frozen after a pilot on baselines"),
     )}

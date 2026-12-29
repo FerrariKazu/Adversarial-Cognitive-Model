@@ -59,6 +59,7 @@ class RefinementBatch:
     fractions: Dict[str, float]
     partition_hash_value: str
     content_hash: str
+    identity_scheme: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -72,6 +73,7 @@ class RefinementBatch:
             "fractions": self.fractions,
             "partition_hash": self.partition_hash_value,
             "content_hash": self.content_hash,
+            "identity_scheme": self.identity_scheme,
         }
 
     @classmethod
@@ -87,6 +89,9 @@ class RefinementBatch:
             fractions=d.get("fractions", {}),
             partition_hash_value=d.get("partition_hash", d.get("partition_hash_value", "")),
             content_hash=d.get("content_hash", ""),
+            # Artifacts written before the scheme was recorded have no field: keep it None
+            # (unknown) and verify them against the known schemes explicitly.
+            identity_scheme=d.get("identity_scheme"),
         )
 
 

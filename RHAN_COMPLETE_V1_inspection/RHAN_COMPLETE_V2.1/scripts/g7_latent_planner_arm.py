@@ -73,10 +73,13 @@ def derive_verdicts(payload: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-dir", default="/home/ferrarikazu/rhan_scratch/rhan_runs/rhan-kaggle-v4-medium-s29-g10")
+    ap.add_argument("--run-dir", default=None, help="run directory (required unless --from-json is given)")
     ap.add_argument("--max-predictor-calls", type=int, default=256)
     ap.add_argument("--from-json", default=None, help="re-derive verdicts from a saved arm report without recomputing")
     args = ap.parse_args()
+
+    if args.from_json is None and args.run_dir is None:
+        ap.error("--run-dir is required unless --from-json is given")
 
     if args.from_json is not None:
         payload = json.loads(Path(args.from_json).read_text())

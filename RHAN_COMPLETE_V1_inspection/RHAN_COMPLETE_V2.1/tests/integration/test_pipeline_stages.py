@@ -82,7 +82,7 @@ def test_every_gate_criterion_is_measured_with_an_interval_except_the_documented
                 assert ci["lo"] <= ci["hi"] and ci["n_clusters"] >= 1, (sid, gid, name)
                 measured.setdefault(gid, {}).setdefault(name, set()).add(sid)
     gaps = {(gid, c.metric) for gid, spec in default_gate_specs().items() for c in spec.criteria if c.metric not in measured.get(gid, {})}
-    ext = {(gid, c.metric) for gid, spec in default_gate_specs().items() if gid == "G11" for c in spec.criteria}      # S10 is an extension stage: not part of the core smoke run
+    ext = {(gid, c.metric) for gid, spec in default_gate_specs().items() if gid in ("G11", "G12") for c in spec.criteria}      # S10/G11 and the G12 fixture harness are not part of the core smoke run
     assert gaps - ext == {("G1", "stage0a_feature_parity_abs_diff")}
     for gid, spec in default_gate_specs().items():
         for c in spec.criteria:

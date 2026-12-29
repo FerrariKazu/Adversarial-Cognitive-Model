@@ -1,0 +1,1740 @@
+{
+ "cache_dir": null,
+ "created_at": "2026-12-10T06:18:39Z",
+ "files": [
+  {
+   "bytes": 319,
+   "path": "rhan_runs/rhan-kaggle-v2/RUN.json",
+   "sha256": "0c6ebf0595fc2dba6ada61fd17dffb2a7fbd0f6acf08b8ee1f21a2a394db7a7f"
+  },
+  {
+   "bytes": 4772,
+   "path": "rhan_runs/rhan-kaggle-v2/audit/preaudit.json",
+   "sha256": "0687905fdd63ac3cbf428c7feddbf83f515b36c61de26c84024e718c4e897797"
+  },
+  {
+   "bytes": 7050,
+   "path": "rhan_runs/rhan-kaggle-v2/preflight/preflight.json",
+   "sha256": "ecac20349afb42fb1b6d2213e0f186192acb68079b436823cfbc14007fac3e1b"
+  },
+  {
+   "bytes": 5451,
+   "path": "rhan_runs/rhan-kaggle-v2/run_config.json",
+   "sha256": "9ef98341034f7cbefd84c054284329342bc5589fbe2a8e2e0416a4179a4d6b9d"
+  },
+  {
+   "bytes": 7241639,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/mask_grids.npz",
+   "sha256": "77c6adc2e0ac50ddd31123c1cf65071a3b609545ad40c1fede0668ad0079b065"
+  },
+  {
+   "bytes": 239,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/STORE.json",
+   "sha256": "256f7c89416e163001a32cd41abdd43b0bc2e1c2f9970341b0dfcadcabfd794b"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000000/cls.npy",
+   "sha256": "160f89b3b92d2ca71793689e024779d715a5c78a60465d8b68b06d3b291df8e4"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000000/grid.npy",
+   "sha256": "fec6ba9c34f5b3944e441804b0cfca43f9da455494d5cecb23b0db0485236d30"
+  },
+  {
+   "bytes": 1835840,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000000/meta.jsonl",
+   "sha256": "3e7b3c6dc8fe1403e1f9ca7b75dc8ddaec225d5bc86ddf60523bb7c10b8efceb"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000000/pmean.npy",
+   "sha256": "e7317c5bfbe880ac3b6e3342687cd6fb56770953a2c8636c0044b756186383f3"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000000/receipt.json",
+   "sha256": "7df93e6b1fff631b0e288829a97929a2b36f983efb55fc13cdc455b7f98cfe66"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000001/cls.npy",
+   "sha256": "3a9d5e2a11dd46f498aeb4af22e63ae0bc79ec01a7dd17b3cfc1eec49420c402"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000001/grid.npy",
+   "sha256": "a21b733d2cdcd6c6d759ba7eccd691d390f5f43bf5ac3df2b93227719c80484e"
+  },
+  {
+   "bytes": 1842504,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000001/meta.jsonl",
+   "sha256": "d0009613398ee6fd22b1d8ea96f98104abbb03bd7d861ee40ba82198cbd319c8"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000001/pmean.npy",
+   "sha256": "307b5c1bd4020187fad9575bbf2acea44f8a1dcbd76475619a05173e6e261096"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000001/receipt.json",
+   "sha256": "cc9b371f2c312d6595393ad51eabaf814ace57f66fe793532781b23080c4e63d"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000002/cls.npy",
+   "sha256": "203d6c36850d44325e6725697aea1ba300941cfaf60253a0cf680fcab786f4d6"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000002/grid.npy",
+   "sha256": "06abb5b4f305cd2fe5a5796499b821ff3c927bc2d6833c433ad81364ddf6f88f"
+  },
+  {
+   "bytes": 1828785,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000002/meta.jsonl",
+   "sha256": "0aca2048e114387266fbaab855d3ee4ce3de6d3e0bab80d5d7689761b76c0cb9"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000002/pmean.npy",
+   "sha256": "73022d4d6c1c45806562babf605a849f52393fffdfe66814ad97391a798ab541"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000002/receipt.json",
+   "sha256": "62be3b22e3f852a7038b900a017613c862098189ab48d48a96f7eddc05cda447"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000003/cls.npy",
+   "sha256": "4fe5da488d092fbc86f4045d2a35e7ff13e71e9582fcec78e052fd625ddf191d"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000003/grid.npy",
+   "sha256": "43ae7ddc991c1d611f4dda554b808ffe1326414ce648a454a04ae25b9bd236ff"
+  },
+  {
+   "bytes": 1837162,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000003/meta.jsonl",
+   "sha256": "23a732072f1634f363893e41928ec18f173423cd3a5ed385f40f2556fc132101"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000003/pmean.npy",
+   "sha256": "174440235acd0f60b9b4ad291ee1805709f684cbe039cf82607238f13db3850f"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000003/receipt.json",
+   "sha256": "21c225445e88a6520cb2a21921890f558da972301bd1033b4a78b41e477c04ec"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000004/cls.npy",
+   "sha256": "6fdcd802b7a0d2717dd5184523f9c6199013984a3ba274b025f5f642c8e155f5"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000004/grid.npy",
+   "sha256": "d992569554a875b872cff20a68efafc8959b403af019fde5e693d110a2a877d2"
+  },
+  {
+   "bytes": 1851781,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000004/meta.jsonl",
+   "sha256": "1c670637c534c2f8b6333edaf2f177f8c625ea9513359879ac90fc40ebb038cf"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000004/pmean.npy",
+   "sha256": "381179e949da6873572bf8912933e80e1df323eac644af99ee25ec7efaf0f7f4"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000004/receipt.json",
+   "sha256": "c27bcae3bfcff606cc4e6d9df23296606e13560a1d2b9f0cf21d774d5f5fe0ed"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000005/cls.npy",
+   "sha256": "9190845f86128218f964753a30ad4a771cd1617c672e909160a250d95fbd0749"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000005/grid.npy",
+   "sha256": "28f487c988b516a2132d30a46eaeef6b1978bae9e9ca302d3ffd1fdaaca2c18d"
+  },
+  {
+   "bytes": 1831510,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000005/meta.jsonl",
+   "sha256": "880c7446ceccc00e48759076991b546f76afe280622150fefb80ec7e3dd1a891"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000005/pmean.npy",
+   "sha256": "b0bc86ff0d74db960738d44bed734a32a8bdb5eb8e873fdd5be34b6d2318f2cf"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000005/receipt.json",
+   "sha256": "9a98b676fc528f3bc313da1a0ec7a1bde4b29945c0b0eb07eb80a66dd71fd8a9"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000006/cls.npy",
+   "sha256": "46b2b2a181d4b14c3e99ffbdcbe75864d5de19e5a6471542694b45b9c7ddf4e0"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000006/grid.npy",
+   "sha256": "c897c386e54166269e5f2178e060f7467a8c73004321376189455a349259b72d"
+  },
+  {
+   "bytes": 1852786,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000006/meta.jsonl",
+   "sha256": "f8195eb8f10fafd6bc6294a5d3d38bea51f677259ce61f9e133d813d455e8474"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000006/pmean.npy",
+   "sha256": "0b9512d338105ef94184edfc1cf1506ba849dce2d0d69982ac93be43d41c94b6"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000006/receipt.json",
+   "sha256": "85511f1704cfdc643a4825253989cb644962f374b03aabe1b6ffa98cf419a44d"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000007/cls.npy",
+   "sha256": "74a22118d430dd757376c44b54e86e0bac79b890c08413fcfc8f3c95668e20e6"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000007/grid.npy",
+   "sha256": "68849f61ee005fedd5d073663904ddf87dd5c633808dab7ccf6092c2366370b9"
+  },
+  {
+   "bytes": 1859782,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000007/meta.jsonl",
+   "sha256": "1faaa1890cf96d921c403afd8f91d7cd700ec1e998eb378aa455d1c5cf2658d0"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000007/pmean.npy",
+   "sha256": "102b8353f89bfea2d939f78daadf89c311be575b0c540bd16fd8ca2c93b253cb"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000007/receipt.json",
+   "sha256": "e4a3fd0a61bb8fb0d96cd048ccbece987c77455379797ab5687a4503aae68475"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000008/cls.npy",
+   "sha256": "c9f13156b6edffcfca3b883143b64b95e47a109a6093871129b63d9c31020e89"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000008/grid.npy",
+   "sha256": "dfca4506cd1407655ea27424d23f470c99dffd41889eaa09c68a12a06117408b"
+  },
+  {
+   "bytes": 1852910,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000008/meta.jsonl",
+   "sha256": "2e7725b70f85412c553061cd4498c86200e33da2f2172cd927c134bccbd92f0c"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000008/pmean.npy",
+   "sha256": "35d617bd637e4df9799fa3f35853b8138e698af02914b4e18dbfbf24f2711637"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000008/receipt.json",
+   "sha256": "6c08976f22b91f4e956bfe30ba12a7d103023e71672ac1d221218a6068bde86d"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000009/cls.npy",
+   "sha256": "d32c3c24befe90120ef9faa00675e6349c3f4474c555d9f10399f4ea1e91d7ae"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000009/grid.npy",
+   "sha256": "071ed657413313cd64e4733dcec97c156441b793fef37668e786dabf549f2723"
+  },
+  {
+   "bytes": 1840422,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000009/meta.jsonl",
+   "sha256": "44efead038dc37c476a9a475fe72d40c767f35a33eee6e1b4b3d26aeb0b1705f"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000009/pmean.npy",
+   "sha256": "f0fba6bd0bce4c96ce6bbeb205211b00fe17588a2e34efb9d0264c720673eb62"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000009/receipt.json",
+   "sha256": "f2d69807d44259750a7e80a2223ae87a7bc50afc8bd4af6281dc65d491af087d"
+  },
+  {
+   "bytes": 1583744,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000010/cls.npy",
+   "sha256": "7e8527b922ea5a7fe7b34a2110f0093204648747a40c98eeab4b9bca44f0b6ae"
+  },
+  {
+   "bytes": 25337984,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000010/grid.npy",
+   "sha256": "bb57f8e23c968a06c5305877543e6a9ffff536d7cf64628407d61c9663059b43"
+  },
+  {
+   "bytes": 924767,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000010/meta.jsonl",
+   "sha256": "1b2a5a17e0d06abe1d490c5bdf0f003c201a12be958d7b6d2e5ab4c89bcb4107"
+  },
+  {
+   "bytes": 1583744,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000010/pmean.npy",
+   "sha256": "cd7af84ebad49270a22c43d695e22a968ed633eb9f87b820ee49f4e93664e4ae"
+  },
+  {
+   "bytes": 539,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features/shard_000010/receipt.json",
+   "sha256": "6d6bd97865db8d03b3e6c7c2170a2205507d8b6cb02737b9bf63f7749495f4e4"
+  },
+  {
+   "bytes": 239,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/STORE.json",
+   "sha256": "256f7c89416e163001a32cd41abdd43b0bc2e1c2f9970341b0dfcadcabfd794b"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000000/cls.npy",
+   "sha256": "f59e79dd067aa643d2eda1d810156c8f68dc4e027f5a4ffab95ceaa597fd28bb"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000000/grid.npy",
+   "sha256": "e9d62f550d99f1633f4b83952e15877bb3b12f7cc55f6acb0747a1cf029b13c9"
+  },
+  {
+   "bytes": 1864068,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000000/meta.jsonl",
+   "sha256": "ad08663872485c61bfad26d8ec12fd15bae99c264c512ece428b6c2bea32c03f"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000000/pmean.npy",
+   "sha256": "071dacc571cb7d2b901eccf32f6204e3a5dc14db8b71155338c3cd2466aa100e"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000000/receipt.json",
+   "sha256": "05be84cd90ef19f9f8f042fd3bc3860fc5ad6998e780085f1fe27edc71e9abee"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000001/cls.npy",
+   "sha256": "e3e50bbaccb2a2265d7e25ee135288d596f3972e924cfaa6f63d9f2dd890646c"
+  },
+  {
+   "bytes": 50331776,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000001/grid.npy",
+   "sha256": "03b7d40057e0c9a1d99c4b4c673660e2cfb830101d62eb9d9e206e064570f563"
+  },
+  {
+   "bytes": 1855229,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000001/meta.jsonl",
+   "sha256": "4bdd3ee86e9128d4525d88d8070918cb2b49fad9d1de86aaa2a017f7f83a9051"
+  },
+  {
+   "bytes": 3145856,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000001/pmean.npy",
+   "sha256": "ad47b60a572aaad585d6cb3c0ecfa5951a5a733371c6c3cbc27faf35c6eb152a"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000001/receipt.json",
+   "sha256": "0f42cd783013a133e4c69c98b7fe79c70732dbda9b995b23ed669d273ce1319f"
+  },
+  {
+   "bytes": 2491520,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000002/cls.npy",
+   "sha256": "05d9d4b5d6f6f532f870c9a65d408c6eb691ffb2ae9b8be71f2f6e8358d000f6"
+  },
+  {
+   "bytes": 39862400,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000002/grid.npy",
+   "sha256": "832476b91d33714158e737dd0a68b71bb82a2f4669fb7fc4635eab1562897649"
+  },
+  {
+   "bytes": 1475040,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000002/meta.jsonl",
+   "sha256": "a119fc04105893574e057eedf82fe73d740808767b5c66d2ca710ffd4d8eb84b"
+  },
+  {
+   "bytes": 2491520,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000002/pmean.npy",
+   "sha256": "049471f5ae2ed172a747f3ecc255c61c1480a621a0df0a2bdee2035ec54b9326"
+  },
+  {
+   "bytes": 538,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/_work/store/features_ood/shard_000002/receipt.json",
+   "sha256": "9f76838e93f19afab3213395e4eab920b03e84c7ffb4ee617d09a2c7cc16fa9b"
+  },
+  {
+   "bytes": 8867,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/audit.json",
+   "sha256": "3b4efcca343e6e943bd0a3a834ed6aa56cc3c48d54ba19c65c327a1e20c2841a"
+  },
+  {
+   "bytes": 508,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/log.jsonl",
+   "sha256": "4c89e61e602ca370f73cd4dafc5af25bae0b50066cddfaf1bc707c58412ed0d7"
+  },
+  {
+   "bytes": 2003,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/manifest.json",
+   "sha256": "d3ae189acb1ac4f4c6ab171f024bf23397470039ac730a23f7dea1edbffbce50"
+  },
+  {
+   "bytes": 2865480,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/ood_viewdata/viewdata.json",
+   "sha256": "0b27b397df8f5a105b99cc97a19b086aa9985f674f89b8520a18d442d4e3963d"
+  },
+  {
+   "bytes": 145986147,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/ood_viewdata/viewdata.npz",
+   "sha256": "ea3aa629072fc68383bdd252fe15f9591a005febb932a7830ac4e2f416413e3b"
+  },
+  {
+   "bytes": 55694,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/splits.json",
+   "sha256": "aae0618ea290ff4a0f153009b8ea3422c923eba89fd458bb1a94730c4add6a0c"
+  },
+  {
+   "bytes": 1084,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/stage_config.json",
+   "sha256": "b68af66d31951e33c99a508d3df285384c812eee411d5f612692b1a7e2dacc00"
+  },
+  {
+   "bytes": 10714918,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/viewdata/viewdata.json",
+   "sha256": "78dd445fb3e65af793b8df48be82378c03f24a37107980389d79ce3703d87d58"
+  },
+  {
+   "bytes": 550354975,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S0_features/viewdata/viewdata.npz",
+   "sha256": "c3bab19fad342335b3735d055f968182bad06a962a8eb092e5ea61d9bb6bdce5"
+  },
+  {
+   "bytes": 122,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/BEST.json",
+   "sha256": "e4b65d66d77c43562a0fee2fc5a9e24cab7133522fd5d023ec1669c55b82fef6"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/LATEST.json",
+   "sha256": "1742cb098a577b7b42577d4809f5ce33ba1110e756a7176ba26ef50a2e765e9e"
+  },
+  {
+   "bytes": 115,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/RUN_IDENTITY.json",
+   "sha256": "953fda66170c3aac3920c3cd9ba70e4d477fb2a1c6df956427aa010ef0d02b39"
+  },
+  {
+   "bytes": 301241,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/best.pt",
+   "sha256": "904cdf9f1e4a8d71c5d0e5d2190148698f8d92a236bd09f3a4946521879baeaf"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/best.pt.sha256",
+   "sha256": "9a6c894a4bf878d2e59c3425cff3e48b462684beacad068762f32b5308323154"
+  },
+  {
+   "bytes": 301241,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/rolling_000002800.pt",
+   "sha256": "20c73dbdd20405624dc8a66a8b19fc9014dbad9845d3804de65798919b944d89"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/rolling_000002800.pt.sha256",
+   "sha256": "a66b4e0e818222be4419a725a89ec3f893e18bcf9b32e13beba949bac60697b7"
+  },
+  {
+   "bytes": 301241,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/rolling_000002900.pt",
+   "sha256": "4882ae55173f424d81cb13cf353808a4c95826e90437a0b4a05c94f3feb148cd"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/rolling_000002900.pt.sha256",
+   "sha256": "65345aaf23e1c3470dfba3a8387a600fa9e832ce59b2e7050c385653e01e79ee"
+  },
+  {
+   "bytes": 301241,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/rolling_000003000.pt",
+   "sha256": "c67d9c93f8cbc21b9a375cc8fa171511635519bbf49647b5a6e77ee15926dfa7"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/ckpt/rolling_000003000.pt.sha256",
+   "sha256": "c8b8ed8cd3c61a57ec0105cd03ce2ad87b00e211c8d06cfacff8f1ceb027f3db"
+  },
+  {
+   "bytes": 14433,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/ckpt_head/train_log.jsonl",
+   "sha256": "3bf3443fe5f41e7901864de2079e5feda91668aba7851df040fc89945bad05f9"
+  },
+  {
+   "bytes": 100728,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/head.pt",
+   "sha256": "d9aff96ef85bf16459beb2d15cc8c0f81f12c48f547a73ad2a35926c7633f1cf"
+  },
+  {
+   "bytes": 136,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/head_config.json",
+   "sha256": "e6d591ffd71f4e8e60770045b84224c7102b10781aaeceadc2dc08787d55185f"
+  },
+  {
+   "bytes": 351,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/log.jsonl",
+   "sha256": "2300c4740756c59c2d0f263e9b8ae213ca51a01a308f67168ad60f1c070c588c"
+  },
+  {
+   "bytes": 5162768,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/logits_all.npy",
+   "sha256": "4e3bba6e501f8f71ddc29e293f9dcfa0c9fd45b154ede2e93bc211b02aad2880"
+  },
+  {
+   "bytes": 2257,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/manifest.json",
+   "sha256": "3617ee2a2573371bc58f33c188e936924c5526f04159cccb3d45271a64ced91b"
+  },
+  {
+   "bytes": 384,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S1_semantic_head/stage_config.json",
+   "sha256": "77df7d9a7f47b6894d12ca83d50043d44b1c0e6e0a9da7ff63f26a533b761e6c"
+  },
+  {
+   "bytes": 344304,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/boxes.npy",
+   "sha256": "852254df36e3d9809e8975dc0b3409a4b1f86c5e37747dfb67c194353abaebb5"
+  },
+  {
+   "bytes": 172216,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/centroids.npy",
+   "sha256": "dc254a91825c79fc703ca16db7756edae92741418416d50004c1e6c9f455c912"
+  },
+  {
+   "bytes": 121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/BEST.json",
+   "sha256": "1d09c62a889c9caac680e62cfa30396076ee8dda61b8793214ab1e6fe7148658"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/LATEST.json",
+   "sha256": "42af441343f6e969a3a0a80444780f0c6131a1ba8be3a51d299bca22a2a05fdf"
+  },
+  {
+   "bytes": 115,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/RUN_IDENTITY.json",
+   "sha256": "a0797d21b969cd12368e97282006ddd6efdc5380ba8d303b6be0cfca818cce60"
+  },
+  {
+   "bytes": 301241,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/best.pt",
+   "sha256": "09801b32ac70d114390ba961d3b23883c01a4c052b5c9ba0bdac4659037a4364"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/best.pt.sha256",
+   "sha256": "48fc95246e3223cc8676564ba70b74d65d4d1195c2b2ff1ee147bc8104a79421"
+  },
+  {
+   "bytes": 301241,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/rolling_000002800.pt",
+   "sha256": "4516d07f03679eff1d3d451c75961ee6177011eccb60c7630b8d1aa56f1de436"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/rolling_000002800.pt.sha256",
+   "sha256": "23e41bc30b149d8bd69f08eef0e07fe3b077c79220e3baba47a67f76db2bb2e3"
+  },
+  {
+   "bytes": 301241,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/rolling_000002900.pt",
+   "sha256": "2c5f5b1dde86353a0a7e5361c00c2e6fba02cb4c31eb5ca73fe41168f8a5ffa7"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/rolling_000002900.pt.sha256",
+   "sha256": "839bd5c559075c41e60495f1810a1eb21a7e0a81ef955588a3dac4842cbc8a6c"
+  },
+  {
+   "bytes": 301241,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/rolling_000003000.pt",
+   "sha256": "0cf19087bd5b5f8b3754369b571c1d77ba07b162eb1006008f6f93e643f8888e"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/ckpt/rolling_000003000.pt.sha256",
+   "sha256": "53baae4eae39b979f3ae8fe8df9e948c922792cd6e91c0815da6b1ae6300c264"
+  },
+  {
+   "bytes": 14486,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_head/train_log.jsonl",
+   "sha256": "8e69d9554dde9e5e86c4e8b19344f7d090c9f4689652a2ffe2c02965e0ed698f"
+  },
+  {
+   "bytes": 121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/BEST.json",
+   "sha256": "382019977a900be24c16bc8fedd33d7ef8963571c98a430be404d63213c97207"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/LATEST.json",
+   "sha256": "57703777db5a106b423210f62f172fbb1c85141cf6ade8493826d505f69c4dea"
+  },
+  {
+   "bytes": 115,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/RUN_IDENTITY.json",
+   "sha256": "41a32c9c46650a11013795308decab5524da0ed955edcb385434912a1fb5e1aa"
+  },
+  {
+   "bytes": 2996346,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/best.pt",
+   "sha256": "9ab8fd7d9cf68bc479d0a7d7d74bea7709fd85cc01358b89f42293c715d49866"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/best.pt.sha256",
+   "sha256": "da17f1af335fde17ceed5b7a9bb77bfcf90a75a169ce721118ba32d1efc2907b"
+  },
+  {
+   "bytes": 2996346,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/rolling_000001800.pt",
+   "sha256": "ecb5888c7a6b19fdacaef16e2bf8b4739e794f7aa2d2bca9b3f0dc64a428b566"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/rolling_000001800.pt.sha256",
+   "sha256": "ce225105307180c46f7b04c0cd02bc56988643ff675a30f49a05b357f2432e24"
+  },
+  {
+   "bytes": 2996346,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/rolling_000001900.pt",
+   "sha256": "6e4f565e8e44b8a4d93eb464e2dafa8156ee46c2dbf51380d5eaf6ec3862bd3d"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/rolling_000001900.pt.sha256",
+   "sha256": "019596628172ae7b8ebbab37033f52107c345fc6fb738ea347f24624b9e096f7"
+  },
+  {
+   "bytes": 2996346,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/rolling_000002000.pt",
+   "sha256": "5c7a6f2a144757d719c024534b8379c045a9ac7e47054e53e813aaa28ed07c9c"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/ckpt/rolling_000002000.pt.sha256",
+   "sha256": "125a92ad1000b8b4bac8ba090f8e6ed09c89390b5125e3dfeee8f29f3a5e2786"
+  },
+  {
+   "bytes": 10135,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ckpt_mask/train_log.jsonl",
+   "sha256": "8a5a380102fabe2ff9d17ae0ea520a528ea17b4165f76c2b19705bf62af33592"
+  },
+  {
+   "bytes": 100964,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/head_obj.pt",
+   "sha256": "6bba9b7b57879afe8d6ef1e5901635c1281e52423c803e098e85de9de1c3cd8f"
+  },
+  {
+   "bytes": 136,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/head_obj_config.json",
+   "sha256": "a2037fbe1f4db9923e8426d98823f4af35dbc3204c52d3a85a7c8f662af1bb63"
+  },
+  {
+   "bytes": 351,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/log.jsonl",
+   "sha256": "05f1fc5a7c0e322b7bae11452aedc0a8cb30115654b3e53633b14c1d86aae8f1"
+  },
+  {
+   "bytes": 5162768,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/logits_obj.npy",
+   "sha256": "179824da26d9aef2e69229196494ce420b2d7dfcd136071cfa9520bda21da5d1"
+  },
+  {
+   "bytes": 7080,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/manifest.json",
+   "sha256": "f44707b98aedd557587de25d79a5a800031846174226f5a2bfc6f1259c2dfb54"
+  },
+  {
+   "bytes": 994153,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/mask_head.pt",
+   "sha256": "e52b834f2793e0197e0db03d9f8d3789d8615d4145487d50d9fe779416d27cc6"
+  },
+  {
+   "bytes": 66081920,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/object_features.npy",
+   "sha256": "aaf234f8ebac9a8a82409b8a6b5c4f148d253b672f1fb1b547e71cb1c7b30e93"
+  },
+  {
+   "bytes": 217,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/objects.json",
+   "sha256": "b25a01aa278571d4f03f75759cbc76fbf8633d2933f4e38fd2668f1a84b2d4c7"
+  },
+  {
+   "bytes": 17565824,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ood_object_features.npy",
+   "sha256": "595f7fac3bbe530c03c151fe4adc613a293ab27d04b44596a408ee1893a72657"
+  },
+  {
+   "bytes": 23000,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/ood_visibility.npy",
+   "sha256": "3bf507105724b850d945312e7c7de16360088bf00c42f0295c8da8e510738d4e"
+  },
+  {
+   "bytes": 781,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/stage_config.json",
+   "sha256": "465df63358b398fbd7455ca01263eb8183164a487420df1098b24a664d414ed9"
+  },
+  {
+   "bytes": 86172,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S2_object_representation/visibility.npy",
+   "sha256": "714cb8e36e7a5a152031f932c1cb2683dd5a2cff5c841a0435ee58b90f82d19e"
+  },
+  {
+   "bytes": 5205,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/_work/registry_dev.json",
+   "sha256": "a0f02b5599840e7ae2d28a730e9d378a558aa53ecc97c8c0ffc8df1d2fdd4b77"
+  },
+  {
+   "bytes": 3364,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/calibration_dev.json",
+   "sha256": "5077786fc98042c715f03d9719d3f613fa34a92aebf887fe37b0c64f53ccab75"
+  },
+  {
+   "bytes": 5512,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/calibration_under_shift.json",
+   "sha256": "2c365eb2687d8bebeeeb26c10231ed12a2c006b136abf05599b284211b5ba5da"
+  },
+  {
+   "bytes": 158,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/calibrator.json",
+   "sha256": "b54a758c8fb5afa0ebbf0840c89389fb861ad16b5e8abf64a6c63540428aaf63"
+  },
+  {
+   "bytes": 1267,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/calibrator_diagnostic.json",
+   "sha256": "330175d2f8d48d47b5efa0145c784cf9bf142204034085c680f78a5649faec50"
+  },
+  {
+   "bytes": 6103,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/certificates.json",
+   "sha256": "4b48af481b29de53c899c2fcf95ac9904c4f8c748470c83bfc637006fb60d843"
+  },
+  {
+   "bytes": 122,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/BEST.json",
+   "sha256": "ace30028768f3e01eb183130df5fbe34fdcbb5934d9f0d16b929cf32250c9086"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/LATEST.json",
+   "sha256": "910d5dee0fe6eb10e74f9062ba288c0474da9ba86077a55965aa409231acd72e"
+  },
+  {
+   "bytes": 117,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/RUN_IDENTITY.json",
+   "sha256": "fc8a47d9d376dcf3128dde3ce5564cf3cbcb34e5d9ed4994eb2e42b4e99a6dcf"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/best.pt",
+   "sha256": "74c7e5b3f87fdbf20e35f3c7d94a30d495413c6ebb3c1189f1b149722518ef0d"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/best.pt.sha256",
+   "sha256": "4dae2f3afad3ef66be441af9a92daaff0ec5b037afe9584e6c7cf40b6693aed4"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/rolling_000001300.pt",
+   "sha256": "1da062de1f663290941a0234eacd4db8c6ba6ba6be265d55ff3aa1cde3e3dd56"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/rolling_000001300.pt.sha256",
+   "sha256": "a4d8a8bf877f98bbfc5637e0ba033e77c760eb16ab540d13352d711eba3965a5"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/rolling_000001400.pt",
+   "sha256": "9ed09902f75e39d1e3d37b22821c5597148732f959ce0d109cece5c21348569d"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/rolling_000001400.pt.sha256",
+   "sha256": "96478cd4e880b673c7cf5ab47ff712e12bb51a38d92da1bfbb5fa35269d6232c"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/rolling_000001500.pt",
+   "sha256": "784b998fa54e5a67fb1d0a000b2172f8408e20d2d14b651bc6f1025466b25fbf"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/ckpt/rolling_000001500.pt.sha256",
+   "sha256": "47ea9d21e1d6ec1f9aecbc16199cb226337aa5adacc78f90d538c9c4a34bec88"
+  },
+  {
+   "bytes": 7348,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_1/train_log.jsonl",
+   "sha256": "c4d06c54b74e6b9f7f1582d7c8a1475fdec26cd89e8d69749251c954494fe4b1"
+  },
+  {
+   "bytes": 123,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/BEST.json",
+   "sha256": "65884fa07a235402984745da3f4b508cf336107859fe04591a137e9d0238fa0b"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/LATEST.json",
+   "sha256": "b9f2ad53a50da4c4e35ff3d79ef9529ba8eff1b299e76e80e02b7a41ed210f44"
+  },
+  {
+   "bytes": 117,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/RUN_IDENTITY.json",
+   "sha256": "4ca26a8a429164b448ba421a4fca607d0249a26ca283a1721ca0893b65085b18"
+  },
+  {
+   "bytes": 301113,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/best.pt",
+   "sha256": "665bdf3b29a5de750d3f3a75ec7ad6fc7d9364df84be732d24d72a55fba20a81"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/best.pt.sha256",
+   "sha256": "def1a4c03769f3418613ff44a390f6f09107ab2a4f3241d44f382d34205d75a1"
+  },
+  {
+   "bytes": 301113,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/rolling_000001300.pt",
+   "sha256": "9be77c889d73c9b95e517c4b87be26acd41815e3d388174bab9cedf0f9e02a34"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/rolling_000001300.pt.sha256",
+   "sha256": "061dfb30ce89b0dc24d65e189888b0ddc9a00451b98c1f220c67947f8e27a3d9"
+  },
+  {
+   "bytes": 301113,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/rolling_000001400.pt",
+   "sha256": "f865d56168defe940aa05c7adeb46cbd0f97822dcbc29e3ea6f3a0b27c638131"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/rolling_000001400.pt.sha256",
+   "sha256": "accb5860c60513d365510f676ae4296e63b2a745893a8b40e09d875a218fe0c0"
+  },
+  {
+   "bytes": 301113,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/rolling_000001500.pt",
+   "sha256": "733ef64dbc570a395f0fc5d0d10524b1d961552ba693ac76ce9d19cbf2942586"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/ckpt/rolling_000001500.pt.sha256",
+   "sha256": "0aff127166a1cfed8eaee2d8e66af92f4d1363f592d6fb3e88c2d341b6b3027c"
+  },
+  {
+   "bytes": 7343,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_2/train_log.jsonl",
+   "sha256": "0ad62cdb2db8f3a41393e4fcfebb172ecc4dfb52cafe8d1410bfd7a1e9ba4d42"
+  },
+  {
+   "bytes": 120,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/BEST.json",
+   "sha256": "b2659b7b666a86937105abc6cacc4d0f6e31c0238f9b1e753c026e540d79470d"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/LATEST.json",
+   "sha256": "a7d8096db6c5636fa01cc153a040b7b72e29981b495f29c9e0a8b3e2ae970408"
+  },
+  {
+   "bytes": 117,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/RUN_IDENTITY.json",
+   "sha256": "36d6b3f7596a327611d7c8e88b2f12f27ea7f1d54279e893e0a153db051fab69"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/best.pt",
+   "sha256": "448502e405278bb0a944f129aedaf28d68918e6b96d9ae18ec11eaa2e178e8a5"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/best.pt.sha256",
+   "sha256": "ae06931f1d89979f51e2f3ecd5bba39978512f0b85f8db3f9b8933c88595b637"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/rolling_000001300.pt",
+   "sha256": "e35891cc07c100c78bd189192e397bcef7d358a24bb0c525fa779c4a87d6b759"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/rolling_000001300.pt.sha256",
+   "sha256": "867e2c4c0a95e3c8befe431a3733bd05ef7e3f869d7b9416971056e43ae4c825"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/rolling_000001400.pt",
+   "sha256": "80e368c22c8d913e18a5c886cbed8221806953a4465fc8e9d6c69db32958fc6b"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/rolling_000001400.pt.sha256",
+   "sha256": "b9a507f4c2ccccd8636a9d3465d588864b7db751a07007980ff3a528ff1506bf"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/rolling_000001500.pt",
+   "sha256": "7b3630a978147f707bc970ac1c4eeb0bbcb0aa79bceb56136b44cf45931539fe"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/ckpt/rolling_000001500.pt.sha256",
+   "sha256": "ef4d79def3fc011c7c3511fc4380cd9e42ce20aac38d34b3815931c743ae45f3"
+  },
+  {
+   "bytes": 7352,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_3/train_log.jsonl",
+   "sha256": "015353094f45894f90241b5d88a2277b8207d46d9bd7e7698b3df32745757220"
+  },
+  {
+   "bytes": 122,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/BEST.json",
+   "sha256": "c2a64a1c3cb7c5a5047616482d25448320086032d038e2c37af3f4e74882d34d"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/LATEST.json",
+   "sha256": "cc124308af7e83804d5f25c1e5be79f94c49833b573d765c6d486ba256a6f502"
+  },
+  {
+   "bytes": 117,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/RUN_IDENTITY.json",
+   "sha256": "ed546b931092b33aa9fa1910fb5d63f7369ac2c24cc938b16806a62c8122bcdf"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/best.pt",
+   "sha256": "47783a83a80b2218adf12f033f31cb3debab1a1f6d9400a0d97db8b2b0d2cc6a"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/best.pt.sha256",
+   "sha256": "b75b330f325b46dad9825c8cd2edfd03d90cc571cde928bed19e27e02dddc54b"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/rolling_000001300.pt",
+   "sha256": "659d0752a7a5cadc0fe353b15eab8504cae705a53cc88678f0df1b8038a6831b"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/rolling_000001300.pt.sha256",
+   "sha256": "2d64c728e4ad48d6ed268db7d4123d04dbe9cdbff5aa9ea0467bd3c2a58a6f54"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/rolling_000001400.pt",
+   "sha256": "0a8dd7e7d36fbae1524aa38d7b27f55c5aff16e535d41e1ecf234850f2c9db67"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/rolling_000001400.pt.sha256",
+   "sha256": "2c6876d3ad9f6ceef330bc4f5c6910814b25f96da6aa0fef15821f4cd6596e9b"
+  },
+  {
+   "bytes": 301177,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/rolling_000001500.pt",
+   "sha256": "e7a5a981f6ba5da4ab5baad13e966b824a1c8ee38de0f375977d795357d7e1e6"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/ckpt/rolling_000001500.pt.sha256",
+   "sha256": "c82dccbbef217225e5fa82c4b4ddf9816b7d2978d9cdeec329b10013b8619d5c"
+  },
+  {
+   "bytes": 7390,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ckpt_ens/member_4/train_log.jsonl",
+   "sha256": "2db9615932eafbd7d89e407b1f5f7e6ae045156fcbc2ea89f60d6da126b23359"
+  },
+  {
+   "bytes": 101008,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ens_member_1.pt",
+   "sha256": "f034d54fa969a502d5052306553955b85d539a27c938c71fd120c49be7b2a71f"
+  },
+  {
+   "bytes": 101008,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ens_member_2.pt",
+   "sha256": "ea419fd86443ddb107bd718b17bda061783e5359a598afa70eab28e54e6bdec6"
+  },
+  {
+   "bytes": 101008,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ens_member_3.pt",
+   "sha256": "2d2dfdfeafe8066daa92494859d0908cb636638253476cf377ffbea3c5b2bb02"
+  },
+  {
+   "bytes": 101008,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ens_member_4.pt",
+   "sha256": "ee9856e294f933619ae673b5f4cb3d62ebea041d17e1556198ab242d8f2ed0a5"
+  },
+  {
+   "bytes": 353,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ensemble.json",
+   "sha256": "45c1f99b1a9c6f9d9a1a9496d40f39a7883b6a791d765202a8df7361857904cc"
+  },
+  {
+   "bytes": 172216,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/epistemic.npy",
+   "sha256": "7625cfacf2b528c1063da658c1da400f1e7d70671e127548b4bb31f4a3c83f0e"
+  },
+  {
+   "bytes": 604,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/error_predictor.json",
+   "sha256": "c122c07edd38961119543f59c16520a43891ee1d3bc39e6364f3ec7def923b99"
+  },
+  {
+   "bytes": 387,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/log.jsonl",
+   "sha256": "bf74ccc7d2a81f5c14d595ce5ee0b33224a84867e64d0585fcc1c431a0dc9bd4"
+  },
+  {
+   "bytes": 23284,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/manifest.json",
+   "sha256": "5478224dde1c36f59c3d5d56929b80b0a71a9be1fefa8998d453e4000804214d"
+  },
+  {
+   "bytes": 3568,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/novel_category_shift.json",
+   "sha256": "c4ba2ef1b7602cecc7573b554a964c074c5290ec0d9bd74071eeae684f5f1357"
+  },
+  {
+   "bytes": 172216,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/ood_score.npy",
+   "sha256": "4926f4169da07eeb1168c118eeb5650623d31436e6312e7544d3add36bfe6e53"
+  },
+  {
+   "bytes": 172216,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/p_correct.npy",
+   "sha256": "1fe7c32276c8e43c308d156b7e6618b2b0a7be145dae0199aa4048861488a90e"
+  },
+  {
+   "bytes": 2402,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/selective.json",
+   "sha256": "b8a3e5a1dc991c281a68cef0fce9611a966362d6cff169a8b7c1fa4dfe54f9b5"
+  },
+  {
+   "bytes": 63,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/shift.json",
+   "sha256": "22d6e97dc22d4a31cafb54275416483e935f9a79e392fd528e10e8b704fff7e0"
+  },
+  {
+   "bytes": 184448,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/shift_means.npy",
+   "sha256": "ae4ec97541fcd6c62bdacf0d5d4e8c9f7bd1c1424aa07d6ca502f61f42d438d0"
+  },
+  {
+   "bytes": 760,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/shift_metrics.json",
+   "sha256": "8a2ae98909e56ddaf07a6f99d4941cacd980e88a5721bdbb4ee89866806460e2"
+  },
+  {
+   "bytes": 4718720,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/shift_prec.npy",
+   "sha256": "327f836747a8db79e1d7571e3a09d409d843ffda144725450885b2f49ab87617"
+  },
+  {
+   "bytes": 618,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S3_reliability/stage_config.json",
+   "sha256": "e6e3581efdb4cf798b260ed7ccf70a61e193d11aff4ef45b4ec237406101a1ad"
+  },
+  {
+   "bytes": 898,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/decision_config.json",
+   "sha256": "b1af023609c210c1ae11bad2d70989aab7783de6e614a26fe9162b69590c636b"
+  },
+  {
+   "bytes": 23732,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/demo/apple/110_13055_23696.ledger.jsonl",
+   "sha256": "1dd9360cff748b53e9cf8f3209ebb67096a5ad6edf0ebea656122c8d728b1a61"
+  },
+  {
+   "bytes": 24046,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/demo/apple/151_16773_32218.ledger.jsonl",
+   "sha256": "b7a930258e1023a68883951ecf73b8806f0a70aee320f3e2b78b1fe4b610a424"
+  },
+  {
+   "bytes": 24069,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/demo/apple/171_18615_34188.ledger.jsonl",
+   "sha256": "5d682abe5f19a490e648f7148a6fb6c18523ea841e08fa576dd85e2ebc0b38da"
+  },
+  {
+   "bytes": 9570,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/demo/histories.json",
+   "sha256": "dc65547888f5130661c0874765945e01c6a1d496ae54e6539de7bf3bea6d15a3"
+  },
+  {
+   "bytes": 31342,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/dependence.json",
+   "sha256": "0f1c7589df973afb95c989c8ef6182d6c28799f7866733509d6a3365d3e93b55"
+  },
+  {
+   "bytes": 46707,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/integration_dev.json",
+   "sha256": "9dca3faddc112278a652e4a8e4aee9f86d60ed498c097040d48a1401a3057ad9"
+  },
+  {
+   "bytes": 420,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/log.jsonl",
+   "sha256": "db08a9c1eb038aa1fb070b77232d864254f32bbe72e7adc4c079b71bdf00d66a"
+  },
+  {
+   "bytes": 23561,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/manifest.json",
+   "sha256": "9864990f88b1e3db8d1af97abf898737a192a20d0c1cade71ebd3ba9774f8d6a"
+  },
+  {
+   "bytes": 2018,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/property_checks.json",
+   "sha256": "6f5a2c575661ad351a35d796686c59787794738dd695cfc0c2bc6dfa2270a823"
+  },
+  {
+   "bytes": 347,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S4_evidence/stage_config.json",
+   "sha256": "62e91196ce14a91ca9c30c0e2f39fa19606be867c8bba1b0f476c050813428df"
+  },
+  {
+   "bytes": 122,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/BEST.json",
+   "sha256": "64e6745be91e273d20078958f51515f03321457b23c97053c8016b89133b081f"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/LATEST.json",
+   "sha256": "21c2af80f3438101498a9783f323ea83a9e847d6f782e89b0fc783a91a1b5f9a"
+  },
+  {
+   "bytes": 118,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/RUN_IDENTITY.json",
+   "sha256": "f60143c7b26025430ebb135243f32d40f18473261d9d9ce96cd8fdfd5a30fd45"
+  },
+  {
+   "bytes": 13735039,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/best.pt",
+   "sha256": "7f3409de5f61c90c25690fbd54f1e07f43b7327e613715586a8bf504a4a9de53"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/best.pt.sha256",
+   "sha256": "7a8ec7c183acaf363c4def1074354efc94e54ca6f8ac22adc51970a194a38941"
+  },
+  {
+   "bytes": 13735039,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/rolling_000005600.pt",
+   "sha256": "729f23984cc8cc6fe0ca503df8c6a58be1545e4d6390d131a8d4aa7294de54db"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/rolling_000005600.pt.sha256",
+   "sha256": "21aaa9af944a7b779941232eddda5c9db8bc8ac2a014326a2719958ef463f5c6"
+  },
+  {
+   "bytes": 13735039,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/rolling_000005800.pt",
+   "sha256": "4748ca7ce02bdbe559047aeef167d0955e7d7631e788fdb6665401fe357f0c97"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/rolling_000005800.pt.sha256",
+   "sha256": "9603329434f37bf61d14e9de0059c61d751dd7a88f94dd6a6d6cdee04b501dc2"
+  },
+  {
+   "bytes": 13735039,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/rolling_000006000.pt",
+   "sha256": "31ab6a5011cf930ea0032876d85acd5a3a5997be583c5400955ef47c0c5cec62"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/ckpt/rolling_000006000.pt.sha256",
+   "sha256": "e02db3c7f4832692d9820ea1142305e08fc6af40bd67210bde542448b26dd4bf"
+  },
+  {
+   "bytes": 35422,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_gru/train_log.jsonl",
+   "sha256": "7161ee951d4f2ea8d0f671132f0ca8e9cea2befa3c16ce667c105e7c908c7177"
+  },
+  {
+   "bytes": 121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/BEST.json",
+   "sha256": "8ce8f6aabc6b2dcbc841d7bcfb4b22be13e186866089964e24274a5c5050eec4"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/LATEST.json",
+   "sha256": "9839c2350788ff77947da6a07f38653f9a53836c9cf251f0f7c450d080fbb8e9"
+  },
+  {
+   "bytes": 113,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/RUN_IDENTITY.json",
+   "sha256": "c85207ebfb970bef36797ca29c99c52d19a86a9cddb092c05b65283ff68d59fb"
+  },
+  {
+   "bytes": 20095185,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/best.pt",
+   "sha256": "f8f503f62b57fed80193c8cfac4ca43d4067f484631bfad033e5ba4a357b7139"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/best.pt.sha256",
+   "sha256": "34a38a7b3b6475b0c5105f62a8c382abd02bb86bed50d86ebc83d89ce50dc2c9"
+  },
+  {
+   "bytes": 20095185,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/rolling_000005600.pt",
+   "sha256": "267c7fc71f1ff2709290d241d223a0fb9b46a053925537c58f57fce4cf2beb26"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/rolling_000005600.pt.sha256",
+   "sha256": "598cf542d6468af4b3304c9687e648cda0637d16c26d14bd55b1da0a8ed7d37d"
+  },
+  {
+   "bytes": 20095185,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/rolling_000005800.pt",
+   "sha256": "f581687aa9ccc7d5c81636336e6f4164a5b31c6ab7195e8fa257a02ebcac3ad5"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/rolling_000005800.pt.sha256",
+   "sha256": "b8363e355d6e12bcec50ab8951116345c5be6963116af5e9e21f7214ca27d5d8"
+  },
+  {
+   "bytes": 20095185,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/rolling_000006000.pt",
+   "sha256": "370eda0b3ff1b8a92c50ec1f2fb577bc2ff1448aca5a87846b154f9872abc078"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/ckpt/rolling_000006000.pt.sha256",
+   "sha256": "7c5972d15e8d0c30bbc9214e6f2b18d4ca3e3552724bb223b15e8c530c88a55c"
+  },
+  {
+   "bytes": 35363,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m0/train_log.jsonl",
+   "sha256": "46c6ffbcf9721fa33f4fa846b08b1a5a2be88f8c0ab56b685aef8a51e2268580"
+  },
+  {
+   "bytes": 121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/BEST.json",
+   "sha256": "f5bf5a7c7905e4f2127fed60326380d0f324f26c9adad295df17046a3c229037"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/LATEST.json",
+   "sha256": "50121656142f3b8415a75934b7be3df42ec6e999cbafdd128fa2950fd58fc07b"
+  },
+  {
+   "bytes": 115,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/RUN_IDENTITY.json",
+   "sha256": "313c2ed69d2ea48dbcbf300353d05ed35f75a8507e79818bc2847ce2c0b50629"
+  },
+  {
+   "bytes": 20095121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/best.pt",
+   "sha256": "e517cd7e86631c7136fe6749276a5b9505e26673ec079f93f4d4d693abb34aac"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/best.pt.sha256",
+   "sha256": "a0889ca002dc9b7135065a6f5056d152676dd63c28c621c443a77390c26d6d46"
+  },
+  {
+   "bytes": 20095121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/rolling_000005600.pt",
+   "sha256": "2f25caa7602d9da83232d4be3998650153e8a77c54c4781022ab3efb6ed57913"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/rolling_000005600.pt.sha256",
+   "sha256": "c3631a5eb9ffd78b6106c4effb61ec75ee0391966c75ff51bf0998704707b32a"
+  },
+  {
+   "bytes": 20095121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/rolling_000005800.pt",
+   "sha256": "6fa42fea5765bea849f488249fe624fe9d63a847e62435507e26acd82a240f19"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/rolling_000005800.pt.sha256",
+   "sha256": "d35714d96ea8810d02dd61cf0c3ead22761528750e3eefb4216b5923c6cdb42d"
+  },
+  {
+   "bytes": 20095121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/rolling_000006000.pt",
+   "sha256": "f8bc9b64673116836588c9e97f134c31d69e854a9c418bef7ef2570535fa1594"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/ckpt/rolling_000006000.pt.sha256",
+   "sha256": "d8f7715dd115225c8955f2899aea8b9a81510c4d1fc0cebfa4de31fcad651476"
+  },
+  {
+   "bytes": 35378,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m1/train_log.jsonl",
+   "sha256": "6f6efc5600eaba6c01913fdf8310e44d71cc7764eca531fb9b74f50057257aaf"
+  },
+  {
+   "bytes": 121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/BEST.json",
+   "sha256": "4197869c58c282df5e45efea472d7b4cfc130387eff74c79dda63a54cb8dc8bd"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/LATEST.json",
+   "sha256": "df3b66a1cdd1a8a139ae1b49f7e5a3583d4d6372d02929b8772a45ec0c7f45c6"
+  },
+  {
+   "bytes": 116,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/RUN_IDENTITY.json",
+   "sha256": "ca8b34f19ded025745a005d93c7aab830c73bad21d79686bbff5a2f35653c19b"
+  },
+  {
+   "bytes": 20095121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/best.pt",
+   "sha256": "44837c8a959d20b9ab025334ccad4a673e55c7f762bcadfb245078cd161a6dbe"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/best.pt.sha256",
+   "sha256": "d2751486da66bf271f4dc197173e8a63405911facf2b0a3587a793ad8b73770b"
+  },
+  {
+   "bytes": 20095121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/rolling_000005600.pt",
+   "sha256": "7102d9a259b70786a2cc725672178265295b7cbfc3c1741c6475ea01375fbd85"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/rolling_000005600.pt.sha256",
+   "sha256": "afb8fa17fb6601a013061521dd72077eac09f1df38a95ce8662bdf941883d0b9"
+  },
+  {
+   "bytes": 20095121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/rolling_000005800.pt",
+   "sha256": "ee50e263060ac51be3c728f74e136f4e7227d86b177bb0c26f5330b8c709c9ae"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/rolling_000005800.pt.sha256",
+   "sha256": "ab0fcdebce6b133506d76080ff854c3ac9868a67272b39c5e752a471b5686ed3"
+  },
+  {
+   "bytes": 20095121,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/rolling_000006000.pt",
+   "sha256": "42fedccf206ea8d7ffc2ad2b80071d8b5adddfebb4c75871851776cc68814cd9"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/ckpt/rolling_000006000.pt.sha256",
+   "sha256": "6a72770477ad8ba302d2a6c2aa35be09aafef94c55b2ec824f0bd42dc8dbffaf"
+  },
+  {
+   "bytes": 35363,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/ckpt_m2/train_log.jsonl",
+   "sha256": "a91b68d28546cf725b2760bf9b6e1afe1dfeb9f195a4c5795d186c902b26c8ff"
+  },
+  {
+   "bytes": 386,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/log.jsonl",
+   "sha256": "99804a0da666335ce578e0460930a9cb00d614c76f2f2ec4071bebb9f2f784ea"
+  },
+  {
+   "bytes": 23128,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/manifest.json",
+   "sha256": "b9f597b484222a8f8556a517a16c3789e36102e1cf8597fe9dfadfeb1fd764fb"
+  },
+  {
+   "bytes": 157,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/residual_scale.json",
+   "sha256": "2b1a527244eef4b829dd03ca86cee326d031977f1e8a7f5c3be42ed90efdff5f"
+  },
+  {
+   "bytes": 533,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/stage_config.json",
+   "sha256": "be601f9555aec0dc61f7a704285c1b910a6370394dbee5c1d9edf19dec1e4e9e"
+  },
+  {
+   "bytes": 6697369,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/world/member_0.pt",
+   "sha256": "1e620c99edddd68895c3180f690bc6c80944f8af8ddad2ef37a6b04830278b8c"
+  },
+  {
+   "bytes": 6697369,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/world/member_1.pt",
+   "sha256": "c602928c672c3729771401621778a28290e6552cddb9275026809174b0af0c62"
+  },
+  {
+   "bytes": 6697369,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/world/member_2.pt",
+   "sha256": "89217047d9076709c3a91a52b17e95c6f912ab64dc9ddd59417538f38c752a1d"
+  },
+  {
+   "bytes": 480,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/world/world_set.json",
+   "sha256": "2150d35d5cbb62665db786c0de7da12be9ac61705596b5aa03f8c4d7afbcb18a"
+  },
+  {
+   "bytes": 26278,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S5_world_passive/world_passive_dev.json",
+   "sha256": "26ba351d198c07811f0079fed82015549c84fc2b8aa642d6d89e1d4329d6d222"
+  },
+  {
+   "bytes": 689,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/action_audit.json",
+   "sha256": "08c6f72ee422b3d736a95e7799ae44ab0913f2e7541266650271c51c63463542"
+  },
+  {
+   "bytes": 122,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/BEST.json",
+   "sha256": "bf0bc3dc3d5841e0374677adec7203e1b3e06d73c5cd18cf223366c8cd4e3e4c"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/LATEST.json",
+   "sha256": "bfb4b89e94cc09fd3d4cdf72639320db8cc0681421592167bad3ffdcc2e9242f"
+  },
+  {
+   "bytes": 117,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/RUN_IDENTITY.json",
+   "sha256": "585c283d50acbbadf86473a8c66a63a12755d2d531d14ae0c18cef634b097f57"
+  },
+  {
+   "bytes": 3629393,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/best.pt",
+   "sha256": "7e6d36fb18bac71c0444fd1be1881beb3f38727041b553c3a9da9ee7ec5c9ea7"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/best.pt.sha256",
+   "sha256": "e0e4f82fe6ab0e82657740518642f9e0e2e77cb24f7674595343da17aade16e8"
+  },
+  {
+   "bytes": 3629393,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/rolling_000003600.pt",
+   "sha256": "0983ca7c1d945e71c40477b273805a7f23bda2f1925712e1f23da0ce21ddba7c"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/rolling_000003600.pt.sha256",
+   "sha256": "48bfa2769ba53a1c3057e0f69e67e0358ff009ba254dfa533dbdf3e5f1a9e7d2"
+  },
+  {
+   "bytes": 3629393,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/rolling_000003800.pt",
+   "sha256": "208bfc5d7e0d80d4ebe0feb74538744a8e5f73ca98dd18812d8ec24c3ebd8437"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/rolling_000003800.pt.sha256",
+   "sha256": "c1220c279fa56868f64a1456cd06e1f52293743af152437f665687e44e79be29"
+  },
+  {
+   "bytes": 3629393,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/rolling_000004000.pt",
+   "sha256": "6317c0020b75ab196a2fffab54b9537b9a7507b409ef313a3e72b432137b1b0c"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/ckpt/rolling_000004000.pt.sha256",
+   "sha256": "e889ca8c5a62a8c0b7b95af8e8a2f822252b5694f25560442b6cd697d86ac1db"
+  },
+  {
+   "bytes": 23721,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_action/train_log.jsonl",
+   "sha256": "3dd0a0f56bb742adb704bcaf26038050914f6e302e0e7fe051d1a72b9e99265b"
+  },
+  {
+   "bytes": 122,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/BEST.json",
+   "sha256": "d891a8c7115e8ad10e63bd42cff09d113183aac80a63ae953ae32495c3be5b79"
+  },
+  {
+   "bytes": 124,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/LATEST.json",
+   "sha256": "244a1d59ce1c4a90bd304c16b617b6b50cc0d74e293a250a9693279e7c6e3a44"
+  },
+  {
+   "bytes": 129,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/RUN_IDENTITY.json",
+   "sha256": "b953bb8bea9acd3c3fa4571af473160be69f2306371015ec386335f7a1ba226b"
+  },
+  {
+   "bytes": 3626193,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/best.pt",
+   "sha256": "4aa11ea6110d9def522346902dc600a701c6c549e82038a29de477d63c214876"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/best.pt.sha256",
+   "sha256": "ca9d481830643a60af66d9e37eba0d13081efedb22a9a2714771ec0a25ac59ac"
+  },
+  {
+   "bytes": 3626193,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/rolling_000003600.pt",
+   "sha256": "ac8f41d1b552757bed843d9aa71e34804fe563dd362045fea4a2e065e799855d"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/rolling_000003600.pt.sha256",
+   "sha256": "19475e8e233b4deba91feebba7ce3996038052b5721d82dbfaf64be1fb18257e"
+  },
+  {
+   "bytes": 3626193,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/rolling_000003800.pt",
+   "sha256": "9af9a6743121917c7b0b4e60d93449bf8ec74e53ee1e3323a50f6933f25560d9"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/rolling_000003800.pt.sha256",
+   "sha256": "fbeddfee19f0359f67cceb5d9a844627dc0cc3717384fba5bb031028bd7f13d7"
+  },
+  {
+   "bytes": 3626193,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/rolling_000004000.pt",
+   "sha256": "0c07bd9fe243b7f2478572f11888fee81679ede6bd2413f1602bf0a9507a6599"
+  },
+  {
+   "bytes": 64,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/ckpt/rolling_000004000.pt.sha256",
+   "sha256": "bfe2be9f8afccd49363ddc80da35a38a19bebceb3be99da46cac024eb3658465"
+  },
+  {
+   "bytes": 23763,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/ckpt_passive_pose/train_log.jsonl",
+   "sha256": "2bb94d435679fd00f49b5818b49956bbfb05c9310fc633212f9ea0fa28186a59"
+  },
+  {
+   "bytes": 282,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/log.jsonl",
+   "sha256": "fe1a9872c1736519b7228a987806e395ad19e12f51fea35abbc892067b27e51c"
+  },
+  {
+   "bytes": 4042,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/manifest.json",
+   "sha256": "fbba4da9fea8fc92b6cef1a65f5aef6b0395db9d06b80f15f4ceb24ace361178"
+  },
+  {
+   "bytes": 307,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/sim_dataset.json",
+   "sha256": "6180e679a433c88e8e721f42b218af615c1cbe6f200ebb9ac55d5e072ab044c2"
+  },
+  {
+   "bytes": 530,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/stage_config.json",
+   "sha256": "c9900f200cd8adae9275ccdb1695ccbf128ffcba92d34f0b9400935d5bd2677a"
+  },
+  {
+   "bytes": 1203097,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/world_action/member_0.pt",
+   "sha256": "a4c8c48732921e2ea991bbad1e245851d17b9b2d36dfae7eee47d24170289aaa"
+  },
+  {
+   "bytes": 484,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/world_action/world_set.json",
+   "sha256": "6a10f6c9a766cd9d33e3a2a2f0e0ba15721bccdc67574f50a2fe3b439ffdbb01"
+  },
+  {
+   "bytes": 8653,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/world_action_dev.json",
+   "sha256": "acf24613056c5fc43e0c0d0771ab49912d846528649c7ad5de4f348206854892"
+  },
+  {
+   "bytes": 1202073,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/world_passive_pose/member_0.pt",
+   "sha256": "fafdc274f3a3206ec3c7eebb45198705e57d71b267f59b55bfbd6971deed7487"
+  },
+  {
+   "bytes": 456,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S6_world_action/world_passive_pose/world_set.json",
+   "sha256": "a5a0cc3c18e675533ca6ce4333f13624f12da31ba072046e6c11decbec594696"
+  },
+  {
+   "bytes": 329,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S7_active_perception/acquisition.json",
+   "sha256": "456d83588da0898d256e1ac2a414b67935e88e239c09182f6edca0f1ce422700"
+  },
+  {
+   "bytes": 1009,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S7_active_perception/checks.json",
+   "sha256": "7e5b0f86f283a0f150bc3f878bd8052c0fdaa1103fd4e6a472f024b96f8fee6e"
+  },
+  {
+   "bytes": 9278,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S7_active_perception/comparison_controlled.json",
+   "sha256": "bedb5a408b021ac3a487a5ec41187b18973fc32cf29a931f1fd9a260e6161dd1"
+  },
+  {
+   "bytes": 19073,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S7_active_perception/comparison_replay.json",
+   "sha256": "1a0c103f3d79d1e0746a31ed3d2b6638921c6b7f76cf5639f56e2910a95b0b4c"
+  },
+  {
+   "bytes": 488,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S7_active_perception/log.jsonl",
+   "sha256": "16f6bba52c67fb94058a9ac7034aa724c00952c64e53681bb6e428f5df8f1a08"
+  },
+  {
+   "bytes": 11295,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S7_active_perception/manifest.json",
+   "sha256": "312379b9438ce315ffd0a71d4963cc128ce823648b9627e1981fcfce41c26e95"
+  },
+  {
+   "bytes": 4849043,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S7_active_perception/obs_model.npz",
+   "sha256": "4ec8bc56a4f772429bdd1f5158da32e45bc7579f2c041e05f8bc5e7e5fe535ed"
+  },
+  {
+   "bytes": 309,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S7_active_perception/stage_config.json",
+   "sha256": "fac2d51cbfaf82e10d4cddf4e8fca7fe2ec91de8d25d5ae1b66add6fab22c58d"
+  },
+  {
+   "bytes": 294336,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S8_controller/_work/controller_audit.jsonl",
+   "sha256": "fd8990af4e229e5005b1a4308c69dcf7f53db616a3db5d742f15edcf66f267be"
+  },
+  {
+   "bytes": 13193,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S8_controller/controller_comparison.json",
+   "sha256": "3144e5826dfbc2ac43f328cb2bba80b1c8035908106c2db2dacc88f1f0357211"
+  },
+  {
+   "bytes": 522,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S8_controller/log.jsonl",
+   "sha256": "96204a9af4a779f4fec7091c9faa9df674fdf2c897b9e2528e92a6a51f37cc8a"
+  },
+  {
+   "bytes": 7660,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S8_controller/manifest.json",
+   "sha256": "20bdc25daced62f0ffc199c59f7fc68c371f7c78ceba1c743cba477beefb1f58"
+  },
+  {
+   "bytes": 183,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S8_controller/stage_config.json",
+   "sha256": "afbfd929192b3cf5aed6e90fb3ddc23ea09e087a8475d0658a4cdfd22ec2c071"
+  },
+  {
+   "bytes": 6176,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/_work/cee/replay.jsonl",
+   "sha256": "8ec2731ac09cb023d1b995a851c94787e2e4b4b408a0765a53a5095b26fbcbbd"
+  },
+  {
+   "bytes": 17756,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/causal_study.json",
+   "sha256": "15e6af59f8702b5354f20dee61df8171345f785ce31cb6d5a8e3baae4f210699"
+  },
+  {
+   "bytes": 133413,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/checks.json",
+   "sha256": "d61229d3143d6fb4df68ce333d8944f8086acb29209d3b12f18e76d319e8afec"
+  },
+  {
+   "bytes": 1132,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/demo/cee_claim.json",
+   "sha256": "d108c33feece0915e949fb84239e89a88487c2bb8055df2c26927e5f8c6672da"
+  },
+  {
+   "bytes": 302,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/demo/cee_hypotheses.json",
+   "sha256": "65169259c643bf7f7a3a6ab5a053d19adcce0cc5fdf1dbb212e13b737132f35b"
+  },
+  {
+   "bytes": 5515,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/demo/cee_log.jsonl",
+   "sha256": "47c2d58a7e974464577ecee427d28772628d1b292226e73a37c99e9bfa310261"
+  },
+  {
+   "bytes": 623,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/log.jsonl",
+   "sha256": "e71f10c68e108a571ae428461ddad0a0c5772bc4366e19664ad609ceca7da248"
+  },
+  {
+   "bytes": 15784,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/manifest.json",
+   "sha256": "7c4a1fbdfc6a6ec7aaac2383b4aed7f6be1865c40af8b8428cc6eb43c18ad905"
+  },
+  {
+   "bytes": 156,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/stage_config.json",
+   "sha256": "4528b4b41a388efe5d44dc7c0447b60b2f6c1db970e83e2e69b7d9140a52e8a4"
+  },
+  {
+   "bytes": 252126,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/system_eval.json",
+   "sha256": "e30e0afcf11d372223316129aeb41f9b953a97ad073d57c8fc365c21809f92ea"
+  },
+  {
+   "bytes": 10783,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/traces/apple__43_2125_6381__planned.json",
+   "sha256": "26ff7ac65471b6ec0592282f82f9df77ae94a3e700b10751589bd559fab3064b"
+  },
+  {
+   "bytes": 8924,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/traces/car__194_20899_41094__planned.json",
+   "sha256": "e27dad33fbef9cb342bcc5205ddc11c9f3b7e2a87ac8a06e90a21d9d524bf5b6"
+  },
+  {
+   "bytes": 12497,
+   "path": "rhan_runs/rhan-kaggle-v2/stages/S9_integrated/traces/keyboard__76_7525_15861__planned.json",
+   "sha256": "7bdd5a98963a72e2869351fd4d093bd45152eee45c32ae8f60d31ae4731b5414"
+  }
+ ],
+ "format": "rhan-state/1",
+ "identity": {
+  "config_hash": "52363c3e533b9012",
+  "name": "rhan-kaggle-integrated",
+  "seed": 17
+ },
+ "n_files": 342,
+ "run_dir": "rhan_runs/rhan-kaggle-v2",
+ "run_name": "rhan-kaggle-integrated",
+ "session_index": null,
+ "stages": {
+  "S0": "DONE",
+  "S1": "DONE",
+  "S2": "DONE",
+  "S3": "DONE",
+  "S4": "DONE",
+  "S5": "DONE",
+  "S6": "DONE",
+  "S7": "DONE",
+  "S8": "DONE",
+  "S9": "DONE"
+ },
+ "state_digest": "46882961b5a50bc7ee419ada71bc7451",
+ "total_bytes": 1969332209
+}

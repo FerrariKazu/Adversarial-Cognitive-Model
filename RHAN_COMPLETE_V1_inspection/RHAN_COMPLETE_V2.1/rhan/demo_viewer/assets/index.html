@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RHAN demo session</title><link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"./three.module.js","three/webgpu":"./three.webgpu.js","three/tsl":"./three.tsl.js","three/addons/":"./addons/","gaussian-splat-lite":"./gaussian-splat-lite.module.min.js"}}
+</script>
+</head><body>
+<div id="stage"></div>
+<header><b>RHAN demo viewer</b><span id="sub">offline session</span></header>
+<aside id="left">
+  <h3>Observed geometry</h3><div id="observed"></div>
+  <h3>Hypotheses</h3><div id="hypotheses"></div>
+  <h3>Uncertainty</h3><div id="uncertainty"></div>
+</aside>
+<aside id="right">
+  <h3>Why (ledger citations)</h3><div id="why"></div>
+  <h3>Gate board</h3><div id="gates"></div>
+</aside>
+<script type="module" src="app.js"></script>
+</body></html>

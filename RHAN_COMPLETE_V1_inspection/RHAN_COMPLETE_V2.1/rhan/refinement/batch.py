@@ -10,6 +10,83 @@ from ..datasets.splits import stratified_partition, check_disjoint, partition_ha
 from .types import RefinementBatch, normalize_rights
 from .control import now_iso
 
+# Explicit batch identity schemes.  The scheme is stored in batch.json and is never inferred
+# silently for a batch that declares one.  Older artifacts (no field) are verified explicitly
+# against every known scheme, and their recorded batch_id is kept as-is.
+BATCH_IDENTITY_SCHEME = "batch-identity/2"            # 'created' excluded from identity and content hashes
+LEGACY_BATCH_IDENTITY_SCHEME = "batch-identity/1"    # 'created' included (artifacts written before 2026-12-23)
+BATCH_IDENTITY_SCHEMES = (LEGACY_BATCH_IDENTITY_SCHEME, BATCH_IDENTITY_SCHEME)
+
+
+def _identity_source(source: Dict[str, Any], scheme: str) -> Dict[str, Any]:
+    if scheme == LEGACY_BATCH_IDENTITY_SCHEME:
+        return source
+    if scheme == BATCH_IDENTITY_SCHEME:
+        return {k: v for k, v in source.items() if k != "created"}
+    raise ValueError(f"unknown batch identity scheme: {scheme!r}")
+
+
+def compute_batch_id(source: Dict[str, Any], rights_tag: str, rows: Sequence[Dict[str, Any]],
+                     *, scheme: str = BATCH_IDENTITY_SCHEME) -> str:
+    src = _identity_source(source, scheme)
+    seed = {"dataset": src, "provenance": src, "rights": rights_tag, "rows_hash": sha256_obj(list(rows))}
+    return sha256_obj(seed)[:16]
+
+
+def compute_content_hash(source: Dict[str, Any], rights_tag: str, rows: Sequence[Dict[str, Any]],
+                         splits: Mapping[str, Any], *, scheme: str = BATCH_IDENTITY_SCHEME) -> str:
+    src = _identity_source(source, scheme)
+    return sha256_obj({"provenance": src, "rights": rights_tag, "rows": list(rows), "splits": dict(splits)})
+
+
+def verify_batch(batch: RefinementBatch) -> Dict[str, Any]:
+    """Verify a stored batch without rewriting its identifiers.
+
+    A batch that names its scheme is checked only against that scheme.  A batch without a recorded
+    scheme (a legacy artifact) is checked against every known scheme; ``ok`` is True only when the
+    content hash and the partition hash both match.  The recorded ``batch_id`` is preserved even
+    when it differs from the id the current scheme would compute.
+    """
+    declared = batch.identity_scheme
+    candidates = [declared] if declared else list(BATCH_IDENTITY_SCHEMES)
+    unknown = declared is not None and declared not in BATCH_IDENTITY_SCHEMES
+    matched = []
+    if not unknown:
+        for scheme in candidates:
+            if compute_content_hash(batch.source, batch.rights_tag, batch.rows, batch.splits, scheme=scheme) == batch.content_hash:
+                matched.append(scheme)
+    content_ok = bool(matched)
+    try:
+        from ..core.provenance import SplitRole
+        from ..datasets.splits import partition_hash as _partition_hash
+        parts = {SplitRole(k): list(v) for k, v in batch.splits.items()}
+        partition_ok = _partition_hash(parts) == batch.partition_hash_value
+    except Exception:
+        partition_ok = False
+    detected = declared if (declared in matched) else (matched[0] if matched else None)
+    expected_id = compute_batch_id(batch.source, batch.rights_tag, batch.rows, scheme=detected) if detected else None
+    current_id = compute_batch_id(batch.source, batch.rights_tag, batch.rows, scheme=BATCH_IDENTITY_SCHEME)
+    ok = bool(content_ok and partition_ok and not unknown)
+    reason = ""
+    if unknown:
+        reason = f"unknown batch identity scheme: {declared!r}"
+    elif not content_ok:
+        reason = "content hash does not match the declared or known identity scheme"
+    elif not partition_ok:
+        reason = "partition hash does not match the stored splits"
+    return {
+        "ok": ok,
+        "identity_scheme": detected,
+        "declared_identity_scheme": declared,
+        "content_hash_ok": content_ok,
+        "partition_hash_ok": partition_ok,
+        "batch_id": batch.batch_id,
+        "expected_batch_id": expected_id,
+        "current_scheme_batch_id": current_id,
+        "batch_id_matches_computed": (expected_id == batch.batch_id) if expected_id is not None else None,
+        "reason": reason,
+    }
+
 
 def _rows_from_spec(spec: Any) -> List[Dict[str, Any]]:
     if isinstance(spec, (list, tuple)):
@@ -152,15 +229,14 @@ def make_batch(parent_dir: str | Path, batch_spec: Any, *, rights: Optional[str]
     ph = partition_hash(parts)
     splits_out = {r.value: list(v) for r, v in parts.items()}
 
-    # batch id
-    batch_id_seed = {"dataset": source, "provenance": source, "rights": rtag, "rows_hash": sha256_obj(rows)}
-    batch_id = sha256_obj(batch_id_seed)[:16]
+    # batch id (explicit identity scheme): wall-clock metadata ('created') is recorded in ``source``
+    # for audit but excluded from the scheme-2 identity and content hashes, so the same batch spec
+    # yields the same id regardless of when it was planned.
+    batch_id = compute_batch_id(source, rtag, rows, scheme=BATCH_IDENTITY_SCHEME)
     if isinstance(batch_spec, dict) and batch_spec.get("batch_id"):
         batch_id = str(batch_spec["batch_id"])
 
-    content_hash = sha256_obj({
-        "provenance": source, "rights": rtag, "rows": rows, "splits": splits_out,
-    })
+    content_hash = compute_content_hash(source, rtag, rows, splits_out, scheme=BATCH_IDENTITY_SCHEME)
 
     return RefinementBatch(
         batch_id=batch_id,
@@ -173,4 +249,5 @@ def make_batch(parent_dir: str | Path, batch_spec: Any, *, rights: Optional[str]
         fractions={k: float(v) for k, v in fobj.items()} if False else {"train": tr_f, "dev": dev_f, "calib": cal_f},
         partition_hash_value=ph,
         content_hash=content_hash,
+        identity_scheme=BATCH_IDENTITY_SCHEME,
     )

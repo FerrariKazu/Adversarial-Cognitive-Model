@@ -1,0 +1,3 @@
+# Demo viewer (step 9)
+
+Static offline page that loads one saved session (`session.json`). It renders; it does not reconstruct. Vendored: three.js 0.188 and gaussian-splat-lite 2.0.0 (Apache-2.0), plus OBJ/PLY/GLTF loaders. Views: observed geometry; hypotheses translucent, differently coloured and labelled, switchable per backend; uncertainty; "why" panel citing ledger entries; gate board read from gate JSON showing FAIL, INCONCLUSIVE and BLOCKED as they are.
