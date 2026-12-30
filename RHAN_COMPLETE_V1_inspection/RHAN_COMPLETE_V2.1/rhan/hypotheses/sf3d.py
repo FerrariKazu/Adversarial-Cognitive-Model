@@ -43,6 +43,23 @@ def to_rgba(image: Any, mask: Any) -> Any:
     return Image.fromarray(np.dstack([rgb, np.where(alpha == 255, 255, 0).astype(np.uint8)]), "RGBA")
 
 
+def read_safetensors_with_safetensors() -> None:
+    """The pinned open_clip passes .safetensors files to torch.load; read them properly instead."""
+    import open_clip.factory as factory
+    original = factory.load_state_dict
+    if getattr(original, "_rhan_safetensors", False):
+        return
+
+    def load(path: str, map_location: str = "cpu"):
+        if str(path).endswith(".safetensors"):
+            from safetensors.torch import load_file
+            return load_file(path, device=map_location)
+        return original(path, map_location)
+
+    load._rhan_safetensors = True
+    factory.load_state_dict = load
+
+
 class StableFast3DBackend(BaseBackend):
     backend = "stable_fast_3d"
     license = "Stability licence, gated (owner must accept terms)"
@@ -51,13 +68,15 @@ class StableFast3DBackend(BaseBackend):
     weights_revision = SF3D_WEIGHTS_REVISION
 
     def __init__(self, model_root: Optional[str | Path] = None, device: str = "cuda",
-                 runner: Optional[Any] = None, texture_resolution: int = 512, max_points: int = 20000):
+                 runner: Optional[Any] = None, texture_resolution: int = 512, max_points: int = 20000,
+                 low_vram: bool = False):
         root = Path(model_root) if model_root is not None else (MODEL_ROOT / self.backend)
         super().__init__(model_root=root, device=device, runner=runner)
         self.code_dir = root / "code"
         self.weights_dir = root / "weights"
         self.texture_resolution = int(texture_resolution)
         self.max_points = int(max_points)
+        self.low_vram = bool(low_vram)
         self._model = None
 
     def dependencies(self) -> tuple[Path, Path]:
@@ -98,8 +117,13 @@ class StableFast3DBackend(BaseBackend):
             if str(self.code_dir) not in sys.path:
                 sys.path.insert(0, str(self.code_dir))
             from sf3d.system import SF3D  # external checkout, never vendored
+            read_safetensors_with_safetensors()
             model = SF3D.from_pretrained(str(self.weights_dir), config_name=self.pinned_config(),
                                          weight_name="model.safetensors")
+            if self.low_vram:                    # halve the two largest parts before they reach the GPU
+                import torch
+                for part in ("image_tokenizer", "backbone"):
+                    getattr(model, part).to(torch.bfloat16)
             self._model = model.to(self.device).eval()
         return self._model
 
@@ -124,8 +148,12 @@ class StableFast3DBackend(BaseBackend):
         seconds = time.perf_counter() - t0
         peak = float(torch.cuda.max_memory_allocated() / (1024 * 1024)) if cuda else None
         verts, faces = np.asarray(mesh.vertices, dtype=float), np.asarray(mesh.faces, dtype=int)
+        try:                                      # the model bakes a texture; read it back per vertex
+            colors = np.asarray(mesh.visual.to_color().vertex_colors)[:, :3]
+        except Exception:
+            colors = None
         geometry = Geometry(format="mesh", points=sample_surface(verts, faces, self.max_points),
-                            vertices=verts, faces=faces,
+                            vertices=verts, faces=faces, colors=colors,
                             metadata={"backend": self.backend, "code_revision": self.code_revision,
                                       "weights_revision": self.weights_revision, "peak_vram_mb": peak})
         return Hypothesis(geometry=geometry, backend=self.backend, runtime_seconds=seconds,

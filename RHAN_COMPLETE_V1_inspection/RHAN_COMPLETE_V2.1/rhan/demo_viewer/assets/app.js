@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { WebGPURenderer } from 'three/webgpu';
 import { GaussianSplatRenderer, SplatMesh, ProceduralSplats } from 'gaussian-splat-lite';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
@@ -34,9 +33,10 @@ function splatObject(g) {
     centers[i * 3] = pts[i][0];
     centers[i * 3 + 1] = pts[i][1];
     centers[i * 3 + 2] = pts[i][2];
-    scales[i * 3] = 0.03;
-    scales[i * 3 + 1] = 0.03;
-    scales[i * 3 + 2] = 0.03;
+    const size = g.splat_scale || 0.03;
+    scales[i * 3] = size;
+    scales[i * 3 + 1] = size;
+    scales[i * 3 + 2] = size;
     opacities[i] = 1.0;
     const c = g.colors && g.colors[i];
     if (Array.isArray(c)) {
@@ -73,8 +73,8 @@ async function main() {
   const session = await res.json();
   const stage = document.getElementById('stage');
 
-  const renderer = new WebGPURenderer({ antialias: true });
-  await renderer.init();
+  // Splat rendering uses a custom shader, which only the classic WebGL renderer runs.
+  const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
   renderer.setSize(innerWidth, innerHeight);
   stage.appendChild(renderer.domElement);
 
@@ -93,6 +93,14 @@ async function main() {
   scene.add(splatRenderer);
 
   const observedDiv = document.getElementById('observed');
+  const shot = session.metadata && session.metadata.input_image;
+  if (shot && observedDiv) {
+    const img = document.createElement('img');
+    img.src = './' + shot;
+    img.alt = 'input photo';
+    img.style.maxWidth = '100%';
+    observedDiv.appendChild(img);
+  }
   for (const g of session.observed_geometry || []) {
     let obj = null;
     if (g.format === 'splat') {
@@ -147,7 +155,8 @@ async function main() {
   const whyDiv = document.getElementById('why');
   for (const w of session.why || []) {
     const d = document.createElement('div');
-    d.textContent = '#' + w.index + ' ' + w.kind + ' ' + String(w.hash || '').slice(0, 12);
+    d.textContent = '#' + w.index + ' ' + w.kind + ': ' + (w.summary || '') + ' [' + String(w.hash || '').slice(0, 8) + ']';
+    d.style.marginBottom = '6px';
     whyDiv.appendChild(d);
   }
   const gatesDiv = document.getElementById('gates');
@@ -155,6 +164,7 @@ async function main() {
     const d = document.createElement('div');
     d.className = 'gate ' + g.status;
     d.textContent = g.gate + ': ' + g.status;
+    d.title = g.note || '';
     gatesDiv.appendChild(d);
   }
   const uncDiv = document.getElementById('uncertainty');
@@ -162,7 +172,29 @@ async function main() {
     uncDiv.textContent = session.uncertainty.note || 'uncertainty';
   }
 
-  renderer.setAnimationLoop(() => renderer.render(scene, camera));
+  // Orbit around the origin: drag to turn, wheel to zoom, slow spin until first touch.
+  const q = new URLSearchParams(location.search);
+  let yaw = Number(q.get('yaw') ?? 0.6), pitch = 0.3, radius = 2.2, dragging = false;
+  let spin = !q.has('yaw');
+  const el = renderer.domElement;
+  el.addEventListener('pointerdown', e => { dragging = true; spin = false; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointerup', () => { dragging = false; });
+  el.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    yaw -= e.movementX * 0.008;
+    pitch = Math.max(-1.4, Math.min(1.4, pitch + e.movementY * 0.008));
+  });
+  el.addEventListener('wheel', e => {
+    e.preventDefault();
+    radius = Math.max(0.4, Math.min(8, radius * Math.exp(e.deltaY * 0.001)));
+  }, { passive: false });
+  renderer.setAnimationLoop(() => {
+    if (spin) yaw += 0.004;
+    camera.position.set(radius * Math.cos(pitch) * Math.sin(yaw), radius * Math.sin(pitch),
+                        radius * Math.cos(pitch) * Math.cos(yaw));
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  });
   addEventListener('resize', () => {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();

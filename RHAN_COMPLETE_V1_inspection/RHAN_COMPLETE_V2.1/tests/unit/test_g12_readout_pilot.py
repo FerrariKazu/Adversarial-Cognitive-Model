@@ -39,7 +39,7 @@ def test_tiny_run_covers_every_arm_and_reports_blocked(tmp_path):
     assert [r["name"] for r in payload["rungs"]] == ["rung-80", "rung-40", "rung-20"]
     for rung in payload["rungs"]:
         assert set(rung["arms"]) == set(rp.ARMS)
-        assert set(rung["arms"]["dense_xattn"]["metrics"]) == set(rp.DEV_SPLITS)
+        assert set(rung["arms"]["dense_xattn"]["metrics"]) == {*rp.DEV_SPLITS, "dev-seen"}
     assert not list(tmp_path.glob("g12v3-*"))          # feature files are removed
 
 
@@ -105,3 +105,17 @@ def test_position_questions_are_off_unless_asked_and_match_the_scene():
         (o,) = [o for o in scene.objects if (o.color, o.shape) == (color, shape)]
         assert label == int({"left_of": o.x < 0, "right_of": o.x > 0, "above": o.y > 0, "below": o.y < 0}[side])
         rp.encode_ordered(text)
+
+
+def test_dev_seen_keeps_only_scenes_the_rung_trained_on():
+    scenes = generate_toy_scenes(20, seed=5, image_size=56, views_per_scene=1, n_objects_range=(2, 2))
+    allowed = {o.attribute_triple() for s in scenes[:3] for o in s.objects}
+    kept = rp.seen_scenes(scenes, allowed)
+    assert kept and all(o.attribute_triple() in allowed for s in kept for o in s.objects)
+    assert len(kept) < len(scenes)
+
+
+def test_health_reads_dev_seen_when_it_is_there():
+    arm = _arm(0.9, 0.49)
+    arm["metrics"]["dev-seen"] = _arm(0.9, 0.9)["metrics"]["dev-in"]
+    assert rp.health([{"arms": {"maskpool_gt": arm}}])["maskpool_gt_learns"] is True

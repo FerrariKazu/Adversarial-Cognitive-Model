@@ -25,7 +25,7 @@ def test_config_points_at_local_pinned_files(tmp_path):
     backend = StableFast3DBackend(model_root=tmp_path)
     (tmp_path / "weights").mkdir()
     (tmp_path / "weights/config.yaml").write_text(
-        'image_tokenizer:\\n  pretrained_model_name_or_path: "facebook/dinov2-large"\\nimage_estimator:\\n  distribution: beta\\n')
+        'image_tokenizer:\n  pretrained_model_name_or_path: "facebook/dinov2-large"\nimage_estimator:\n  distribution: beta\n')
     text = (tmp_path / "weights" / backend.pinned_config()).read_text()
     dino, clip = backend.dependencies()
     assert str(dino) in text and f'pretrain: "{clip}"' in text and '"facebook/dinov2-large"' not in text

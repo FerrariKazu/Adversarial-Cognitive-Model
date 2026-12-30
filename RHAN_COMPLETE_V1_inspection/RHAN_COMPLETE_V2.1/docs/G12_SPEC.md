@@ -163,3 +163,10 @@ The pilot establishes that the task is learnable, labels are correct, splits are
 | 8 | industrial track: ingest Real-IAD, run the pipeline, report | gate report on industrial data (parallel, does not block G12) |
 
 Decisions still needed from the owner: approval of the G1 threshold proposal (`docs/G1_THRESHOLD_SPEC.md`), approval of the stage plan A1–A3, and dataset terms reviews before any real G12 data run.
+
+## Pilot changes to record before the freeze (2026-12-30, harness g12-toy-readout/7)
+- Whole colour-shape pairs are held out or trained (`pair_materials`); rungs have 30, 16 and 12 combinations.
+- Training adds single-object position questions; they are never scored.
+- `dev-seen` is the part of `dev-in` whose combinations the rung trained on; the health check reads it.
+- Health requires attribute and relation questions to beat the majority answer for both controls and every image arm run.
+- Recipe sweep (control arm, rung-80, seeds 7-10, dev only): `baseline` relation accuracy 0.972-0.988; kept.

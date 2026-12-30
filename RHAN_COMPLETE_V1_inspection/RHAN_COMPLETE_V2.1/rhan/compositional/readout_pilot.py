@@ -33,7 +33,7 @@ from .mask_decoder import (ObjectMaskDecoder, decode_predicted_masks, pool_predi
                            segmentation_quality_from_predictions, train_mask_decoder)
 from .splits import scene_relation_combos
 
-HARNESS = "g12-toy-readout/6"
+HARNESS = "g12-toy-readout/7"
 DEV_SPLITS = ("dev-in", "dev-comp-easy", "dev-comp-hard", "dev-comp-rel", "dev-instance")
 ARMS = ("prior_only", "oracle_tokens", "dense_xattn", "dense_reduced", "kmeans_128", "maskpool_gt",
         "maskpool_pred")
@@ -156,6 +156,12 @@ def train_scene_stream(cfg: ReadoutPilotConfig, allowed: Sequence[Any], held_rel
         if part > 4 * (n // cfg.chunk_scenes + 2):
             raise RuntimeError("could not generate enough training scenes without held relations")
         yield keep
+
+
+def seen_scenes(scenes: Sequence[Any], allowed: Any) -> List[Any]:
+    """Scenes whose objects are all combinations this rung trained on."""
+    allowed = set(allowed)
+    return [s for s in scenes if all(o.attribute_triple() in allowed for o in s.objects)]
 
 
 class SceneSet:
@@ -442,8 +448,8 @@ def health(rungs: Sequence[Dict[str, Any]]) -> Dict[str, Optional[bool]]:
     arms cannot be read, so that is flagged too. ``None`` means the arm was not run.
     """
     def beats(arm: Dict[str, Any]) -> bool:
-        return all(arm["metrics"]["dev-in"][kind]["ci_low"] > arm["metrics"]["dev-in"][kind]["majority"]
-                   for kind in ("attribute", "relation"))
+        split = arm["metrics"].get("dev-seen", arm["metrics"].get("dev-in"))
+        return all(split[kind]["ci_low"] > split[kind]["majority"] for kind in ("attribute", "relation"))
 
     def check(names: Sequence[str]) -> Optional[bool]:
         ran = [r["arms"][a] for r in rungs for a in names if a in r["arms"]]
@@ -522,7 +528,15 @@ def run_readout_pilot(cfg: ReadoutPilotConfig, arms: Sequence[str] = ARMS,
                 sets[part] = ds
                 log(f"{tag} {part}: {ds.size} scenes, {len(ds.y)} questions ({time.time() - started:.0f}s)")
             train, val = sets["train"], sets["val"]
-            everything = {"train": train, "val": val, **dev_sets}
+            # "dev-in" mixes in combinations a small rung never saw; "dev-seen" is the part it did see.
+            seen = seen_scenes(dev["dev-in"], rung["train_allowed"])
+            if not seen:
+                raise RuntimeError(f"{tag}: no dev-in scene uses only this rung's combinations")
+            rung_dev = dict(dev_sets)
+            rung_dev["dev-seen"] = new_set(f"{tag}-dev-seen", len(seen))
+            rung_dev["dev-seen"].add(seen, backbone, generate_questions)
+            rung_dev["dev-seen"].freeze()
+            everything = {"train": train, "val": val, **rung_dev}
             result: Dict[str, Any] = {"name": tag, "n_train_scenes": train.size, "n_train_questions": len(train.y),
                                       "arms": {}}
             for arm in arms:
@@ -552,7 +566,7 @@ def run_readout_pilot(cfg: ReadoutPilotConfig, arms: Sequence[str] = ARMS,
                     info = train_mask_decoder(decoder, patches, masks, steps=cfg.decoder_steps, seed=seed)
                     del patches, masks
                     quality = {}
-                    for name, ds in dev_sets.items():
+                    for name, ds in rung_dev.items():
                         take = min(200, ds.size)
                         with torch.no_grad():
                             pr = torch.sigmoid(decoder(torch.from_numpy(np.asarray(ds.patch[:take]))
@@ -568,7 +582,7 @@ def run_readout_pilot(cfg: ReadoutPilotConfig, arms: Sequence[str] = ARMS,
                 model = Readout(feature_dim, cfg, compress=compress, normalise=arm != "oracle_tokens")
                 training = train_readout(model, train, val, tokens["train"], tokens["val"], cfg, seed)
                 metrics = {name: accuracy_report(predict(model, ds, tokens[name], cfg), ds, cfg.bootstrap, seed)
-                           for name, ds in dev_sets.items()}
+                           for name, ds in rung_dev.items()}
                 result["arms"][arm] = {"metrics": metrics, "training": training,
                                        "trainable_params": sum(p.numel() for p in model.parameters()), **extra}
                 log(f"{tag} {arm}: " + " ".join(
@@ -580,7 +594,7 @@ def run_readout_pilot(cfg: ReadoutPilotConfig, arms: Sequence[str] = ARMS,
                 if out:
                     _write(Path(out), _payload(cfg, corpus, rungs + [result]))
             rungs.append(result)
-            for ds in (train, val):
+            for ds in (train, val, rung_dev["dev-seen"]):
                 ds.path.unlink()
         payload = _payload(cfg, corpus, rungs)
         payload["complete"] = True
