@@ -79,105 +79,153 @@ async function main() {
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x111111);
-  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.01, 1000);
-  camera.position.set(2, 2, 3);
-  camera.lookAt(0, 0, 0);
-
-  scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+  scene.background = new THREE.Color(0xdde1e2);
+  const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, 0.01, 100);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.6));
   const light = new THREE.DirectionalLight(0xffffff, 1.0);
-  light.position.set(5, 5, 5);
+  light.position.set(3, 5, 4);
   scene.add(light);
+  scene.add(new GaussianSplatRenderer({ renderer }));
 
-  const splatRenderer = new GaussianSplatRenderer({ renderer });
-  scene.add(splatRenderer);
-
-  const observedDiv = document.getElementById('observed');
-  const shot = session.metadata && session.metadata.input_image;
-  if (shot && observedDiv) {
+  const meta = session.metadata || {};
+  const support = meta.support;
+  if (meta.input_image) {
     const img = document.createElement('img');
-    img.src = './' + shot;
-    img.alt = 'input photo';
-    img.style.maxWidth = '100%';
-    observedDiv.appendChild(img);
+    img.src = './' + meta.input_image;
+    img.alt = 'the input photo';
+    document.getElementById('observed').appendChild(img);
+  } else {
+    document.getElementById('photo').hidden = true;
+  }
+
+  async function objectFor(g, color, opacity) {
+    if (g.format === 'splat') return splatObject(g);
+    if (g.url) return loadByUrl(g.url);
+    if (g.points && g.points.length) return pointsObject(g.points, color, 0.02);
+    if (g.vertices && g.faces) return meshObject(g, color, opacity);
+    return null;
   }
   for (const g of session.observed_geometry || []) {
-    let obj = null;
-    if (g.format === 'splat') {
-      obj = splatObject(g);
-    } else if (g.url) {
-      obj = await loadByUrl(g.url);
-    } else if (g.points && g.points.length) {
-      obj = pointsObject(g.points, 0x88ccff, 0.02);
-    } else if (g.vertices && g.faces) {
-      obj = meshObject(g, 0x88ccff, 0.6);
-    }
+    const obj = await objectFor(g, 0x17242b, 0.8);
     if (obj) scene.add(obj);
-    if (observedDiv) {
-      const d = document.createElement('div');
-      d.textContent = (g.id || 'observed') + ' (' + (g.format || 'points') + ')';
-      observedDiv.appendChild(d);
-    }
   }
 
-  const hypDiv = document.getElementById('hypotheses');
+  // One view at a time, so that two guesses never blend into something neither model said.
+  const names = { 'triposr-splats': 'Guess 1: TripoSR', 'stable_fast_3d': 'Guess 2: Stable Fast 3D',
+                  'rhan-support-map': 'What is supported', 'triposr-mesh': 'Guess 1 as mesh' };
+  const nav = document.getElementById('hypotheses');
+  const layers = [];
+  const box = new THREE.Box3();
   for (const h of session.hypotheses || []) {
     const g = h.geometry || {};
-    let obj = null;
-    if (g.format === 'splat') {
-      obj = splatObject(g);
-    } else if (g.url) {
-      obj = await loadByUrl(g.url);
-    } else if (g.points && g.points.length) {
-      obj = pointsObject(g.points, 0xff8844, 0.025);
-    } else if (g.vertices && g.faces) {
-      obj = meshObject(g, 0xff8844, 0.5);
+    if (!(g.url || (g.points && g.points.length) || (g.vertices && g.faces))) continue;
+    for (const p of g.points || g.vertices || []) box.expandByPoint(new THREE.Vector3(...p));
+    const button = document.createElement('button');
+    button.textContent = names[h.backend] || h.backend;
+    button.title = h.provenance;
+    button.onclick = () => show(h.backend);
+    nav.appendChild(button);
+    layers.push({ id: h.backend, g, obj: null, button, visible: h.visible !== false });
+  }
+  let chosen = null;
+  async function show(id) {
+    chosen = id;
+    for (const l of layers) {
+      // Built on first use and only the chosen one stays in the scene: splat layers created together
+      // did not all finish loading.
+      if (l.obj && l.id !== id) scene.remove(l.obj);
+      l.button.setAttribute('aria-pressed', String(l.id === id));
     }
-    if (obj) {
-      obj.visible = h.visible !== false;
-      scene.add(obj);
+    const layer = layers.find(l => l.id === id);
+    if (!layer) return;
+    layer.obj = layer.obj || await objectFor(layer.g, 0x7b8a92, 1);
+    if (layer.obj && chosen === id) scene.add(layer.obj);
+  }
+  if (box.isEmpty()) box.set(new THREE.Vector3(-0.5, -0.5, -0.5), new THREE.Vector3(0.5, 0.5, 0.5));
+  const centre = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3()).length() || 1;
+
+  // Turntable ring: where the photo was taken from, and where to take the next one.
+  const ringRadius = size * 0.55, floor = box.min.y - 0.01;
+  const around = deg => new THREE.Vector3(centre.x + ringRadius * Math.sin(deg * Math.PI / 180), floor,
+                                          centre.z + ringRadius * Math.cos(deg * Math.PI / 180));
+  const ring = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 145 }, (_, i) => around(i * 2.5)));
+  scene.add(new THREE.Line(ring, new THREE.LineBasicMaterial({ color: 0x8a9499 })));
+  const tags = [];
+  function mark(deg, color, text) {
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(size * 0.014, 20, 12), new THREE.MeshBasicMaterial({ color }));
+    dot.position.copy(around(deg));
+    scene.add(dot);
+    const el = document.createElement('div');
+    el.className = 'tag';
+    el.textContent = text;
+    document.getElementById('tags').appendChild(el);
+    tags.push({ el, at: dot.position });
+  }
+  if (meta.input_image) mark(0, 0x17242b, 'photo taken here');
+  if (support) mark(support.next_view_azimuth_deg, 0xde5225, 'take the next photo here');
+
+  if (support) {
+    const parts = [['seen', 'visible in the photo', 'var(--seen)'],
+                   ['agreed', 'hidden, models agree', 'var(--agreed)'],
+                   ['disputed', 'hidden, models disagree', 'var(--disputed)']];
+    for (const [key, label, color] of parts) {
+      const share = Math.round(support.fractions[key] * 100);
+      const shown = share === 0 && support.fractions[key] > 0 ? '<1' : share;
+      const piece = document.createElement('div');
+      piece.style.cssText = 'width:' + support.fractions[key] * 100 + '%;background:' + color;
+      document.getElementById('bar').appendChild(piece);
+      const item = document.createElement('span');
+      const big = document.createElement('b');
+      big.textContent = shown + '%';
+      const dot = document.createElement('i');
+      dot.style.background = color;
+      item.append(big, dot, label);
+      document.getElementById('legend').appendChild(item);
     }
-    const btn = document.createElement('button');
-    btn.textContent = h.backend + ' ' + (obj && obj.visible ? 'on' : 'off');
-    btn.onclick = () => {
-      if (obj) obj.visible = !obj.visible;
-      btn.textContent = h.backend + ' ' + (obj && obj.visible ? 'on' : 'off');
-    };
-    if (hypDiv) {
-      hypDiv.appendChild(btn);
-      const d = document.createElement('div');
-      d.className = 'hypothesis';
-      d.textContent = h.backend + ' (' + h.provenance + ')';
-      hypDiv.appendChild(d);
-    }
+    document.getElementById('support').hidden = false;
   }
 
-  const whyDiv = document.getElementById('why');
+  const why = document.getElementById('why');
   for (const w of session.why || []) {
-    const d = document.createElement('div');
-    d.textContent = '#' + w.index + ' ' + w.kind + ': ' + (w.summary || '') + ' [' + String(w.hash || '').slice(0, 8) + ']';
-    d.style.marginBottom = '6px';
-    whyDiv.appendChild(d);
+    const item = document.createElement('li');
+    const kind = document.createElement('b');
+    kind.textContent = w.kind;
+    const code = document.createElement('code');
+    code.textContent = 'entry ' + w.index + ', hash ' + String(w.hash || '').slice(0, 10);
+    item.append(kind, ': ' + (w.summary || ''), code);
+    why.appendChild(item);
   }
-  const gatesDiv = document.getElementById('gates');
-  for (const g of session.gate_board || []) {
-    const d = document.createElement('div');
-    d.className = 'gate ' + g.status;
-    d.textContent = g.gate + ': ' + g.status;
-    d.title = g.note || '';
-    gatesDiv.appendChild(d);
+  const board = session.gate_board || [];
+  for (const g of board) {
+    const cell = document.createElement('div');
+    cell.className = 'gate ' + g.status;
+    cell.textContent = g.gate;
+    cell.title = g.status + (g.note ? ': ' + g.note : '');
+    document.getElementById('gates').appendChild(cell);
   }
-  const uncDiv = document.getElementById('uncertainty');
-  if (session.uncertainty && uncDiv) {
-    uncDiv.textContent = session.uncertainty.note || 'uncertainty';
-  }
+  document.getElementById('gatesum').textContent =
+    'Gate board: ' + board.filter(g => g.status === 'PASS').length + ' of ' + board.length + ' passed';
+  document.getElementById('uncertainty').textContent = (session.uncertainty && session.uncertainty.note) || '';
 
-  // Orbit around the origin: drag to turn, wheel to zoom, slow spin until first touch.
+  // Orbit: drag to turn, wheel to zoom, slow spin until first touch.
   const q = new URLSearchParams(location.search);
-  let yaw = Number(q.get('yaw') ?? 0.6), pitch = 0.3, radius = 2.2, dragging = false;
-  let spin = !q.has('yaw');
+  let yaw = Number(q.get('yaw') ?? 0.5), pitch = 0.28, radius = size * 3.1, dragging = false, goal = null;
+  let spin = !q.has('yaw') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const first = layers.find(l => l.id === q.get('view')) || layers.find(l => l.visible) || layers[0];
+  if (first) show(first.id);
+  if (support) {
+    const next = document.getElementById('next');
+    next.hidden = false;
+    next.onclick = () => {
+      const target = support.next_view_azimuth_deg * Math.PI / 180;
+      goal = yaw + Math.atan2(Math.sin(target - yaw), Math.cos(target - yaw));
+      spin = false;
+      show('rhan-support-map');
+    };
+  }
   const el = renderer.domElement;
-  el.addEventListener('pointerdown', e => { dragging = true; spin = false; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointerdown', e => { dragging = true; spin = false; goal = null; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointerup', () => { dragging = false; });
   el.addEventListener('pointermove', e => {
     if (!dragging) return;
@@ -186,14 +234,26 @@ async function main() {
   });
   el.addEventListener('wheel', e => {
     e.preventDefault();
-    radius = Math.max(0.4, Math.min(8, radius * Math.exp(e.deltaY * 0.001)));
+    radius = Math.max(size * 0.8, Math.min(size * 8, radius * Math.exp(e.deltaY * 0.001)));
   }, { passive: false });
+  const at = new THREE.Vector3();
   renderer.setAnimationLoop(() => {
-    if (spin) yaw += 0.004;
-    camera.position.set(radius * Math.cos(pitch) * Math.sin(yaw), radius * Math.sin(pitch),
-                        radius * Math.cos(pitch) * Math.cos(yaw));
-    camera.lookAt(0, 0, 0);
+    if (spin) yaw += 0.003;
+    if (goal !== null) {
+      yaw += (goal - yaw) * 0.07;
+      if (Math.abs(goal - yaw) < 0.002) goal = null;
+    }
+    const target = centre.clone();
+    target.y -= size * 0.26;                        // leave room for the controls underneath
+    camera.position.set(target.x + radius * Math.cos(pitch) * Math.sin(yaw), target.y + radius * Math.sin(pitch),
+                        target.z + radius * Math.cos(pitch) * Math.cos(yaw));
+    camera.lookAt(target);
     renderer.render(scene, camera);
+    for (const tag of tags) {
+      at.copy(tag.at).project(camera);
+      tag.el.style.left = (at.x + 1) / 2 * innerWidth + 'px';
+      tag.el.style.top = (1 - at.y) / 2 * innerHeight + 'px';
+    }
   });
   addEventListener('resize', () => {
     camera.aspect = innerWidth / innerHeight;

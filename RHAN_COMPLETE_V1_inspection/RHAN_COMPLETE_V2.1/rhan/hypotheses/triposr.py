@@ -21,6 +21,19 @@ TRIPOSR_REVISION = "107cefdc244c39106fa830359024f6a2f1c78871"
 TRIPOSR_WEIGHTS_REVISION = "5b521936b01fbe1890f6f9baed0254ab6351c04a"
 
 
+def marching_cubes_for_triposr(volume: Any, level: float) -> Any:
+    """Marching cubes with the axis order TripoSR expects (it reverses the vertices itself).
+
+    Used instead of whatever ``torchmcubes`` is installed: a CPU stand-in that returned plain index
+    order silently mirrored every mesh.
+    """
+    import torch
+    from skimage.measure import marching_cubes
+    verts, faces, _, _ = marching_cubes(volume.detach().cpu().numpy().astype(np.float32), level=float(level))
+    return (torch.from_numpy(np.ascontiguousarray(verts[:, ::-1])),
+            torch.from_numpy(np.ascontiguousarray(faces[:, ::-1]).astype(np.int64)))
+
+
 class TripoSRBackend(BaseBackend):
     backend = "triposr"
     license = "MIT"
@@ -72,6 +85,8 @@ class TripoSRBackend(BaseBackend):
         model.renderer.set_chunk_size(self.chunk_size)
         model.to(self.device)
         model.eval()
+        model.set_marching_cubes_resolution(self.mc_resolution)
+        model.isosurface_helper.mc_func = marching_cubes_for_triposr
         self._model = model
         return model
 

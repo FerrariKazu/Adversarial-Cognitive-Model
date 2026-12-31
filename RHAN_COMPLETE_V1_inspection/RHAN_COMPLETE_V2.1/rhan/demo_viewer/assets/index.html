@@ -1,20 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RHAN demo session</title><link rel="stylesheet" href="style.css">
+<title>RHAN: what one photo can tell you</title><link rel="stylesheet" href="style.css">
 <script type="importmap">
 {"imports":{"three":"./three.module.js","three/webgpu":"./three.webgpu.js","three/tsl":"./three.tsl.js","three/addons/":"./addons/","gaussian-splat-lite":"./gaussian-splat-lite.module.min.js"}}
 </script>
 </head><body>
 <div id="stage"></div>
-<header><b>RHAN demo viewer</b><span id="sub">offline session</span></header>
-<aside id="left">
-  <h3>Observed geometry</h3><div id="observed"></div>
-  <h3>Hypotheses</h3><div id="hypotheses"></div>
-  <h3>Uncertainty</h3><div id="uncertainty"></div>
+<div id="tags"></div>
+<header>
+  <h1>RHAN</h1><p>What one photo can tell you about an object, and what it cannot.</p>
+</header>
+<figure id="photo"><div id="observed"></div><figcaption>The only thing observed. Every 3D shape here is a model's prediction.</figcaption></figure>
+<aside id="panel">
+  <details><summary>Why: the session log</summary><ol id="why"></ol></details>
+  <details><summary id="gatesum">Gate board</summary><div id="gates"></div><p class="fine">A gate is a test RHAN must pass before a claim counts. Blocked means no confirmatory evidence yet.</p></details>
 </aside>
-<aside id="right">
-  <h3>Why (session log, hash-chained)</h3><div id="why"></div>
-  <h3>Gate board</h3><div id="gates"></div>
-</aside>
+<footer>
+  <div id="support" hidden>
+    <div id="bar"></div><div id="legend"></div>
+  </div>
+  <nav id="hypotheses"></nav>
+  <button id="next" hidden>Turn to where the next photo should be taken</button>
+  <p id="uncertainty" class="fine"></p>
+</footer>
 <script type="module" src="app.js"></script>
 </body></html>
