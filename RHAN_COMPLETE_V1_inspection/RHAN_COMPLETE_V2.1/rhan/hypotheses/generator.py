@@ -158,12 +158,6 @@ class BaseBackend:
         return self.generate(image, mask)
 
 
-class Hunyuan3D2MiniBackend(BaseBackend):
-    backend = "hunyuan3d_2mini"
-    license = "Tencent community licence; does not apply in the EU, UK or South Korea"
-    notes = "Regional licence restriction: not applicable in the EU, UK or South Korea."
-
-
 class WorldTracingBackend(BaseBackend):
     backend = "world_tracing_r107"
     license = "CC BY-NC-ND 4.0 (non-commercial research only)"
@@ -173,3 +167,5 @@ class WorldTracingBackend(BaseBackend):
 
 from .triposr import TripoSRBackend  # noqa: E402,F401  (real runner, external code/weights)
 from .sf3d import StableFast3DBackend  # noqa: E402,F401  (real runner, external code/weights)
+from .hunyuan import Hunyuan3D2MiniBackend  # noqa: E402,F401  (real runner, external code/weights)
+from .shap_e import ShapEBackend  # noqa: E402,F401  (real runner, external weights)

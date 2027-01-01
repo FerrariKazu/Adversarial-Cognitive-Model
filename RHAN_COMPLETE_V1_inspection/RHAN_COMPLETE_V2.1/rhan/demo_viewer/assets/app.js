@@ -114,7 +114,8 @@ async function main() {
   }
 
   // One view at a time, so that two guesses never blend into something neither model said.
-  const names = { 'triposr-splats': 'Guess 1: TripoSR', 'stable_fast_3d': 'Guess 2: Stable Fast 3D',
+  const names = { 'triposr-splats': 'Guess 1: TripoSR', 'stable_fast_3d': 'Guess 2: Stable Fast 3D', 'shap_e': 'Guess 3: Shap-E',
+                  'hunyuan3d_2mini': 'Guess 4: Hunyuan 2mini',
                   'rhan-support-map': 'What is supported', 'triposr-mesh': 'Guess 1 as mesh' };
   const nav = document.getElementById('hypotheses');
   const layers = [];
@@ -170,9 +171,10 @@ async function main() {
   if (support) mark(support.next_view_azimuth_deg, 0xde5225, 'take the next photo here');
 
   if (support) {
+    const n = support.other_guesses || 1, k = support.min_agree || 1;
     const parts = [['seen', 'visible in the photo', 'var(--seen)'],
-                   ['agreed', 'hidden, models agree', 'var(--agreed)'],
-                   ['disputed', 'hidden, models disagree', 'var(--disputed)']];
+                   ['agreed', n > 1 ? 'hidden, ' + k + '+ of ' + n + ' others agree' : 'hidden, models agree', 'var(--agreed)'],
+                   ['disputed', n > 1 ? 'hidden, fewer agree' : 'hidden, models disagree', 'var(--disputed)']];
     for (const [key, label, color] of parts) {
       const share = Math.round(support.fractions[key] * 100);
       const shown = share === 0 && support.fractions[key] > 0 ? '<1' : share;
@@ -285,7 +287,7 @@ async function main() {
       if (Math.abs(goal - yaw) < 0.002) goal = null;
     }
     const target = centre.clone();
-    target.y -= view.drop ?? size * 0.26;                        // leave room for the controls underneath
+    target.y -= view.drop ?? size * (layers.length > 4 ? 0.36 : 0.26);                        // leave room for the controls underneath
     camera.position.set(target.x + radius * Math.cos(pitch) * Math.sin(yaw), target.y + radius * Math.sin(pitch),
                         target.z + radius * Math.cos(pitch) * Math.cos(yaw));
     camera.lookAt(target);

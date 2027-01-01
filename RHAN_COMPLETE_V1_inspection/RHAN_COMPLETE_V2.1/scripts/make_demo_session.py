@@ -78,10 +78,12 @@ def session_log(out: Path, image_sha: str, hypothesis, seconds: float, support=N
              ("unknown", "real size: one photo without a reference object gives no scale")]
     if support:
         f = support["fractions"]
-        notes += [("guessed", f"second 3D shape by {support['second_backend']}; PREDICTED, not evidence"),
-                  ("compared", f"{f['seen']:.0%} visible in the photo, {f['agreed']:.0%} hidden but both "
-                               f"models agree, {f['disputed']:.1%} hidden and disputed; "
-                               f"{support['second_only']:.1%} of the second shape is missing from the first; "
+        names = ", ".join(o["backend"] for o in support["others"])
+        notes += [("guessed", f"{support['other_guesses']} other 3D shapes by {names}; PREDICTED, not evidence"),
+                  ("compared", f"{f['seen']:.0%} visible in the photo, {f['agreed']:.0%} hidden with surface "
+                               f"in at least {support['min_agree']} of {support['other_guesses']} other shapes, "
+                               f"{f['disputed']:.1%} hidden and disputed; on average "
+                               f"{support['second_only']:.1%} of another shape is missing from the first; "
                                f"agreement is not proof"),
                   ("next", f"photograph from {support['next_view_azimuth_deg']:.0f} degrees, where most "
                            f"{'disputed' if f['disputed'] >= 0.02 else 'unphotographed'} surface comes into view")]
@@ -138,12 +140,12 @@ def align_second(primary: np.ndarray, second: np.ndarray, normals: np.ndarray):
     return tries[0][2], info
 
 
-def support_layer(primary: np.ndarray, colours, second: np.ndarray, normals: np.ndarray):
+def support_layer(primary: np.ndarray, colours, others: list, normals: np.ndarray):
     """RHAN's own output: each point of the first guess labelled by how much supports it."""
     from scipy.spatial import cKDTree
 
     from rhan.hypotheses.agreement import next_best_view, support_map
-    result = support_map(primary, second, normals=normals)
+    result = support_map(primary, others, normals=normals)
     labels = result["labels"]
     paint = np.full((len(primary), 3), 150.0) if colours is None else np.asarray(colours, float).copy()
     paint[labels == "agreed"] = (20, 128, 122)
@@ -152,8 +154,13 @@ def support_layer(primary: np.ndarray, colours, second: np.ndarray, normals: np.
     if weights.mean() < 0.02:          # too little dispute to steer by: aim at what the photo missed
         weights = np.ones(len(primary))
     azimuth, share = next_best_view(primary, result["seen"], weights, normals=normals)
-    second_only = float((cKDTree(primary).query(second)[0] > result["tolerance"]).mean())
+    tree = cKDTree(primary)
+    second_only = float(np.mean([(tree.query(o)[0] > result["tolerance"]).mean() for o in others]))
+    hidden = result["supporters"][~result["seen"]]
     summary = {"fractions": result["fractions"], "tolerance": result["tolerance"],
+               "other_guesses": len(others), "min_agree": result["min_agree"],
+               "hidden_by_supporters": [float((hidden == k).mean()) if hidden.size else 0.0
+                                        for k in range(len(others) + 1)],
                "second_only": second_only,
                "next_view_azimuth_deg": azimuth, "next_view_share": share}
     codes = np.where(labels == "seen", 0, np.where(labels == "agreed", 1, 2))
@@ -169,18 +176,24 @@ def build_session(hypothesis, image_name: str, image_sha: str, splats: int, seco
     splat = {"format": "splat", "points": np.round(points, 4).tolist(), "splat_scale": 0.006,
              "colors": None if colours is None else colours.astype(int).tolist()}
     layers, support = [], None
-    if second is not None:
-        other, other_colours, _ = coloured_samples(second["vertices"], second["faces"], second["colors"],
-                                                splats, seed=1)
-        aligned, fit = align_second(points, other, normals)
-        paint, codes, support = support_layer(points, colours, aligned, normals)
-        support.update(second_backend=second["backend"], second_seconds=second["seconds"], alignment=fit)
-        layers = [HypothesisGeometry(backend=second["backend"], visible=False, geometry={
+    if second:
+        guesses = []
+        for i, one in enumerate(second, 1):
+            other, other_colours, other_normals = coloured_samples(one["vertices"], one["faces"], one["colors"], splats, seed=i)
+            aligned, fit = align_second(points, other, normals)
+            if other_colours is None:          # a model with shape only: shade it so the form reads
+                lit = np.abs(other_normals @ np.array([0.4, 0.7, 0.6]) / np.linalg.norm([0.4, 0.7, 0.6]))
+                other_colours = np.repeat((70 + 130 * lit)[:, None], 3, axis=1)
+            guesses.append((one, aligned, other_colours, fit))
+        paint, codes, support = support_layer(points, colours, [g[1] for g in guesses], normals)
+        support.update(others=[{"backend": o["backend"], "seconds": o["seconds"], "alignment": fit}
+                               for o, _, _, fit in guesses])
+        layers = [HypothesisGeometry(backend=o["backend"], visible=False, geometry={
                       "format": "splat", "points": np.round(aligned, 4).tolist(), "splat_scale": 0.006,
-                      "colors": None if other_colours is None else other_colours.astype(int).tolist()}),
-                  HypothesisGeometry(backend="rhan-support-map", visible=False, geometry={
+                      "colors": None if c is None else c.astype(int).tolist()}) for o, aligned, c, _ in guesses]
+        layers.append(HypothesisGeometry(backend="rhan-support-map", visible=False, geometry={
                       "format": "splat", "points": splat["points"], "splat_scale": 0.006,
-                      "colors": paint.tolist(), "labels": codes.tolist()})]
+                      "colors": paint.tolist(), "labels": codes.tolist()}))
     mesh = {"format": "mesh", "vertices": np.round(verts, 4).tolist(), "faces": faces.tolist()}
     return Session(
         session_id=f"demo-{image_sha[:12]}", created_at=time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -198,9 +211,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--image", required=True)
     ap.add_argument("--out-dir")
-    ap.add_argument("--second", help="a second guess saved with --save-hypothesis")
+    ap.add_argument("--second", nargs="+", default=[], help="other guesses saved with --save-hypothesis")
     ap.add_argument("--save-hypothesis", help="only run --backend and save its guess to this .npz")
-    ap.add_argument("--backend", default="triposr", choices=("triposr", "stable_fast_3d"))
+    ap.add_argument("--backend", default="triposr", choices=("triposr", "stable_fast_3d", "shap_e", "hunyuan3d_2mini"))
     ap.add_argument("--splats", type=int, default=60000)
     ap.add_argument("--resolution", type=int, default=256)
     ap.add_argument("--device", default="cuda:0", help="use cpu if the GPU is busy")
@@ -211,11 +224,17 @@ def main(argv=None) -> int:
         ap.error("the viewer's main guess is TripoSR; save other backends with --save-hypothesis")
     path = Path(a.image).expanduser()
     sha = hashlib.sha256(path.read_bytes()).hexdigest()
-    second = load_hypothesis(Path(a.second).expanduser(), sha) if a.second else None
+    second = [load_hypothesis(Path(p).expanduser(), sha) for p in a.second]
     image, mask, rgba = cutout(path)
     if a.backend == "triposr":
         from rhan.hypotheses.triposr import TripoSRBackend
         hypothesis = TripoSRBackend(mc_resolution=a.resolution, device=a.device).generate(image, mask)
+    elif a.backend == "hunyuan3d_2mini":
+        from rhan.hypotheses.hunyuan import Hunyuan3D2MiniBackend
+        hypothesis = Hunyuan3D2MiniBackend(device=a.device).generate(image, mask)
+    elif a.backend == "shap_e":
+        from rhan.hypotheses.shap_e import ShapEBackend
+        hypothesis = ShapEBackend(device=a.device).generate(image, mask)
     else:
         from rhan.hypotheses.sf3d import StableFast3DBackend
         hypothesis = StableFast3DBackend(device=a.device).generate(image, mask)

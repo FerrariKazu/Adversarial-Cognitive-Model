@@ -39,3 +39,14 @@ def test_the_far_face_of_a_thin_part_is_not_visible_when_normals_are_known():
     normals = np.r_[np.tile([0.0, 0.0, 1.0], (5000, 1)), np.tile([0.0, 0.0, -1.0], (5000, 1))]
     seen = visible_from(points, view_direction(0, 0), normals=normals)
     assert seen[:5000].all() and not seen[5000:].any()
+
+
+def test_a_hidden_point_needs_most_of_the_other_guesses():
+    a = _sphere()
+    odd = a.copy()
+    odd[odd[:, 2] < -0.5] *= 1.3                        # one of three differs at the back
+    back = a[:, 2] < -0.8
+    result = support_map(a, [a, a, odd], tolerance=0.08)
+    assert set(result["labels"][back]) == {"agreed"} and set(result["supporters"][back]) == {2}
+    result = support_map(a, [a, odd, odd], tolerance=0.08)
+    assert set(result["labels"][back]) == {"disputed"}

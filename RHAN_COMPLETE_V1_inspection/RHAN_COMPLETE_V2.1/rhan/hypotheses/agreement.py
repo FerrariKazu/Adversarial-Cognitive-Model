@@ -48,17 +48,29 @@ def visible_from(points: np.ndarray, direction: np.ndarray, cell: float = 0.0, d
     return front if normals is None else front & (np.asarray(normals, float) @ d > 0.0)
 
 
-def support_map(primary: np.ndarray, second: np.ndarray, tolerance: float = 0.0,
-                photo_view: Sequence[float] = (0.0, 0.0), normals: np.ndarray = None) -> Dict[str, Any]:
-    """Label every point of ``primary``. ``tolerance`` is a display setting, not a gate threshold."""
+def support_map(primary: np.ndarray, second, tolerance: float = 0.0,
+                photo_view: Sequence[float] = (0.0, 0.0), normals: np.ndarray = None,
+                min_agree: int = 0) -> Dict[str, Any]:
+    """Label every point of ``primary``.
+
+    ``second`` is one set of points or a list of sets, one per other guess. A hidden point is
+    ``agreed`` when at least ``min_agree`` of them have surface there (default: more than half).
+    ``tolerance`` and ``min_agree`` are display settings, not gate thresholds.
+    """
     p = np.asarray(primary, float)
     tolerance = tolerance or float(np.ptp(p, axis=0).max()) * 0.03
-    distance, _ = cKDTree(np.asarray(second, float)).query(p)
+    others = list(second) if isinstance(second, (list, tuple)) else [second]
+    min_agree = min_agree or len(others) // 2 + 1
+    if not 1 <= min_agree <= len(others):
+        raise ValueError("min_agree must be between 1 and the number of other guesses")
+    distances = np.stack([cKDTree(np.asarray(o, float)).query(p)[0] for o in others])
+    supporters = (distances <= tolerance).sum(axis=0)
+    distance = np.sort(distances, axis=0)[min_agree - 1]     # distance to the min_agree-th nearest guess
     seen = visible_from(p, view_direction(*photo_view), normals=normals)
-    labels = np.where(seen, "seen", np.where(distance <= tolerance, "agreed", "disputed"))
+    labels = np.where(seen, "seen", np.where(supporters >= min_agree, "agreed", "disputed"))
     fractions = {name: float((labels == name).mean()) for name in ("seen", "agreed", "disputed")}
     return {"labels": labels, "distance": distance, "seen": seen, "fractions": fractions,
-            "tolerance": tolerance}
+            "tolerance": tolerance, "supporters": supporters, "min_agree": min_agree}
 
 
 def next_best_view(points: np.ndarray, seen: np.ndarray, weights: np.ndarray,
