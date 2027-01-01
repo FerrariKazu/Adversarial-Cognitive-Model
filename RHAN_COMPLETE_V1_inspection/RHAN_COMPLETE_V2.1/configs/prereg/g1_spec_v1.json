@@ -1,0 +1,9 @@
+{
+  "G1": {
+    "derivation": "preregistered:g1_spec_v1",
+    "min_clusters": 16,
+    "thresholds": {
+      "stage0a_feature_parity_abs_diff": 0.0001
+    }
+  }
+}

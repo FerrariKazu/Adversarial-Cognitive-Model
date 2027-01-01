@@ -1,4 +1,4 @@
-# G1 freeze record (2026-12-30): NOT FROZEN
+# G1 freeze record: SPEC FROZEN 2027-01-02 (no verdict yet)
 
 The owner approved the proposal in `G1_THRESHOLD_SPEC.md` on 2026-12-23. This record fixes what was
 approved and lists what section 6 of the spec still requires. `default_gate_specs()["G1"]` keeps
@@ -33,5 +33,18 @@ approved and lists what section 6 of the spec still requires. `default_gate_spec
 - Spec section 3 says a 14 x 14 patch grid. At 224 px with 14 px patches it is 16 x 16.
 - Not covered: AMP/fp16 parity, and a sequence-clustered interval for GPU vs CPU.
 
-## Still needed to freeze
-The owner's `min_clusters` (the spec allows a stated value of at least 2 instead of a power analysis).
+## Frozen 2027-01-02
+
+The owner approved `min_clusters = 16` on 2027-01-02.
+
+| Item | Value |
+|---|---|
+| File | `configs/prereg/g1_spec_v1.json` |
+| File SHA-256 | `eb9c4eb00bdcdfe3f5501bef0c4b47d494a0b6852f70ee8a3cee74698de43349` |
+| Spec hash | `47ba894248b6c05cbb042667f68f5e7a` |
+
+- `min_clusters` was stated after the development calibration had been seen (it spanned 16 sequences).
+  It is a stated minimum, not a power analysis.
+- The tolerance was approved on 2026-12-23, before the parity measurement.
+- Freezing the numbers is not a PASS. `default_gate_specs()` is unchanged; the frozen file must be
+  supplied with `--specs`, and a verdict still needs the G1 invariants and blockers B-001 and B-005.
