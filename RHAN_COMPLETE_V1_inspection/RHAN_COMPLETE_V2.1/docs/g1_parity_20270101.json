@@ -1,0 +1,409 @@
+{
+  "what": "G1 parity measurement; no threshold frozen, no gate evaluated",
+  "seed": 7,
+  "weights_file_sha256": "55cbb5d887b336d430e649c277b85a1429e724871f9d02ac16203235886d8c7b",
+  "n_images": 64,
+  "n_categories": 8,
+  "n_sequences": 16,
+  "images": [
+    {
+      "category": "apple",
+      "sequence": "110_13060_23672",
+      "file": "frame000010.jpg",
+      "sha256": "f69680a9e0a72eca52f8944a269c0ba735a5dafb9821950ed72c6417f02a13f3"
+    },
+    {
+      "category": "apple",
+      "sequence": "110_13060_23672",
+      "file": "frame000023.jpg",
+      "sha256": "f4276980f8ed8ecbde75d48fa29b9e05d0fbe274886ec03a5ebed45ebf893633"
+    },
+    {
+      "category": "apple",
+      "sequence": "110_13060_23672",
+      "file": "frame000055.jpg",
+      "sha256": "4929bf9163e29dd6f2c470dfc8d30d364a1afece8217ca690559fa8068acf7ed"
+    },
+    {
+      "category": "apple",
+      "sequence": "110_13060_23672",
+      "file": "frame000130.jpg",
+      "sha256": "ba40331062420465d1fc97fba05ef72e07f7d894d3a4f66b8fd01e5211d3efc5"
+    },
+    {
+      "category": "apple",
+      "sequence": "463_65741_128830",
+      "file": "frame000018.jpg",
+      "sha256": "4c5f7c1a736ebf767fbf72995938e932fd2c83e686fba690130ef68556629d2a"
+    },
+    {
+      "category": "apple",
+      "sequence": "463_65741_128830",
+      "file": "frame000062.jpg",
+      "sha256": "0cff93d8bd5b8cfe92a7c6bd0af1a3638270b9167a4751458e747e30e76abbb7"
+    },
+    {
+      "category": "apple",
+      "sequence": "463_65741_128830",
+      "file": "frame000108.jpg",
+      "sha256": "5fcd77f8d8cecc3ecb9236782e678c50bbb99edd935f2d371c238f25c68b2834"
+    },
+    {
+      "category": "apple",
+      "sequence": "463_65741_128830",
+      "file": "frame000112.jpg",
+      "sha256": "00411916805045eb8eae82ab1f4d030511507611b154aeb9e5d2d2a17acc5ceb"
+    },
+    {
+      "category": "banana",
+      "sequence": "41_1969_5873",
+      "file": "frame000016.jpg",
+      "sha256": "564b5d8769e2bbc33b8dfa71a7710258baf6e64d3066f0f4b555cf33475accc8"
+    },
+    {
+      "category": "banana",
+      "sequence": "41_1969_5873",
+      "file": "frame000032.jpg",
+      "sha256": "9c5f5ebe9c3385a303b505ebb41288a4d489fa6f293e02ba56dbfe57c643f527"
+    },
+    {
+      "category": "banana",
+      "sequence": "41_1969_5873",
+      "file": "frame000111.jpg",
+      "sha256": "47f453dab3112abc624ca358ad158f1dcfacf9fb76644cab410abeaa815d2d19"
+    },
+    {
+      "category": "banana",
+      "sequence": "41_1969_5873",
+      "file": "frame000147.jpg",
+      "sha256": "435bf6d8370687a928ac18420d75f355f8d19534b5a3b871bedc4a8fabcf7844"
+    },
+    {
+      "category": "banana",
+      "sequence": "49_2881_7869",
+      "file": "frame000058.jpg",
+      "sha256": "223c4045287b94c8667548d358b297bf80e5b74d9228df1130b5a2324b6265c9"
+    },
+    {
+      "category": "banana",
+      "sequence": "49_2881_7869",
+      "file": "frame000150.jpg",
+      "sha256": "fdd9fe760bca22d2fdcca6d1b74407fa0b44c991176c6dad51a432684baabe28"
+    },
+    {
+      "category": "banana",
+      "sequence": "49_2881_7869",
+      "file": "frame000161.jpg",
+      "sha256": "e2a7301b2d93ab36cef0d9f6b2cf2afa798bb8bca94ee7f204a67ce154d5597f"
+    },
+    {
+      "category": "banana",
+      "sequence": "49_2881_7869",
+      "file": "frame000162.jpg",
+      "sha256": "f7a1962437ef4864c5714c60d31f8d2b57fa4706fd2dc9454a7906a317bae6fe"
+    },
+    {
+      "category": "bottle",
+      "sequence": "34_1411_4529",
+      "file": "frame000013.jpg",
+      "sha256": "2bb856433df99803257c4c57b7b4ff6dfe5f42268f4f27bdc05f26a7caaf9711"
+    },
+    {
+      "category": "bottle",
+      "sequence": "34_1411_4529",
+      "file": "frame000057.jpg",
+      "sha256": "5a6cdb8fa4d553882ee798aedecec1b61a660d9a00bfee0f7d662f43447142a5"
+    },
+    {
+      "category": "bottle",
+      "sequence": "34_1411_4529",
+      "file": "frame000102.jpg",
+      "sha256": "07b3c2bb7ba0c6bf8e6f200a5cbda1315b1b6c09174c44416ed9946f34122680"
+    },
+    {
+      "category": "bottle",
+      "sequence": "34_1411_4529",
+      "file": "frame000150.jpg",
+      "sha256": "659dbfd8a561eef64ab269ab2647134a776c096b848c270430d74478ecf843d7"
+    },
+    {
+      "category": "bottle",
+      "sequence": "575_84703_167521",
+      "file": "frame000012.jpg",
+      "sha256": "bcf9969fce502d98d212a57cc8d3878f5ccf9cac5ec1dcf07f453102eae9adf9"
+    },
+    {
+      "category": "bottle",
+      "sequence": "575_84703_167521",
+      "file": "frame000035.jpg",
+      "sha256": "12b5571d06923f0462c859837e6dbc7920a4829ce7cac3255764dffd14f9cda4"
+    },
+    {
+      "category": "bottle",
+      "sequence": "575_84703_167521",
+      "file": "frame000075.jpg",
+      "sha256": "b4c25c56c111ebecc854f5ece3a03766dec48ec75da74a4327602dc6e8631bb0"
+    },
+    {
+      "category": "bottle",
+      "sequence": "575_84703_167521",
+      "file": "frame000143.jpg",
+      "sha256": "6e269aea3be0c203e5961a88f05ede370aaa0c03bdc924f0389f309fcdc5fe27"
+    },
+    {
+      "category": "cake",
+      "sequence": "257_27810_54679",
+      "file": "frame000031.jpg",
+      "sha256": "df1bac9541103547925cc0fd66f633ca692070a05395d064abb4b86b6b2bab99"
+    },
+    {
+      "category": "cake",
+      "sequence": "257_27810_54679",
+      "file": "frame000079.jpg",
+      "sha256": "169b23b30da5a42e88acd9f366acf3e20548be0018fa0330b593b3679fb6f62d"
+    },
+    {
+      "category": "cake",
+      "sequence": "257_27810_54679",
+      "file": "frame000139.jpg",
+      "sha256": "a9b78dd7b4cc35a3f77bd8cabb6cf2b1e2aa5deaed52da7130c81d31af2cbb36"
+    },
+    {
+      "category": "cake",
+      "sequence": "257_27810_54679",
+      "file": "frame000147.jpg",
+      "sha256": "761e825e79afd942938facffd903fc9b853e7dd94eb08e15b9d856e1e98fd358"
+    },
+    {
+      "category": "cake",
+      "sequence": "396_49392_97553",
+      "file": "frame000028.jpg",
+      "sha256": "22892bf0368303fbb389626d1efd5d6d6f4c7ee8d44dfdb2099a61988728b3c9"
+    },
+    {
+      "category": "cake",
+      "sequence": "396_49392_97553",
+      "file": "frame000055.jpg",
+      "sha256": "34cdeee803a8b6e6b6f1fd4f1fb7aef4f4a091e5f75dd01793106c22eabbf1ff"
+    },
+    {
+      "category": "cake",
+      "sequence": "396_49392_97553",
+      "file": "frame000188.jpg",
+      "sha256": "8d7e5268e5fbcf7feba9035f3291f5a2ed23f5753f848414cbf4fb65367e8053"
+    },
+    {
+      "category": "cake",
+      "sequence": "396_49392_97553",
+      "file": "frame000193.jpg",
+      "sha256": "5a3a33f08445bd1dc945f1f94919c044011b9b908ca8077f848b8c0a7aa5298a"
+    },
+    {
+      "category": "cup",
+      "sequence": "46_2545_7603",
+      "file": "frame000025.jpg",
+      "sha256": "163527ba0017e14ba74dd7a8447e754a5a407674310648926ae2fdffff1ee03a"
+    },
+    {
+      "category": "cup",
+      "sequence": "46_2545_7603",
+      "file": "frame000049.jpg",
+      "sha256": "9fa99b3d47be9b3a4dd55ccd912978970a073408581ae54c2ebadd5c8e956a1f"
+    },
+    {
+      "category": "cup",
+      "sequence": "46_2545_7603",
+      "file": "frame000096.jpg",
+      "sha256": "7d0ca190f9bb09b8372265d4343b21cb75c10011681a69582ea07022f342c4e1"
+    },
+    {
+      "category": "cup",
+      "sequence": "46_2545_7603",
+      "file": "frame000141.jpg",
+      "sha256": "f6a9ae63b6abd487cde0ede0d16f8da184f05791d268e25886cedfacd5dcf8f8"
+    },
+    {
+      "category": "cup",
+      "sequence": "575_84493_166885",
+      "file": "frame000016.jpg",
+      "sha256": "702e3301bb034a4a4e7799851070280364f8ec746f8855961d9ee9993f44ebd5"
+    },
+    {
+      "category": "cup",
+      "sequence": "575_84493_166885",
+      "file": "frame000017.jpg",
+      "sha256": "afccf7e3a52024c0af35f1084ef0180c56d3670aab752a780617b315d49ba385"
+    },
+    {
+      "category": "cup",
+      "sequence": "575_84493_166885",
+      "file": "frame000145.jpg",
+      "sha256": "1d030162cf4b2c506a02d7ac439731fa65ee63f7a2ff89c3e5ef4f51ea045ba9"
+    },
+    {
+      "category": "cup",
+      "sequence": "575_84493_166885",
+      "file": "frame000183.jpg",
+      "sha256": "64928441f58b66d44250d8eef42248692df180401f631801090874d422bbc9ca"
+    },
+    {
+      "category": "donut",
+      "sequence": "366_39261_75909",
+      "file": "frame000112.jpg",
+      "sha256": "8c3873ab1d340c0b21b81183c769f96d0c54f728ceca1221c202814a62f90969"
+    },
+    {
+      "category": "donut",
+      "sequence": "366_39261_75909",
+      "file": "frame000130.jpg",
+      "sha256": "6eabdba031a590e83544b0839977a9419815cc685ac7c9971d3ad2279d83a12a"
+    },
+    {
+      "category": "donut",
+      "sequence": "366_39261_75909",
+      "file": "frame000139.jpg",
+      "sha256": "67a4edda0c699565659c3aa56bf16d5a61c1f8b239e88b2f9aa0a54d8a27e6fd"
+    },
+    {
+      "category": "donut",
+      "sequence": "366_39261_75909",
+      "file": "frame000177.jpg",
+      "sha256": "6da658335cbb3479ec6d5146384c1c0ea74fd771683e0504a1429c7c678aa317"
+    },
+    {
+      "category": "donut",
+      "sequence": "434_61645_121007",
+      "file": "frame000081.jpg",
+      "sha256": "ec6d384b77d08dc3d09da2045c166fa4f1d49caf5828eabf39b6014b4954e420"
+    },
+    {
+      "category": "donut",
+      "sequence": "434_61645_121007",
+      "file": "frame000120.jpg",
+      "sha256": "6e010c2a72a131f47ee151284279b62042eb46bf8a976b0da91000709c81c9e5"
+    },
+    {
+      "category": "donut",
+      "sequence": "434_61645_121007",
+      "file": "frame000150.jpg",
+      "sha256": "31f807d2619cc7e2cc7d3f2ae640d37a0a7dd6241c882a7a11afb6d21717c55e"
+    },
+    {
+      "category": "donut",
+      "sequence": "434_61645_121007",
+      "file": "frame000199.jpg",
+      "sha256": "6396c354044308362a715c83b612816494cc1012d0e9a628827caaaf544c7c1b"
+    },
+    {
+      "category": "orange",
+      "sequence": "372_40959_81450",
+      "file": "frame000047.jpg",
+      "sha256": "eeff942ee4c7033aa5a3a3ab934730bf701a89d12e36394e253ae27eb2380663"
+    },
+    {
+      "category": "orange",
+      "sequence": "372_40959_81450",
+      "file": "frame000064.jpg",
+      "sha256": "0d63eebef0ed7e016686be4fd8e9169b673942b1a6520d2b146963be10dd1cad"
+    },
+    {
+      "category": "orange",
+      "sequence": "372_40959_81450",
+      "file": "frame000077.jpg",
+      "sha256": "d0cc8fbaa617fd379c3bccec01eb310e6d8d3847af6d8f902a14ba77910a9be7"
+    },
+    {
+      "category": "orange",
+      "sequence": "372_40959_81450",
+      "file": "frame000179.jpg",
+      "sha256": "47d5146eb7a00cfbd5d1ae6d213016e2c20aa7dabf7f95ff14769c24281a419e"
+    },
+    {
+      "category": "orange",
+      "sequence": "377_43761_87113",
+      "file": "frame000021.jpg",
+      "sha256": "2dcfa5cc0257dfddd60f0a2a6a0fd472eaaac8dfffd6549b07c03bd3d5875e6e"
+    },
+    {
+      "category": "orange",
+      "sequence": "377_43761_87113",
+      "file": "frame000063.jpg",
+      "sha256": "fcd89c94284e00385055d42c553f419f33443972e61aca1b3f14f3b31e241539"
+    },
+    {
+      "category": "orange",
+      "sequence": "377_43761_87113",
+      "file": "frame000148.jpg",
+      "sha256": "1ce1df1ec9bbfd06f11a240b52ce5e412d71c4847917b90ed7683dd3308c58a2"
+    },
+    {
+      "category": "orange",
+      "sequence": "377_43761_87113",
+      "file": "frame000200.jpg",
+      "sha256": "06e249a6c1eb242829f5a9f6b61a879a44d8c49df4672ca9d375ef3eda5be0b2"
+    },
+    {
+      "category": "vase",
+      "sequence": "196_21134_44275",
+      "file": "frame000088.jpg",
+      "sha256": "55da1eebe5393298d3e10f19d133f9ba91c1d4b07f6806059f6681de79ae5bb1"
+    },
+    {
+      "category": "vase",
+      "sequence": "196_21134_44275",
+      "file": "frame000115.jpg",
+      "sha256": "6dd1444a93388b324fc8f79d1fe35c4d247a09a6aed8ed29c4c0b468b41de64a"
+    },
+    {
+      "category": "vase",
+      "sequence": "196_21134_44275",
+      "file": "frame000127.jpg",
+      "sha256": "c216e63da787076528fe01aedeca6267eec255c336b0e9aa4c4238943d7549f8"
+    },
+    {
+      "category": "vase",
+      "sequence": "196_21134_44275",
+      "file": "frame000187.jpg",
+      "sha256": "54bd3c1eb59392a63cd289986d61056a9d45ab244c99331214d7b71fe6d6c259"
+    },
+    {
+      "category": "vase",
+      "sequence": "401_51916_101785",
+      "file": "frame000019.jpg",
+      "sha256": "40052d212391993682a5b7bfb29303c9a27288f82ffa445a99340ac19a9fa0d2"
+    },
+    {
+      "category": "vase",
+      "sequence": "401_51916_101785",
+      "file": "frame000031.jpg",
+      "sha256": "4980ea85fe1acc3b5b9740c93d90af9a1ee0e047a9d64a940e4eff4142850a98"
+    },
+    {
+      "category": "vase",
+      "sequence": "401_51916_101785",
+      "file": "frame000074.jpg",
+      "sha256": "47412f8c7f8b84a31a630e4a282253dbc9dd8dfc4a4a52766d7462fbb0fa42dc"
+    },
+    {
+      "category": "vase",
+      "sequence": "401_51916_101785",
+      "file": "frame000156.jpg",
+      "sha256": "7d682268a699e05ee0b41610602546c589e92b0d12a772b7c9edad37547ee0eb"
+    }
+  ],
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.26",
+  "proposed_tolerance": 0.0001,
+  "same_device": {
+    "cpu": {
+      "rhan_vs_reference": 1.0691583156585693e-06,
+      "rhan_repeat": 0.0
+    },
+    "cuda": {
+      "rhan_vs_reference": 0.0,
+      "rhan_repeat": 0.0
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "gpu_float32_vs_cpu_reference": 0.0006752125918865204
+}

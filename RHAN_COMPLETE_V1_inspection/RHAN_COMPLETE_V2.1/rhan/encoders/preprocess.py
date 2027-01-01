@@ -27,12 +27,14 @@ def preprocess_image(im: Image.Image, size: int = 224, mode: str = "resize_squas
     if mode == "resize_squash":
         im = im.resize((size, size), Image.BICUBIC)
     elif mode == "resize_crop":                       # Stage-0A parity: Resize(256)/CenterCrop(224) scaled to `size`
+        # torchvision's arithmetic, which Stage 0A used: the long side is truncated and the crop
+        # offset rounded. Rounding the other way shifted every crop by up to a pixel.
         short = int(round(size * 256 / 224))
         w, h = im.size
-        s = short / min(w, h)
-        im = im.resize((max(size, round(w * s)), max(size, round(h * s))), Image.BICUBIC)
+        new = (short, int(short * h / w)) if w <= h else (int(short * w / h), short)
+        im = im.resize(new, Image.BICUBIC)
         w, h = im.size
-        l, t = (w - size) // 2, (h - size) // 2
+        l, t = int(round((w - size) / 2.0)), int(round((h - size) / 2.0))
         im = im.crop((l, t, l + size, t + size))
     elif mode == "letterbox":
         w, h = im.size
@@ -60,4 +62,5 @@ def load_and_hash(path_or_bytes, size: int = 224, mode: str = "resize_squash") -
 
 
 def preprocess_id(size: int, mode: str) -> str:
-    return f"{mode}-{size}-imagenet-norm-bicubic-pil"
+    tag = "resize_crop.tv" if mode == "resize_crop" else mode       # old resize_crop caches are not reusable
+    return f"{tag}-{size}-imagenet-norm-bicubic-pil"
