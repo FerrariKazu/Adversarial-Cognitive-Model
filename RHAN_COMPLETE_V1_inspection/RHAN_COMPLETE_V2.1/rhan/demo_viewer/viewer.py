@@ -8,7 +8,7 @@ from typing import Any, Dict
 from ..session_schema import Session, validate_session
 
 ASSETS = Path(__file__).parent / "assets"
-FILES = ("index.html", "style.css", "app.js", "three.module.js", "three.core.js",
+FILES = ("index.html", "style.css", "app.js", "replay.js", "three.module.js", "three.core.js",
          "three.webgpu.js", "three.tsl.js", "three.nodes.js",
          "gaussian-splat-lite.module.min.js",
          "THREE_LICENSE.txt", "GAUSSIAN_SPLAT_LITE_LICENSE.txt")

@@ -477,10 +477,15 @@ def run_readout_pilot(cfg: ReadoutPilotConfig, arms: Sequence[str] = ARMS,
         backbone: Any = FrozenDinoV2Backbone(image_size=cfg.image_size, weights_file=cfg.weights_file,
                                              weights_sha256=cfg.weights_sha256, device=cfg.device,
                                              batch_size=cfg.extract_batch_size)
+    elif cfg.backbone == "phijepa":
+        from .phijepa_backbone import FrozenPhiJepaBackbone
+        backbone = FrozenPhiJepaBackbone(image_size=cfg.image_size, weights_file=cfg.weights_file,
+                                         weights_sha256=cfg.weights_sha256, device=cfg.device,
+                                         batch_size=cfg.extract_batch_size)
     elif cfg.backbone == "stub":
         backbone = StubBackbone(patch_size=14, dim=cfg.backbone_dim, seed=cfg.seed)
     else:
-        raise ValueError("backbone must be 'stub' or 'dinov2'")
+        raise ValueError("backbone must be 'stub', 'dinov2' or 'phijepa'")
 
     corpus = build_pilot_corpus(seed=cfg.seed, train_fractions=tuple(cfg.train_fractions),
                                 n_train_groups_per_rung=cfg.eval_groups_per_split,

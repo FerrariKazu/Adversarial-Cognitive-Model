@@ -3,6 +3,7 @@ import { GaussianSplatRenderer, SplatMesh, ProceduralSplats } from 'gaussian-spl
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeReplay } from './replay.js';
 
 function pointsObject(points, color, size) {
   const geo = new THREE.BufferGeometry();
@@ -224,6 +225,43 @@ async function main() {
       show('rhan-support-map');
     };
   }
+  // Replay: available when the session carries a label for every point of the support map.
+  const map = (session.hypotheses || []).find(h => h.backend === 'rhan-support-map');
+  const first3d = (session.hypotheses || []).find(h => h.backend === 'triposr-splats');
+  let replay = null;
+  const replayButton = document.getElementById('replay'), caption = document.getElementById('stagecap');
+  const day = new THREE.Color(0xdde1e2), night = new THREE.Color(0x0d1b22);
+  const REPLAY_SECONDS = 7;
+  function endReplay() {
+    if (!replay) return;
+    scene.remove(replay.points);
+    replay = null;
+    scene.background = day;
+    document.body.classList.remove('replaying');
+    caption.hidden = true;
+    replayButton.textContent = 'Watch it being built';
+    show('rhan-support-map');
+  }
+  if (map && map.geometry.labels && first3d) {
+    replayButton.hidden = false;
+    const startReplay = frozen => {
+      chosen = null;                       // so that a layer still loading is not added on top
+      for (const l of layers) { if (l.obj) scene.remove(l.obj); l.button.setAttribute('aria-pressed', 'false'); }
+      const points = makeReplay(first3d.geometry.points, first3d.geometry.colors, map.geometry.labels);
+      points.material.uniforms.uSize.value = size * 9 * renderer.getPixelRatio();
+      scene.add(points);
+      replay = { points, start: performance.now(), frozen };
+      document.body.classList.add('replaying');
+      caption.hidden = false;
+      replayButton.textContent = 'Skip';
+    };
+    replayButton.onclick = () => {
+      if (replay) endReplay();
+      else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) startReplay(null);
+      else show('rhan-support-map');
+    };
+    if (q.has('replay')) startReplay(Number(q.get('replay')));
+  }
   const el = renderer.domElement;
   el.addEventListener('pointerdown', e => { dragging = true; spin = false; goal = null; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointerup', () => { dragging = false; });
@@ -248,6 +286,16 @@ async function main() {
     camera.position.set(target.x + radius * Math.cos(pitch) * Math.sin(yaw), target.y + radius * Math.sin(pitch),
                         target.z + radius * Math.cos(pitch) * Math.cos(yaw));
     camera.lookAt(target);
+    if (replay) {
+      const seconds = (performance.now() - replay.start) / 1000;
+      const progress = replay.frozen ?? seconds / REPLAY_SECONDS;
+      const u = replay.points.material.uniforms;
+      u.uFront.value = Math.min(1.1, progress * 1.4);
+      u.uTime.value = seconds;
+      scene.background = night;
+      caption.textContent = progress < 0.4 ? 'Solid: what the photo saw' : 'Hologram: what the models guess';
+      if (progress >= 1 && replay.frozen === null) endReplay();
+    }
     renderer.render(scene, camera);
     for (const tag of tags) {
       at.copy(tag.at).project(camera);

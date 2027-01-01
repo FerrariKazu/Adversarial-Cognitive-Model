@@ -27,8 +27,11 @@ nav button{flex:1;border:0;border-left:1px solid var(--ink);background:transpare
 nav button:first-child{border-left:0}
 button{font:inherit;color:var(--ink);cursor:pointer}
 nav button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-#next{margin-top:8px;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 14px}
+#replay,#next{margin:8px 3px 0;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 14px}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--agreed);outline-offset:2px}
 .tag{position:fixed;transform:translate(-50%,8px);font-size:12px;font-weight:600;white-space:nowrap;background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:2px 7px;pointer-events:none}
 #error{position:fixed;top:40%;left:20%;color:var(--disputed)}
 @media (max-width:900px){#photo,header p{display:none}#panel{width:200px}footer{width:calc(100vw - 24px);min-width:0;bottom:10px}}
+body.replaying header{color:#e8f6f6}body.replaying header p{color:#9fc4c6}
+#stagecap{position:fixed;top:24px;left:50%;transform:translateX(-50%);color:#e8f6f6;font-size:17px;font-weight:600;white-space:nowrap;pointer-events:none}
+body.replaying #legend,body.replaying #uncertainty{color:#9fc4c6}

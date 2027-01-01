@@ -156,7 +156,8 @@ def support_layer(primary: np.ndarray, colours, second: np.ndarray, normals: np.
     summary = {"fractions": result["fractions"], "tolerance": result["tolerance"],
                "second_only": second_only,
                "next_view_azimuth_deg": azimuth, "next_view_share": share}
-    return paint.astype(int), summary
+    codes = np.where(labels == "seen", 0, np.where(labels == "agreed", 1, 2))
+    return paint.astype(int), codes, summary
 
 
 def build_session(hypothesis, image_name: str, image_sha: str, splats: int, second=None) -> Session:
@@ -172,14 +173,14 @@ def build_session(hypothesis, image_name: str, image_sha: str, splats: int, seco
         other, other_colours, _ = coloured_samples(second["vertices"], second["faces"], second["colors"],
                                                 splats, seed=1)
         aligned, fit = align_second(points, other, normals)
-        paint, support = support_layer(points, colours, aligned, normals)
+        paint, codes, support = support_layer(points, colours, aligned, normals)
         support.update(second_backend=second["backend"], second_seconds=second["seconds"], alignment=fit)
         layers = [HypothesisGeometry(backend=second["backend"], visible=False, geometry={
                       "format": "splat", "points": np.round(aligned, 4).tolist(), "splat_scale": 0.006,
                       "colors": None if other_colours is None else other_colours.astype(int).tolist()}),
                   HypothesisGeometry(backend="rhan-support-map", visible=False, geometry={
                       "format": "splat", "points": splat["points"], "splat_scale": 0.006,
-                      "colors": paint.tolist()})]
+                      "colors": paint.tolist(), "labels": codes.tolist()})]
     mesh = {"format": "mesh", "vertices": np.round(verts, 4).tolist(), "faces": faces.tolist()}
     return Session(
         session_id=f"demo-{image_sha[:12]}", created_at=time.strftime("%Y-%m-%dT%H:%M:%S"),
