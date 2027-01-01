@@ -20,6 +20,7 @@ class ObservedGeometry:
     vertices: Optional[List[List[float]]] = None
     faces: Optional[List[List[int]]] = None
     colors: Optional[List[int]] = None
+    url: Optional[str] = None       # a file beside the session, e.g. a splat scene
     provenance: str = "OBSERVED"
     license_tag: Optional[str] = None
 

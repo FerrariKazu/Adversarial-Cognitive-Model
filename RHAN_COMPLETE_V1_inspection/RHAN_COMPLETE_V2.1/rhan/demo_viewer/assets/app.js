@@ -89,6 +89,8 @@ async function main() {
   scene.add(new GaussianSplatRenderer({ renderer }));
 
   const meta = session.metadata || {};
+  const view = meta.view || {};
+  if (meta.subtitle) document.querySelector('header p').textContent = meta.subtitle;
   const support = meta.support;
   if (meta.input_image) {
     const img = document.createElement('img');
@@ -128,6 +130,7 @@ async function main() {
     nav.appendChild(button);
     layers.push({ id: h.backend, g, obj: null, button, visible: h.visible !== false });
   }
+  nav.hidden = !layers.length;
   let chosen = null;
   async function show(id) {
     chosen = id;
@@ -151,7 +154,7 @@ async function main() {
   const around = deg => new THREE.Vector3(centre.x + ringRadius * Math.sin(deg * Math.PI / 180), floor,
                                           centre.z + ringRadius * Math.cos(deg * Math.PI / 180));
   const ring = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 145 }, (_, i) => around(i * 2.5)));
-  scene.add(new THREE.Line(ring, new THREE.LineBasicMaterial({ color: 0x8a9499 })));
+  if (view.ring !== false) scene.add(new THREE.Line(ring, new THREE.LineBasicMaterial({ color: 0x8a9499 })));
   const tags = [];
   function mark(deg, color, text) {
     const dot = new THREE.Mesh(new THREE.SphereGeometry(size * 0.014, 20, 12), new THREE.MeshBasicMaterial({ color }));
@@ -211,7 +214,7 @@ async function main() {
 
   // Orbit: drag to turn, wheel to zoom, slow spin until first touch.
   const q = new URLSearchParams(location.search);
-  let yaw = Number(q.get('yaw') ?? 0.5), pitch = 0.28, radius = size * 3.1, dragging = false, goal = null;
+  let yaw = Number(q.get('yaw') ?? 0.5), pitch = view.pitch ?? 0.28, radius = view.radius ?? size * 3.1, dragging = false, goal = null;
   let spin = !q.has('yaw') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const first = layers.find(l => l.id === q.get('view')) || layers.find(l => l.visible) || layers[0];
   if (first) show(first.id);
@@ -272,7 +275,7 @@ async function main() {
   });
   el.addEventListener('wheel', e => {
     e.preventDefault();
-    radius = Math.max(size * 0.8, Math.min(size * 8, radius * Math.exp(e.deltaY * 0.001)));
+    radius = Math.max(view.radius ? 0.3 : size * 0.8, Math.min(size * 8, radius * Math.exp(e.deltaY * 0.001)));
   }, { passive: false });
   const at = new THREE.Vector3();
   renderer.setAnimationLoop(() => {
@@ -282,7 +285,7 @@ async function main() {
       if (Math.abs(goal - yaw) < 0.002) goal = null;
     }
     const target = centre.clone();
-    target.y -= size * 0.26;                        // leave room for the controls underneath
+    target.y -= view.drop ?? size * 0.26;                        // leave room for the controls underneath
     camera.position.set(target.x + radius * Math.cos(pitch) * Math.sin(yaw), target.y + radius * Math.sin(pitch),
                         target.z + radius * Math.cos(pitch) * Math.cos(yaw));
     camera.lookAt(target);

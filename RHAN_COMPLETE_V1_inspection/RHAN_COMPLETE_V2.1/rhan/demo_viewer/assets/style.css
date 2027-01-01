@@ -35,3 +35,5 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--agreed);outli
 body.replaying header{color:#e8f6f6}body.replaying header p{color:#9fc4c6}
 #stagecap{position:fixed;top:24px;left:50%;transform:translateX(-50%);color:#e8f6f6;font-size:17px;font-weight:600;white-space:nowrap;pointer-events:none}
 body.replaying #legend,body.replaying #uncertainty{color:#9fc4c6}
+nav[hidden]{display:none}
+#uncertainty:not(:empty){background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 12px;color:var(--soft)}
