@@ -383,7 +383,9 @@ def run_s9(ctx: StageContext) -> StageOutcome:
     claims: List[str] = []
 
     # ---- Part A: W7 (simulated closed spaces) ----
-    study = run_causal_study(ctx.dir / "_work" / "cee", ctx.dir / "demo", ctx.seed, cfg.cee_runs, cfg.cee_calibration_runs, cfg.n_boot, classes)
+    study = run_causal_study(ctx.dir / "_work" / "cee", ctx.dir / "demo", ctx.seed, cfg.cee_runs, cfg.cee_calibration_runs, cfg.n_boot, classes,
+                             coverage_first=cfg.cee_coverage_first, samples_per_experiment=cfg.cee_samples_per_experiment,
+                             outside=cfg.cee_outside_cases)
     ctx.write_json("causal_study.json", {"metrics": study.metrics, "invariants": study.invariants, "details": study.details, "gate_metrics": study.gates})
 
     # ---- Part B: the integrated system through the public API ----

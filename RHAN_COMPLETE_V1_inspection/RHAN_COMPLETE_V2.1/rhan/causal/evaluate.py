@@ -115,7 +115,7 @@ def run_one(strategy: str, truth: SCM, truth_name: str, run: int, hypotheses: Se
             coverage_first: bool = False) -> RunResult:
     ex = SimulatorExecutor(CausalSandbox(truth), seed=derive_seed("cee-eval", seed, truth_name, run), executor_id=f"sandbox:{truth_name}:{run}")
     eng = CEEEngine(hypotheses, ex, prior, log=CausalLog(log_id=f"eval:{strategy}:{truth_name}:{run}"), budget=budget, rule=rule, seed=seed,
-                    coverage_first=coverage_first)
+                    coverage_first=coverage_first and strategy == "eig")      # the planner's protocol; baselines keep their own
     rng = np.random.default_rng(derive_seed("cee-eval-strategy", seed, truth_name, run))
     c = eng.run(candidates, chooser=make_chooser(strategy, candidates, rng))
     post = eng.posterior_dict()

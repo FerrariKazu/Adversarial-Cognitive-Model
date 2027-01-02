@@ -455,13 +455,15 @@ class CausalStudy:
 
 
 def run_causal_study(work: Path, demo_dir: Path, seed: int, runs: int, calibration_runs: int, n_boot: int, classes: ClassSpace,
-                     coverage_first: bool = False, samples_per_experiment: Optional[int] = None) -> CausalStudy:
+                     coverage_first: bool = False, samples_per_experiment: Optional[int] = None, outside: str = "design") -> CausalStudy:
     if runs < 2 or calibration_runs < 2:
         raise ConfigError("the causal study needs at least 2 runs per truth and 2 calibration runs")
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True, exist_ok=True)
     fams = families()
     cases = outside_cases()
+    if outside == "all":
+        cases = (*cases, *outside_cases_heldout())
     if samples_per_experiment is not None:
         fams = tuple(with_samples(f, samples_per_experiment) for f in fams)
         cases = tuple(dataclasses.replace(c, family=with_samples(c.family, samples_per_experiment)) for c in cases)

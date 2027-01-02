@@ -316,6 +316,19 @@ class IntegratedConfig(BaseConfig):                    # S9
     budget: float = 5.0                                # acquisition cost cap for the ADDITIONAL views (base 1.0 + 0.5 x pose distance per view)
     repro_sequences: int = 6                           # episodes re-run from a freshly loaded system to check bit-for-bit reproducibility
     n_boot: int = 300
+    # G9 protocol amendment (docs/G9_PROTOCOL_AMENDMENT.md). All OFF by default.
+    cee_coverage_first: bool = False                   # run every candidate experiment once before the planner
+    cee_samples_per_experiment: Optional[int] = None   # None keeps the testbed's 10
+    cee_outside_cases: str = "design"                  # "design" (2 cases) | "all" (also the 4 held-out ones)
+
+    OMIT_IF_DEFAULT = ("cee_coverage_first", "cee_samples_per_experiment", "cee_outside_cases")
+
+    def validate(self) -> None:
+        n = self.cee_samples_per_experiment
+        if n is not None and n < 1:
+            raise ConfigError("cee_samples_per_experiment must be at least 1")
+        if self.cee_outside_cases not in ("design", "all"):
+            raise ConfigError("cee_outside_cases must be 'design' or 'all'")
 
 
 TRAIN_DICT_FIELDS = ("train", "mask_train", "encoder_train", "head_train", "ensemble_train")   # stage-config fields holding TrainConfig overrides
